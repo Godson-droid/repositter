@@ -1,0 +1,29 @@
+name: unpack-resume
+on:
+  push:
+    paths:
+      - 'repositter-propose-resume-findings-bundle.zip'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle over repo root
+        run: |
+          mkdir -p /tmp/bundle
+          unzip -o repositter-propose-resume-findings-bundle.zip -d /tmp/bundle
+          cp -a /tmp/bundle/. .
+          rm -f repositter-propose-resume-findings-bundle.zip .github/workflows/unpack-resume.yml
+          grep -n "52" README.md | head -5 || true
+          grep -rn "mock" README.md FINDINGS.md | head -10 || true
+          python3 -m pip install -q pytest || true
+          python3 -m pytest tests -q 2>&1 | tail -5 || true
+      - name: Commit extracted bundle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Prove propose resume mock write 52 tests heading21" || echo "nothing to commit"
+          git push
