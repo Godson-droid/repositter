@@ -1,0 +1,25 @@
+{
+  "run_name": "run-0127-retest6",
+  "target": "openminion/openminion",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-12-16T10:06:59Z",
+  "stages": {
+    "scan": {
+      "ok": false,
+      "mode": "deterministic",
+      "error": "RuntimeError: list_open_items openminion/openminion failed: 401 {'message': 'Bad credentials', 'documentation_url': 'https://docs.github.com/rest', 'status': '401'}",
+      "relay_requests": 0
+    },
+    "classify": [],
+    "classify_relay_requests": 0
+  },
+  "relay_requests_before": 0,
+  "fetched_count": 0,
+  "new_item_numbers": [],
+  "already_triaged_numbers": [],
+  "reports": [],
+  "relay_requests_after": 0,
+  "relay_requests_delta": 0,
+  "seconds": 5.2
+}

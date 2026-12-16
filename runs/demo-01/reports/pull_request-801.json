@@ -1,0 +1,15 @@
+{
+  "item_number": 801,
+  "item_kind": "pull_request",
+  "title": "fix(brain): close pending tool transcript calls on interrupted turns (Refs #797)",
+  "category": "bug",
+  "priority": "high",
+  "summary": "This PR resolves a bug where orphaned `tool.call.requested` events remained in the session transcript when a turn was interrupted or cancelled during tool execution. By closing these pending calls with a `tool.call.blocked` record, the transcript stays consistent across subsequent runs without weakening validation. The fix updates the brain loop engine to correctly persist terminal tool results even when cancellations occur.",
+  "suggested_labels": [
+    "bug",
+    "tooling",
+    "timeout",
+    "brain"
+  ],
+  "suggested_next_action": "Review the changes, run the test suite, and merge the PR if CI passes."
+}

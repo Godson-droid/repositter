@@ -1,0 +1,12 @@
+{
+  "item_number": 3,
+  "item_kind": "issue",
+  "title": "README does not say where run artifacts are written",
+  "category": "docs",
+  "priority": "low",
+  "summary": "The reporter ran the demo but could not locate the output reports because the README does not explain where artifacts are placed. They note that the documentation mentions setup and execution but omits the artifact directory structure. Adding a brief section on the artifact layout would clarify where files are written.",
+  "suggested_labels": [
+    "documentation"
+  ],
+  "suggested_next_action": "Update the README to include a short section describing the artifact layout (e.g., files appear under `runs/<run-name>/`)."
+}

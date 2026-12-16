@@ -1,0 +1,12 @@
+{
+  "item_number": 802,
+  "item_kind": "pull_request",
+  "title": "fix(brain): report bounded truncation facts in tool messages (Refs #790)",
+  "category": "bug",
+  "priority": "low",
+  "summary": "The change records bounded truncation metadata (field counts, kept/total bounds, artifact references, and paths) in tool messages whenever a result is compacted, ensuring truthful size information is retained. It corrects the previous implementation that silently dropped this data while preserving all existing prompt caps, redaction, and related behaviors.",
+  "suggested_labels": [
+    "bug"
+  ],
+  "suggested_next_action": "Run the test suite to confirm truncation metadata is correctly reported and merge the PR once CI passes."
+}

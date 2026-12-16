@@ -699,7 +699,7 @@ Groq route, each evidenced first-hand:
   that path on Groq: report bug/high, suggested labels
   `bug, area:tools, platform:windows, priority:high` (the first
   three agree with the maintainer's own labels on the issue). The
-  driver process was then killed by a Muse runtime restart
+  driver process was then killed by an operator runtime restart
   after the report artifact was written and the record stage's
   `memory.write` had landed (record
   `fact:triaged_openminion_openminion_769`, 11:34:29Z, content
@@ -735,7 +735,7 @@ Groq route, each evidenced first-hand:
   lands.
 - **Update 2026-11-18 (run-09-scratch on the reset Groq budget:
   the approval proof is done; publication follows in this run).**
-  The first launch attempt was killed by a Muse runtime restart 5
+  The first launch attempt was killed by an operator runtime restart 5
   relay requests in (scan stage, no writes); the rerun went clean.
   `run-09-scratch` (32 relay requests: 18 HTTP 200, 14 HTTP 400,
   **zero HTTP 429**; 800 s): the scan found the scratch repo's 3
@@ -765,10 +765,31 @@ Groq route, each evidenced first-hand:
   record-stage retry for scratch #3, and the DoraHacks Buidl
   submission and demo video, which are not part of this run.
 
-## Update: the memctl fix, pull request 815
-
-F9 reported that memctl, the documented memory operator surface, failed out of the box in the standard layout. That report was filed upstream as issue 805. The maintainer confirmed the bug and set the contract the fix had to meet: only an absent implicit default may derive a config, explicit paths still fail when missing, and malformed YAML still fails.
-
-The fix was delivered as pull request 815. Revision 3 is pushed, rebased onto current dev, at head 2ed3cdf9. Validation on the integrated tree: the memory suite passed 940 tests, the critical suite passed 559 with 4 skips, the config suite passed 29, Ruff is clean, and the mypy budget sits at its baseline. Before the push, two independent loophole passes, one of them running 42 adversarial runtime cases, found no route that lets a case that must refuse derive a config.
-
-The pull request is open and awaiting re review. Issue 805 stays open until it lands.
+- **Update 2026-12-16 (SDK 0.1.27 retest, pin moved to 0.1.27).**
+  Clean venv on openminion 0.1.27: all modules import, APIRuntime
+  loads the existing config and closes, approval gate declarations
+  intact (fetch READ_ONLY idempotent, propose dangerous, policy
+  require_confirm). New unit suite tests/test_repositter.py: 41
+  passing, no network, model or GitHub write. First live attempts
+  failed honestly: F1 bracketed IPv6 NO_PROXY still reproduces on
+  0.1.27, then Groq returned HTTP 400 tool_use_failed because tool
+  names in agent instructions leak into the SDK internal structured
+  decision calls, which offer only a submit_output tool; the model
+  attempted skill.get, fetch_open_items, exec, browser and
+  agent.list, and Groq rejected each whole request. Fixes: relay
+  logs upstream error code and message (never bodies) and resends
+  bounded times only for tool_use_failed; scan and ops instructions
+  name no tools; deterministic scan is now default (live fetch plus
+  memory store census read back, F19) with agent scan opt in via
+  --agent-scan; fetched count corrected from the orchestrator cache;
+  record stage verified by store read back (F20 false ok fix);
+  GitHub GET falls back unauthenticated on 401, writes never fall
+  back. Proof: run-0127-retest7 scan ok, 25 open items fetched live,
+  0 relay requests; run-0127-retest8 scan and classify ok, typed
+  TriageReport for PR #1202, 12 classify relay requests with
+  tool_use_failed retries absorbed, no GitHub write. Still open on
+  0.1.27: record stage hit the F16 refusal, wrote nothing, so the
+  record write itself is unproven on 0.1.27; propose stage not
+  retested in this pass. Findings count: F1 to F20, twenty numbered
+  findings, F14 bundling four smaller observations. No Portal or
+  Gemma test run or claimed.

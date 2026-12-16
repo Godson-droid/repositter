@@ -1,0 +1,36 @@
+{
+  "run_name": "run-0127-retest5",
+  "target": "openminion/openminion",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-12-16T09:56:11Z",
+  "stages": {
+    "scan": {
+      "ok": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "error": "AgentOutputValidationError: Reply did not validate against ScanReport: 1 validation error for ScanReport\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openminion: I could not ...ts required conditions.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "attempt": 2,
+          "ok": false,
+          "error": "AgentOutputValidationError: Reply did not validate against ScanReport: 1 validation error for ScanReport\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openminion: I could not ...ts required conditions.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        }
+      ],
+      "error": "AgentOutputValidationError: Reply did not validate against ScanReport: 1 validation error for ScanReport\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openminion: I could not ...ts required conditions.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+      "relay_requests": 28
+    },
+    "classify": [],
+    "classify_relay_requests": 0
+  },
+  "relay_requests_before": 0,
+  "fetched_count": 0,
+  "new_item_numbers": [],
+  "already_triaged_numbers": [],
+  "reports": [],
+  "relay_requests_after": 28,
+  "relay_requests_delta": 28,
+  "seconds": 569.3
+}

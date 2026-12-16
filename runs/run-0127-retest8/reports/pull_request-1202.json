@@ -1,0 +1,12 @@
+{
+  "item_number": 1202,
+  "item_kind": "pull_request",
+  "title": "docs(sdk): clarify run_stream progress events",
+  "category": "docs",
+  "priority": "low",
+  "summary": "The PR updates the docstring for run_stream to focus on its own contract and adds references to detailed documentation about TurnChunk and the submitted-turn path. It also updates related markdown files to clarify these details. No code changes, API changes, or behavior alterations are introduced.",
+  "suggested_labels": [
+    "documentation"
+  ],
+  "suggested_next_action": "Review the documentation changes for clarity and merge the PR."
+}

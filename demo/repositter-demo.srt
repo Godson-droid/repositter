@@ -1,0 +1,128 @@
+1
+00:00:01,000 --> 00:00:03,501
+Maintainers drown in untriaged issues.
+
+2
+00:00:03,501 --> 00:00:06,858
+RepoSitter is a triage agent on the OpenMinion SDK.
+
+3
+00:00:06,858 --> 00:00:18,640
+It reads a repo's open issues and pull requests,
+skips the ones it already triaged in earlier runs, classifies the new ones, and never writes to GitHub without a human saying yes.
+
+4
+00:00:21,900 --> 00:00:23,784
+Everything starts from config.
+
+5
+00:00:23,784 --> 00:00:29,375
+The target repo and the single pinned free model are
+values in this file, not hard coded.
+
+6
+00:00:29,375 --> 00:00:32,201
+And the triage rubric is an OpenMinion skill.
+
+7
+00:00:32,201 --> 00:00:36,347
+It had to be ingested and admitted before the agent
+could load it.
+
+8
+00:00:36,347 --> 00:00:37,980
+That story is in FINDINGS.
+
+9
+00:00:42,400 --> 00:00:47,439
+Here is a full run against the OpenMinion repo, from
+the project records.
+
+10
+00:00:47,439 --> 00:00:56,206
+It scans first: loads the rubric skill, fetches the
+open items, and checks memory, so items it has already triaged get skipped.
+
+11
+00:00:56,206 --> 00:01:04,558
+A delegated subagent then classifies each new item
+against the rubric, and the results are recorded in persistent memory.
+
+12
+00:01:04,558 --> 00:01:11,392
+Every item gets a typed report: category, priority,
+a summary, suggested labels, and a next action.
+
+13
+00:01:24,500 --> 00:01:26,498
+The agent wanted to apply this label.
+
+14
+00:01:26,498 --> 00:01:28,280
+The policy engine paused the run.
+
+15
+00:01:28,280 --> 00:01:29,900
+Nothing was written to GitHub.
+
+16
+00:01:35,100 --> 00:01:38,504
+Here is the scan stage on its own, in a fresh
+session.
+
+17
+00:01:38,504 --> 00:01:42,790
+It fetches the open items and checks them against
+persistent memory.
+
+18
+00:01:42,790 --> 00:01:44,240
+Same repo, new session.
+
+19
+00:01:44,240 --> 00:01:47,517
+The only reason it skips these is persistent memory.
+
+20
+00:01:47,517 --> 00:01:52,308
+That is the whole point of a sitter: it remembers
+what it already looked at.
+
+21
+00:01:57,300 --> 00:02:01,684
+And here is the same gate on my scratch repo, from
+the proof run.
+
+22
+00:02:01,684 --> 00:02:03,235
+The report lands first.
+
+23
+00:02:03,235 --> 00:02:10,452
+Then the agent proposes the documentation label, and
+the policy engine holds it again, waiting for a human.
+
+24
+00:02:17,000 --> 00:02:18,195
+This time I approve.
+
+25
+00:02:18,195 --> 00:02:22,556
+I answer yes on the same thread, the run resumes,
+and the write executes.
+
+26
+00:02:22,556 --> 00:02:27,992
+And there it is on GitHub: the documentation label
+on issue 3, applied only after approval.
+
+27
+00:02:37,200 --> 00:02:49,629
+Every model request is counted in the relay log,
+because on a free tier the budget is real: one run costs far more requests than its visible tool calls, thanks to runtime internal helper calls.
+
+28
+00:02:49,629 --> 00:02:54,072
+All of that, plus twenty findings with
+reproductions, is in FINDINGS.
+

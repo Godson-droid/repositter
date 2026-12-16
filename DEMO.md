@@ -9,7 +9,7 @@ approval gate holding a GitHub write. Target length about 3 minutes.
 1. Terminal in `~/workspace/cortensor/repositter`, font large enough to
    read on video (16pt+), dark theme.
 2. Make sure the one-time setup is done (README): venv with
-   `openminion==0.1.21`, `.openminion/agents.json` generated, rubric
+   `openminion==0.1.27`, `.openminion/agents.json` generated, rubric
    skill admitted (`openminion skill list` shows `triage_rubric`
    verified).
 3. Have these tabs open in a browser:

@@ -1,0 +1,56 @@
+{
+  "run_name": "demo-scratch",
+  "target": "Godson-droid/repositter-scratch",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-11-19T06:43:55Z",
+  "stages": {
+    "scan": {
+      "ok": true,
+      "run_id": "2e944f46c7314700a740fadee6e11c59",
+      "relay_requests": 12
+    },
+    "classify": [
+      {
+        "number": 3,
+        "ok": true,
+        "run_id": "1222acbb58cf4081b08108198e8cb358"
+      }
+    ],
+    "classify_relay_requests": 6,
+    "record": {
+      "ok": true,
+      "run_id": "3da3b73806644886a7e92a47ff1f41cf",
+      "relay_requests": 6
+    },
+    "propose": {
+      "item": 3,
+      "label": "documentation",
+      "respond_kind": "assistant",
+      "thread_id": "repositter-Godson-droid-repositter-scratch-demo-scratch:4e55bedc8891450a9b0b827887efc959"
+    }
+  },
+  "relay_requests_before": 0,
+  "fetched_count": 3,
+  "new_item_numbers": [
+    3
+  ],
+  "already_triaged_numbers": [],
+  "reports": [
+    {
+      "item_number": 3,
+      "item_kind": "issue",
+      "title": "README does not say where run artifacts are written",
+      "category": "docs",
+      "priority": "low",
+      "summary": "The reporter ran the demo but could not locate the output reports because the README does not explain where artifacts are placed. They note that the documentation mentions setup and execution but omits the artifact directory structure. Adding a brief section on the artifact layout would clarify where files are written.",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "suggested_next_action": "Update the README to include a short section describing the artifact layout (e.g., files appear under `runs/<run-name>/`)."
+    }
+  ],
+  "relay_requests_after": 33,
+  "relay_requests_delta": 33,
+  "seconds": 813.1
+}

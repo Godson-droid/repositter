@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:01,965
+Maintainers drown in untriaged issues.
+
+2
+00:00:02,017 --> 00:00:06,827
+RepoSitter is a GitHub triage agent built on the OpenMinion SDK for Cortensor Hackathon five.
+
+3
+00:00:06,879 --> 00:00:17,274
+It fetches open issues and pull requests, skips anything already triaged in an earlier run, classifies each new item through a delegated subagent, and never writes to GitHub without a human saying yes.
+
+4
+00:00:17,326 --> 00:00:20,946
+Watch the current build, pinned to SDK zero point one point two seven.
+
+5
+00:00:20,998 --> 00:00:22,550
+The scan is deterministic now.
+
+6
+00:00:22,601 --> 00:00:30,411
+It fetched twenty five open items live from the OpenMinion repository, checked them against persistent memory, and needed zero model requests to do it.
+
+7
+00:00:30,463 --> 00:00:31,497
+Then classification.
+
+8
+00:00:31,549 --> 00:00:35,738
+A bounded subagent returned a typed triage report for pull request twelve oh two.
+
+9
+00:00:35,790 --> 00:00:36,514
+Category docs.
+
+10
+00:00:36,565 --> 00:00:37,238
+Priority low.
+
+11
+00:00:37,290 --> 00:00:38,841
+Suggested label documentation.
+
+12
+00:00:38,893 --> 00:00:44,013
+Category, priority, summary, labels and next action, all validated against a schema, not free text.
+
+13
+00:00:44,065 --> 00:00:45,978
+The approval gate is the heart of it.
+
+14
+00:00:46,030 --> 00:00:49,806
+When RepoSitter proposes a label write, the policy engine pauses the run.
+
+15
+00:00:49,857 --> 00:00:50,840
+Nothing is written.
+
+16
+00:00:50,892 --> 00:00:57,926
+In the proof run on my scratch repo, I approved on the same thread, the write executed, and the label was read back from the GitHub API.
+
+17
+00:00:57,977 --> 00:01:01,442
+Building this produced twenty numbered findings with reproductions.
+
+18
+00:01:01,494 --> 00:01:03,201
+A skill invisible until admitted.
+
+19
+00:01:03,253 --> 00:01:05,477
+Typed outputs fragile on small free models.
+
+20
+00:01:05,528 --> 00:01:07,959
+An agent reporting success while doing nothing.
+
+21
+00:01:08,011 --> 00:01:13,234
+One finding became issue eight oh five upstream, and the fix pull request, eight fifteen, was merged.
+
+22
+00:01:13,286 --> 00:01:14,579
+Honest limits, on screen.
+
+23
+00:01:14,631 --> 00:01:15,976
+Forty one unit tests pass.
+
+24
+00:01:16,027 --> 00:01:18,251
+Live scan and classify pass on the new SDK.
+
+25
+00:01:18,303 --> 00:01:23,216
+The record stage memory write is still unproven on this version, and no Portal test is claimed.
+
+26
+00:01:23,268 --> 00:01:23,837
+RepoSitter.
+
+27
+00:01:23,889 --> 00:01:26,888
+It remembers, it classifies, and it asks before it writes.
+

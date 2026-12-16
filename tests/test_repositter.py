@@ -1,0 +1,412 @@
+"""RepoSitter unit tests: salvage, pacer, schemas, approval gate, relay.
+
+No network, no model calls, no GitHub writes. GitHub API functions are
+monkeypatched wherever a tool would otherwise reach the network.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+from pydantic import ValidationError
+
+from repositter import relay, tools, triage
+from repositter.relay import (
+    GroqPacer,
+    RelayState,
+    _error_summary,
+    _is_tool_validation_400,
+    _parse_duration_seconds,
+)
+from repositter.schemas import ScanReport, TriageReport
+from repositter.triage import PRIORITY_ORDER, ProjectConfig, _extract_json_object, _render_reports_md
+
+
+# --- JSON salvage (F5: small models wrap typed output in prose) ----------
+
+def test_salvage_plain_object():
+    assert _extract_json_object('{"a": 1}') == {"a": 1}
+
+
+def test_salvage_prose_wrapped_object():
+    text = 'Here is the report you asked for:\n{"item_number": 7, "category": "bug"}\nHope that helps.'
+    assert _extract_json_object(text) == {"item_number": 7, "category": "bug"}
+
+
+def test_salvage_nested_object_and_array():
+    text = 'noise {"outer": {"inner": [1, {"x": 2}]}, "ok": true} tail'
+    assert _extract_json_object(text) == {"outer": {"inner": [1, {"x": 2}]}, "ok": True}
+
+
+def test_salvage_braces_inside_strings_do_not_break_balance():
+    text = '{"summary": "uses {curly} braces and a \\"quote\\"", "n": 3}'
+    assert _extract_json_object(text) == {"summary": 'uses {curly} braces and a "quote"', "n": 3}
+
+
+def test_salvage_skips_unparseable_first_brace_group():
+    text = 'not json {oops} then {"real": true}'
+    assert _extract_json_object(text) == {"real": True}
+
+
+def test_salvage_returns_none_without_object():
+    assert _extract_json_object("no json here at all") is None
+    assert _extract_json_object("") is None
+    assert _extract_json_object("[1, 2, 3]") is None
+
+
+def test_salvage_unclosed_object_returns_none():
+    assert _extract_json_object('{"a": 1') is None
+
+
+# --- Groq pacer (F18) ------------------------------------------------------
+
+def test_pacer_capacity_is_ninety_percent_of_measured_limit():
+    pacer = GroqPacer()
+    assert pacer.capacity == 7200.0
+    assert pacer.tokens == pacer.capacity
+
+
+def test_estimate_charge_uses_requested_completion_allowance():
+    body = json.dumps({"model": "m", "messages": [], "max_completion_tokens": 256}).encode()
+    assert GroqPacer.estimate_charge(body) == max(1, len(body) // 4) + 256
+
+
+def test_estimate_charge_falls_back_to_default_reserve():
+    body = b'{"model": "m", "messages": []}'
+    assert GroqPacer.estimate_charge(body) == max(1, len(body) // 4) + GroqPacer.DEFAULT_COMPLETION_RESERVE
+
+
+def test_estimate_charge_survives_garbage_body():
+    assert GroqPacer.estimate_charge(b"not json") >= GroqPacer.DEFAULT_COMPLETION_RESERVE
+
+
+def test_parse_duration_seconds_variants():
+    assert _parse_duration_seconds("1.065s") == pytest.approx(1.065)
+    assert _parse_duration_seconds("7m12s") == 432.0
+    assert _parse_duration_seconds("2m30.5s") == pytest.approx(150.5)
+    assert _parse_duration_seconds("1h") == 3600.0
+    assert _parse_duration_seconds("garbage") is None
+
+
+def test_retry_delay_honours_retry_after():
+    pacer = GroqPacer()
+    assert pacer.retry_delay({"Retry-After": "12"}, attempt=0) == 12.5
+
+
+def test_retry_delay_uses_reset_header_then_backoff():
+    pacer = GroqPacer()
+    assert pacer.retry_delay({"x-ratelimit-reset-tokens": "30s"}, attempt=0) == 30.5
+    assert pacer.retry_delay({}, attempt=0) == 5.5
+    assert pacer.retry_delay({}, attempt=10) == 60.5  # capped
+
+
+def test_observe_resyncs_bucket_down_to_remaining_header():
+    pacer = GroqPacer()
+    seen = pacer.observe({"x-ratelimit-remaining-tokens": "1000", "x-ratelimit-limit-tokens": "8000"})
+    assert seen == {"rl_remaining_tokens": 1000, "rl_limit_tokens": 8000}
+    assert pacer.tokens <= 1000
+
+
+def test_observe_never_raises_bucket_above_current():
+    pacer = GroqPacer()
+    pacer.tokens = 500.0
+    pacer.observe({"x-ratelimit-remaining-tokens": "7000"})
+    assert pacer.tokens <= 500.0 + pacer.refill_per_second  # refill only
+
+
+def test_acquire_oversize_charge_sends_with_full_bucket():
+    pacer = GroqPacer()
+    pacer.MIN_INTERVAL_SECONDS = 0.0
+    waited = pacer.acquire(charge=10**9)
+    assert waited < 1.0
+    assert pacer.tokens == 0.0
+
+
+# --- Schemas ----------------------------------------------------------------
+
+def _report(**overrides):
+    base = dict(
+        item_number=805,
+        item_kind="issue",
+        title="memctl fails",
+        category="bug",
+        priority="high",
+        summary="Broken. Matters. No blocker.",
+        suggested_labels=["bug"],
+        suggested_next_action="Fix config derivation.",
+    )
+    base.update(overrides)
+    return TriageReport(**base)
+
+
+def test_triage_report_accepts_rubric_vocabulary():
+    assert _report().category == "bug"
+
+
+def test_triage_report_rejects_drifted_category():
+    # F12: classifier drifts outside the rubric label vocabulary.
+    with pytest.raises(ValidationError):
+        _report(category="enhancement-request")
+
+
+def test_triage_report_rejects_drifted_priority_and_kind():
+    with pytest.raises(ValidationError):
+        _report(priority="urgent")
+    with pytest.raises(ValidationError):
+        _report(item_kind="discussion")
+
+
+def test_scan_report_round_trip():
+    scan = ScanReport(fetched_count=3, new_item_numbers=[1], already_triaged_numbers=[2, 3], notes="ok")
+    assert ScanReport.model_validate(scan.model_dump()) == scan
+
+
+# --- Approval gate declarations --------------------------------------------
+
+def test_fetch_tool_is_read_only_and_idempotent():
+    decl = tools.fetch_open_items.tool_decl
+    assert decl.min_scope == "READ_ONLY"
+    assert decl.idempotent is True
+    assert decl.dangerous is False
+
+
+def test_write_tool_is_declared_dangerous():
+    decl = tools.propose_github_write.tool_decl
+    assert decl.dangerous is True
+    assert decl.idempotent is False
+
+
+def test_propose_write_guards_reject_incomplete_actions(monkeypatch):
+    calls = []
+    monkeypatch.setattr(tools.github_api, "add_labels", lambda *a: calls.append(a))
+    monkeypatch.setattr(tools.github_api, "add_comment", lambda *a: calls.append(a))
+    tools.configure("owner", "repo")
+    assert tools.propose_github_write(1, "add_label", label="").startswith("error")
+    assert tools.propose_github_write(1, "post_comment", comment="").startswith("error")
+    assert tools.propose_github_write(1, "delete_repo").startswith("error")
+    assert calls == []  # nothing reached GitHub
+
+
+def test_propose_write_add_label_calls_api_once(monkeypatch):
+    calls = []
+    monkeypatch.setattr(tools.github_api, "add_labels", lambda o, r, n, labels: calls.append((o, r, n, labels)))
+    tools.configure("owner", "repo")
+    out = tools.propose_github_write(42, "add_label", label="bug")
+    assert out == "applied label 'bug' to owner/repo#42"
+    assert calls == [("owner", "repo", 42, ["bug"])]
+
+
+def test_fetch_tool_compacts_and_caches_items(monkeypatch):
+    items = [
+        {
+            "number": 9, "kind": "issue", "title": "x" * 150, "labels": ["bug"],
+            "author": "a", "created_at": "2026-12-16", "comments": 2,
+            "body_excerpt": "secret body stays out of the compact view",
+        }
+    ]
+    monkeypatch.setattr(tools.github_api, "list_open_items", lambda o, r, limit=25: items)
+    tools.configure("owner", "repo")
+    payload = json.loads(tools.fetch_open_items())
+    assert payload["count"] == 1
+    assert len(payload["items"][0]["title"]) == 100
+    assert "body_excerpt" not in payload["items"][0]
+    assert tools.last_fetch() == items  # full items cached for the orchestrator
+
+
+# --- Relay state / providers --------------------------------------------------
+
+def test_relay_state_counts_and_logs_without_bodies(tmp_path):
+    state = RelayState(tmp_path / "relay.log", provider="groq")
+    state.record({"method": "POST", "path": "/v1/chat/completions", "status": 200})
+    state.record({"method": "POST", "path": "/v1/chat/completions", "status": 429})
+    lines = (tmp_path / "relay.log").read_text().strip().splitlines()
+    assert state.count == 2
+    assert [json.loads(line)["n"] for line in lines] == [1, 2]
+    assert all("body" not in line for line in lines)
+
+
+def test_pacer_only_on_groq_route(tmp_path):
+    assert RelayState(tmp_path / "a.log", provider="groq").pacer is not None
+    assert RelayState(tmp_path / "b.log", provider="gemini").pacer is None
+    assert RelayState(tmp_path / "c.log", provider="openrouter").pacer is None
+
+
+def test_start_relay_rejects_unknown_provider(tmp_path):
+    with pytest.raises(ValueError):
+        relay.start_relay(0, tmp_path / "x.log", provider="nope")
+
+
+def test_error_summary_keeps_code_and_message_drops_failed_generation():
+    payload = json.dumps(
+        {
+            "error": {
+                "message": "Tool call validation failed: attempted to call tool 'exec' "
+                "which was not in request.tools",
+                "type": "invalid_request_error",
+                "code": "tool_use_failed",
+                "failed_generation": "raw model output must not be logged",
+            }
+        }
+    ).encode()
+    summary = _error_summary(payload)
+    assert summary["error_code"] == "tool_use_failed"
+    assert "exec" in summary["error_message"]
+    assert "failed_generation" not in json.dumps(summary)
+    assert "raw model output" not in json.dumps(summary)
+
+
+def test_error_summary_survives_garbage():
+    assert _error_summary(b"not json") == {}
+    assert _error_summary(b"{}") == {}
+
+
+def test_tool_validation_400_predicate_matches_only_invented_tool():
+    invented = json.dumps(
+        {"error": {"code": "tool_use_failed", "message": "Tool call validation failed"}}
+    ).encode()
+    assert _is_tool_validation_400(400, invented) is True
+    message_only = json.dumps(
+        {"error": {"message": "attempted to call tool 'exec' which was not in request.tools"}}
+    ).encode()
+    assert _is_tool_validation_400(400, message_only) is True
+    # Deterministic 400s must surface, not retry.
+    bad_model = json.dumps(
+        {"error": {"code": "model_not_found", "message": "The model does not exist"}}
+    ).encode()
+    assert _is_tool_validation_400(400, bad_model) is False
+    assert _is_tool_validation_400(429, invented) is False
+    assert _is_tool_validation_400(200, invented) is False
+
+
+def test_scan_instructions_name_no_tools_and_forbid_plain_text():
+    text = triage.SCAN_INSTRUCTIONS
+    assert "ScanReport JSON object only" in text
+    assert "Never answer in plain text" in text
+    # Regression (2026-12-16, SDK 0.1.27): tool names in scan
+    # instructions leaked into internal decision calls where they
+    # were not in request.tools, and Groq 400d every attempt
+    # (skill.get first, then fetch_open_items once skill.get was
+    # removed). Instructions carry the goal only.
+    for tool_name in ("skill.get", "fetch_open_items", "memory.search", "exec"):
+        assert tool_name not in text
+
+
+def test_providers_table_shape():
+    assert set(relay.PROVIDERS) == {"groq", "gemini", "openrouter"}
+    for base, credential, hosts in relay.PROVIDERS.values():
+        assert base.startswith("https://")
+        assert credential.startswith("custom.")
+        assert hosts and all("/" not in h for h in hosts)
+
+
+# --- Orchestration helpers ----------------------------------------------------
+
+def test_priority_order_is_total():
+    assert sorted(PRIORITY_ORDER, key=PRIORITY_ORDER.get) == ["critical", "high", "medium", "low"]
+
+
+def test_render_reports_md_empty_and_filled():
+    cfg = ProjectConfig()
+    summary = {"run_name": "r1", "started_at": "2026-12-16T00:00:00Z",
+               "fetched_count": 1, "already_triaged_numbers": []}
+    empty = _render_reports_md(cfg, summary, [])
+    assert "No new items needed triage" in empty
+    filled = _render_reports_md(cfg, summary, [_report()])
+    assert "#805" in filled and "Category: bug" in filled
+
+
+def test_project_config_defaults():
+    cfg = ProjectConfig()
+    assert (cfg.owner, cfg.repo) == ("openminion", "openminion")
+    assert cfg.provider in relay.PROVIDERS
+    assert cfg.scan_mode == "deterministic"
+
+
+# --- Deterministic scan (2026-12-16 Groq 400 / F16 diagnosis) -------------
+
+def _memory_db(tmp_path, rows):
+    import sqlite3
+
+    db_dir = tmp_path / ".openminion" / "memory"
+    db_dir.mkdir(parents=True)
+    con = sqlite3.connect(db_dir / "memory.db")
+    con.execute("CREATE TABLE memory_records (key TEXT, content_json TEXT)")
+    con.executemany("INSERT INTO memory_records VALUES (?, ?)", rows)
+    con.commit()
+    con.close()
+    return tmp_path
+
+
+def test_memory_census_reads_keys_and_content(tmp_path):
+    project = _memory_db(
+        tmp_path,
+        [
+            ("fact:triaged_openminion_openminion_759", json.dumps("Triaged issue #759 'x'")),
+            ("fact:other", json.dumps("Triaged openminion/openminion issue #780 'y': category=bug")),
+            ("fact:triaged_other_repo_12", json.dumps("Triaged other/repo issue #12 'z'")),
+        ],
+    )
+    assert triage._memory_triaged_numbers(project, "openminion", "openminion") == {759, 780}
+    assert triage._memory_triaged_numbers(project, "nobody", "nothing") == set()
+
+
+def test_memory_census_missing_store_is_empty(tmp_path):
+    assert triage._memory_triaged_numbers(tmp_path, "openminion", "openminion") == set()
+
+
+def test_github_get_falls_back_unauthenticated_on_401(monkeypatch):
+    import io
+    import urllib.error
+
+    from repositter import github_api
+
+    calls = []
+
+    class FakeResponse:
+        status = 200
+        headers = {}
+
+        def read(self):
+            return b'[{"number": 1}]'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    class FakeOpener:
+        def open(self, request, timeout=60):
+            calls.append(request.headers.get("Authorization"))
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(
+                    request.full_url, 401, "Bad credentials", {}, io.BytesIO(b'{"message":"Bad credentials"}')
+                )
+            return FakeResponse()
+
+    monkeypatch.setattr(github_api, "_OPENER", FakeOpener())
+    monkeypatch.setattr(
+        github_api,
+        "add_surrogate_to_request",
+        lambda req, name, allowed_hosts=None: req.add_header("Authorization", "Bearer surrogate"),
+    )
+    status, payload = github_api._request("GET", "/repos/o/r/issues")
+    assert status == 200
+    assert payload == [{"number": 1}]
+    assert calls[0] == "Bearer surrogate"
+    assert calls[1] is None  # retry carried no credential
+
+
+def test_deterministic_scan_compares_fetch_against_census(tmp_path, monkeypatch):
+    project = _memory_db(
+        tmp_path,
+        [("fact:triaged_openminion_openminion_2", json.dumps("Triaged issue #2"))],
+    )
+    items = [{"number": n} for n in (3, 2, 1)]
+    monkeypatch.setattr(triage.triage_tools, "fetch_open_items", lambda: "{}")
+    monkeypatch.setattr(triage.triage_tools, "last_fetch", lambda: items)
+    scan = triage._deterministic_scan(ProjectConfig(), project)
+    assert scan.fetched_count == 3
+    assert scan.new_item_numbers == [3, 1]
+    assert scan.already_triaged_numbers == [2]

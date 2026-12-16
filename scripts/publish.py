@@ -29,7 +29,7 @@ from repositter import github_api  # noqa: E402
 OWNER = "Godson-droid"
 REPO = "repositter"
 
-EXCLUDE_DIRS = {".venv", ".openminion", "node_modules", "__pycache__", ".git"}
+EXCLUDE_DIRS = {".venv", ".openminion", "node_modules", "__pycache__", ".git", ".pytest_cache"}
 EXCLUDE_SUFFIXES = (".pyc",)
 
 
@@ -123,7 +123,7 @@ def main() -> int:
         print("seeded empty repo with README.md")
     push_branch(
         "main", PROJECT_DIR,
-        "RepoSitter: Cortensor Hackathon #5 entry, triage agent on OpenMinion 0.1.21 (approval-gate proof run-09)",
+        "RepoSitter: Cortensor Hackathon #5 entry, triage agent on OpenMinion 0.1.27 (41 tests, live scan and classify retest)",
         parents)
     status, gh_ref = github_api._request(
         "GET", f"/repos/{OWNER}/{REPO}/git/refs/heads/gh-pages")

@@ -1,10 +1,10 @@
 """Minimal GitHub REST client for RepoSitter.
 
 Reads are public data. Authentication, when available, comes from the
-registered custom.github connection through the Muse dynamic-credential
+registered custom.github connection through the local dynamic-credential
 surrogate, so the token never appears in this process as a readable value.
 Fallbacks, in order: GITHUB_TOKEN from the environment (for users running
-outside Muse), then unauthenticated requests (public data only, low
+outside that store), then unauthenticated requests (public data only, low
 rate limits). Writes go through the same path and are only ever invoked by
 the approval-gated tool or by the scratch-repo setup script.
 """
@@ -20,7 +20,7 @@ import urllib.request
 API = "https://api.github.com"
 
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-try:  # the surrogate mechanism exists inside Muse; outside it, fall back
+try:  # the surrogate mechanism exists in the local credential store; outside it, fall back
     from dynamic_credentials import add_surrogate_to_request
 except Exception:  # pragma: no cover
     add_surrogate_to_request = None  # type: ignore[assignment]
@@ -63,6 +63,12 @@ def _request(method: str, path: str, body: dict | None = None, auth: bool = True
             payload: object = json.loads(raw) if raw else None
         except Exception:
             payload = {"raw": raw[:400].decode("utf-8", "replace")}
+        if exc.code == 401 and auth and method == "GET":
+            # Stale/revoked surrogate credential (seen live 2026-12-16:
+            # custom.github returned 401 Bad credentials). Reads are
+            # public data, so retry once unauthenticated instead of
+            # failing the scan. Writes never fall back.
+            return _request(method, path, body, auth=False)
         return exc.code, payload
 
 

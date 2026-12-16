@@ -14,11 +14,16 @@ human approval on the paused run thread.
 
 ## How a run works
 
-1. **Scan** (agent run, typed `ScanReport` output). The agent loads the
-   triage rubric skill with `skill.get`, calls the custom
-   `fetch_open_items` tool for the target repo's open issues and PRs,
-   then searches persistent memory for items triaged in earlier runs and
-   reports which items are new and which are already done.
+1. **Scan** (deterministic by default since the 0.1.27 retest). The
+   orchestrator fetches the target repo's open issues and PRs and reads
+   the persistent memory store directly for items triaged in earlier
+   runs, then reports which items are new and which are already done.
+   The original agent scan (rubric skill via `skill.get`, custom
+   `fetch_open_items` tool, memory search, typed `ScanReport`) remains
+   available with `--agent-scan`; it is opt in because tool names in
+   agent instructions leaked into the SDK internal structured decision
+   calls and Groq rejected those requests (FINDINGS.md update
+   2026-12-16).
 2. **Classify** (delegated subagent). Each new item goes to a bounded
    classifier subagent created with the SDK's `subagent()` API. The
    subagent carries the rubric in its instructions and returns a typed
@@ -44,15 +49,6 @@ Every run writes its artifacts to `runs/<run-name>/`: `summary.json`
 `record_result.json`, and `approval_held.json` / `approval_resumed.json`
 when the propose stage runs.
 
-## Headline findings
-
-1. One run costs far more model requests than its visible tool calls, about twelve requests for a four tool call scan stage.
-2. A run can return success while doing nothing at all, so stages are judged by tool call counts and read backs, never by the absence of an error.
-3. The Groq free tier token per minute limit is spent in seconds by the SDK helper call bursts; a token bucket pacer in the relay fixed it.
-4. The memctl CLI could not run in the standard layout; filed as issue 805, maintainer confirmed, fix delivered as pull request 815.
-5. Typed outputs are fragile with small free models; an orchestrator side salvage extracts the first balanced JSON object.
-6. An ingested skill is invisible until admitted, and nothing in the product says so.
-
 ## Setup
 
 Requirements: Python 3.11+, a Groq API key (the free tier is enough;
@@ -62,7 +58,7 @@ accounts are the earlier routes, kept wired in the relay (see step 1).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt   # openminion==0.1.21
+.venv/bin/pip install -r requirements.txt   # openminion==0.1.27
 ```
 
 1. **Configure OpenMinion.** The live config lives in
@@ -95,7 +91,7 @@ python3 -m venv .venv
    (`https://api.groq.com/openai/v1/...` for Groq,
    `https://generativelanguage.googleapis.com/v1beta/openai/...` for
    Gemini, `https://openrouter.ai/api/v1/...` for OpenRouter), and
-   attaches the matching key held in the author's Muse connection
+   attaches the matching key held in the author's local credential connection
    store through the dynamic-credential surrogate mechanism (the relay
    process only ever holds the surrogate). The relay also sends a
    browser user agent: Groq's Cloudflare front door refuses the
@@ -137,6 +133,7 @@ python3 -m venv .venv
 
 Options: `--target owner/repo`, `--max-items N`, `--model <id>`,
 `--no-propose` (skip the approval-gate stage), `--no-skill`,
+`--agent-scan` (original agent scan instead of deterministic scan),
 `--approve-write` (approve the held GitHub write so it executes; only
 ever use this against a repo you own).
 
@@ -224,6 +221,23 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
   https://github.com/Godson-droid/repositter and the dashboard is
   https://godson-droid.github.io/repositter/ (both verified by public
   read back; see FINDINGS.md).
+
+## Current state (2026-12-16, SDK 0.1.27)
+
+Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
+import, runtime config loads, approval gate declarations intact, unit
+tests 41 passing (`tests/test_repositter.py`, no network, model or
+GitHub write), live deterministic scan fetched 25 open items from
+openminion/openminion (`runs/run-0127-retest7/`), and live classify
+returned a typed TriageReport for PR #1202
+(`runs/run-0127-retest8/`). Honest limits: the record stage memory
+write is still unproven on 0.1.27 (it hit the F16 refusal and wrote
+nothing; the false ok summary is fixed in code with store read back),
+and the propose stage was not retested in this pass. The approval
+gate proof (run-09-scratch) and the other successful live runs were
+on SDK 0.1.21. Twenty numbered findings, F1 to F20, are in
+FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged. No
+Cortensor Portal or Gemma test was run or is claimed.
 
 ## Building blocks exercised
 

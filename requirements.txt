@@ -1,4 +1,4 @@
-# Pinned to the version this project was built and tested against.
-# The OpenMinion docs pin 0.1.20 in places, but PyPI serves 0.1.21 and
-# 0.1.21 is what all runs in this repo used (see FINDINGS.md).
-openminion==0.1.21
+# Pinned to the version retested 2026-12-16 (see FINDINGS.md update).
+# Live scan and classify pass on 0.1.27; record write on 0.1.27 is
+# still unproven and stated as such in README.md and FINDINGS.md.
+openminion==0.1.27

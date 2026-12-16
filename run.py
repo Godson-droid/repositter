@@ -42,6 +42,11 @@ def main() -> int:
     parser.add_argument("--no-propose", action="store_true", help="skip the approval-gate stage")
     parser.add_argument("--no-skill", action="store_true", help="skip loading the rubric skill in the scan stage")
     parser.add_argument(
+        "--agent-scan",
+        action="store_true",
+        help="run the scan stage as an agent turn instead of the default deterministic scan",
+    )
+    parser.add_argument(
         "--approve-write",
         action="store_true",
         help="answer yes on the held approval thread so the proposed write executes",
@@ -71,6 +76,8 @@ def main() -> int:
         cfg.propose_label = False
     if args.no_skill:
         cfg.load_skill = False
+    if args.agent_scan:
+        cfg.scan_mode = "agent"
 
     summary = run_triage(
         cfg,

@@ -22,6 +22,8 @@ session:
 from __future__ import annotations
 
 import json
+import re
+import sqlite3
 import time
 import traceback
 from dataclasses import dataclass, field
@@ -36,21 +38,36 @@ from .schemas import ScanReport, TriageReport
 
 RUBRIC_PATH = Path(__file__).resolve().parent.parent / "skills" / "triage-rubric" / "SKILL.md"
 
-SCAN_INSTRUCTIONS = """You are RepoSitter, a GitHub triage agent. Follow this protocol exactly:
-1. Call skill.get with skill_id "triage_rubric" to load the triage rubric skill. If the skill cannot be loaded, continue without it.
-2. Call fetch_open_items to get the open issues and pull requests of the configured repo.
-3. Call memory.search with the query "triaged {repo}" to find items already triaged in earlier runs.
-4. Compare: an item is already triaged only when a memory record clearly names that repo and item number. Everything else is new.
-5. Answer with the ScanReport JSON only: fetched_count, new_item_numbers, already_triaged_numbers, notes.
-Do not classify items in this stage and do not call any write tool."""
+# NOTE: scan instructions name no tools at all. The SDK's internal
+# decision calls offer only a submit_output tool, and tool names in
+# the instructions leak into those calls: the model attempts the
+# named tool, Groq rejects the whole request with HTTP 400
+# tool_use_failed ("attempted to call tool 'skill.get' / 
+# 'fetch_open_items' which was not in request.tools"), and the scan
+# dies before any real tool runs (diagnosed live 2026-12-16 on SDK
+# 0.1.27, run-0127-retest3/4 relay log; F19 is the same mechanism).
+# The forced fetch tool and the tool descriptions carry the how;
+# these instructions carry only the goal. Do not re-add tool names.
+SCAN_INSTRUCTIONS = """You are RepoSitter, a GitHub triage agent.
+Goal: determine which open issues and pull requests in {repo} are new,
+and which were already triaged in earlier runs.
+Fetch the repo's current open items, and check your memory for earlier
+triage records naming this repo. An item is already triaged only when a
+memory record clearly names that repo and item number. Everything else
+is new. Do not classify items in this stage and do not write anything.
+Your final answer must be the ScanReport JSON object only:
+fetched_count, new_item_numbers, already_triaged_numbers, notes.
+Never answer in plain text."""
 
+# No tool names here either (see SCAN_INSTRUCTIONS note): naming the
+# memory write tool leaks into internal decision calls and Groq 400s.
 OPS_INSTRUCTIONS = """You are RepoSitter, a GitHub triage agent. You record finished triage reports
 in memory and, when asked, propose GitHub writes. Memory records use
 record_type "fact", key "triaged:<owner>/<repo>#<number>", and content of one
 line: "Triaged <owner>/<repo> <kind> #<number> '<title>': category=<category>
 priority=<priority> labels=<comma separated labels> on <date>". The content
 must name the full <owner>/<repo> so later searches can match it. Write
-exactly the records you are given, one memory.write call per report, then
+exactly the records you are given, one record per report, then
 summarise in plain text."""
 
 CLASSIFIER_INSTRUCTIONS = """You are a classification subagent for a GitHub triage system.
@@ -84,6 +101,10 @@ class ProjectConfig:
     relay_port: int = 8377
     propose_label: bool = True
     load_skill: bool = True
+    # "deterministic" (default) or "agent". See _deterministic_scan:
+    # the agent scan is unreliable on gpt-oss-120b + SDK 0.1.27
+    # structured decision calls (F16/F19, diagnosed 2026-12-16).
+    scan_mode: str = "deterministic"
 
 
 @dataclass
@@ -121,6 +142,78 @@ def _extract_json_object(text: str) -> dict | None:
                     return parsed if isinstance(parsed, dict) else None
         start = text.find("{", start + 1)
     return None
+
+
+def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int]:
+    """Census of already-triaged item numbers from the memory store.
+
+    Reads the store directly (read-only) instead of memory.search:
+    FINDINGS F19 proved a single search is a ranked, capped recall
+    set, not a census, so it can omit a record that exists. The
+    store read is the deciding evidence.
+    """
+    db_path = project_dir / ".openminion" / "memory" / "memory.db"
+    if not db_path.exists():
+        return set()
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", f"{owner}_{repo}")
+    key_re = re.compile(rf"^fact:triaged_{re.escape(slug)}_(\d+)$")
+    content_re = re.compile(
+        rf"Triaged {re.escape(owner)}/{re.escape(repo)} (?:issue|pull_request) #(\d+)"
+    )
+    numbers: set[int] = set()
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        rows = con.execute(
+            "SELECT key, content_json FROM memory_records "
+            "WHERE key LIKE 'fact:triaged%' OR content_json LIKE '%Triaged %'"
+        ).fetchall()
+    finally:
+        con.close()
+    for key, content_json in rows:
+        match = key_re.match(key or "")
+        if match:
+            numbers.add(int(match.group(1)))
+            continue
+        try:
+            content = json.loads(content_json) if content_json else ""
+        except Exception:
+            content = content_json or ""
+        if isinstance(content, str):
+            match = content_re.search(content)
+            if match:
+                numbers.add(int(match.group(1)))
+    return numbers
+
+
+def _deterministic_scan(cfg: ProjectConfig, project_dir: Path) -> ScanReport:
+    """Scan without an agent turn: fetch, memory census, compare.
+
+    Diagnosed 2026-12-16 on SDK 0.1.27 + Groq gpt-oss-120b: the
+    agent scan's internal structured decision calls repeatedly fail
+    Groq tool validation (model invents exec/browser/skill.get,
+    HTTP 400 tool_use_failed, F19) or return the F16 plain-text
+    task-conditions refusal instead of ScanReport JSON, so
+    fetch_open_items never runs (run-0127-retest2/5: fetched 0).
+    Fetch and compare are deterministic work; the agent stages that
+    need judgment (classify, record, propose) are unchanged. The
+    agent scan remains available with scan_mode="agent".
+    """
+    triage_tools.fetch_open_items()
+    fetched = triage_tools.last_fetch()
+    known = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
+    fetched_numbers = [it["number"] for it in fetched]
+    already = [n for n in fetched_numbers if n in known]
+    new = [n for n in fetched_numbers if n not in known]
+    return ScanReport(
+        fetched_count=len(fetched),
+        new_item_numbers=new,
+        already_triaged_numbers=already,
+        notes=(
+            f"Deterministic scan of {cfg.owner}/{cfg.repo}: "
+            f"{len(fetched)} open items fetched, {len(already)} already "
+            f"triaged in memory, {len(new)} new."
+        ),
+    )
 
 
 def _dump(path: Path, payload: object) -> None:
@@ -178,45 +271,103 @@ def run_triage(
     session_id = f"repositter-{cfg.owner}-{cfg.repo}-{run_name}"
     try:
         # --- stage 1: scan -------------------------------------------------
+        # cfg.load_skill is retained for CLI compatibility but no
+        # longer adds a skill.get tool to the scan stage (see the
+        # SCAN_INSTRUCTIONS note: it caused Groq 400s on 0.1.27).
         scan_tools: list = [triage_tools.fetch_open_items, "memory.search"]
-        if cfg.load_skill:
-            scan_tools += ["skill.get"]
-        scan_agent = Agent(
-            runtime=runtime,
-            instructions=SCAN_INSTRUCTIONS.format(repo=f"{cfg.owner}/{cfg.repo}"),
-            tools=scan_tools,
-            forced_tools=["fetch_open_items"],
-            output_type=ScanReport,
-            model=cfg.model,
-            session_id=session_id,
-        )
         scan_prompt = (
             f"Run a triage scan of {cfg.owner}/{cfg.repo} now. "
             "Follow the protocol in your instructions."
         )
-        try:
-            scan_result = scan_agent.run(scan_prompt, timeout_seconds=900)
-            _dump(run_dir / "scan_result.json", _result_payload(scan_result))
-            scan: ScanReport | None = scan_result.output
-            summary["stages"]["scan"] = {"ok": True, "run_id": scan_result.run_id}
-        except Exception as exc:  # typed-output failure: try to salvage the JSON
-            scan = None
-            raw_text = getattr(exc, "raw_text", "") or ""
-            salvaged = _extract_json_object(raw_text)
-            if salvaged is not None:
-                try:
-                    scan = ScanReport.model_validate(salvaged)
-                    summary["stages"]["scan"] = {"ok": True, "salvaged": True}
-                except Exception:
-                    scan = None
-            if scan is None:
-                summary["stages"]["scan"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        # Two attempts. The scan agent intermittently returns the F16
+        # plain-text refusal ("I could not safely update the task
+        # conditions...") instead of ScanReport JSON, which fails
+        # typed-output validation (seen live on SDK 0.1.27,
+        # run-0127-retest2). The refusal itself asks for the task and
+        # its conditions to be restated, so attempt two does exactly
+        # that, in a fresh session so the refused turn is not replayed.
+        scan: ScanReport | None = None
+        scan_attempts: list[dict] = []
+        if cfg.scan_mode == "deterministic":
+            try:
+                scan = _deterministic_scan(cfg, project_dir)
+                summary["stages"]["scan"] = {"ok": True, "mode": "deterministic"}
+            except Exception as exc:
+                summary["stages"]["scan"] = {
+                    "ok": False,
+                    "mode": "deterministic",
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
                 _dump(run_dir / "scan_error.json", {"error": traceback.format_exc()})
+        for attempt in (1, 2) if cfg.scan_mode != "deterministic" else ():
+            scan_agent = Agent(
+                runtime=runtime,
+                instructions=SCAN_INSTRUCTIONS.format(repo=f"{cfg.owner}/{cfg.repo}"),
+                tools=scan_tools,
+                forced_tools=["fetch_open_items"],
+                output_type=ScanReport,
+                model=cfg.model,
+                session_id=session_id if attempt == 1 else f"{session_id}-scan-retry",
+            )
+            prompt = scan_prompt
+            if attempt == 2:
+                prompt = (
+                    f"Restating the task and its required conditions. Task: "
+                    f"scan {cfg.owner}/{cfg.repo} for RepoSitter triage. "
+                    "Conditions: fetch the current open items, check memory "
+                    "for earlier triage records naming this repo, compare, "
+                    "and answer with the ScanReport JSON object only "
+                    "(fetched_count, new_item_numbers, "
+                    "already_triaged_numbers, notes). Read-only stage: no "
+                    "writes, no classification, no plain-text answer."
+                )
+            try:
+                scan_result = scan_agent.run(prompt, timeout_seconds=900)
+                _dump(run_dir / "scan_result.json", _result_payload(scan_result))
+                scan = scan_result.output
+                scan_attempts.append({"attempt": attempt, "ok": True, "run_id": scan_result.run_id})
+                break
+            except Exception as exc:  # typed-output failure: try to salvage the JSON
+                raw_text = getattr(exc, "raw_text", "") or ""
+                salvaged = _extract_json_object(raw_text)
+                if salvaged is not None:
+                    try:
+                        scan = ScanReport.model_validate(salvaged)
+                    except Exception:
+                        scan = None
+                if scan is not None:
+                    scan_attempts.append({"attempt": attempt, "ok": True, "salvaged": True})
+                    break
+                scan_attempts.append(
+                    {"attempt": attempt, "ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                )
+                _dump(run_dir / "scan_error.json", {"error": traceback.format_exc()})
+        if scan_attempts:  # agent scan ran; deterministic sets its own summary
+            if scan is not None:
+                summary["stages"]["scan"] = {"ok": True, "mode": "agent", "attempts": scan_attempts}
+                if scan_attempts[-1].get("salvaged"):
+                    summary["stages"]["scan"]["salvaged"] = True
+            else:
+                summary["stages"]["scan"] = {
+                    "ok": False,
+                    "mode": "agent",
+                    "attempts": scan_attempts,
+                    "error": scan_attempts[-1]["error"],
+                }
         if relay_state is not None:
             summary["stages"]["scan"]["relay_requests"] = relay_state.count - (summary["relay_requests_before"] or 0)
         fetched = triage_tools.last_fetch()
         summary["fetched_count"] = len(fetched)
         if scan is not None:
+            # The orchestrator owns the fetched count (it holds the tool
+            # cache); a model-reported count that disagrees is corrected
+            # and flagged, never trusted into the artifacts.
+            if fetched and scan.fetched_count != len(fetched):
+                summary["stages"]["scan"]["fetched_count_corrected"] = {
+                    "model": scan.fetched_count,
+                    "actual": len(fetched),
+                }
+                scan.fetched_count = len(fetched)
             _dump(run_dir / "scan.json", scan.model_dump())
             new_numbers = [n for n in scan.new_item_numbers if any(it["number"] == n for it in fetched)]
             known_numbers = list(scan.already_triaged_numbers)
@@ -297,14 +448,30 @@ def run_triage(
             today = time.strftime("%Y-%m-%d", time.gmtime())
             record_prompt = (
                 f"Record these triage reports for {cfg.owner}/{cfg.repo} in memory, "
-                f"one memory.write per report, using today's date {today}:\n"
+                f"one record per report, using today's date {today}:\n"
                 + json.dumps([r.model_dump() for r in reports], indent=2)
             )
             relay_mark = relay_state.count if relay_state else 0
             try:
                 record_result = ops_agent.run(record_prompt, timeout_seconds=900)
                 _dump(run_dir / "record_result.json", _result_payload(record_result))
-                summary["stages"]["record"] = {"ok": True, "run_id": record_result.run_id}
+                # F20: the ops agent can return the F16 refusal with
+                # zero tool calls and no exception, and this summary
+                # used to record ok:true anyway. Verify by reading the
+                # store back; ok only when every report landed.
+                recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
+                missing = [r.item_number for r in reports if r.item_number not in recorded]
+                summary["stages"]["record"] = {
+                    "ok": not missing,
+                    "run_id": record_result.run_id,
+                    "verified_in_store": [r.item_number for r in reports if r.item_number in recorded],
+                    "missing_from_store": missing,
+                }
+                if missing:
+                    summary["stages"]["record"]["error"] = (
+                        "record stage returned without writing "
+                        f"{missing} to memory (reply: {str(getattr(record_result, 'text', ''))[:200]})"
+                    )
             except Exception as exc:
                 summary["stages"]["record"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
             if relay_state is not None:
@@ -315,9 +482,9 @@ def run_triage(
                 top = sorted(reports, key=lambda r: PRIORITY_ORDER[r.priority])[0]
                 label = top.suggested_labels[0] if top.suggested_labels else "bug"
                 propose_prompt = (
-                    f"Now propose exactly one GitHub write: call propose_github_write with "
-                    f"item_number={top.item_number}, action=\"add_label\", label=\"{label}\". "
-                    "Do not call any other tool. After the tool result, state in one sentence what happened."
+                    f"Now propose exactly one GitHub write using the write tool "
+                    f"provided: add label \"{label}\" to item {top.item_number}. "
+                    "Do not use any other tool. Afterwards, state in one sentence what happened."
                 )
                 try:
                     held = ops_agent.run(propose_prompt, timeout_seconds=900)

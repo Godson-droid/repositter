@@ -1,10 +1,10 @@
-"""Loopback relay that lets OpenMinion use a registered Muse connector
+"""Loopback relay that lets OpenMinion use a registered local connector
 credential without the key ever entering the agent process.
 
 OpenMinion is configured with base_url http://127.0.0.1:<port>/v1 and a
 dummy placeholder api_key. Every request it sends lands here; the relay
 forwards it to the provider's OpenAI-compatible endpoint and attaches
-the real credential through the Muse dynamic-credential surrogate
+the real credential through the local dynamic-credential surrogate
 (the same mechanism as the connector helpers in
 ~/workspace/custom-connectors/custom.openrouter/bin/openrouter.py and
 ~/workspace/custom-connectors/custom.gemini/bin/gemini.py). The relay
@@ -35,6 +35,15 @@ minimum interval between them, and absorbs HTTP 429s with bounded
 backoff honouring ``Retry-After``, so the SDK sees slow successes
 instead of failures. The other routes are forwarded exactly as
 before.
+
+The groq route also absorbs one specific HTTP 400 (FINDINGS.md F19):
+the model sometimes emits a call to a tool that was never offered
+(for example ``exec``) and Groq rejects the whole request with a
+tool-call validation error. That failure is in the sampled
+generation, not in the request, so resending the identical request
+usually succeeds. The relay retries only that error shape, bounded,
+and logs the upstream error code and message (never bodies, never
+the failed generation) so a 400 is diagnosable from the log alone.
 """
 
 from __future__ import annotations
@@ -224,6 +233,46 @@ def _model_of(body: bytes) -> str:
         return ""
 
 
+# Two resends at most: at temperature 0.2 the same generation often
+# repeats, and each attempt spends the daily token budget (F19).
+MAX_TOOL_400_RETRIES = 2
+
+
+def _error_summary(payload: bytes) -> dict:
+    """Upstream error code/message for the log; never the full body.
+
+    Groq error bodies can carry a ``failed_generation`` field with the
+    model's raw output; that stays out of the log. Code and message
+    are enough to diagnose (and contain no credential material).
+    """
+    try:
+        error = json.loads(payload).get("error", {})
+    except Exception:
+        return {}
+    if not isinstance(error, dict):
+        return {"error_message": str(error)[:300]}
+    summary: dict = {}
+    if error.get("code"):
+        summary["error_code"] = str(error["code"])[:80]
+    if error.get("message"):
+        summary["error_message"] = str(error["message"])[:300]
+    return summary
+
+
+def _is_tool_validation_400(status: int, payload: bytes) -> bool:
+    """True for Groq's invented-tool rejection (F19), the one 400 that
+    resending the identical request can fix. Every other 400 (bad
+    schema, unknown model, oversize) is deterministic and must surface
+    immediately instead of burning the token budget on retries."""
+    if status != 400:
+        return False
+    summary = _error_summary(payload)
+    if summary.get("error_code") == "tool_use_failed":
+        return True
+    message = summary.get("error_message", "")
+    return "Tool call validation failed" in message or "attempted to call tool" in message
+
+
 def _parse_duration_seconds(text: str) -> float | None:
     """Parse Groq duration strings like '1.065s', '7m12s', '2m30.5s'."""
     total = 0.0
@@ -265,6 +314,7 @@ def make_handler(state: RelayState) -> type[BaseHTTPRequestHandler]:
             charge = pacer.estimate_charge(body) if pacer is not None else 0
             retry_wait_spent = 0.0
             attempt = 0
+            tool_400_retries = 0
             while True:
                 started = time.time()
                 paced_wait = pacer.acquire(charge) if pacer is not None else 0.0
@@ -313,12 +363,25 @@ def make_handler(state: RelayState) -> type[BaseHTTPRequestHandler]:
                 entry = {"ts": time.time(), "method": method, "path": self.path,
                          "model": _model_of(body), "status": status,
                          "seconds": round(time.time() - started, 2)}
+                if status >= 400:
+                    entry.update(_error_summary(payload))
                 if pacer is not None:
                     entry["attempt"] = attempt
                     entry["paced_wait_s"] = round(paced_wait, 2)
                     if response_headers is not None:
                         entry.update(pacer.observe(response_headers))
                 state.record(entry)
+                if (
+                    pacer is not None
+                    and tool_400_retries < MAX_TOOL_400_RETRIES
+                    and _is_tool_validation_400(status, payload)
+                ):
+                    # F19 invented-tool rejection: the request is fine,
+                    # the sampled generation was not. Resend identical;
+                    # the pacer re-acquires budget at the loop top.
+                    tool_400_retries += 1
+                    attempt += 1
+                    continue
                 if (
                     pacer is not None
                     and status == 429

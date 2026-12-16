@@ -1,0 +1,24 @@
+{
+  "run_name": "run-0127-retest",
+  "target": "openminion/openminion",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-12-16T09:44:00Z",
+  "stages": {
+    "scan": {
+      "ok": false,
+      "error": "ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (InvalidURL: Invalid port: ':1]'). Please retry or switch models.",
+      "relay_requests": 0
+    },
+    "classify": [],
+    "classify_relay_requests": 0
+  },
+  "relay_requests_before": 0,
+  "fetched_count": 0,
+  "new_item_numbers": [],
+  "already_triaged_numbers": [],
+  "reports": [],
+  "relay_requests_after": 0,
+  "relay_requests_delta": 0,
+  "seconds": 17.0
+}

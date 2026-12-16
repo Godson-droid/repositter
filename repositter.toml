@@ -24,7 +24,7 @@ primary = "openai/gpt-oss-120b"
 [relay]
 # Loopback relay that OpenMinion talks to as its OpenAI-compatible
 # endpoint. It attaches the registered provider credential (Gemini or
-# OpenRouter, per [model] provider) via the Muse surrogate mechanism;
+# OpenRouter, per [model] provider) via the local surrogate mechanism;
 # see repositter/relay.py.
 port = 8377
 
