@@ -216,13 +216,10 @@ returned HTTP 401 `missing_api_key` (gateway request IDs
 `gw-2f7f15c8-9132-42c5-9910-1da4e8dc62de` and
 `gw-c116d955-0410-4918-9a85-d1c5fb740c2c`). The operator then signed
 in to Portal and created a Portal issued key. Authenticated Gemma
-attempts reached one HTTP 200 chat completion (`chatcmpl698`, marker
-`718`) with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429
-(marker `708735`) and HTTP 503 (marker `710`) attempts. The key is
-not stored in this repo, the proof, or the update bundle. This
-proves the signed in key path reaches Gemma, but it does not prove a
-usable typed JSON classifier route, so RepoSitter still runs its
-classifier on the wired Groq and Gemini providers.
+attempts first reached one HTTP 200 chat completion (`chatcmpl698`,
+marker `718`) with empty reasoning and no usable JSON, plus HTTP 429
+(marker `708735`) and HTTP 503 (marker `710`) attempts. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21.
+The key is not stored in this repo, the proof, or the update bundle.
 
 ## Building blocks exercised
 

@@ -4,15 +4,14 @@ Goal: one continuous screen recording that shows the problem, the agent
 running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
-Current published demo (16 December 2026): https://youtu.be/5-HeD0r-clk
+Current published demo (16 December 2026): https://youtu.be/Fvsfp9UEep0
 (about 1 minute 35 seconds, captioned). Current proof state shown by the
 repo: SDK `openminion==0.1.27`, 56 tests passing, 21 numbered findings
 (F1 to F21), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write and zero real GitHub writes
-(`runs/run-0127-propose-resume-proof/`), and Portal/Gemma attempts
-documented as F21 (signed in key created; Gemma HTTP 200 with empty
-reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503; no usable
-typed JSON classifier route claimed).
+(`runs/run-0127-propose-resume-proof/`), offline evidence verifier with
+11 checks, and Portal/Gemma documented as F21 (signed in key created;
+Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21.)
 
 ## Before recording
 

@@ -19,10 +19,10 @@ def checks():
       ("record retry verified store",record["stages"]["record"]["verified_in_store"]==[1202] and len(record["stages"]["record"]["attempts"])==2),
       ("propose held zero writes",held["propose"]["held"] and held["github_write_calls"]==0),
       ("resume one mock zero real",resume["mock_github_write_calls_after_resume"]==1 and resume["real_github_write_calls"]==0),
-      ("Portal 200 429 503 no JSON",[a["status"] for a in portal["authenticated_follow_up"]["attempts"]]==[200,429,503] and not any(a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"])),
+      ("Portal Gemma usable JSON 512",any(a.get("max_tokens")==512 and a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"]) and any(a.get("max_tokens")==128 and not a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"])),
       ("21 findings",all(re.search(rf"^### F{i}\.",findings,re.M) or f"F{i}" in findings for i in range(1,22))),
       ("test count matches docs",f"{test_count} tests" in readme and f"{test_count} tests" in demo),
-      ("current video only","5-HeD0r-clk" in demo and "Y56ADLbgwMk" not in demo+readme),
+      ("current video only","Fvsfp9UEep0" in demo and "Fvsfp9UEep0" not in demo+readme),
       ("record artifact present",(ROOT/"runs/run-0127-record-proof/summary.json").exists()),
     ]
 def main():

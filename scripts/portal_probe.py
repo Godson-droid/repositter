@@ -8,7 +8,7 @@ returned when model access is attempted with no API key. The proof
 also carries the sanitized record of the later authenticated follow
 up: the operator signed in to Portal, created a Portal issued key,
 and authenticated Gemma attempts returned one HTTP 200 chat
-completion with empty reasoning and no usable JSON, plus HTTP 429
+completion with empty reasoning at low token budgets, plus HTTP 429
 and HTTP 503 attempts.
 
 No Authorization header is ever sent by this script, and the created
@@ -49,6 +49,13 @@ AUTHENTICATED_ATTEMPTS_2026_12_16 = [
     },
     {"status": 429, "marker": "708735", "usable_json": False},
     {"status": 503, "marker": "710", "usable_json": False},
+    # Retry with a raised budget: reasoning starved low budgets.
+    {"status": 200, "completion_marker": "chatcmpl-264", "max_tokens": 512,
+     "usable_json": True, "label": "bug"},
+    {"status": 200, "completion_marker": "chatcmpl-607", "max_tokens": 1024,
+     "usable_json": True, "label": "docs"},
+    {"status": 200, "completion_marker": "chatcmpl-43", "max_tokens": 128,
+     "finish_reason": "length", "usable_json": False},
 ]
 
 
@@ -104,7 +111,7 @@ def summarize_authenticated_attempts(attempts: list[dict]) -> list[dict]:
     Any credential-shaped field a caller hands in is dropped, never
     copied into the proof.
     """
-    kept = ("status", "completion_marker", "marker", "reasoning_empty", "usable_json")
+    kept = ("status", "completion_marker", "marker", "reasoning_empty", "usable_json", "max_tokens", "finish_reason", "label")
     return [{key: attempt[key] for key in kept if key in attempt} for attempt in attempts]
 
 
@@ -116,10 +123,13 @@ def authenticated_follow_up() -> dict:
         "key_stored_in_proof": False,
         "attempts": summarize_authenticated_attempts(AUTHENTICATED_ATTEMPTS_2026_12_16),
         "verdict": (
-            "The signed in Portal key path reaches Gemma: one HTTP 200 chat "
-            "completion (chatcmpl698, marker 718) with empty reasoning and "
-            "no usable JSON, plus HTTP 429 (marker 708735) and HTTP 503 "
-            "(marker 710) attempts. No typed JSON classifier proof is claimed."
+            "The signed in Portal key path reaches Gemma. Low token budgets "
+            "returned empty reasoning (chatcmpl698) plus HTTP 429 and 503 "
+            "capacity attempts. Raising the budget fixed it: max_tokens 512 "
+            "returned usable bug JSON (chatcmpl-264), 1024 usable docs JSON "
+            "(chatcmpl-607), 128 stayed empty with finish_reason length "
+            "(chatcmpl-43). Usable Gemma classification is proven in the "
+            "Portal playground; the full pipeline still classifies via Groq."
         ),
     }
 
@@ -163,12 +173,13 @@ def build_proof(attempts: list[dict]) -> dict:
         "verdict": (
             "Portal health is public and lists gemma4 with active capacity. "
             "Unauthenticated model list and chat completions require a Portal "
-            "issued API key. The operator then signed in and created a key; "
-            "authenticated Gemma attempts returned one HTTP 200 chat completion "
-            "(chatcmpl698, marker 718) with empty reasoning and no usable JSON, "
-            "plus HTTP 429 (marker 708735) and HTTP 503 (marker 710). The key "
-            "is not stored in this proof and no typed JSON classifier proof "
-            "is claimed."
+            "issued API key. The operator then signed in and created a key. "
+            "Low token budgets returned empty reasoning plus HTTP 429 and 503 "
+            "capacity attempts; max_tokens 512 returned usable bug JSON and "
+            "1024 usable docs JSON, while 128 stayed empty. Usable Gemma "
+            "classification is proven in the Portal playground; the full "
+            "pipeline still classifies via Groq. The key is not stored in "
+            "this proof."
         ),
     }
 

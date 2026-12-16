@@ -636,7 +636,7 @@ def test_propose_write_approved_resume_executes_exactly_one_mock_write(tmp_path,
     assert write_calls == [("openminion", "openminion", 805, ["bug"])]
 
 
-# --- Portal Gemma probe (F21: key reaches Gemma, no usable JSON) ----------
+# --- Portal Gemma probe (F21: usable JSON needs max_tokens 512+) ----------
 
 def _portal_probe_module():
     import importlib.util
@@ -711,8 +711,8 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
     assert [a["request_id"] for a in proof["attempts"]] == [None, "gw-models", "gw-chat"]
     assert proof["attempts"][1]["error"]["code"] == "missing_api_key"
     assert "signed in and created a key" in proof["verdict"]
-    assert "empty reasoning and no usable JSON" in proof["verdict"]
-    assert "no typed JSON classifier proof is claimed" in proof["verdict"]
+    assert "usable bug JSON" in proof["verdict"]
+    assert "still classifies via Groq" in proof["verdict"]
 
 
 def test_portal_authenticated_follow_up_records_statuses_without_key():
@@ -721,13 +721,16 @@ def test_portal_authenticated_follow_up_records_statuses_without_key():
     assert follow_up["signed_in"] is True
     assert follow_up["key_created"] is True
     assert follow_up["key_stored_in_proof"] is False
-    assert [a["status"] for a in follow_up["attempts"]] == [200, 429, 503]
+    assert [a["status"] for a in follow_up["attempts"]] == [200, 429, 503, 200, 200, 200]
     assert follow_up["attempts"][0]["completion_marker"] == "chatcmpl698"
     assert follow_up["attempts"][0]["marker"] == "718"
     assert follow_up["attempts"][0]["reasoning_empty"] is True
     assert follow_up["attempts"][1]["marker"] == "708735"
     assert follow_up["attempts"][2]["marker"] == "710"
-    assert all(a["usable_json"] is False for a in follow_up["attempts"])
+    assert [a["usable_json"] for a in follow_up["attempts"]] == [False, False, False, True, True, False]
+    assert follow_up["attempts"][3]["max_tokens"] == 512
+    assert follow_up["attempts"][3]["label"] == "bug"
+    assert follow_up["attempts"][5]["finish_reason"] == "length"
 
 
 def test_portal_authenticated_summary_drops_credential_fields():
@@ -804,4 +807,4 @@ def test_evidence_verifier_checks_all_headline_claims():
     results = dict(verifier.checks())
     assert results["record artifact present"] is True
     assert results["resume one mock zero real"] is True
-    assert results["Portal 200 429 503 no JSON"] is True
+    assert results["Portal Gemma usable JSON 512"] is True

@@ -8,7 +8,7 @@ Nothing in this update has been published by this edit.
 - BUIDL 51339: https://dorahacks.io/build/51339
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
-- Current demo video: https://youtu.be/5-HeD0r-clk (about 1 minute
+- Current demo video: https://youtu.be/Fvsfp9UEep0 (about 1 minute
   27 seconds, captioned, published 2026-12-16)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
@@ -21,10 +21,8 @@ Nothing in this update has been published by this edit.
   approved resume executed exactly one mock write with zero real
   GitHub writes (`runs/run-0127-propose-resume-proof/`).
 - Portal and Gemma (F21): operator signed in and created a Portal
-  issued key; authenticated Gemma attempts returned HTTP 200 with
-  empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503.
-  No usable typed JSON classifier route is claimed, and no key is
-  stored in the repo, proof, or bundle.
+  issued key. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21. No key is stored in the repo, proof, or
+  bundle.
 - Issue 805 filed upstream; fix PR 815 merged.
 - Deadline: 19 December 2026 08:59 WAT.
 
@@ -41,12 +39,12 @@ I built RepoSitter because maintainers drown in untriaged issues. It watches a G
 
 RepoSitter runs in four stages. First it scans and checks persistent memory for anything already triaged. Then a bounded classifier subagent returns a typed report with category, priority, a short summary, suggested labels, and a suggested next action. Then it records each verdict in memory and reads the store back, because a run can report success while doing nothing. Finally it proposes one label write through a dangerous tool, so the policy engine pauses the run until a human approves on the same thread. No approval, no write.
 
-Current state. Pinned to OpenMinion SDK 0.1.27, with 56 tests passing and 21 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Gemma returned HTTP 200 with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503 attempts, so I claim Portal access and routing only, not a usable typed JSON classifier route. That result is finding 21, with the key kept out of the repo and proof.
+Current state. Pinned to OpenMinion SDK 0.1.27, with 56 tests passing and 21 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21. That result is finding 21, with the key kept out of the repo and proof.
 
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
-Demo video: https://youtu.be/5-HeD0r-clk
+Demo video: https://youtu.be/Fvsfp9UEep0
 Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815
@@ -71,7 +69,7 @@ Headline findings
 5. Typed outputs are fragile with small free models, so the orchestrator salvages JSON from prose and owns identity fields.
 6. An ingested skill is invisible until admitted, and nothing says so.
 7. Tool names in agent instructions can leak into SDK internal decision calls and make the provider reject the request, so scan is deterministic by default and agent scan is opt in.
-8. A signed in Portal key reaches Gemma, but the attempts returned empty reasoning, 429, and 503 with usable JSON at max_tokens 512+ on retry.
+8. Gemma reasoning starves low token budgets. At max_tokens 512 and 1024 it returned usable typed JSON, while 128 stayed empty, and earlier attempts hit 429 and 503 capacity limits.
 
 What I learned
 I learned that an agent real cost is the runtime hidden calls, not the tool calls I can see, so I log every model request. I learned that a success signal means nothing without a read back. And I learned that useful SDK feedback comes from building something real and writing down every surprise with a reproduction.

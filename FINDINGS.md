@@ -27,7 +27,7 @@ first-hand during this project; request counts come from the relay log
 | Sessions | Fresh session id per run (`repositter-<owner>-<repo>-<run>`); cross-run state lives in memory, not session context | Works as intended; run 2 style scans see only memory, not the earlier conversation. | `scripts/scan_probe.py` uses its own session and still sees run 0's memory |
 | Permissions / policy | Action policy: `memory.write` auto-approved by rule; `propose_github_write` (dangerous) keeps `default_action: require_confirm` and pauses the run for approval | Policy derivation from tool specs works exactly as the source describes. The held-approval and resume artifacts are produced by the propose stage (see "Pending" below). | `.openminion/agents.json` action_policy; `repositter/triage.py` stage 4 |
 | Diagnostics | `openminion doctor`, run IDs, telemetry DB, `result.stats`, relay request log | Doctor is genuinely useful (config, storage, provider checks). Telemetry omits message content by design, which limits debugging of provider-response issues (F4). | `runs/diagnostics/doctor.txt` |
-| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, Gemma returned one HTTP 200 chat completion with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503 attempts, so no typed JSON classifier proof is claimed (F21). The key is not stored in the repo, proof, or bundle. | `runs/run-0127-portal-probe/proof.json` |
+| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, low token budgets returned empty reasoning, then max_tokens 512 returned usable bug JSON and 1024 usable docs JSON, while 128 stayed empty; earlier 429 and 503 capacity attempts remain in F21. Full pipeline still classifies through Groq. The key is not stored in the repo, proof, or bundle. | `runs/run-0127-portal-probe/proof.json` |
 | Echo provider | All development and debugging before any live call | Works and saved the free-tier budget; recommended pattern for SDK development. | Phase tooling |
 
 ## Findings
@@ -535,7 +535,7 @@ Groq route, each evidenced first-hand:
   (tool-call count or store read-back) before it can be trusted;
   that fix is recorded here, not made in this run.
 
-### F21. A signed in Portal key reaches Gemma, but the attempts returned empty reasoning, 429 and 503 with usable JSON at max_tokens 512+ on retry
+### F21. Gemma reasoning starves low token budgets; usable JSON needs max_tokens 512 or more
 
 - Unauthenticated repro (2026-12-16, no credential sent by the
   probe, reproducible with `python3 scripts/portal_probe.py`): `GET
@@ -555,23 +555,24 @@ Groq route, each evidenced first-hand:
   Portal and created a Portal issued key, then made authenticated
   Gemma attempts. One attempt returned HTTP 200 with chat completion
   marker `chatcmpl698` and marker `718`, but its reasoning was empty
-  and it produced usable JSON at max_tokens 512+ on retry. Other attempts returned HTTP 429
+  and it produced no usable JSON. Other attempts returned HTTP 429
   (marker `708735`) and HTTP 503 (marker `710`). Full sanitized
   proof: `runs/run-0127-portal-probe/proof.json`. The key itself is
   not stored in this repo, the proof, or the update bundle.
+- Retry with a raised budget (2026-12-16, Portal playground):
+  Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21.
 - Why it matters for builders: the health route is a genuinely
   useful public capacity signal, and the signed in key path does
-  reach Gemma. But an HTTP 200 with empty reasoning and no usable
-  JSON, alongside 429 and 503 attempts, is not a classifier proof.
-  RepoSitter therefore does not claim a Portal or Gemma typed JSON
-  route; its classifier stays on the wired Groq and Gemini
-  providers until an authenticated Gemma attempt returns usable
-  JSON reliably enough to validate.
-- Suggestion for the Portal team: surface the empty reasoning and
-  usable JSON at max_tokens 512+ on retry outcome, plus the 429 and 503 attempt markers, in
-  the Portal request log with a plain reason a builder can act on.
-  A key that reaches the model still needs a diagnosable path to a
-  usable structured reply.
+  reach Gemma, but a reasoning model silently spends a small
+  max_tokens budget before emitting content. Builders must budget
+  512 tokens or more for structured Gemma replies, or they will
+  read an HTTP 200 with empty content as a model failure. Usable
+  Gemma classification is proven in the Portal playground; the full
+  RepoSitter pipeline still classifies through Groq.
+- Suggestion for the Portal team: surface the empty reasoning
+  outcome, the finish_reason, and the 429 and 503 attempt markers
+  in the Portal request log with a plain reason a builder can act
+  on, and warn when max_tokens is below the reasoning floor.
 
 ## Pending at the time of writing
 
@@ -854,8 +855,12 @@ Groq route, each evidenced first-hand:
   runs/run-0127-portal-probe/proof.json: health public with gemma4
   active capacity, unauthenticated model access key gated, then a
   signed in Portal key was created and authenticated Gemma attempts
-  returned one HTTP 200 chat completion (chatcmpl698, marker 718)
-  with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 (marker
-  708735) and HTTP 503 (marker 710). The key is not stored in the
-  repo, proof, or bundle, and no typed JSON classifier proof is
-  claimed.
+  first returned one HTTP 200 chat completion (chatcmpl698, marker
+  718) with empty reasoning and no usable JSON, plus HTTP 429
+  (marker 708735) and HTTP 503 (marker 710). A retry with a raised
+  budget then returned usable bug JSON at max_tokens 512
+  (chatcmpl-264) and usable docs JSON at 1024 (chatcmpl-607), while
+  128 stayed empty with finish_reason length (chatcmpl-43). Usable
+  Gemma classification is proven in the Portal playground; the full
+  pipeline still classifies through Groq. The key is not stored in
+  the repo, proof, or bundle.
