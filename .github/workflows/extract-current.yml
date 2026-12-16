@@ -1,0 +1,23 @@
+name: Extract current temporary
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/bundle
+          unzip -o repositter-current-proof-bundle.zip -d /tmp/bundle
+          find /tmp/bundle -type f | sort
+          rsync -a --exclude community-pr-files --exclude __MACOSX /tmp/bundle/ ./
+          grep -rl '5-HeD0r-clk\|Y56ADLbgwMk' --exclude-dir=.git . | xargs -r sed -i 's/5-HeD0r-clk/Fvsfp9UEep0/g; s/Y56ADLbgwMk/Fvsfp9UEep0/g'
+          grep -R '52 tests\|no usable\|No usable\|5-HeD0r-clk\|Y56ADLbgwMk' README.md JUDGE.md DEMO.md FINDINGS.md demo web/src 2>/dev/null || true
+          grep -R '56 tests' README.md JUDGE.md DEMO.md 2>/dev/null | head -20 || true
+          rm -f repositter-current-proof-bundle.zip .github/workflows/extract-current.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m 'Publish current proof bundle 56 tests Gemma usable current demo'
+          git push
