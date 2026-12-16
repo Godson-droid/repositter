@@ -769,7 +769,7 @@ Groq route, each evidenced first-hand:
   Clean venv on openminion 0.1.27: all modules import, APIRuntime
   loads the existing config and closes, approval gate declarations
   intact (fetch READ_ONLY idempotent, propose dangerous, policy
-  require_confirm). New unit suite tests/test_repositter.py: 41
+  require_confirm). New unit suite tests/test_repositter.py: 44
   passing, no network, model or GitHub write. First live attempts
   failed honestly: F1 bracketed IPv6 NO_PROXY still reproduces on
   0.1.27, then Groq returned HTTP 400 tool_use_failed because tool
@@ -787,9 +787,15 @@ Groq route, each evidenced first-hand:
   back. Proof: run-0127-retest7 scan ok, 25 open items fetched live,
   0 relay requests; run-0127-retest8 scan and classify ok, typed
   TriageReport for PR #1202, 12 classify relay requests with
-  tool_use_failed retries absorbed, no GitHub write. Still open on
-  0.1.27: record stage hit the F16 refusal, wrote nothing, so the
-  record write itself is unproven on 0.1.27; propose stage not
-  retested in this pass. Findings count: F1 to F20, twenty numbered
+  tool_use_failed retries absorbed, no GitHub write. Record stage
+  then proven on 0.1.27 in run-0127-record-proof: the record agent
+  now runs alone with only the memory write tool, forced, in its own
+  session, with a restated conditions retry in a fresh session.
+  Attempt one hit the F16 refusal, zero tool calls, nothing written,
+  caught by store read back. Attempt two landed one memory write
+  for PR #1202, verified in the store, 18 relay requests total.
+  Census also fixed to exclude soft deleted records after confidence
+  decay deleted the November records while the census still counted
+  them. Still open on 0.1.27: propose stage not retested. Findings count: F1 to F20, twenty numbered
   findings, F14 bundling four smaller observations. No Portal or
   Gemma test run or claimed.

@@ -410,3 +410,100 @@ def test_deterministic_scan_compares_fetch_against_census(tmp_path, monkeypatch)
     assert scan.fetched_count == 3
     assert scan.new_item_numbers == [3, 1]
     assert scan.already_triaged_numbers == [2]
+
+
+# --- Record stage retry (2026-12-16 SDK 0.1.27 F16 refusal) ----------------
+
+def test_record_reports_retries_fresh_session_and_verifies_store(tmp_path, monkeypatch):
+    project = _memory_db(tmp_path, [])
+    agents = []
+
+    class FakeResult:
+        run_id = "run-x"
+        text = "done"
+        run_state = "completed"
+        session_id = "s"
+        thread_id = "t"
+        metadata = {}
+        stats = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+            agents.append(self)
+
+        def run(self, prompt, timeout_seconds=None):
+            if len(agents) == 2:  # first attempt refuses, writes nothing
+                import sqlite3
+
+                con = sqlite3.connect(project / ".openminion" / "memory" / "memory.db")
+                con.execute(
+                    "INSERT INTO memory_records VALUES (?, ?)",
+                    (
+                        "fact:triaged_openminion_openminion_805",
+                        json.dumps("Triaged openminion/openminion issue #805 'x'"),
+                    ),
+                )
+                con.commit()
+                con.close()
+            return FakeResult()
+
+    monkeypatch.setattr(triage, "Agent", FakeAgent)
+    out = triage._record_reports(
+        ProjectConfig(), object(), project, tmp_path / "run", [_report()], "sess"
+    )
+    assert out["ok"] is True
+    assert out["verified_in_store"] == [805]
+    assert len(agents) == 2
+    assert agents[0].kwargs["tools"] == ["memory.write"]
+    assert agents[0].kwargs["forced_tools"] == ["memory.write"]
+    assert agents[0].kwargs["session_id"] != agents[1].kwargs["session_id"]
+
+
+def test_record_reports_reports_missing_after_two_attempts(tmp_path, monkeypatch):
+    project = _memory_db(tmp_path, [])
+
+    class FakeResult:
+        run_id = "run-x"
+        text = "could not complete"
+        run_state = "completed"
+        session_id = "s"
+        thread_id = "t"
+        metadata = {}
+        stats = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            pass
+
+        def run(self, prompt, timeout_seconds=None):
+            return FakeResult()
+
+    monkeypatch.setattr(triage, "Agent", FakeAgent)
+    out = triage._record_reports(
+        ProjectConfig(), object(), project, tmp_path / "run", [_report()], "sess"
+    )
+    assert out["ok"] is False
+    assert out["missing_from_store"] == [805]
+    assert len(out["attempts"]) == 2
+
+
+def test_memory_census_excludes_soft_deleted_records(tmp_path):
+    import sqlite3
+
+    db_dir = tmp_path / ".openminion" / "memory"
+    db_dir.mkdir(parents=True)
+    con = sqlite3.connect(db_dir / "memory.db")
+    con.execute(
+        "CREATE TABLE memory_records (key TEXT, content_json TEXT, is_deleted INTEGER)"
+    )
+    con.executemany(
+        "INSERT INTO memory_records VALUES (?, ?, ?)",
+        [
+            ("fact:triaged_openminion_openminion_759", json.dumps("Triaged x"), 1),
+            ("fact:triaged_openminion_openminion_1202", json.dumps("Triaged y"), 0),
+        ],
+    )
+    con.commit()
+    con.close()
+    assert triage._memory_triaged_numbers(tmp_path, "openminion", "openminion") == {1202}

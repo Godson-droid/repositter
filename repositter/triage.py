@@ -163,9 +163,15 @@ def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int
     numbers: set[int] = set()
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
+        # Soft-deleted records (confidence decay) must not count as
+        # triaged: on 2026-12-16 the November records were deleted
+        # by the store yet the census still reported them.
+        cols = {r[1] for r in con.execute("PRAGMA table_info(memory_records)")}
+        alive = " AND COALESCE(is_deleted, 0) = 0" if "is_deleted" in cols else ""
         rows = con.execute(
             "SELECT key, content_json FROM memory_records "
-            "WHERE key LIKE 'fact:triaged%' OR content_json LIKE '%Triaged %'"
+            "WHERE (key LIKE 'fact:triaged%' OR content_json LIKE '%Triaged %')"
+            + alive
         ).fetchall()
     finally:
         con.close()
@@ -230,6 +236,77 @@ def _result_payload(result: object) -> dict:
         "thread_id": getattr(result, "thread_id", None),
         "metadata": getattr(result, "metadata", {}),
         "stats": getattr(result, "stats", {}),
+    }
+
+
+def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
+    """Record reports through the ops agent, verified against the store.
+
+    The record agent gets only the memory write tool, forced, in its
+    own session: sharing the stage with the dangerous GitHub write
+    tool and the classify session let the F16 plain-text refusal
+    return with zero tool calls on SDK 0.1.27 (run-0127-retest8).
+    Two attempts; attempt two restates task and conditions in a
+    fresh session, the recovery the refusal itself asks for. The
+    store read-back is the verdict either way (F20).
+    """
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    lines = []
+    for r in reports:
+        lines.append(
+            f'record_type "fact", key "triaged:{cfg.owner}/{cfg.repo}#{r.item_number}", '
+            f'content "Triaged {cfg.owner}/{cfg.repo} {r.item_kind} #{r.item_number} '
+            f"'{r.title}': category={r.category} priority={r.priority} "
+            f'labels={", ".join(r.suggested_labels)} on {today}"'
+        )
+    records_block = "\n".join(lines)
+    attempts = []
+    for attempt in (1, 2):
+        agent = Agent(
+            runtime=runtime,
+            instructions=OPS_INSTRUCTIONS,
+            tools=["memory.write"],
+            forced_tools=["memory.write"],
+            model=cfg.model,
+            session_id=f"{session_id}-record" if attempt == 1 else f"{session_id}-record-retry",
+        )
+        if attempt == 1:
+            prompt = (
+                f"Record these triage reports for {cfg.owner}/{cfg.repo} in memory, "
+                f"one record per report, exactly as specified:\n{records_block}"
+            )
+        else:
+            prompt = (
+                "Restating the task and its required conditions. Task: record "
+                f"finished RepoSitter triage reports for {cfg.owner}/{cfg.repo} in memory. "
+                "Conditions: write exactly the records below, one record per report, "
+                "with the record type, key and content given. No GitHub writes, no "
+                f"classification, no extra records.\n{records_block}"
+            )
+        try:
+            result = agent.run(prompt, timeout_seconds=900)
+            _dump(run_dir / f"record_result_attempt{attempt}.json", _result_payload(result))
+            recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
+            missing = [r.item_number for r in reports if r.item_number not in recorded]
+            attempts.append({"attempt": attempt, "run_id": result.run_id, "missing_from_store": missing})
+            if not missing:
+                return {
+                    "ok": True,
+                    "run_id": result.run_id,
+                    "attempts": attempts,
+                    "verified_in_store": [r.item_number for r in reports],
+                    "missing_from_store": [],
+                }
+        except Exception as exc:
+            attempts.append({"attempt": attempt, "error": f"{type(exc).__name__}: {exc}"})
+    recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
+    missing = [r.item_number for r in reports if r.item_number not in recorded]
+    return {
+        "ok": not missing,
+        "attempts": attempts,
+        "verified_in_store": [r.item_number for r in reports if r.item_number in recorded],
+        "missing_from_store": missing,
+        "error": f"record stage did not write {missing} to memory after two attempts",
     }
 
 
@@ -438,47 +515,22 @@ def run_triage(
 
         # --- stage 3: record in memory -------------------------------------
         if reports:
-            ops_agent = Agent(
-                runtime=runtime,
-                instructions=OPS_INSTRUCTIONS,
-                tools=["memory.write", triage_tools.propose_github_write],
-                model=cfg.model,
-                session_id=session_id,
-            )
-            today = time.strftime("%Y-%m-%d", time.gmtime())
-            record_prompt = (
-                f"Record these triage reports for {cfg.owner}/{cfg.repo} in memory, "
-                f"one record per report, using today's date {today}:\n"
-                + json.dumps([r.model_dump() for r in reports], indent=2)
-            )
             relay_mark = relay_state.count if relay_state else 0
-            try:
-                record_result = ops_agent.run(record_prompt, timeout_seconds=900)
-                _dump(run_dir / "record_result.json", _result_payload(record_result))
-                # F20: the ops agent can return the F16 refusal with
-                # zero tool calls and no exception, and this summary
-                # used to record ok:true anyway. Verify by reading the
-                # store back; ok only when every report landed.
-                recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
-                missing = [r.item_number for r in reports if r.item_number not in recorded]
-                summary["stages"]["record"] = {
-                    "ok": not missing,
-                    "run_id": record_result.run_id,
-                    "verified_in_store": [r.item_number for r in reports if r.item_number in recorded],
-                    "missing_from_store": missing,
-                }
-                if missing:
-                    summary["stages"]["record"]["error"] = (
-                        "record stage returned without writing "
-                        f"{missing} to memory (reply: {str(getattr(record_result, 'text', ''))[:200]})"
-                    )
-            except Exception as exc:
-                summary["stages"]["record"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+            summary["stages"]["record"] = _record_reports(
+                cfg, runtime, project_dir, run_dir, reports, session_id
+            )
             if relay_state is not None:
                 summary["stages"]["record"]["relay_requests"] = relay_state.count - relay_mark
 
             # --- stage 4: propose one gated write --------------------------
             if cfg.propose_label:
+                ops_agent = Agent(
+                    runtime=runtime,
+                    instructions=OPS_INSTRUCTIONS,
+                    tools=[triage_tools.propose_github_write],
+                    model=cfg.model,
+                    session_id=session_id,
+                )
                 top = sorted(reports, key=lambda r: PRIORITY_ORDER[r.priority])[0]
                 label = top.suggested_labels[0] if top.suggested_labels else "bug"
                 propose_prompt = (

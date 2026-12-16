@@ -226,14 +226,16 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-tests 41 passing (`tests/test_repositter.py`, no network, model or
+tests 44 passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
-(`runs/run-0127-retest8/`). Honest limits: the record stage memory
-write is still unproven on 0.1.27 (it hit the F16 refusal and wrote
-nothing; the false ok summary is fixed in code with store read back),
-and the propose stage was not retested in this pass. The approval
+(`runs/run-0127-retest8/`). Record stage proof on
+0.1.27 (`runs/run-0127-record-proof/`): attempt one hit the F16
+refusal with zero tool calls and wrote nothing, the store read back
+caught it, and attempt two in a fresh session with the memory write
+tool forced landed the record for PR #1202, verified in the store.
+Honest limit: the propose stage was not retested in this pass. The approval
 gate proof (run-09-scratch) and the other successful live runs were
 on SDK 0.1.21. Twenty numbered findings, F1 to F20, are in
 FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged. No

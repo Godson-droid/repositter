@@ -242,6 +242,10 @@ if (probeScan) {
   snapshots.push({ source: 'probe-scan', fetched: probeScan.fetchedCount, newItems: probeScan.newItems, already: probeScan.alreadyTriaged })
 }
 for (const run of mainRuns) {
+  // SDK retest and record proof runs are diagnostics, not scan
+  // snapshots: folding them in would shrink the item universe to
+  // the single retest item. They still appear in the run timeline.
+  if (/run-0127-/.test(run.dir)) continue
   if (run.scan) {
     snapshots.push({
       source: run.dir,
@@ -397,7 +401,7 @@ const data = {
     model,
     sdk: `openminion ${sdkPin}`,
     eventUrl: 'https://dorahacks.io/hackathon/2418/detail',
-    deadline: '18 Dec 2026',
+    deadline: '19 Dec 2026',
   },
   stats: {
     itemsScanned: latestScan.fetched ?? 0,
