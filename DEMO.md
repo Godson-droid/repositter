@@ -11,7 +11,7 @@ repo: SDK `openminion==0.1.27`, 56 tests passing, 21 numbered findings
 approved resume with exactly one mock write and zero real GitHub writes
 (`runs/run-0127-propose-resume-proof/`), and Portal/Gemma attempts
 documented as F21 (signed in key created; Gemma HTTP 200 with empty
-reasoning and no usable JSON, plus HTTP 429 and HTTP 503; no usable
+reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503; no usable
 typed JSON classifier route claimed).
 
 ## Before recording

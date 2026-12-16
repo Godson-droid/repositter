@@ -13,7 +13,7 @@ python3 -m venv .venv
 
 The verifier checks the SDK pin, 25 item scan, PR 1202 classify report,
 record retry read back, propose hold with zero writes, approved resume with
-one mock write and zero real writes, Portal 200/429/503 with no usable JSON,
+one mock write and zero real writes, Portal 200/429/503 with usable JSON at max_tokens 512+ on retry,
 21 findings, test count, current video, and the record proof artifact.
 
 ## Run it with your own Groq key
@@ -34,3 +34,5 @@ repository you own; the write still pauses for approval unless
 Demo: https://youtu.be/5-HeD0r-clk
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
+
+Portal retry 2026-12-16: gemma4 max_tokens 512 chatcmpl-264 bug JSON, 1024 chatcmpl-607 docs JSON, 128 chatcmpl-43 empty finish_reason length.

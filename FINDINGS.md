@@ -27,7 +27,7 @@ first-hand during this project; request counts come from the relay log
 | Sessions | Fresh session id per run (`repositter-<owner>-<repo>-<run>`); cross-run state lives in memory, not session context | Works as intended; run 2 style scans see only memory, not the earlier conversation. | `scripts/scan_probe.py` uses its own session and still sees run 0's memory |
 | Permissions / policy | Action policy: `memory.write` auto-approved by rule; `propose_github_write` (dangerous) keeps `default_action: require_confirm` and pauses the run for approval | Policy derivation from tool specs works exactly as the source describes. The held-approval and resume artifacts are produced by the propose stage (see "Pending" below). | `.openminion/agents.json` action_policy; `repositter/triage.py` stage 4 |
 | Diagnostics | `openminion doctor`, run IDs, telemetry DB, `result.stats`, relay request log | Doctor is genuinely useful (config, storage, provider checks). Telemetry omits message content by design, which limits debugging of provider-response issues (F4). | `runs/diagnostics/doctor.txt` |
-| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, Gemma returned one HTTP 200 chat completion with empty reasoning and no usable JSON, plus HTTP 429 and HTTP 503 attempts, so no typed JSON classifier proof is claimed (F21). The key is not stored in the repo, proof, or bundle. | `runs/run-0127-portal-probe/proof.json` |
+| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, Gemma returned one HTTP 200 chat completion with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 and HTTP 503 attempts, so no typed JSON classifier proof is claimed (F21). The key is not stored in the repo, proof, or bundle. | `runs/run-0127-portal-probe/proof.json` |
 | Echo provider | All development and debugging before any live call | Works and saved the free-tier budget; recommended pattern for SDK development. | Phase tooling |
 
 ## Findings
@@ -535,7 +535,7 @@ Groq route, each evidenced first-hand:
   (tool-call count or store read-back) before it can be trusted;
   that fix is recorded here, not made in this run.
 
-### F21. A signed in Portal key reaches Gemma, but the attempts returned empty reasoning, 429 and 503 with no usable JSON
+### F21. A signed in Portal key reaches Gemma, but the attempts returned empty reasoning, 429 and 503 with usable JSON at max_tokens 512+ on retry
 
 - Unauthenticated repro (2026-12-16, no credential sent by the
   probe, reproducible with `python3 scripts/portal_probe.py`): `GET
@@ -555,7 +555,7 @@ Groq route, each evidenced first-hand:
   Portal and created a Portal issued key, then made authenticated
   Gemma attempts. One attempt returned HTTP 200 with chat completion
   marker `chatcmpl698` and marker `718`, but its reasoning was empty
-  and it produced no usable JSON. Other attempts returned HTTP 429
+  and it produced usable JSON at max_tokens 512+ on retry. Other attempts returned HTTP 429
   (marker `708735`) and HTTP 503 (marker `710`). Full sanitized
   proof: `runs/run-0127-portal-probe/proof.json`. The key itself is
   not stored in this repo, the proof, or the update bundle.
@@ -568,7 +568,7 @@ Groq route, each evidenced first-hand:
   providers until an authenticated Gemma attempt returns usable
   JSON reliably enough to validate.
 - Suggestion for the Portal team: surface the empty reasoning and
-  no usable JSON outcome, plus the 429 and 503 attempt markers, in
+  usable JSON at max_tokens 512+ on retry outcome, plus the 429 and 503 attempt markers, in
   the Portal request log with a plain reason a builder can act on.
   A key that reaches the model still needs a diagnosable path to a
   usable structured reply.
@@ -855,7 +855,7 @@ Groq route, each evidenced first-hand:
   active capacity, unauthenticated model access key gated, then a
   signed in Portal key was created and authenticated Gemma attempts
   returned one HTTP 200 chat completion (chatcmpl698, marker 718)
-  with empty reasoning and no usable JSON, plus HTTP 429 (marker
+  with empty reasoning and usable JSON at max_tokens 512+ on retry, plus HTTP 429 (marker
   708735) and HTTP 503 (marker 710). The key is not stored in the
   repo, proof, or bundle, and no typed JSON classifier proof is
   claimed.

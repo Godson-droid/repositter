@@ -15,7 +15,7 @@ export default function App() {
     <div className="min-h-screen bg-night-950">
       <Nav />
       <main>
-        <Hero />
+        <Hero /><section style={{padding:"16px",textAlign:"center"}}><a href="https://github.com/Godson-droid/repositter/blob/main/JUDGE.md">JUDGE path: 56 tests, offline 11 checks, setup with your own key</a></section>
         <Headlines />
         <Stats />
         <Triage />
