@@ -573,3 +573,127 @@ def test_propose_write_reports_not_held_after_two_attempts(tmp_path, monkeypatch
     assert out["ok"] is False
     assert out["held"] is False
     assert len(out["attempts"]) == 2
+
+
+# --- Portal Gemma probe (F21: key reaches Gemma, no usable JSON) ----------
+
+def _portal_probe_module():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "portal_probe.py"
+    spec = importlib.util.spec_from_file_location("portal_probe", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_portal_health_summary_extracts_gemma4_capacity():
+    probe = _portal_probe_module()
+    summary = probe.summarize_health(
+        {
+            "status": "ok",
+            "service": "cortensor-api-gateway",
+            "environment": "prod",
+            "instance_id": "prod-example-1",
+            "router_pools": ["gemma4", "qwen"],
+            "models": [
+                {"alias": "qwen", "capacity_state": "active_capacity"},
+                {
+                    "alias": "gemma4",
+                    "session_count": 4,
+                    "capacity_state": "active_capacity",
+                },
+            ],
+        }
+    )
+    assert summary["instance_id"] == "prod-example-1"
+    assert summary["gemma4"]["session_count"] == 4
+    assert summary["gemma4"]["capacity_state"] == "active_capacity"
+
+
+def test_portal_proof_records_attempt_ids_and_no_credential():
+    probe = _portal_probe_module()
+    attempts = [
+        {
+            "method": "GET",
+            "path": "/health",
+            "status": 200,
+            "request_id": None,
+            "at_utc": "2026-12-16T11:47:23+00:00",
+            "payload": {
+                "status": "ok",
+                "instance_id": "prod-example-1",
+                "models": [{"alias": "gemma4", "capacity_state": "active_capacity"}],
+            },
+        },
+        {
+            "method": "GET",
+            "path": "/v1/models",
+            "status": 401,
+            "request_id": "gw-models",
+            "at_utc": "2026-12-16T11:47:24+00:00",
+            "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
+        },
+        {
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "status": 401,
+            "request_id": "gw-chat",
+            "at_utc": "2026-12-16T11:47:25+00:00",
+            "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
+        },
+    ]
+    proof = probe.build_proof(attempts)
+    assert proof["credential_sent"] is False
+    assert proof["unauthenticated_probe_credential_sent"] is False
+    assert [a["request_id"] for a in proof["attempts"]] == [None, "gw-models", "gw-chat"]
+    assert proof["attempts"][1]["error"]["code"] == "missing_api_key"
+    assert "signed in and created a key" in proof["verdict"]
+    assert "empty reasoning and no usable JSON" in proof["verdict"]
+    assert "no typed JSON classifier proof is claimed" in proof["verdict"]
+
+
+def test_portal_authenticated_follow_up_records_statuses_without_key():
+    probe = _portal_probe_module()
+    follow_up = probe.authenticated_follow_up()
+    assert follow_up["signed_in"] is True
+    assert follow_up["key_created"] is True
+    assert follow_up["key_stored_in_proof"] is False
+    assert [a["status"] for a in follow_up["attempts"]] == [200, 429, 503]
+    assert follow_up["attempts"][0]["completion_marker"] == "chatcmpl698"
+    assert follow_up["attempts"][0]["marker"] == "718"
+    assert follow_up["attempts"][0]["reasoning_empty"] is True
+    assert follow_up["attempts"][1]["marker"] == "708735"
+    assert follow_up["attempts"][2]["marker"] == "710"
+    assert all(a["usable_json"] is False for a in follow_up["attempts"])
+
+
+def test_portal_authenticated_summary_drops_credential_fields():
+    import json
+
+    probe = _portal_probe_module()
+    summary = probe.summarize_authenticated_attempts(
+        [
+            {
+                "status": 200,
+                "marker": "718",
+                "usable_json": False,
+                "api_key": "redacted-test-value",
+                "authorization": "redacted-test-value",
+                "credential": "redacted-test-value",
+            }
+        ]
+    )
+    assert summary == [{"status": 200, "marker": "718", "usable_json": False}]
+    assert "redacted-test-value" not in json.dumps(summary)
+
+
+def test_portal_probe_source_never_sets_authorization_header():
+    from pathlib import Path
+
+    source = (
+        Path(__file__).resolve().parents[1] / "scripts" / "portal_probe.py"
+    ).read_text()
+    assert '"Authorization":' not in source
+    assert "CORTENSOR_API_KEY" in source  # availability noted, value never read into a header

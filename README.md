@@ -226,7 +226,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-tests 46 passing (`tests/test_repositter.py`, no network, model or
+tests 51 passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -245,9 +245,25 @@ one returned without a policy hold; attempt two held at
 #1202. The run was not approved or resumed, and a sentinel replacing
 the GitHub write functions recorded zero write calls. The older
 held and resumed approval proof remains run-09-scratch on SDK
-0.1.21. Twenty numbered findings, F1 to F20, are in
-FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged. No
-Cortensor Portal or Gemma test was run or is claimed.
+0.1.21. Twenty one numbered findings, F1 to F21, are in
+FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged.
+Portal and Gemma proof attempts (F21,
+`runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
+reproducible with `scripts/portal_probe.py`): public health returned
+HTTP 200 from gateway instance `prod-redis-tokens-28182` listing
+gemma4 with session count 4 and `active_capacity`; unauthenticated
+`GET /v1/models` and `POST /v1/chat/completions` for gemma4 both
+returned HTTP 401 `missing_api_key` (gateway request IDs
+`gw-2f7f15c8-9132-42c5-9910-1da4e8dc62de` and
+`gw-c116d955-0410-4918-9a85-d1c5fb740c2c`). The operator then signed
+in to Portal and created a Portal issued key. Authenticated Gemma
+attempts reached one HTTP 200 chat completion (`chatcmpl698`, marker
+`718`) with empty reasoning and no usable JSON, plus HTTP 429
+(marker `708735`) and HTTP 503 (marker `710`) attempts. The key is
+not stored in this repo, the proof, or the update bundle. This
+proves the signed in key path reaches Gemma, but it does not prove a
+usable typed JSON classifier route, so RepoSitter still runs its
+classifier on the wired Groq and Gemini providers.
 
 ## Building blocks exercised
 
@@ -292,6 +308,9 @@ Details and evidence are in FINDINGS.md.
 - `repositter/relay.py` — loopback provider relay (credential seam;
   Groq primary; Gemini and OpenRouter also wired).
 - `repositter/schemas.py` — `TriageReport` / `ScanReport` models.
+- `scripts/portal_probe.py` — unauthenticated Cortensor Portal and
+  gemma4 capacity probe plus the sanitized authenticated follow up
+  record (F21); the script itself never sends or stores a credential.
 - `skills/triage-rubric/SKILL.md` — the triage rubric skill.
 - `FINDINGS.md` — building blocks tested and every friction point or
   bug found, with reproductions. `DEMO.md` — the demo recording

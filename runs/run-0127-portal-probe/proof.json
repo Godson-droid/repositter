@@ -1,0 +1,91 @@
+{
+  "probe": "cortensor-portal-gemma4-unauthenticated-plus-authenticated-follow-up",
+  "base_url": "https://api.cortensor.app",
+  "model_alias": "gemma4",
+  "credential_sent": false,
+  "unauthenticated_probe_credential_sent": false,
+  "credential_available_locally": false,
+  "attempts": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "request_id": null,
+      "at_utc": "2026-12-16T11:47:23.141195+00:00",
+      "health": {
+        "status": "ok",
+        "service": "cortensor-api-gateway",
+        "environment": "prod",
+        "instance_id": "prod-redis-tokens-28182",
+        "router_pools": [
+          "gemma4",
+          "oss-120b",
+          "oss-20b",
+          "qwen"
+        ],
+        "gemma4": {
+          "alias": "gemma4",
+          "router_pool": "Managed router pool",
+          "routes": [
+            "Pool route 2",
+            "Pool route 4",
+            "Pool route 6",
+            "Pool route 11"
+          ],
+          "session_count": 4,
+          "capacity_state": "active_capacity"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 401,
+      "request_id": "gw-2f7f15c8-9132-42c5-9910-1da4e8dc62de",
+      "at_utc": "2026-12-16T11:47:23.967435+00:00",
+      "error": {
+        "code": "missing_api_key",
+        "type": "authentication_error",
+        "message": "Bearer API key is required."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 401,
+      "request_id": "gw-c116d955-0410-4918-9a85-d1c5fb740c2c",
+      "at_utc": "2026-12-16T11:47:24.703351+00:00",
+      "error": {
+        "code": "missing_api_key",
+        "type": "authentication_error",
+        "message": "Bearer API key is required."
+      }
+    }
+  ],
+  "authenticated_follow_up": {
+    "signed_in": true,
+    "key_created": true,
+    "key_stored_in_proof": false,
+    "attempts": [
+      {
+        "status": 200,
+        "completion_marker": "chatcmpl698",
+        "marker": "718",
+        "reasoning_empty": true,
+        "usable_json": false
+      },
+      {
+        "status": 429,
+        "marker": "708735",
+        "usable_json": false
+      },
+      {
+        "status": 503,
+        "marker": "710",
+        "usable_json": false
+      }
+    ],
+    "verdict": "The signed in Portal key path reaches Gemma: one HTTP 200 chat completion (chatcmpl698, marker 718) with empty reasoning and no usable JSON, plus HTTP 429 (marker 708735) and HTTP 503 (marker 710) attempts. No typed JSON classifier proof is claimed."
+  },
+  "verdict": "Portal health is public and lists gemma4 with active capacity. Unauthenticated model list and chat completions require a Portal issued API key. The operator then signed in and created a key; authenticated Gemma attempts returned one HTTP 200 chat completion (chatcmpl698, marker 718) with empty reasoning and no usable JSON, plus HTTP 429 (marker 708735) and HTTP 503 (marker 710). The key is not stored in this proof and no typed JSON classifier proof is claimed."
+}
