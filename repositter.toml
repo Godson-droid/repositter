@@ -31,3 +31,12 @@ port = 8377
 [limits]
 max_items_per_run = 3
 propose_label = true
+
+[classify]
+# auto: Cortensor Portal Gemma (model alias gemma4) when the
+# CORTENSOR_API_KEY environment variable is set, with the delegated
+# subagent as fallback on any Portal failure. portal_max_tokens is
+# floored at 512 in code: F21 measured empty reasoning at 128 and
+# usable JSON at 512. The key lives only in the environment.
+route = "auto"
+portal_max_tokens = 512

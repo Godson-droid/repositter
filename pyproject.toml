@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repositter"
+version = "0.1.0"
+description = "GitHub issue and PR triage agent on the OpenMinion SDK, Cortensor Hackathon #5"
+requires-python = ">=3.11"
+dependencies = [
+    "openminion==0.1.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools]
+py-modules = ["run"]
+packages = ["repositter"]
+
+# Reproduce with uv:
+#   uv sync --group dev
+#   uv run python scripts/verify_all.py
+#   uv run python scripts/live_judge_demo.py
+# pip equivalent: pip install -r requirements-dev.txt

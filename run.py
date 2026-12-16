@@ -39,6 +39,10 @@ def main() -> int:
     parser.add_argument("--max-items", type=int, help="cap on newly triaged items")
     parser.add_argument("--provider", help="relay provider route: groq (primary), gemini or openrouter")
     parser.add_argument("--model", help="model id override")
+    parser.add_argument("--classify-route", choices=["auto", "portal", "subagent"],
+                        help="auto: Portal Gemma when CORTENSOR_API_KEY is set, subagent fallback")
+    parser.add_argument("--portal-max-tokens", type=int,
+                        help="Portal Gemma max_tokens (floored at 512, F21)")
     parser.add_argument("--no-propose", action="store_true", help="skip the approval-gate stage")
     parser.add_argument("--no-skill", action="store_true", help="skip loading the rubric skill in the scan stage")
     parser.add_argument(
@@ -63,6 +67,8 @@ def main() -> int:
         max_items=int(raw.get("limits", {}).get("max_items_per_run", 3)),
         relay_port=int(raw.get("relay", {}).get("port", 8377)),
         propose_label=bool(raw.get("limits", {}).get("propose_label", True)),
+        classify_route=raw.get("classify", {}).get("route", ProjectConfig.classify_route),
+        portal_max_tokens=int(raw.get("classify", {}).get("portal_max_tokens", 512)),
     )
     if args.target:
         cfg.owner, cfg.repo = args.target.split("/", 1)
@@ -72,6 +78,10 @@ def main() -> int:
         cfg.provider = args.provider
     if args.model:
         cfg.model = args.model
+    if args.classify_route:
+        cfg.classify_route = args.classify_route
+    if args.portal_max_tokens is not None:
+        cfg.portal_max_tokens = args.portal_max_tokens
     if args.no_propose:
         cfg.propose_label = False
     if args.no_skill:

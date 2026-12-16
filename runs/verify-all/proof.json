@@ -1,0 +1,57 @@
+{
+  "verify": "verify-all",
+  "stages": {
+    "three_proof_runs": {
+      "ok": true,
+      "seconds": 0.0,
+      "runs": [
+        "run-0127-record-proof",
+        "run-0127-propose-proof",
+        "run-0127-propose-resume-proof"
+      ],
+      "checks": {
+        "record_retry_verified": true,
+        "propose_held_zero_writes": true,
+        "resume_one_mock_zero_real": true
+      }
+    },
+    "evidence_verifier_x3": {
+      "ok": true,
+      "seconds": 0.47,
+      "runs": 3,
+      "identical": true,
+      "last_line": "13/13 evidence checks passed"
+    },
+    "scenario_matrix": {
+      "ok": true,
+      "seconds": 0.52,
+      "command": "scripts/scenario_matrix.py",
+      "tail": [
+        "PASS schema_invalid_fallback -> fallback",
+        "PASS missing_key_fallback -> fallback",
+        "7/7 scenarios passed"
+      ]
+    },
+    "approval_hashes": {
+      "ok": true,
+      "seconds": 0.09,
+      "command": "scripts/approval_hashes.py --check",
+      "tail": [
+        "PASS runs/run-09-scratch/approval_held.json d3d99a00afe38a6a",
+        "PASS runs/run-09-scratch/approval_resumed.json 942fd459923c59b7",
+        "approval hashes match"
+      ]
+    },
+    "pytest": {
+      "ok": true,
+      "seconds": 9.48,
+      "command": "-m pytest -q",
+      "tail": [
+        ".................................................................        [100%]",
+        "65 passed in 7.87s"
+      ]
+    }
+  },
+  "ok": true,
+  "total_seconds": 10.56
+}

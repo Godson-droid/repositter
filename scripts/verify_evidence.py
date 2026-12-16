@@ -8,7 +8,7 @@ def load(rel): return json.loads((ROOT/rel).read_text())
 def checks():
     scan=load("runs/run-0127-retest7/summary.json"); classify=load("runs/run-0127-retest8/summary.json")
     record=load("runs/run-0127-record-proof/summary.json"); held=load("runs/run-0127-propose-proof/summary.json")
-    resume=load("runs/run-0127-propose-resume-proof/summary.json"); portal=load("runs/run-0127-portal-probe/proof.json")
+    resume=load("runs/run-0127-propose-resume-proof/summary.json"); portal=load("runs/run-0127-portal-probe/proof.json"); live=load("runs/run-live-judge-demo/proof.json")
     findings=(ROOT/"FINDINGS.md").read_text(); readme=(ROOT/"README.md").read_text(); demo=(ROOT/"DEMO.md").read_text()
     tests=ast.parse((ROOT/"tests/test_repositter.py").read_text())
     test_count=sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name.startswith("test_") for n in tests.body)
@@ -20,9 +20,11 @@ def checks():
       ("propose held zero writes",held["propose"]["held"] and held["github_write_calls"]==0),
       ("resume one mock zero real",resume["mock_github_write_calls_after_resume"]==1 and resume["real_github_write_calls"]==0),
       ("Portal Gemma usable JSON 512",any(a.get("max_tokens")==512 and a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"]) and any(a.get("max_tokens")==128 and not a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"])),
-      ("21 findings",all(re.search(rf"^### F{i}\.",findings,re.M) or f"F{i}" in findings for i in range(1,22))),
+      ("22 findings",all(re.search(rf"^### F{i}\.",findings,re.M) for i in range(1,23))),
       ("test count matches docs",f"{test_count} tests" in readme and f"{test_count} tests" in demo),
-      ("current video only","Fvsfp9UEep0" in demo and "Fvsfp9UEep0" not in demo+readme),
+      ("current video only","Fvsfp9UEep0" in demo and "5-HeD0r-clk" not in demo+readme and "Y56ADLbgwMk" not in demo+readme),
+      ("Portal classify route in pipeline","CORTENSOR_API_KEY" in (ROOT/"repositter/portal.py").read_text() and "portal-gemma" in (ROOT/"repositter/triage.py").read_text()),
+      ("live judge demo proof honest",live["ok"] and live["steps"]["live_portal_health"]["status"]==200 and live["steps"]["fallback_contract"]["portal_status"]==503),
       ("record artifact present",(ROOT/"runs/run-0127-record-proof/summary.json").exists()),
     ]
 def main():

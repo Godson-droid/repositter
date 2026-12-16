@@ -1,7 +1,9 @@
 # Findings: building blocks tested, friction, and bugs
 
 Project: RepoSitter (GitHub issue/PR triage agent), Cortensor Hackathon #5.
-SDK: `openminion` 0.1.21 from PyPI (Python 3.12.3). Model for all live
+SDK: `openminion` 0.1.21 from PyPI at build time (Python 3.12.3), pin
+moved to 0.1.27 on 2026-12-16 with every stage re-proven there (see the
+2026-12-16 update at the end). Model for all live
 runs through 2026-11-16: `cohere/north-mini-code:free` via OpenRouter's
 free tier, reached through a loopback relay (see the README for why).
 On 2026-11-16 the primary route was switched to Google Gemini
@@ -27,7 +29,7 @@ first-hand during this project; request counts come from the relay log
 | Sessions | Fresh session id per run (`repositter-<owner>-<repo>-<run>`); cross-run state lives in memory, not session context | Works as intended; run 2 style scans see only memory, not the earlier conversation. | `scripts/scan_probe.py` uses its own session and still sees run 0's memory |
 | Permissions / policy | Action policy: `memory.write` auto-approved by rule; `propose_github_write` (dangerous) keeps `default_action: require_confirm` and pauses the run for approval | Policy derivation from tool specs works exactly as the source describes. The held-approval and resume artifacts are produced by the propose stage (see "Pending" below). | `.openminion/agents.json` action_policy; `repositter/triage.py` stage 4 |
 | Diagnostics | `openminion doctor`, run IDs, telemetry DB, `result.stats`, relay request log | Doctor is genuinely useful (config, storage, provider checks). Telemetry omits message content by design, which limits debugging of provider-response issues (F4). | `runs/diagnostics/doctor.txt` |
-| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, low token budgets returned empty reasoning, then max_tokens 512 returned usable bug JSON and 1024 usable docs JSON, while 128 stayed empty; earlier 429 and 503 capacity attempts remain in F21. Full pipeline still classifies through Groq. The key is not stored in the repo, proof, or bundle. | `runs/run-0127-portal-probe/proof.json` |
+| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, low token budgets returned empty reasoning, then max_tokens 512 returned usable bug JSON and 1024 usable docs JSON, while 128 stayed empty; earlier 429 and 503 capacity attempts remain in F21. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. | `runs/run-0127-portal-probe/proof.json` |
 | Echo provider | All development and debugging before any live call | Works and saved the free-tier budget; recommended pattern for SDK development. | Phase tooling |
 
 ## Findings
@@ -560,19 +562,59 @@ Groq route, each evidenced first-hand:
   proof: `runs/run-0127-portal-probe/proof.json`. The key itself is
   not stored in this repo, the proof, or the update bundle.
 - Retry with a raised budget (2026-12-16, Portal playground):
-  Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21.
+  Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.
 - Why it matters for builders: the health route is a genuinely
   useful public capacity signal, and the signed in key path does
   reach Gemma, but a reasoning model silently spends a small
   max_tokens budget before emitting content. Builders must budget
   512 tokens or more for structured Gemma replies, or they will
   read an HTTP 200 with empty content as a model failure. Usable
-  Gemma classification is proven in the Portal playground; the full
-  RepoSitter pipeline still classifies through Groq.
+  Gemma classification is proven in the Portal playground; the
+  pipeline route built on this measurement is F22.
 - Suggestion for the Portal team: surface the empty reasoning
   outcome, the finish_reason, and the 429 and 503 attempt markers
   in the Portal request log with a plain reason a builder can act
   on, and warn when max_tokens is below the reasoning floor.
+
+
+### F22. Portal Gemma as a pipeline classify route: empty reasoning must be a retry signal, capacity must be a fallback signal
+
+- Integration (2026-12-16, `repositter/portal.py`): the classify stage
+  now runs on the Portal gateway first when `CORTENSOR_API_KEY` is set
+  in the environment (model alias `gemma4`, key never in a file, log
+  or artifact), with the delegated subagent as fallback. Route is
+  configurable (`--classify-route auto|portal|subagent`,
+  `[classify]` in repositter.toml) and the classify log records which
+  route produced each report, with attempts, status and completion id.
+- Three failure shapes need three different answers, and conflating
+  them is the trap F21 exposed. Empty content with finish_reason
+  `length` is reasoning starvation: raise the budget once (512 to
+  1024) and retry. HTTP 429/503 `blocked_by_gateway` is capacity:
+  do not retry into a busy gateway, fall back to the subagent route
+  immediately. Unparseable or schema-invalid JSON after the budget
+  retry is a model-output failure: fall back, with the attempt record
+  kept. max_tokens is floored at 512 in code, so a config value of
+  128 cannot recreate the F21 empty-reply shape.
+- Identity and vocabulary stay orchestrator-owned on this route too:
+  item number, kind and title are restamped from the fetch (F5), and
+  suggested labels are filtered to the rubric vocabulary with the
+  category label guaranteed (closing the F12 drift on this route).
+- Proof: `scripts/live_judge_demo.py` runs live GitHub fetch, live
+  Portal health, the Portal classify path and the 503 fallback
+  contract in one command, writing `runs/run-live-judge-demo/proof.json`.
+  The recorded run fetched 25 open items live (newest issue 1226),
+  read Portal health HTTP 200 with gemma4 `active_capacity`, verified
+  the exact Portal request shape (model `gemma4`, max_tokens 512,
+  Authorization present) against a labelled stub because no Portal
+  key exists in this environment, and proved a stubbed 503 raises
+  the fallback error. With a key set the same script performs real
+  Gemma inference and `--require-portal` refuses the stub. No stub
+  output is claimed as Gemma judgment; the authenticated Gemma
+  evidence remains F21 (usable JSON at 512 and 1024).
+- Suggestion for the Portal team: distinguish these three shapes in
+  the API itself (a `reasoning_budget_exhausted` finish detail, a
+  retry-after on capacity answers) so builders do not have to infer
+  them from empty content and gateway codes.
 
 ## Pending at the time of writing
 
@@ -862,5 +904,56 @@ Groq route, each evidenced first-hand:
   (chatcmpl-264) and usable docs JSON at 1024 (chatcmpl-607), while
   128 stayed empty with finish_reason length (chatcmpl-43). Usable
   Gemma classification is proven in the Portal playground; the full
-  pipeline still classifies through Groq. The key is not stored in
+  pipeline classify route is Portal Gemma with subagent fallback (F22). The key is not stored in
   the repo, proof, or bundle.
+
+
+
+## Maintainer confirmed (upstream)
+
+What the OpenMinion maintainer confirmed or did, kept separate from
+RepoSitter's own claims. Label agreement rows are the maintainer's
+own labels matching the classifier head label; they are not a
+maintainer endorsement of RepoSitter.
+
+| Item | Maintainer action | What it confirms |
+| --- | --- | --- |
+| Issue 805 (memctl memory.yaml, F9) | Maintainer wireindevice confirmed the bug and accepted the fix contract | F9 is a real upstream bug, not a local misconfiguration |
+| PR 815 (fix for 805) | Approved and merged 2026-11-27, merge commit 488cfff; issue 805 stays open awaiting published release verification by the maintainer | The fix landed upstream; release verification is maintainer side, nothing outstanding on the author side |
+| Issue 770 label | Maintainer applied `bug` 2026-11-16 23:25:47Z, before the RepoSitter run | The held propose stage wrote nothing; classifier head label agreed |
+| Issues 780 and 779 labels | Maintainer labels applied 2026-11-16 agree with classifier head label `bug` on both, and `area:config` on 779 | Classification agreement on real items |
+| Issue 769 labels | First three suggested labels (`bug`, `area:tools`, `platform:windows`) match the maintainer's own labels | Classification agreement on a real item |
+
+## Findings audit (2026-12-16)
+
+Every numbered finding was rechecked against its artifacts. All
+`runs/` paths cited in this file exist. Status key: reproduced means
+the mechanism was observed first-hand and the evidence is in the
+repo; fixed means RepoSitter carries a workaround or closure;
+historical means the claim is dated provider or docs state, kept as
+chronology and not presented as current.
+
+| Finding | Status | Audit note |
+| --- | --- | --- |
+| F1 NO_PROXY IPv6 | reproduced, fixed | Recurred on 0.1.27; run.py normalizes the bypass list. |
+| F2 skill admission invisibility | reproduced, fixed | judge_setup.py performs ingest and admit. |
+| F3 chunked relay EMPTY_PROVIDER_RESPONSE | reproduced, fixed | Buffered relay; failed run kept as evidence. |
+| F4 telemetry omits content | reproduced | No SDK change observed; capture relay remains the workaround. |
+| F5 typed output fragility | reproduced, fixed | Salvage plus identity restamp on both classify routes. |
+| F6 memory.write confirmation default | reproduced, fixed | Declarative auto rule in config. |
+| F7 memory key rewriting | reproduced, fixed | Census matches content and slugified key. |
+| F8 internal request multiplication | reproduced | Relay log counts every request; budget guidance stands. |
+| F9 memctl memory.yaml | reproduced | Issue 805 filed; fix PR 815 merged upstream. |
+| F10 hostile default timeouts | reproduced, fixed | Raised caps in config. |
+| F11 cwd-anchored config, absolute paths | reproduced | judge_setup regenerates per clone. |
+| F12 label vocabulary drift | reproduced, fixed | Portal route filters labels; subagent reports stay drafts. |
+| F13 repeated batch guard | reproduced | Isolated record agent avoids the shape. |
+| F14 smaller observations | historical | Docs pin and submission repo notes superseded; kept dated. |
+| F15 OpenRouter to Gemini economics | historical | Route history; Gemini kept wired as fallback. |
+| F16 silent no-op success | reproduced, fixed | Store read back is the record verdict. |
+| F17 Groq tokens per minute collision | reproduced, fixed | F18 pacer. |
+| F18 relay pacing | reproduced, fixed | Zero 429 in paced probe; pacer unit tested. |
+| F19 daily token wall, search not census, invented tools | reproduced, fixed | Deterministic scan, census read, bounded tool 400 resend. |
+| F20 false ok in run summary | reproduced, fixed | Record ok now requires store verification. |
+| F21 Gemma reasoning floor | reproduced, fixed | Usable JSON at 512 and 1024; floor enforced in code. |
+| F22 Portal classify route failure shapes | reproduced, fixed | Live judge demo proof; stub labelled, no key claimed. |

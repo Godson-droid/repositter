@@ -6,7 +6,7 @@ Python SDK, written for Cortensor Hackathon #5.
 RepoSitter watches a configured GitHub repository. On each run it fetches
 the open issues and PRs, skips anything it has already triaged in an
 earlier run (using the SDK's persistent memory), classifies each new item
-through a delegated subagent, and saves a typed triage report: category,
+through Cortensor Portal Gemma when a Portal key is set, else a delegated subagent, and saves a typed triage report: category,
 priority, a short summary, suggested labels, and a suggested next action.
 Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
@@ -26,11 +26,17 @@ human approval on the paused run thread.
    agent instructions leaked into the SDK internal structured decision
    calls and Groq rejected those requests (FINDINGS.md update
    2026-12-16).
-2. **Classify** (delegated subagent). Each new item goes to a bounded
-   classifier subagent created with the SDK's `subagent()` API. The
-   subagent carries the rubric in its instructions and returns a typed
-   `TriageReport` (Pydantic-validated). Reports are saved as JSON
-   artifacts plus a readable `reports.md`.
+2. **Classify** (Portal Gemma first, delegated subagent fallback).
+   With `CORTENSOR_API_KEY` set, each new item goes to the Portal
+   gateway model alias `gemma4` at max_tokens 512 or more (the F21
+   reasoning floor), retrying once at 1024 on empty reasoning. Any
+   Portal failure (429/503 capacity, transport, unusable JSON) falls
+   back to the bounded classifier subagent created with the SDK's
+   `subagent()` API. Both routes carry the rubric and return a typed
+   `TriageReport` (Pydantic-validated, identity restamped from the
+   fetch, labels filtered to the rubric vocabulary). Reports are
+   saved as JSON artifacts plus a readable `reports.md`, and the
+   classify log records which route produced each report.
 3. **Record** (agent run). An operations agent writes one memory record
    per report (`memory.write`, fact records keyed
    `triaged:<owner>/<repo>#<number>`), so the next run skips those items.
@@ -59,8 +65,8 @@ network access to `api.github.com` and `api.groq.com`.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python scripts/verify_evidence.py
-.venv/bin/python -m pytest -q
+.venv/bin/python scripts/verify_all.py   # timed: 3 proof runs, evidence x3, matrix, hashes, tests
+# uv equivalent: uv sync --group dev && uv run python scripts/verify_all.py
 export GROQ_API_KEY=your_key_here
 .venv/bin/python scripts/judge_setup.py --provider groq
 .venv/bin/python run.py --run-name judge-01 --max-items 1 --no-propose
@@ -82,6 +88,7 @@ keeps a first judge run read only on GitHub.
 ```
 
 Options: `--target owner/repo`, `--max-items N`, `--model <id>`,
+`--classify-route auto|portal|subagent`, `--portal-max-tokens N`,
 `--no-propose` (skip the approval-gate stage), `--no-skill`,
 `--agent-scan` (original agent scan instead of deterministic scan),
 `--approve-write` (approve the held GitHub write so it executes; only
@@ -176,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-56 tests passing (`tests/test_repositter.py`, no network, model or
+65 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -204,8 +211,8 @@ possible. Attempt one held at `policy_confirmation_prompt` for the
 gate. Approval resumed the same held thread and executed exactly
 one mock write, `add_labels` for PR #1202 with `documentation`,
 verified by mock read back. Raw GitHub request calls stayed zero,
-6 relay requests, 206.0 seconds. Twenty one numbered findings, F1 to F21, are in
-FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged.
+6 relay requests, 206.0 seconds. Twenty two numbered findings, F1 to F22, are in
+FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
 Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
 reproducible with `scripts/portal_probe.py`): public health returned
@@ -218,7 +225,7 @@ returned HTTP 401 `missing_api_key` (gateway request IDs
 in to Portal and created a Portal issued key. Authenticated Gemma
 attempts first reached one HTTP 200 chat completion (`chatcmpl698`,
 marker `718`) with empty reasoning and no usable JSON, plus HTTP 429
-(marker `708735`) and HTTP 503 (marker `710`) attempts. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The full RepoSitter pipeline still classifies through Groq, and that limit is stated plainly. Earlier 429 and 503 capacity responses remain part of finding F21.
+(marker `708735`) and HTTP 503 (marker `710`) attempts. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.
 The key is not stored in this repo, the proof, or the update bundle.
 
 ## Building blocks exercised
@@ -263,6 +270,10 @@ Details and evidence are in FINDINGS.md.
 - `repositter/github_api.py` — small GitHub REST client.
 - `repositter/relay.py` — loopback provider relay (credential seam;
   Groq primary; Gemini and OpenRouter also wired).
+- `repositter/portal.py` — Cortensor Portal Gemma classify route
+  (environment key only, max_tokens floor 512, subagent fallback).
+- `scripts/live_judge_demo.py` — live fetch, live Portal health,
+  Portal classify and fallback contract in one command.
 - `repositter/schemas.py` — `TriageReport` / `ScanReport` models.
 - `JUDGE.md` — three minute offline evidence and own key run path.
 - `scripts/judge_setup.py` — one command config, skill admission, doctor.

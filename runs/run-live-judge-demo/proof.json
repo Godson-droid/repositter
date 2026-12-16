@@ -1,0 +1,76 @@
+{
+  "demo": "live-judge-demo",
+  "target": "openminion/openminion",
+  "steps": {
+    "live_github_fetch": {
+      "ok": true,
+      "seconds": 3.53,
+      "fetched_count": 25,
+      "newest": {
+        "number": 1226,
+        "kind": "issue",
+        "title": "config: `config init`/`setup` write an absolute `storage.path`, so a config reused under another data root keeps writing"
+      }
+    },
+    "live_portal_health": {
+      "ok": true,
+      "seconds": 0.93,
+      "status": 200,
+      "gemma4": {
+        "alias": "gemma4",
+        "router_pool": "Managed router pool",
+        "routes": [
+          "Pool route 2",
+          "Pool route 4",
+          "Pool route 6",
+          "Pool route 11"
+        ],
+        "session_count": 4,
+        "capacity_state": "active_capacity"
+      }
+    },
+    "portal_classify": {
+      "ok": true,
+      "seconds": 0.5,
+      "route": "portal-stub-replay-no-key",
+      "request_shape": {
+        "path": "/v1/chat/completions",
+        "model": "gemma4",
+        "max_tokens": 512,
+        "authorization_present": true
+      },
+      "attempts": [
+        {
+          "max_tokens": 512,
+          "model": "gemma4",
+          "status": 200,
+          "request_id": null,
+          "completion_id": "chatcmpl-stub-demo",
+          "finish_reason": "stop",
+          "content_chars": 372
+        }
+      ],
+      "report": {
+        "item_number": 1226,
+        "item_kind": "issue",
+        "title": "config: `config init`/`setup` write an absolute `storage.path`, so a config reused under another data root keeps writing sessions to the first root",
+        "category": "other",
+        "priority": "low",
+        "summary": "Stub reply proving the Portal request and parse path only. No model judgment is claimed without a Portal key.",
+        "suggested_labels": [
+          "needs info"
+        ],
+        "suggested_next_action": "Set CORTENSOR_API_KEY and rerun for real Gemma judgment."
+      },
+      "honest_limit": "Stub reply; set CORTENSOR_API_KEY for real Gemma judgment."
+    },
+    "fallback_contract": {
+      "ok": true,
+      "seconds": 0.5,
+      "portal_status": 503,
+      "contract": "PortalClassifyError sends pipeline to subagent fallback"
+    }
+  },
+  "ok": true,
+  "portal_key_present": false
+}

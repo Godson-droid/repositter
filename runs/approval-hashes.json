@@ -1,0 +1,38 @@
+{
+  "manifest": "approval-artifact-hashes",
+  "algorithm": "sha256",
+  "artifacts": {
+    "runs/run-0127-propose-proof/approval_held_attempt1.json": {
+      "sha256": "45e04fcc64a98a8857e8583f3ac7eaad9b852c5b470fc2aaacbbde1699699985",
+      "bytes": 5496
+    },
+    "runs/run-0127-propose-proof/approval_held_attempt2.json": {
+      "sha256": "6df9a0e9a660fd856a2a933f05ed5d0732dcff23b81f78214fb18f8d308522b9",
+      "bytes": 5746
+    },
+    "runs/run-0127-propose-proof/summary.json": {
+      "sha256": "b5605b2a0c8fd5dab74caa31508009637fb4a9803c4d9184ef667ecc85436eee",
+      "bytes": 940
+    },
+    "runs/run-0127-propose-resume-proof/approval_held_attempt1.json": {
+      "sha256": "9fd1cc6ba45aabfe78cddcae92949d2b8bd2d74db49f2ce0ae4fb8ac52027f10",
+      "bytes": 5815
+    },
+    "runs/run-0127-propose-resume-proof/approval_resumed.json": {
+      "sha256": "dd7314ca18bbfbe2e44a8b86ee6d9e8ffd2c545631dcb51bb03052d847cc26cd",
+      "bytes": 6467
+    },
+    "runs/run-0127-propose-resume-proof/summary.json": {
+      "sha256": "0c3f74720b2ea2cfe0632d1299a983de387e1a1596373c39db1601aacde565ae",
+      "bytes": 1518
+    },
+    "runs/run-09-scratch/approval_held.json": {
+      "sha256": "d3d99a00afe38a6ae8895202a52d2eea5a8d2f8b5c956bbd98b2c400dbf7b466",
+      "bytes": 5541
+    },
+    "runs/run-09-scratch/approval_resumed.json": {
+      "sha256": "942fd459923c59b7ab32698acec9e367e0c0ca64ebf2a066f9cb90545833b96e",
+      "bytes": 6502
+    }
+  }
+}

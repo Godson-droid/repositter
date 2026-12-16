@@ -1,0 +1,245 @@
+"""Cortensor Portal Gemma classify route for RepoSitter.
+
+The classify stage can run on Cortensor's own Portal gateway instead
+of the Groq relay: model alias ``gemma4``, key from the
+``CORTENSOR_API_KEY`` environment variable only (never a file, never
+logged, never in an artifact). Finding F21 measured the reasoning
+floor live: max_tokens 128 returned HTTP 200 with empty content and
+finish_reason ``length``, while 512 returned usable JSON. This route
+therefore floors max_tokens at 512, starts at 512, and retries once
+at 1024 when the reply is empty or unparseable. Capacity answers
+(429/503, also measured in F21) raise PortalClassifyError so the
+orchestrator falls back to the delegated subagent route instead of
+failing the run.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+
+from .schemas import TriageReport
+
+ENV_KEY = "CORTENSOR_API_KEY"
+ENV_BASE_URL = "CORTENSOR_BASE_URL"
+DEFAULT_BASE_URL = "https://api.cortensor.app"
+MODEL_ALIAS = "gemma4"
+MIN_MAX_TOKENS = 512
+RETRY_MAX_TOKENS = 1024
+LABEL_VOCABULARY = {
+    "bug", "enhancement", "question", "documentation", "needs info",
+    "good first issue", "help wanted", "duplicate", "wontfix",
+}
+CATEGORY_LABEL = {
+    "bug": "bug", "feature": "enhancement",
+    "question": "question", "docs": "documentation",
+}
+
+
+class PortalClassifyError(RuntimeError):
+    """Portal classify failed in a way the fallback route should absorb."""
+
+    def __init__(self, message: str, *, status: int | None = None,
+                 request_id: str | None = None, attempts: list | None = None):
+        super().__init__(message)
+        self.status = status
+        self.request_id = request_id
+        self.attempts = attempts or []
+
+
+@dataclass
+class PortalResult:
+    report: TriageReport
+    attempts: list[dict] = field(default_factory=list)
+    completion_id: str | None = None
+    model: str = MODEL_ALIAS
+    seconds: float = 0.0
+
+
+def portal_key_present(env: dict | None = None) -> bool:
+    env = os.environ if env is None else env
+    return bool(str(env.get(ENV_KEY, "")).strip())
+
+
+def _extract_json_object(text: str) -> dict | None:
+    start = text.find("{")
+    while start != -1:
+        depth = 0
+        in_str = False
+        escaped = False
+        for idx in range(start, len(text)):
+            ch = text[idx]
+            if in_str:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        parsed = json.loads(text[start:idx + 1])
+                    except Exception:
+                        break
+                    return parsed if isinstance(parsed, dict) else None
+        start = text.find("{", start + 1)
+    return None
+
+
+def _content_of(payload: dict) -> tuple[str, str | None]:
+    choices = payload.get("choices") or []
+    if not choices or not isinstance(choices[0], dict):
+        return "", None
+    message = choices[0].get("message") or {}
+    content = message.get("content")
+    if isinstance(content, list):  # some gateways return content parts
+        content = "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
+    return (content or ""), choices[0].get("finish_reason")
+
+
+def _validate_report(parsed: dict, item: dict) -> TriageReport:
+    """Restamp identity from the fetch and enforce the label vocabulary.
+
+    Identity fields are facts the orchestrator owns (F5 salvage rule).
+    Labels outside the rubric vocabulary are dropped (F12 drift), and
+    the category label is guaranteed present when one exists.
+    """
+    parsed = dict(parsed)
+    parsed["item_number"] = item["number"]
+    parsed["item_kind"] = item["kind"]
+    parsed["title"] = item["title"]
+    labels = [str(l) for l in parsed.get("suggested_labels") or []]
+    labels = [l for l in labels if l in LABEL_VOCABULARY]
+    head = CATEGORY_LABEL.get(str(parsed.get("category", "")))
+    if head and head not in labels:
+        labels.insert(0, head)
+    parsed["suggested_labels"] = labels or ([head] if head else ["needs info"])
+    return TriageReport.model_validate(parsed)
+
+
+class PortalGemmaClassifier:
+    """One-item classifier against the Portal chat completions route."""
+
+    def __init__(self, *, api_key: str | None = None, base_url: str | None = None,
+                 max_tokens: int = MIN_MAX_TOKENS, opener=None,
+                 timeout_seconds: float = 180.0, sleep=time.sleep):
+        self.api_key = (api_key if api_key is not None
+                        else os.environ.get(ENV_KEY, "")).strip()
+        self.base_url = (base_url or os.environ.get(ENV_BASE_URL)
+                         or DEFAULT_BASE_URL).rstrip("/")
+        # F21 floor: below 512 the reasoning spend can starve content.
+        self.max_tokens = max(MIN_MAX_TOKENS, int(max_tokens))
+        self.opener = opener or urllib.request.urlopen
+        self.timeout_seconds = timeout_seconds
+        self.sleep = sleep
+
+    def _post(self, prompt: str, max_tokens: int) -> tuple[dict, dict]:
+        body = json.dumps({
+            "model": MODEL_ALIAS,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens,
+            "temperature": 0.2,
+        }).encode()
+        request = urllib.request.Request(
+            f"{self.base_url}/v1/chat/completions",
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+                "User-Agent": "RepoSitter portal-classify",
+            },
+            method="POST",
+        )
+        attempt = {"max_tokens": max_tokens, "model": MODEL_ALIAS}
+        try:
+            with self.opener(request, timeout=self.timeout_seconds) as resp:
+                payload = json.loads(resp.read().decode() or "{}")
+                attempt["status"] = resp.status
+                attempt["request_id"] = resp.headers.get("x-request-id")
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode(errors="replace")
+            attempt["status"] = exc.code
+            attempt["request_id"] = exc.headers.get("x-request-id")
+            try:
+                err = (json.loads(raw).get("error") or {})
+                attempt["error_code"] = str(err.get("code", ""))[:80] or None
+            except Exception:
+                attempt["error_code"] = None
+            raise PortalClassifyError(
+                f"Portal classify HTTP {exc.code}",
+                status=exc.code, request_id=attempt["request_id"],
+            ) from None
+        except Exception as exc:  # network, timeout, bad JSON: fallback absorbs
+            attempt["status"] = None
+            attempt["error_code"] = type(exc).__name__
+            raise PortalClassifyError(
+                f"Portal classify transport failure: {type(exc).__name__}"
+            ) from None
+        attempt["completion_id"] = payload.get("id")
+        return payload, attempt
+
+    def classify(self, *, instructions: str, item: dict, repo_slug: str) -> PortalResult:
+        if not self.api_key:
+            raise PortalClassifyError(f"{ENV_KEY} is not set")
+        prompt = (
+            f"{instructions}\n\nClassify this {item['kind']} from {repo_slug}.\n"
+            f"Number: {item['number']}\nTitle: {item['title']}\n"
+            f"Author: {item.get('author', '')}\nCreated: {item.get('created_at', '')}\n"
+            f"Current labels: {item.get('labels', [])}\n"
+            f"Comments: {item.get('comments', 0)}\n"
+            f"Body:\n{item.get('body_excerpt', '')}"
+        )
+        started = time.time()
+        attempts: list[dict] = []
+        budgets = [self.max_tokens]
+        if self.max_tokens < RETRY_MAX_TOKENS:
+            budgets.append(RETRY_MAX_TOKENS)
+        last_error: PortalClassifyError | None = None
+        for budget in budgets:
+            try:
+                payload, attempt = self._post(prompt, budget)
+            except PortalClassifyError as exc:
+                attempts.append({"max_tokens": budget, "model": MODEL_ALIAS,
+                                 "status": exc.status, "request_id": exc.request_id})
+                exc.attempts = attempts
+                # Capacity answers are the fallback's job, not a retry
+                # loop against a busy gateway (F21 429/503).
+                raise
+            content, finish_reason = _content_of(payload)
+            attempt["finish_reason"] = finish_reason
+            attempt["content_chars"] = len(content)
+            attempts.append(attempt)
+            parsed = _extract_json_object(content) if content.strip() else None
+            if parsed is not None:
+                try:
+                    report = _validate_report(parsed, item)
+                except Exception as exc:
+                    last_error = PortalClassifyError(
+                        f"Portal reply failed TriageReport validation: {type(exc).__name__}",
+                        attempts=attempts)
+                    continue
+                return PortalResult(
+                    report=report, attempts=attempts,
+                    completion_id=payload.get("id"),
+                    seconds=round(time.time() - started, 2),
+                )
+            # Empty content with finish_reason length is the F21
+            # reasoning-starved shape: raise the budget once.
+            last_error = PortalClassifyError(
+                "Portal reply had no usable JSON "
+                f"(finish_reason={finish_reason}, content_chars={len(content)})",
+                attempts=attempts)
+        assert last_error is not None
+        raise last_error

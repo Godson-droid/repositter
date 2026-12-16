@@ -33,6 +33,7 @@ from openminion import Agent, subagent
 from openminion.api.runtime import APIRuntime
 
 from . import github_api, tools as triage_tools
+from .portal import PortalClassifyError, PortalGemmaClassifier, portal_key_present
 from .relay import start_relay
 from .schemas import ScanReport, TriageReport
 
@@ -105,6 +106,12 @@ class ProjectConfig:
     # the agent scan is unreliable on gpt-oss-120b + SDK 0.1.27
     # structured decision calls (F16/F19, diagnosed 2026-12-16).
     scan_mode: str = "deterministic"
+    # Classify route: "auto" uses Cortensor Portal Gemma when
+    # CORTENSOR_API_KEY is set and falls back to the delegated
+    # subagent on any Portal failure; "portal" requires the key;
+    # "subagent" never touches Portal. See repositter/portal.py.
+    classify_route: str = "auto"
+    portal_max_tokens: int = 512
 
 
 @dataclass
@@ -558,6 +565,8 @@ def run_triage(
         # --- stage 2: classify via delegated subagent ----------------------
         reports: list[TriageReport] = []
         classify_log: list[dict] = []
+        summary["classify_route_config"] = cfg.classify_route
+        summary["portal_key_present"] = portal_key_present()
         if new_numbers:
             parent = Agent(runtime=runtime, name="repositter-parent", session_id=session_id)
             classifier = subagent(
@@ -568,9 +577,34 @@ def run_triage(
                 model=cfg.model,
                 timeout_seconds=600,
             )
+            portal = None
+            if cfg.classify_route in ("auto", "portal") and portal_key_present():
+                portal = PortalGemmaClassifier(max_tokens=cfg.portal_max_tokens)
+            elif cfg.classify_route == "portal":
+                classify_log.append({"ok": False, "route": "portal",
+                                     "error": "CORTENSOR_API_KEY is not set; falling back"})
             by_number = {it["number"]: it for it in fetched}
             for number in new_numbers:
                 item = by_number[number]
+                if portal is not None:
+                    try:
+                        pres = portal.classify(
+                            instructions=CLASSIFIER_INSTRUCTIONS.format(rubric=rubric),
+                            item=item, repo_slug=f"{cfg.owner}/{cfg.repo}")
+                        reports.append(pres.report)
+                        _dump(run_dir / "reports" / f"{item['kind']}-{number}.json",
+                              pres.report.model_dump())
+                        classify_log.append({
+                            "number": number, "ok": True, "route": "portal-gemma",
+                            "model": pres.model, "completion_id": pres.completion_id,
+                            "attempts": pres.attempts, "seconds": pres.seconds})
+                        continue
+                    except PortalClassifyError as exc:
+                        classify_log.append({
+                            "number": number, "ok": False, "route": "portal-gemma",
+                            "error": str(exc), "status": exc.status,
+                            "request_id": exc.request_id, "attempts": exc.attempts,
+                            "fallback": "subagent"})
                 prompt = (
                     f"Classify this {item['kind']} from {cfg.owner}/{cfg.repo}.\n"
                     f"Number: {item['number']}\nTitle: {item['title']}\n"
@@ -583,7 +617,7 @@ def run_triage(
                     report: TriageReport = result.output
                     reports.append(report)
                     _dump(run_dir / "reports" / f"{item['kind']}-{number}.json", report.model_dump())
-                    classify_log.append({"number": number, "ok": True, "run_id": result.run_id})
+                    classify_log.append({"number": number, "ok": True, "route": "subagent", "run_id": result.run_id})
                 except Exception as exc:
                     # Salvage: the model often wraps its JSON in prose. The
                     # orchestrator owns the identity fields (number, kind,
@@ -603,9 +637,9 @@ def run_triage(
                     if report is not None:
                         reports.append(report)
                         _dump(run_dir / "reports" / f"{item['kind']}-{number}.json", report.model_dump())
-                        classify_log.append({"number": number, "ok": True, "salvaged": True})
+                        classify_log.append({"number": number, "ok": True, "route": "subagent", "salvaged": True})
                     else:
-                        classify_log.append({"number": number, "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+                        classify_log.append({"number": number, "ok": False, "route": "subagent", "error": f"{type(exc).__name__}: {exc}"})
         summary["stages"]["classify"] = classify_log
         if relay_state is not None:
             summary["stages"]["classify_relay_requests"] = (

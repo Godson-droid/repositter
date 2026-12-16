@@ -1,0 +1,81 @@
+{
+  "matrix": "portal-classify-mock-live",
+  "rows": [
+    {
+      "scenario": "portal_ok_512",
+      "expected": "portal-gemma",
+      "outcome": "portal-gemma",
+      "ok": true,
+      "labels": [
+        "bug",
+        "needs info"
+      ],
+      "budgets": [
+        512
+      ]
+    },
+    {
+      "scenario": "empty_reasoning_retry_1024",
+      "expected": "portal-gemma",
+      "outcome": "portal-gemma",
+      "ok": true,
+      "labels": [
+        "bug",
+        "needs info"
+      ],
+      "budgets": [
+        512,
+        1024
+      ]
+    },
+    {
+      "scenario": "capacity_429_fallback",
+      "expected": "fallback",
+      "outcome": "fallback",
+      "ok": true,
+      "status": 429,
+      "budgets": [
+        512
+      ]
+    },
+    {
+      "scenario": "capacity_503_fallback",
+      "expected": "fallback",
+      "outcome": "fallback",
+      "ok": true,
+      "status": 503,
+      "budgets": [
+        512
+      ]
+    },
+    {
+      "scenario": "invalid_json_fallback",
+      "expected": "fallback",
+      "outcome": "fallback",
+      "ok": true,
+      "status": null,
+      "budgets": [
+        512,
+        1024
+      ]
+    },
+    {
+      "scenario": "schema_invalid_fallback",
+      "expected": "fallback",
+      "outcome": "fallback",
+      "ok": true,
+      "status": null,
+      "budgets": [
+        512,
+        1024
+      ]
+    },
+    {
+      "scenario": "missing_key_fallback",
+      "expected": "fallback",
+      "outcome": "fallback",
+      "ok": true
+    }
+  ],
+  "ok": true
+}

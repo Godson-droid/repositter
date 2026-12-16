@@ -1,0 +1,1 @@
+{"date":"2026-12-16","route":"POST /v1/chat/completions","model":"gemma4","max_tokens":512,"pipeline_item":"memctl cannot run in the standard layout","http_status":200,"request_id":"chatcmpl-14","assistant_output":{"label":"bug","confidence":0.95,"reason":"The issue describes a runtime failure"},"key_stored":false}

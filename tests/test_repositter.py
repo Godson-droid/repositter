@@ -808,3 +808,137 @@ def test_evidence_verifier_checks_all_headline_claims():
     assert results["record artifact present"] is True
     assert results["resume one mock zero real"] is True
     assert results["Portal Gemma usable JSON 512"] is True
+
+
+# --- Portal Gemma classify route (F21/F22) -------------------------------
+
+def _portal_opener(responses, seen):
+    import io
+    import urllib.error
+
+    def opener(request, timeout=None):
+        seen.append({
+            "url": request.full_url,
+            "body": json.loads(request.data.decode()),
+            "authorization": request.get_header("Authorization"),
+        })
+        status, payload = responses.pop(0)
+        raw = json.dumps(payload).encode()
+        if status >= 400:
+            raise urllib.error.HTTPError(
+                request.full_url, status, "err", {"x-request-id": "gw-test"}, io.BytesIO(raw))
+
+        class Resp:
+            headers = {"x-request-id": "gw-test"}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return raw
+        Resp.status = status
+        return Resp()
+    return opener
+
+
+_PORTAL_ITEM = {"number": 42, "kind": "issue", "title": "Crash on save",
+                "author": "a", "created_at": "2026-12-16", "labels": [],
+                "comments": 0, "body_excerpt": "It crashes."}
+_PORTAL_REPORT = {"item_number": 0, "item_kind": "issue", "title": "x",
+                  "category": "bug", "priority": "high",
+                  "summary": "Save crashes. Work is lost.",
+                  "suggested_labels": ["invented", "needs info"],
+                  "suggested_next_action": "Reproduce."}
+
+
+def _portal_payload(content, finish="stop", cid="chatcmpl-test"):
+    return {"id": cid, "choices": [{"finish_reason": finish,
+            "message": {"content": content}}]}
+
+
+def test_portal_max_tokens_floored_at_512():
+    from repositter.portal import PortalGemmaClassifier
+    assert PortalGemmaClassifier(api_key="k", max_tokens=128).max_tokens == 512
+    assert PortalGemmaClassifier(api_key="k", max_tokens=2048).max_tokens == 2048
+
+
+def test_portal_classify_request_shape_and_label_vocabulary():
+    from repositter.portal import PortalGemmaClassifier
+    seen = []
+    clf = PortalGemmaClassifier(api_key="secret-test", max_tokens=128,
+        opener=_portal_opener([(200, _portal_payload(json.dumps(_PORTAL_REPORT)))], seen))
+    result = clf.classify(instructions="rubric", item=_PORTAL_ITEM, repo_slug="o/r")
+    assert seen[0]["url"].endswith("/v1/chat/completions")
+    assert seen[0]["body"]["model"] == "gemma4"
+    assert seen[0]["body"]["max_tokens"] == 512
+    assert seen[0]["authorization"] == "Bearer secret-test"
+    assert result.report.item_number == 42 and result.report.title == "Crash on save"
+    assert result.report.suggested_labels == ["bug", "needs info"]
+    assert "secret-test" not in json.dumps(result.attempts)
+
+
+def test_portal_empty_reasoning_retries_at_1024():
+    from repositter.portal import PortalGemmaClassifier
+    seen = []
+    clf = PortalGemmaClassifier(api_key="k", opener=_portal_opener([
+        (200, _portal_payload("", finish="length")),
+        (200, _portal_payload(json.dumps(_PORTAL_REPORT), cid="chatcmpl-2")),
+    ], seen))
+    result = clf.classify(instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
+    assert [s["body"]["max_tokens"] for s in seen] == [512, 1024]
+    assert result.completion_id == "chatcmpl-2"
+    assert result.attempts[0]["finish_reason"] == "length"
+
+
+def test_portal_capacity_error_raises_for_fallback_without_key_leak():
+    from repositter.portal import PortalClassifyError, PortalGemmaClassifier
+    seen = []
+    clf = PortalGemmaClassifier(api_key="secret-test", opener=_portal_opener(
+        [(503, {"error": {"code": "blocked_by_gateway"}})], seen))
+    with pytest.raises(PortalClassifyError) as excinfo:
+        clf.classify(instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
+    assert excinfo.value.status == 503
+    assert "secret-test" not in str(excinfo.value)
+    assert "secret-test" not in json.dumps(excinfo.value.attempts)
+
+
+def test_portal_missing_key_and_route_defaults(monkeypatch):
+    from repositter.portal import PortalClassifyError, PortalGemmaClassifier, portal_key_present
+    monkeypatch.delenv("CORTENSOR_API_KEY", raising=False)
+    assert portal_key_present() is False
+    with pytest.raises(PortalClassifyError, match="CORTENSOR_API_KEY"):
+        PortalGemmaClassifier().classify(
+            instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
+    cfg = ProjectConfig()
+    assert cfg.classify_route == "auto" and cfg.portal_max_tokens == 512
+
+
+def test_live_judge_demo_proof_artifact_is_honest():
+    from pathlib import Path
+    proof = json.loads((Path(__file__).resolve().parents[1]
+                        / "runs/run-live-judge-demo/proof.json").read_text())
+    assert proof["ok"] is True
+    assert proof["steps"]["live_github_fetch"]["fetched_count"] >= 1
+    assert proof["steps"]["live_portal_health"]["status"] == 200
+    classify = proof["steps"]["portal_classify"]
+    if not proof["portal_key_present"]:
+        assert classify["route"] == "portal-stub-replay-no-key"
+        assert classify["request_shape"]["max_tokens"] >= 512
+    assert proof["steps"]["fallback_contract"]["portal_status"] == 503
+
+
+def test_scenario_matrix_all_rows_pass():
+    matrix = _script_module("scenario_matrix")
+    proof = matrix.run_matrix()
+    assert proof["ok"] is True and len(proof["rows"]) == 7
+
+
+def test_approval_hashes_manifest_matches_artifacts():
+    hashes = _script_module("approval_hashes")
+    import json as _json
+    saved = _json.loads(hashes.MANIFEST.read_text())
+    assert saved == hashes.build_manifest()
+    assert len(saved["artifacts"]) == 8
+
+
+def test_verify_all_three_proof_runs():
+    verify = _script_module("verify_all")
+    result = verify.three_proof_runs()
+    assert all(result["checks"].values()) and len(result["runs"]) == 3
