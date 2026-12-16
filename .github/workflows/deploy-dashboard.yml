@@ -1,0 +1,33 @@
+name: deploy-dashboard
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/deploy-dashboard.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build dashboard
+        working-directory: web
+        run: |
+          npm ci || npm install
+          npm run build
+          ls -la dist || ls -la
+      - name: Publish dist to gh-pages
+        run: |
+          OUT=web/dist
+          if [ ! -d "$OUT" ]; then OUT=web/build; fi
+          echo "out=$OUT"; ls -la "$OUT"
+          cd "$OUT" && touch .nojekyll
+          git init -b gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -m 'Deploy dashboard SDK 0.1.27 record proof'
+          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git gh-pages
