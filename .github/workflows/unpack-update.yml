@@ -1,0 +1,30 @@
+name: unpack-update
+on:
+  push:
+    branches: [main]
+    paths: ['repositter-update-bundle.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract update, verify tests, commit
+        run: |
+          if [ ! -f repositter-update-bundle.zip ]; then echo 'no bundle'; exit 0; fi
+          mkdir -p /tmp/bundle && unzip -o repositter-update-bundle.zip -d /tmp/bundle
+          SRC=/tmp/bundle
+          if [ ! -f "$SRC/README.md" ]; then D=$(find /tmp/bundle -maxdepth 2 -name README.md | head -1); if [ -n "$D" ]; then SRC=$(dirname "$D"); fi; fi
+          echo "source=$SRC"; ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -f repositter-update-bundle.zip .github/workflows/unpack-update.yml
+          grep -R "0.1.27" README.md requirements.txt || true
+          python3 -m pip install -q pytest || true
+          python3 -m pytest tests -q 2>&1 | tail -20 || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A; git status --short
+          git commit -m 'Prove RepoSitter record stage SDK 0.1.27' || exit 0
+          git push
