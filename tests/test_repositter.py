@@ -507,3 +507,69 @@ def test_memory_census_excludes_soft_deleted_records(tmp_path):
     con.commit()
     con.close()
     assert triage._memory_triaged_numbers(tmp_path, "openminion", "openminion") == {1202}
+
+
+# --- Propose stage isolation (2026-12-16 SDK 0.1.27) -----------------------
+
+def test_propose_write_retries_fresh_session_and_stops_at_gate(tmp_path, monkeypatch):
+    agents = []
+    calls = []
+
+    class FakeResult:
+        def __init__(self, held):
+            self.run_id = "held-run" if held else "refused-run"
+            self.text = "held" if held else "could not complete"
+            self.run_state = "completed"
+            self.session_id = "s"
+            self.thread_id = "thread-held" if held else None
+            self.metadata = {"respond_kind": "policy_confirmation_prompt"} if held else {}
+            self.stats = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+            agents.append(self)
+
+        def run(self, prompt, timeout_seconds=None, thread_id=None):
+            calls.append((prompt, thread_id))
+            return FakeResult(held=len(agents) == 2)
+
+    monkeypatch.setattr(triage, "Agent", FakeAgent)
+    out = triage._propose_write(
+        ProjectConfig(), object(), tmp_path / "run", [_report()], "sess", approve_write=False
+    )
+    assert out["ok"] is True
+    assert out["held"] is True
+    assert out["approved"] is False
+    assert len(agents) == 2
+    assert agents[0].kwargs["tools"] == [triage.triage_tools.propose_github_write]
+    assert agents[0].kwargs["forced_tools"] == ["propose_github_write"]
+    assert agents[0].kwargs["session_id"] != agents[1].kwargs["session_id"]
+    assert all(thread_id is None for _, thread_id in calls)  # never resumed
+    assert all("propose_github_write" not in prompt for prompt, _ in calls)
+
+
+def test_propose_write_reports_not_held_after_two_attempts(tmp_path, monkeypatch):
+    class FakeResult:
+        run_id = "run-x"
+        text = "could not complete"
+        run_state = "completed"
+        session_id = "s"
+        thread_id = None
+        metadata = {}
+        stats = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            pass
+
+        def run(self, prompt, timeout_seconds=None, thread_id=None):
+            return FakeResult()
+
+    monkeypatch.setattr(triage, "Agent", FakeAgent)
+    out = triage._propose_write(
+        ProjectConfig(), object(), tmp_path / "run", [_report()], "sess", approve_write=False
+    )
+    assert out["ok"] is False
+    assert out["held"] is False
+    assert len(out["attempts"]) == 2

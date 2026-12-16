@@ -2,7 +2,7 @@ import { data } from '../lib/data'
 import { MicroLabel, SectionHeading } from './ui'
 
 export function Blocks() {
-  const { buildingBlocks } = data
+  const { buildingBlocks, meta } = data
   return (
     <section id="blocks" className="border-t border-line bg-night-900/60">
       <div className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
@@ -29,8 +29,8 @@ export function Blocks() {
           ))}
         </div>
         <MicroLabel className="mt-8">
-          SDK pinned at openminion 0.1.21 in requirements.txt — the docs still say 0.1.20 (part of
-          finding F14).
+          SDK pinned at {meta.sdk} in requirements.txt. Finding F14 records the older
+          documentation and pin drift found during the first build.
         </MicroLabel>
       </div>
     </section>

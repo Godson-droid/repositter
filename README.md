@@ -226,7 +226,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-tests 44 passing (`tests/test_repositter.py`, no network, model or
+tests 46 passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -235,9 +235,17 @@ returned a typed TriageReport for PR #1202
 refusal with zero tool calls and wrote nothing, the store read back
 caught it, and attempt two in a fresh session with the memory write
 tool forced landed the record for PR #1202, verified in the store.
-Honest limit: the propose stage was not retested in this pass. The approval
-gate proof (run-09-scratch) and the other successful live runs were
-on SDK 0.1.21. Twenty numbered findings, F1 to F20, are in
+Propose stage proof on 0.1.27 (`runs/run-0127-propose-proof/`): the
+propose agent now runs alone with only the dangerous write tool,
+forced, in its own session, with a restated conditions retry in a
+fresh session. Groq hit its daily request cap during the first
+attempt, so the proof used the wired Gemini fallback route. Attempt
+one returned without a policy hold; attempt two held at
+`policy_confirmation_prompt` for the `documentation` label on PR
+#1202. The run was not approved or resumed, and a sentinel replacing
+the GitHub write functions recorded zero write calls. The older
+held and resumed approval proof remains run-09-scratch on SDK
+0.1.21. Twenty numbered findings, F1 to F20, are in
 FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged. No
 Cortensor Portal or Gemma test was run or is claimed.
 

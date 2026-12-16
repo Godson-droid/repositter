@@ -1,0 +1,32 @@
+{
+  "sdk_version": "0.1.27",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "propose": {
+    "ok": true,
+    "held": true,
+    "item": 1202,
+    "label": "documentation",
+    "respond_kind": "policy_confirmation_prompt",
+    "thread_id": "repositter-propose-proof-0127-propose-retry:ec60e52f3ccc40b8a16e26930460ef03",
+    "attempts": [
+      {
+        "attempt": 1,
+        "run_id": "ae9031f12cbf4f1ebc8946d7f939c5fd",
+        "respond_kind": "assistant",
+        "thread_id": "repositter-propose-proof-0127-propose:5ed52786b2d849639e6e132141b9324b"
+      },
+      {
+        "attempt": 2,
+        "run_id": "765ff6bd4b0546a9ba15b9c27cbd7e77",
+        "respond_kind": "policy_confirmation_prompt",
+        "thread_id": "repositter-propose-proof-0127-propose-retry:ec60e52f3ccc40b8a16e26930460ef03"
+      }
+    ],
+    "approved": false
+  },
+  "github_write_calls": 0,
+  "relay_requests": 6,
+  "seconds": 80.9,
+  "approved": false
+}

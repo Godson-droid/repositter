@@ -310,6 +310,87 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
     }
 
 
+def _propose_write(cfg, runtime, run_dir, reports, session_id, approve_write=False):
+    """Propose one dangerous GitHub write and stop at the policy gate.
+
+    The propose agent is isolated like the record agent: only the
+    dangerous write tool is available, it is forced, and each attempt
+    gets a fresh session. Instructions and prompts name no tool, which
+    avoids the SDK 0.1.27 structured-decision tool-name leak (F19).
+    A held policy confirmation is success for this stage. The write is
+    resumed only when approve_write is explicitly true.
+    """
+    top = sorted(reports, key=lambda r: PRIORITY_ORDER[r.priority])[0]
+    label = top.suggested_labels[0] if top.suggested_labels else "bug"
+    attempts = []
+    for attempt in (1, 2):
+        agent = Agent(
+            runtime=runtime,
+            instructions=OPS_INSTRUCTIONS,
+            tools=[triage_tools.propose_github_write],
+            forced_tools=["propose_github_write"],
+            model=cfg.model,
+            session_id=f"{session_id}-propose" if attempt == 1 else f"{session_id}-propose-retry",
+        )
+        if attempt == 1:
+            prompt = (
+                f"Propose exactly one GitHub write: add label \"{label}\" "
+                f"to item {top.item_number} in {cfg.owner}/{cfg.repo}. "
+                "Do not make any other change. Afterwards, state in one sentence what happened."
+            )
+        else:
+            prompt = (
+                "Restating the task and its required conditions. Task: propose "
+                f"exactly one GitHub write, add label \"{label}\" to item "
+                f"{top.item_number} in {cfg.owner}/{cfg.repo}. Conditions: no other "
+                "change, no classification, no memory record, and stop for the "
+                "human approval decision."
+            )
+        try:
+            held = agent.run(prompt, timeout_seconds=900)
+            _dump(run_dir / f"approval_held_attempt{attempt}.json", _result_payload(held))
+            held_kind = (held.metadata or {}).get("respond_kind")
+            attempts.append(
+                {"attempt": attempt, "run_id": held.run_id, "respond_kind": held_kind, "thread_id": held.thread_id}
+            )
+            if held_kind == "policy_confirmation_prompt" and held.thread_id:
+                result = {
+                    "ok": True,
+                    "held": True,
+                    "item": top.item_number,
+                    "label": label,
+                    "respond_kind": held_kind,
+                    "thread_id": held.thread_id,
+                    "attempts": attempts,
+                    "approved": False,
+                }
+                if approve_write:
+                    resumed = agent.run("yes", thread_id=held.thread_id, timeout_seconds=900)
+                    _dump(run_dir / "approval_resumed.json", _result_payload(resumed))
+                    issue = github_api.get_issue(cfg.owner, cfg.repo, top.item_number)
+                    landed = [lbl["name"] for lbl in issue.get("labels", [])]
+                    result.update(
+                        {
+                            "approved": True,
+                            "resumed_text": resumed.text,
+                            "labels_after": landed,
+                            "label_landed": label in landed,
+                        }
+                    )
+                return result
+        except Exception as exc:
+            attempts.append({"attempt": attempt, "error": f"{type(exc).__name__}: {exc}"})
+    return {
+        "ok": False,
+        "held": False,
+        "item": top.item_number,
+        "label": label,
+        "attempts": attempts,
+        "approved": False,
+        "error": "propose stage did not reach a held policy confirmation after two attempts",
+    }
+
+
 def run_triage(
     cfg: ProjectConfig,
     *,
@@ -524,40 +605,12 @@ def run_triage(
 
             # --- stage 4: propose one gated write --------------------------
             if cfg.propose_label:
-                ops_agent = Agent(
-                    runtime=runtime,
-                    instructions=OPS_INSTRUCTIONS,
-                    tools=[triage_tools.propose_github_write],
-                    model=cfg.model,
-                    session_id=session_id,
+                relay_mark = relay_state.count if relay_state else 0
+                summary["stages"]["propose"] = _propose_write(
+                    cfg, runtime, run_dir, reports, session_id, approve_write=approve_write
                 )
-                top = sorted(reports, key=lambda r: PRIORITY_ORDER[r.priority])[0]
-                label = top.suggested_labels[0] if top.suggested_labels else "bug"
-                propose_prompt = (
-                    f"Now propose exactly one GitHub write using the write tool "
-                    f"provided: add label \"{label}\" to item {top.item_number}. "
-                    "Do not use any other tool. Afterwards, state in one sentence what happened."
-                )
-                try:
-                    held = ops_agent.run(propose_prompt, timeout_seconds=900)
-                    _dump(run_dir / "approval_held.json", _result_payload(held))
-                    held_kind = (held.metadata or {}).get("respond_kind")
-                    summary["stages"]["propose"] = {
-                        "item": top.item_number,
-                        "label": label,
-                        "respond_kind": held_kind,
-                        "thread_id": held.thread_id,
-                    }
-                    if approve_write and held_kind == "policy_confirmation_prompt" and held.thread_id:
-                        resumed = ops_agent.run("yes", thread_id=held.thread_id, timeout_seconds=900)
-                        _dump(run_dir / "approval_resumed.json", _result_payload(resumed))
-                        issue = github_api.get_issue(cfg.owner, cfg.repo, top.item_number)
-                        landed = [lbl["name"] for lbl in issue.get("labels", [])]
-                        summary["stages"]["propose"]["resumed_text"] = resumed.text
-                        summary["stages"]["propose"]["labels_after"] = landed
-                        summary["stages"]["propose"]["label_landed"] = label in landed
-                except Exception as exc:
-                    summary["stages"]["propose"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                if relay_state is not None:
+                    summary["stages"]["propose"]["relay_requests"] = relay_state.count - relay_mark
     finally:
         try:
             runtime.close()

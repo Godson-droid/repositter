@@ -1,4 +1,4 @@
 # Pinned to the version retested 2026-12-16 (see FINDINGS.md update).
 # Live scan, classify and record pass on 0.1.27 (run-0127-retest7,
-# run-0127-retest8, run-0127-record-proof); propose not retested.
+# run-0127-retest8, run-0127-record-proof, run-0127-propose-proof).
 openminion==0.1.27

@@ -769,7 +769,7 @@ Groq route, each evidenced first-hand:
   Clean venv on openminion 0.1.27: all modules import, APIRuntime
   loads the existing config and closes, approval gate declarations
   intact (fetch READ_ONLY idempotent, propose dangerous, policy
-  require_confirm). New unit suite tests/test_repositter.py: 44
+  require_confirm). New unit suite tests/test_repositter.py: 46
   passing, no network, model or GitHub write. First live attempts
   failed honestly: F1 bracketed IPv6 NO_PROXY still reproduces on
   0.1.27, then Groq returned HTTP 400 tool_use_failed because tool
@@ -796,6 +796,14 @@ Groq route, each evidenced first-hand:
   for PR #1202, verified in the store, 18 relay requests total.
   Census also fixed to exclude soft deleted records after confidence
   decay deleted the November records while the census still counted
-  them. Still open on 0.1.27: propose stage not retested. Findings count: F1 to F20, twenty numbered
-  findings, F14 bundling four smaller observations. No Portal or
-  Gemma test run or claimed.
+  them. Propose stage then proven held on 0.1.27 in
+  run-0127-propose-proof: isolated dangerous write tool, forced,
+  fresh session retry, Gemini fallback after Groq daily request cap,
+  attempt two returned policy_confirmation_prompt for PR #1202, not
+  approved or resumed, sentinel GitHub write functions recorded zero
+  calls, 6 relay requests, 80.9 seconds. Findings count: F1 to F20,
+  twenty numbered findings, F14 bundling four smaller observations.
+  Portal health was checked publicly on 2026-12-16 and listed gemma4
+  active capacity, but model access requires a Portal issued key and
+  no public free credential or local Portal credential was available,
+  so no Portal or Gemma inference test is claimed.

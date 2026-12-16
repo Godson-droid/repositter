@@ -50,7 +50,7 @@ const targetOwner = (toml.match(/\[target\][\s\S]*?owner\s*=\s*"([^"]+)"/) || []
 const targetRepo = (toml.match(/\[target\][\s\S]*?repo\s*=\s*"([^"]+)"/) || [])[1] || 'openminion'
 const model = (toml.match(/primary\s*=\s*"([^"]+)"/) || [])[1] || 'cohere/north-mini-code:free'
 const requirements = readText(join(root, 'requirements.txt')) || ''
-const sdkPin = (requirements.match(/openminion==([0-9.]+)/) || [])[1] || '0.1.21'
+const sdkPin = (requirements.match(/openminion==([0-9.]+)/) || [])[1] || 'unknown'
 
 const SCRATCH = 'Godson-droid/repositter-scratch'
 
