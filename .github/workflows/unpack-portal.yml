@@ -1,0 +1,27 @@
+name: unpack-portal
+on:
+  push:
+    branches: [main]
+    paths: ['repositter-portal-bundle.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Portal finding and commit
+        run: |
+          mkdir -p /tmp/bundle && unzip -o repositter-portal-bundle.zip -d /tmp/bundle
+          SRC=/tmp/bundle
+          if [ ! -f "$SRC/README.md" ]; then D=$(find /tmp/bundle -maxdepth 2 -name README.md | head -1); if [ -n "$D" ]; then SRC=$(dirname "$D"); fi; fi
+          cp -a "$SRC"/. .
+          rm -f repositter-portal-bundle.zip .github/workflows/unpack-portal.yml
+          grep -R "51\|21 findings\|Portal" README.md FINDINGS.md 2>/dev/null | head -30 || true
+          python3 -m pip install -q pytest || true
+          python3 -m pytest tests -q 2>&1 | tail -20 || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A; git status --short
+          git commit -m 'Document Portal Gemma finding 51 tests' || exit 0
+          git push
