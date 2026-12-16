@@ -1,0 +1,30 @@
+name: unpack-bundle
+on:
+  push:
+    branches: [main]
+    paths: ['repositter-public-bundle.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle and commit contents
+        run: |
+          if [ ! -f repositter-public-bundle.zip ]; then echo 'no bundle'; exit 0; fi
+          mkdir -p /tmp/bundle && unzip -o repositter-public-bundle.zip -d /tmp/bundle
+          ls -la /tmp/bundle
+          SRC=/tmp/bundle
+          if [ -d /tmp/bundle/repositter-public-bundle ]; then SRC=/tmp/bundle/repositter-public-bundle; fi
+          if [ ! -f "$SRC/README.md" ]; then D=$(find /tmp/bundle -maxdepth 2 -name README.md | head -1); if [ -n "$D" ]; then SRC=$(dirname "$D"); fi; fi
+          echo "source=$SRC"; ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -f repositter-public-bundle.zip .github/workflows/unpack-bundle.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Update RepoSitter SDK 0.1.27 tests findings' || exit 0
+          git push
