@@ -23,7 +23,7 @@ export function Stats() {
     {
       label: 'Findings documented',
       value: String(stats.findingsCount),
-      note: 'Friction points and bugs, each with a reproduction — see F1 to F14 below',
+      note: 'Friction points and bugs, each with a reproduction — see F1 to F21 below',
     },
   ]
   return (

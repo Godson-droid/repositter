@@ -57,7 +57,7 @@ export function Findings() {
     <section id="findings" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Findings"
-        title="Fourteen things the SDK taught us, the hard way"
+        title="Twenty one things the SDK taught us, the hard way"
         lede="Every finding below was reproduced or observed first-hand during this build, and each carries its reproduction in FINDINGS.md. This section is a quarter of the hackathon score, so nothing here is padded — F14 is even honest about which observations are small."
       />
       <div className="mt-10 overflow-hidden rounded-card border border-line bg-night-850/90 shadow-card">

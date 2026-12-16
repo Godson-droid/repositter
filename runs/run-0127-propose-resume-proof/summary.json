@@ -1,0 +1,52 @@
+{
+  "sdk_version": "0.1.27",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "propose": {
+    "ok": true,
+    "held": true,
+    "item": 1202,
+    "label": "documentation",
+    "respond_kind": "policy_confirmation_prompt",
+    "thread_id": "repositter-propose-resume-proof-0127-propose:d921eaa9ad724e02b433ad3c73ea13c9",
+    "attempts": [
+      {
+        "attempt": 1,
+        "run_id": "49213f49137f409e89e6e7be00f1aa6d",
+        "respond_kind": "policy_confirmation_prompt",
+        "thread_id": "repositter-propose-resume-proof-0127-propose:d921eaa9ad724e02b433ad3c73ea13c9"
+      }
+    ],
+    "approved": true,
+    "on_held": {
+      "mock_github_write_calls_at_hold": 0,
+      "raw_github_request_calls_at_hold": 0,
+      "respond_kind": "policy_confirmation_prompt"
+    },
+    "resumed_run_id": "46a1ca3bb6ba4bc1bd4d10cf8f14306d",
+    "resumed_text": "openminion: I have proposed adding the \"documentation\" label to pull request #1202 in openminion/openminion.",
+    "resumed_tool_calls_count": "1",
+    "labels_after": [
+      "documentation"
+    ],
+    "label_landed": true
+  },
+  "mock_github_write_calls_at_hold": 0,
+  "mock_github_write_calls_after_resume": 1,
+  "mock_github_write_calls": [
+    {
+      "function": "add_labels",
+      "owner": "openminion",
+      "repo": "openminion",
+      "item_number": 1202,
+      "labels": [
+        "documentation"
+      ]
+    }
+  ],
+  "raw_github_request_calls": 0,
+  "real_github_write_calls": 0,
+  "relay_requests": 6,
+  "seconds": 206.0,
+  "ok": true
+}

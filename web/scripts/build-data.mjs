@@ -7,7 +7,7 @@
  *
  *   repositter.toml                          target repo + pinned model
  *   requirements.txt                         SDK version pin
- *   FINDINGS.md                              building-blocks table, F1..F14, pending note
+ *   FINDINGS.md                              building-blocks table, F1..F21, pending note
  *   runs/run-00-shakedown/summary.json       shakedown run + stage run IDs
  *   runs/run-00-shakedown/reports/*.json     typed triage reports
  *   runs/probe-scan/scan.json                latest full scan (25 items)
@@ -74,7 +74,7 @@ const buildingBlocks = []
   }
 }
 
-// Findings F1..F14 -> { id, title, blocks: [{t:'p'|'li', text}] }
+// Findings F1..F21 -> { id, title, blocks: [{t:'p'|'li', text}] }
 function mdBlocks(body) {
   const blocks = []
   for (const raw of body.split('\n')) {

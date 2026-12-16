@@ -575,6 +575,67 @@ def test_propose_write_reports_not_held_after_two_attempts(tmp_path, monkeypatch
     assert len(out["attempts"]) == 2
 
 
+def test_propose_write_approved_resume_executes_exactly_one_mock_write(tmp_path, monkeypatch):
+    write_calls = []
+    held_counts = []
+
+    def mock_add_labels(owner, repo, number, labels):
+        write_calls.append((owner, repo, number, list(labels)))
+        return [{"name": label} for label in labels]
+
+    def mock_get_issue(owner, repo, number):
+        return {
+            "number": number,
+            "labels": [{"name": label} for _, _, _, labels in write_calls for label in labels],
+        }
+
+    class FakeResult:
+        def __init__(self, held):
+            self.run_id = "held-run" if held else "resumed-run"
+            self.text = "held" if held else "applied"
+            self.run_state = "completed"
+            self.session_id = "s"
+            self.thread_id = "thread-held"
+            self.metadata = (
+                {"respond_kind": "policy_confirmation_prompt", "tool_calls_count": "0"}
+                if held
+                else {"respond_kind": "assistant", "tool_calls_count": "1"}
+            )
+            self.stats = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+        def run(self, prompt, timeout_seconds=None, thread_id=None):
+            if prompt == "yes":
+                assert thread_id == "thread-held"
+                # Simulate the runtime executing the approved tool once.
+                tools.configure("openminion", "openminion")
+                tools.propose_github_write(805, "add_label", label="bug")
+                return FakeResult(held=False)
+            return FakeResult(held=True)
+
+    monkeypatch.setattr(triage, "Agent", FakeAgent)
+    monkeypatch.setattr(tools.github_api, "add_labels", mock_add_labels)
+    out = triage._propose_write(
+        ProjectConfig(),
+        object(),
+        tmp_path / "run",
+        [_report()],
+        "sess",
+        approve_write=True,
+        on_held=lambda held: held_counts.append(len(write_calls)) or len(write_calls),
+        verify_issue=mock_get_issue,
+    )
+    assert out["ok"] is True
+    assert out["held"] is True
+    assert out["approved"] is True
+    assert out["label_landed"] is True
+    assert held_counts == [0]  # gate held before any write
+    assert write_calls == [("openminion", "openminion", 805, ["bug"])]
+
+
 # --- Portal Gemma probe (F21: key reaches Gemma, no usable JSON) ----------
 
 def _portal_probe_module():

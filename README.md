@@ -226,7 +226,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-tests 51 passing (`tests/test_repositter.py`, no network, model or
+tests 52 passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -243,9 +243,18 @@ attempt, so the proof used the wired Gemini fallback route. Attempt
 one returned without a policy hold; attempt two held at
 `policy_confirmation_prompt` for the `documentation` label on PR
 #1202. The run was not approved or resumed, and a sentinel replacing
-the GitHub write functions recorded zero write calls. The older
-held and resumed approval proof remains run-09-scratch on SDK
-0.1.21. Twenty one numbered findings, F1 to F21, are in
+the GitHub write functions recorded zero write calls. Held and
+resumed approval then proven on 0.1.27 in
+`runs/run-0127-propose-resume-proof/` (reproducible with
+`scripts/propose_resume_proof.py`): every GitHub write entry point
+and the raw GitHub request function were replaced with sentinels
+before the runtime started, so no real GitHub write or read was
+possible. Attempt one held at `policy_confirmation_prompt` for the
+`documentation` label on PR #1202 with zero mock write calls at the
+gate. Approval resumed the same held thread and executed exactly
+one mock write, `add_labels` for PR #1202 with `documentation`,
+verified by mock read back. Raw GitHub request calls stayed zero,
+6 relay requests, 206.0 seconds. Twenty one numbered findings, F1 to F21, are in
 FINDINGS.md; issue 805 was filed upstream and fix PR 815 merged.
 Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is

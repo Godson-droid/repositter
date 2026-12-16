@@ -310,7 +310,16 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
     }
 
 
-def _propose_write(cfg, runtime, run_dir, reports, session_id, approve_write=False):
+def _propose_write(
+    cfg,
+    runtime,
+    run_dir,
+    reports,
+    session_id,
+    approve_write=False,
+    on_held=None,
+    verify_issue=None,
+):
     """Propose one dangerous GitHub write and stop at the policy gate.
 
     The propose agent is isolated like the record agent: only the
@@ -364,15 +373,25 @@ def _propose_write(cfg, runtime, run_dir, reports, session_id, approve_write=Fal
                     "attempts": attempts,
                     "approved": False,
                 }
+                if on_held is not None:
+                    # Proof hook: invoked after the policy hold and
+                    # before any approval is sent, so a sentinel can
+                    # record the write count at the gate itself.
+                    result["on_held"] = on_held(result)
                 if approve_write:
                     resumed = agent.run("yes", thread_id=held.thread_id, timeout_seconds=900)
                     _dump(run_dir / "approval_resumed.json", _result_payload(resumed))
-                    issue = github_api.get_issue(cfg.owner, cfg.repo, top.item_number)
+                    get_issue = verify_issue or github_api.get_issue
+                    issue = get_issue(cfg.owner, cfg.repo, top.item_number)
                     landed = [lbl["name"] for lbl in issue.get("labels", [])]
                     result.update(
                         {
                             "approved": True,
+                            "resumed_run_id": resumed.run_id,
                             "resumed_text": resumed.text,
+                            "resumed_tool_calls_count": (resumed.metadata or {}).get(
+                                "tool_calls_count"
+                            ),
                             "labels_after": landed,
                             "label_landed": label in landed,
                         }

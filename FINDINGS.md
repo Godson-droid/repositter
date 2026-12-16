@@ -840,7 +840,15 @@ Groq route, each evidenced first-hand:
   fresh session retry, Gemini fallback after Groq daily request cap,
   attempt two returned policy_confirmation_prompt for PR #1202, not
   approved or resumed, sentinel GitHub write functions recorded zero
-  calls, 6 relay requests, 80.9 seconds. Findings count: F1 to F21,
+  calls, 6 relay requests, 80.9 seconds. Held and resumed approval
+  then proven on 0.1.27 in run-0127-propose-resume-proof
+  (scripts/propose_resume_proof.py): all GitHub write entry points
+  and the raw GitHub request function replaced with sentinels before
+  runtime creation, attempt one held at policy_confirmation_prompt
+  for PR #1202 with zero mock writes at the gate, approval resumed
+  the held thread and executed exactly one mock add_labels write
+  (documentation), mock read back verified, raw GitHub requests
+  zero, 6 relay requests, 206.0 seconds. Findings count: F1 to F21,
   twenty one numbered findings, F14 bundling four smaller observations.
   Portal and Gemma proof attempts are recorded as F21 in
   runs/run-0127-portal-probe/proof.json: health public with gemma4
