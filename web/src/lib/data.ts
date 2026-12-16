@@ -86,6 +86,7 @@ export interface SiteData {
     scratch: string
     scratchUrl: string
     model: string
+    provider: string
     sdk: string
     eventUrl: string
     deadline: string

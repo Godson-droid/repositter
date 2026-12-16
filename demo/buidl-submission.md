@@ -1,21 +1,34 @@
 # Buidl submission package: RepoSitter (Cortensor Hackathon #5)
 
-Prepared 2026-11-19 for Godson's approval. Nothing in this file has been submitted anywhere.
+Updated 2026-12-16. This file mirrors the current submission state.
+Nothing in this update has been published by this edit.
 
-## Package notes for Godson (not for the editor)
+## Package notes (not for the editor)
 
-- Status of every link was verified live on 2026-11-19: repo public at main commit 71f1fef, dashboard returns 200, issue 805 open and filed 2026-11-19T09:33:01Z.
-- VIDEO SLOT: the demo video is APPROVED by Godson (he watched it on 2026-11-19) but it has NOT been uploaded anywhere, so there is no public link yet. Local file: repositter/demo/repositter-demo.mp4, 2 minutes 58 seconds, 1920x1080, UK narration, burned in captions plus SRT. The video link in the editor text below is marked as pending until the file is uploaded to YouTube as unlisted and the watch link is pasted in.
-- The video is honest about its footage: intro, project shape and closing segments were captured live on 2026-11-19, and the three middle segments use committed project records because that day's live attempts failed. The narration says so on screen. Full account in repositter/demo/PRODUCTION_NOTES.md.
-- Headline proof: run-09-scratch on 2026-11-18, Groq route, 32 relay requests, zero 429s. Issue 3 classified docs/low, documentation label proposed, held at the policy gate, applied on resume with approval, read back from the GitHub API (documentation, updated 2026-11-18T00:29:17Z). Known caveat travelling with the proof: the record stage hit the F16 refusal again, so no memory record exists for scratch issue 3 and a future scan will see it as new. That is finding F20.
-- Bonus fix PR: F9 is filed as issue 805 and the scope doc is in the goal files. No fix code may be written until the maintainers acknowledge the report and confirm a fix is in scope. F5 is disqualified as a bonus candidate because another participant already filed it as issue 803.
-- Still to do after you approve this package: upload the video and paste its link, create the DoraHacks Buidl page with the editor text below, and open the PR linking the project into the dedicated Hackathon #5 repository (the official page requires that PR, not only a Buidl page). Submission deadline is 18 Dec Pacific Time. Prizes: 1st 500, 2nd 300, 3rd 200, 4th 100, 5th 50, in $COR, half liquid and half in a one month staking lock, total 1,150.
+- BUIDL 51339: https://dorahacks.io/build/51339
+- Repo: https://github.com/Godson-droid/repositter
+- Dashboard: https://godson-droid.github.io/repositter/
+- Current demo video: https://youtu.be/Y56ADLbgwMk (about 1 minute
+  27 seconds, captioned, published 2026-12-16)
+- Community projects PR: https://github.com/cortensor/community-projects/pull/224
+  (open, awaiting code owner review at last check)
+- SDK pinned `openminion==0.1.27`; 52 tests passing; 21 numbered
+  findings, F1 to F21.
+- Proof on SDK 0.1.27: live deterministic scan fetched 25 open items;
+  live classify returned a typed TriageReport for PR #1202; record
+  stage landed after a caught silent refusal retry and store read
+  back; propose held at the policy confirmation gate with zero writes;
+  approved resume executed exactly one mock write with zero real
+  GitHub writes (`runs/run-0127-propose-resume-proof/`).
+- Portal and Gemma (F21): operator signed in and created a Portal
+  issued key; authenticated Gemma attempts returned HTTP 200 with
+  empty reasoning and no usable JSON, plus HTTP 429 and HTTP 503.
+  No usable typed JSON classifier route is claimed, and no key is
+  stored in the repo, proof, or bundle.
+- Issue 805 filed upstream; fix PR 815 merged.
+- Deadline: 19 December 2026 08:59 WAT.
 
-## How to use this file
-
-Everything under the line below is the text for the DoraHacks editor, written in your voice, first person, with no em dashes, no hyphens except inside your own URLs and your username Godson-droid, and no asterisks or markdown bold or italic markers. Copy each section into the matching Buidl field.
-
----
+## Editor text
 
 Project name
 RepoSitter
@@ -24,38 +37,41 @@ Tagline
 The triage agent that remembers.
 
 Description
-I built RepoSitter because maintainers drown in untriaged issues. It watches a GitHub repo, reads the open issues and pull requests, skips the ones it already triaged in earlier runs, classifies the new ones, and never writes to GitHub without a human saying yes.
+I built RepoSitter because maintainers drown in untriaged issues. It watches a GitHub repo, reads the open issues and pull requests, skips the ones it already triaged in earlier runs, classifies the new ones, records each verdict in persistent memory, and never writes to GitHub without a human saying yes.
 
-RepoSitter runs in four stages. First it scans: it loads my triage rubric skill, fetches the open items, and checks persistent memory for anything already triaged. Then a bounded classifier subagent classifies each new item and returns a typed report with category, priority, a short summary, suggested labels, and a suggested next action. Then it records each verdict in persistent memory, so the next run skips it. Memory, not session context, carries state between runs. Finally it proposes: applying a label or posting a comment is a dangerous write, so the policy engine pauses the run until a human approves on the same thread. No approval, no write.
+RepoSitter runs in four stages. First it scans and checks persistent memory for anything already triaged. Then a bounded classifier subagent returns a typed report with category, priority, a short summary, suggested labels, and a suggested next action. Then it records each verdict in memory and reads the store back, because a run can report success while doing nothing. Finally it proposes one label write through a dangerous tool, so the policy engine pauses the run until a human approves on the same thread. No approval, no write.
 
-I built it on the OpenMinion 0.1.21 Python SDK, and I ran it live against the OpenMinion repo itself, on the free tier only, with no paid fallback. The primary route is Groq on its free tier, and Gemini and OpenRouter stay wired in the relay as earlier routes.
-
-The proof I am proudest of is the approval gate, proven end to end on my own scratch repo. The agent classified issue 3 as docs, low priority, proposed the documentation label, the policy engine held it, I approved on the same thread, the write executed, and I read the label back from the GitHub API. It also classified real OpenMinion issues, including issue 769 as bug, high priority, with labels that match the maintainer's own labels on that issue.
+Current state. Pinned to OpenMinion SDK 0.1.27, with 52 tests passing and 21 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Gemma returned HTTP 200 with empty reasoning and no usable JSON, plus HTTP 429 and HTTP 503 attempts, so I claim Portal access and routing only, not a usable typed JSON classifier route. That result is finding 21, with the key kept out of the repo and proof.
 
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
-Demo video: https://www.youtube.com/watch?v=_Bqu5iWKmro
+Demo video: https://youtu.be/Y56ADLbgwMk
+Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
+Fix pull request merged: https://github.com/openminion/openminion/pull/815
 
 Building blocks I tested
-1. Agent execution with typed outputs, a fresh session per run, run ids and telemetry.
-2. A real hosted model on the free tier, reached through a loopback relay that attaches the credential and logs every request.
-3. Custom tools, including a read only fetch tool and a dangerous write tool that the policy engine gates.
-4. Built in skill tools with a rubric skill I ingested and admitted before the agent could load it.
-5. Persistent memory, with one fact record per triaged item, read back by the next run to skip finished work.
-6. Bounded subagent delegation for classification, returning a validated typed report.
-7. Sessions, with cross run state living in memory rather than in session context.
-8. The permissions and policy engine, with memory writes auto approved by rule and GitHub writes held for human approval.
+1. Agent execution with typed outputs, fresh sessions, run ids, and telemetry.
+2. A real hosted model on the free tier through a loopback relay that logs every request.
+3. Custom tools, including a read only fetch tool and a dangerous write tool gated by policy.
+4. Built in skill tools with a rubric skill ingested and admitted before use.
+5. Persistent memory with one fact record per triaged item, read back by later runs.
+6. Bounded subagent delegation returning a validated typed report.
+7. Sessions, with cross run state in memory rather than session context.
+8. Permissions and policy, with memory writes auto approved by rule and GitHub writes held for human approval and resumed only after approval.
 9. Diagnostics, including doctor checks, run ids, telemetry, and the relay request log.
+10. Cortensor Portal gateway health, key gated model access, and authenticated Gemma attempts.
 
 Headline findings
-1. One run costs far more model requests than its visible tool calls. A scan stage with four tool calls cost about twelve requests, and a full one item run cost twenty two. The extra calls are runtime internal helpers, and on a free tier with a daily cap that changes what an agent costs to run.
-2. A run can return success while doing nothing at all. Twice the record stage agent answered with a polite refusal and zero tool calls, and the run still reported success. I now judge a stage by its tool call count or by reading the effect back, never by the absence of an error.
-3. The Groq free tier limits tokens per minute, and the SDK fires its helper calls in bursts that spend that budget in seconds. I solved it with a token bucket pacer in the relay, sized from Groq's own limit headers, and the next probe ran fourteen requests with zero rate limit errors.
-4. The memctl operator CLI cannot run in the standard layout. It demands a memory.yaml file that no part of the product ever creates, so every command aborts, while the agent runtime works fine in the same layout because it derives the same config. I filed this as issue 805 on the OpenMinion repo, and I offered to fix it once the team confirms the direction is in scope.
-5. Typed outputs are fragile with small free models. The classifier sometimes wraps its JSON in a prose prefix, and the recovery path hides the real validation error. I added an orchestrator side salvage that extracts the first balanced JSON object and restamps the identity fields from the fetch.
-6. An ingested skill is invisible until admitted, and nothing says so. Skill list printed no skills found for a skill that existed but was not admitted, and only reading the plugin source explained why. The full ingest, verify and admit path works, and it is documented in my README.
+1. One run costs far more model requests than its visible tool calls, which changes free tier budgeting.
+2. A run can return success while doing nothing, so every stage is judged by tool calls or read back.
+3. Free tier limits differ by provider, and relay side pacing sized from limit headers makes the Groq route survivable.
+4. The memory operator CLI could not run in the standard layout. I filed issue 805 and fix pull request 815 merged.
+5. Typed outputs are fragile with small free models, so the orchestrator salvages JSON from prose and owns identity fields.
+6. An ingested skill is invisible until admitted, and nothing says so.
+7. Tool names in agent instructions can leak into SDK internal decision calls and make the provider reject the request, so scan is deterministic by default and agent scan is opt in.
+8. A signed in Portal key reaches Gemma, but the attempts returned empty reasoning, 429, and 503 with no usable JSON.
 
 What I learned
-I learned that an agent's real cost is the runtime's hidden calls, not the tool calls I can see, so I log every model request and budget for it. I learned that a success signal means nothing without a read back, so I verify every write by reading the store. And I learned that the most useful feedback for an SDK comes from building something real on it and writing down every place it surprised me, with a reproduction attached.
+I learned that an agent real cost is the runtime hidden calls, not the tool calls I can see, so I log every model request. I learned that a success signal means nothing without a read back. And I learned that useful SDK feedback comes from building something real and writing down every surprise with a reproduction.

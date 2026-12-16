@@ -47,7 +47,7 @@ export function Footer() {
               <ul className="mt-3 space-y-2.5 text-moon-300">
                 <li>{meta.sdk} (Python)</li>
                 <li>
-                  <span className="font-mono text-[12.5px]">{meta.model}</span> via OpenRouter
+                  <span className="font-mono text-[12.5px]">{meta.model}</span> via {meta.provider}
                 </li>
                 <li>React · Vite · Tailwind — this page</li>
               </ul>

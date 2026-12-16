@@ -49,6 +49,8 @@ const toml = readText(join(root, 'repositter.toml')) || ''
 const targetOwner = (toml.match(/\[target\][\s\S]*?owner\s*=\s*"([^"]+)"/) || [])[1] || 'openminion'
 const targetRepo = (toml.match(/\[target\][\s\S]*?repo\s*=\s*"([^"]+)"/) || [])[1] || 'openminion'
 const model = (toml.match(/primary\s*=\s*"([^"]+)"/) || [])[1] || 'cohere/north-mini-code:free'
+const providerId = (toml.match(/\[model\][\s\S]*?provider\s*=\s*"([^"]+)"/) || [])[1] || 'groq'
+const provider = { groq: 'Groq', gemini: 'Gemini', openrouter: 'OpenRouter' }[providerId] || providerId
 const requirements = readText(join(root, 'requirements.txt')) || ''
 const sdkPin = (requirements.match(/openminion==([0-9.]+)/) || [])[1] || 'unknown'
 
@@ -399,6 +401,7 @@ const data = {
     scratch: SCRATCH,
     scratchUrl: `https://github.com/${SCRATCH}`,
     model,
+    provider,
     sdk: `openminion ${sdkPin}`,
     eventUrl: 'https://dorahacks.io/hackathon/2418/detail',
     deadline: '19 Dec 2026',

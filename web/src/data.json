@@ -5,6 +5,7 @@
     "scratch": "Godson-droid/repositter-scratch",
     "scratchUrl": "https://github.com/Godson-droid/repositter-scratch",
     "model": "openai/gpt-oss-120b",
+    "provider": "Groq",
     "sdk": "openminion 0.1.27",
     "eventUrl": "https://dorahacks.io/hackathon/2418/detail",
     "deadline": "19 Dec 2026"

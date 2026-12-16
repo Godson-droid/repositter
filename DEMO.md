@@ -4,6 +4,16 @@ Goal: one continuous screen recording that shows the problem, the agent
 running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
+Current published demo (16 December 2026): https://youtu.be/Y56ADLbgwMk
+(about 1 minute 27 seconds, captioned). Current proof state shown by the
+repo: SDK `openminion==0.1.27`, 52 tests passing, 21 numbered findings
+(F1 to F21), scan/classify/record/propose proven on 0.1.27 including
+approved resume with exactly one mock write and zero real GitHub writes
+(`runs/run-0127-propose-resume-proof/`), and Portal/Gemma attempts
+documented as F21 (signed in key created; Gemma HTTP 200 with empty
+reasoning and no usable JSON, plus HTTP 429 and HTTP 503; no usable
+typed JSON classifier route claimed).
+
 ## Before recording
 
 1. Terminal in `~/workspace/cortensor/repositter`, font large enough to
@@ -115,7 +125,7 @@ grep -c chat/completions runs/relay.log
 Say: "Every model request is counted in the relay log, because on a
 free tier the budget is real: one run costs far more requests than its
 visible tool calls, thanks to runtime-internal helper calls. All of
-that, plus fourteen findings with reproductions, is in FINDINGS.md."
+that, plus twenty one findings with reproductions, is in FINDINGS.md."
 
 ## If a live run misbehaves on camera
 
@@ -125,6 +135,7 @@ that, plus fourteen findings with reproductions, is in FINDINGS.md."
 - Scan validation error in the summary: the salvage path usually
   recovers the JSON; the artifacts still land in `runs/<name>/`.
   Narrate it honestly; it is finding F5 in FINDINGS.md.
-- Rate limited by OpenRouter: switch to the committed artifacts
-  (`runs/run-00-shakedown/`, `runs/probe-scan/`) and record segments
-  against those.
+- Rate limited by the active provider route (Groq primary, Gemini and
+  OpenRouter wired as earlier routes): switch to the committed artifacts
+  (`runs/run-00-shakedown/`, `runs/probe-scan/`, and the 0.1.27 proof
+  runs under `runs/run-0127-*/`) and record segments against those.
