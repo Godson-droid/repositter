@@ -49,6 +49,7 @@ the failed generation) so a 400 is diagnosable from the log alone.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import threading
@@ -58,30 +59,48 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-from dynamic_credentials import add_surrogate_to_request  # noqa: E402
+try:
+    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+    from dynamic_credentials import add_surrogate_to_request  # noqa: E402
+except Exception:  # public clone: judge supplies an environment key instead
+    add_surrogate_to_request = None  # type: ignore[assignment]
 
-# provider name -> (upstream base for /v1/* paths, connector credential
-# name, allowed hosts for the surrogate mechanism)
-PROVIDERS: dict[str, tuple[str, str, list[str]]] = {
+# provider name -> (upstream base, connector credential, allowed hosts,
+# environment key for a public clone)
+PROVIDERS: dict[str, tuple[str, str, list[str], str]] = {
     "groq": (
         "https://api.groq.com/openai/v1",
         "custom.groq",
         ["api.groq.com"],
+        "GROQ_API_KEY",
     ),
     "gemini": (
         "https://generativelanguage.googleapis.com/v1beta/openai",
         "custom.gemini",
         ["generativelanguage.googleapis.com"],
+        "GEMINI_API_KEY",
     ),
     "openrouter": (
         "https://openrouter.ai/api/v1",
         "custom.openrouter",
         ["openrouter.ai"],
+        "OPENROUTER_API_KEY",
     ),
 }
 
 DEFAULT_PROVIDER = "groq"
+
+
+def attach_credential(request, credential_name, allowed_hosts, env_key):
+    """Use a judge supplied environment key, else the author surrogate."""
+    key = os.environ.get(env_key, "").strip()
+    if key:
+        request.add_header("Authorization", f"Bearer {key}")
+        return "environment"
+    if add_surrogate_to_request is not None:
+        add_surrogate_to_request(request, credential_name, allowed_hosts=allowed_hosts)
+        return "surrogate"
+    raise RuntimeError(f"set {env_key} to run RepoSitter from a public clone")
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -284,7 +303,7 @@ def _parse_duration_seconds(text: str) -> float | None:
 
 
 def make_handler(state: RelayState) -> type[BaseHTTPRequestHandler]:
-    upstream_base, credential_name, allowed_hosts = PROVIDERS[state.provider]
+    upstream_base, credential_name, allowed_hosts, env_key = PROVIDERS[state.provider]
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -331,9 +350,9 @@ def make_handler(state: RelayState) -> type[BaseHTTPRequestHandler]:
                     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
                 )
                 try:
-                    add_surrogate_to_request(request, credential_name, allowed_hosts=allowed_hosts)
-                except Exception as exc:  # credential mechanism unavailable
-                    self._send(502, "application/json", json.dumps({"error": f"surrogate failed: {exc}"}).encode())
+                    attach_credential(request, credential_name, allowed_hosts, env_key)
+                except Exception as exc:
+                    self._send(502, "application/json", json.dumps({"error": str(exc)}).encode())
                     state.record({"ts": time.time(), "method": method, "path": self.path,
                                   "model": _model_of(body), "status": 502, "seconds": round(time.time() - started, 2)})
                     return

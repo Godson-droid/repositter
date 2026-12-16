@@ -1,0 +1,75 @@
+{
+  "run_name": "run-0127-record-proof",
+  "target": "openminion/openminion",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-12-16T10:43:18Z",
+  "sdk": "openminion 0.1.27",
+  "purpose": "record stage proof only, report from run-0127-retest8, no GitHub write",
+  "stages": {
+    "record": {
+      "ok": true,
+      "run_id": "33983dc9a2f946ae9143782b59286e42",
+      "attempts": [
+        {
+          "attempt": 1,
+          "run_id": "b2bd1097defe4167a0b0802ed8bdbf3d",
+          "missing_from_store": [
+            1202
+          ]
+        },
+        {
+          "attempt": 2,
+          "run_id": "33983dc9a2f946ae9143782b59286e42",
+          "missing_from_store": []
+        }
+      ],
+      "verified_in_store": [
+        1202
+      ],
+      "missing_from_store": []
+    }
+  },
+  "fetched_count": 0,
+  "new_item_numbers": [
+    1202
+  ],
+  "already_triaged_numbers": [
+    759,
+    769,
+    770,
+    779,
+    780
+  ],
+  "memory_before": [
+    759,
+    769,
+    770,
+    779,
+    780
+  ],
+  "memory_after": [
+    759,
+    769,
+    770,
+    779,
+    780,
+    1202
+  ],
+  "reports": [
+    {
+      "item_number": 1202,
+      "item_kind": "pull_request",
+      "title": "docs(sdk): clarify run_stream progress events",
+      "category": "docs",
+      "priority": "low",
+      "summary": "The PR updates the docstring for run_stream to focus on its own contract and adds references to detailed documentation about TurnChunk and the submitted-turn path. It also updates related markdown files to clarify these details. No code changes, API changes, or behavior alterations are introduced.",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "suggested_next_action": "Review the documentation changes for clarity and merge the PR."
+    }
+  ],
+  "relay_requests_delta": 18,
+  "seconds": 413.3
+}

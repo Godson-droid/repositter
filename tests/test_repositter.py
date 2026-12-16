@@ -294,7 +294,7 @@ def test_scan_instructions_name_no_tools_and_forbid_plain_text():
 
 def test_providers_table_shape():
     assert set(relay.PROVIDERS) == {"groq", "gemini", "openrouter"}
-    for base, credential, hosts in relay.PROVIDERS.values():
+    for base, credential, hosts, env_key in relay.PROVIDERS.values():
         assert base.startswith("https://")
         assert credential.startswith("custom.")
         assert hosts and all("/" not in h for h in hosts)
@@ -758,3 +758,50 @@ def test_portal_probe_source_never_sets_authorization_header():
     ).read_text()
     assert '"Authorization":' not in source
     assert "CORTENSOR_API_KEY" in source  # availability noted, value never read into a header
+
+
+def test_relay_uses_judge_environment_key(monkeypatch):
+    import urllib.request
+    monkeypatch.setenv("GROQ_API_KEY", "judge-test-key")
+    req = urllib.request.Request("https://api.groq.com/openai/v1/models")
+    assert relay.attach_credential(req, "custom.groq", ["api.groq.com"], "GROQ_API_KEY") == "environment"
+    assert req.get_header("Authorization") == "Bearer judge-test-key"
+
+
+def test_relay_missing_key_error_names_environment_variable(monkeypatch):
+    import urllib.request
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setattr(relay, "add_surrogate_to_request", None)
+    req = urllib.request.Request("https://api.groq.com/openai/v1/models")
+    with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
+        relay.attach_credential(req, "custom.groq", ["api.groq.com"], "GROQ_API_KEY")
+
+
+def _script_module(name):
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "scripts" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_judge_setup_merges_provider_policy_and_runtime():
+    setup = _script_module("judge_setup")
+    merged = setup.merge_config(
+        {"agents": {"openminion": {"provider": "openrouter"}}, "providers": {"groq": {"keep": 1}}},
+        {"action_policy": {"default_action": "require_confirm"}, "providers": {"groq": {"model": "m"}}, "runtime": {"brain_turn_timeout_seconds": 900}},
+        "groq",
+    )
+    assert merged["agents"]["openminion"]["provider"] == "groq"
+    assert merged["providers"]["groq"] == {"keep": 1, "model": "m"}
+    assert merged["action_policy"]["default_action"] == "require_confirm"
+
+
+def test_evidence_verifier_checks_all_headline_claims():
+    verifier = _script_module("verify_evidence")
+    results = dict(verifier.checks())
+    assert results["record artifact present"] is True
+    assert results["resume one mock zero real"] is True
+    assert results["Portal 200 429 503 no JSON"] is True

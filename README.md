@@ -12,6 +12,8 @@ Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
 human approval on the paused run thread.
 
+**Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command.
+
 ## How a run works
 
 1. **Scan** (deterministic by default since the 0.1.27 retest). The
@@ -51,79 +53,27 @@ when the propose stage runs.
 
 ## Setup
 
-Requirements: Python 3.11+, a Groq API key (the free tier is enough;
-the agent uses one pinned model), and network access to
-`api.github.com` and `api.groq.com`. Gemini and OpenRouter free
-accounts are the earlier routes, kept wired in the relay (see step 1).
+Requirements: Python 3.11+, a Groq API key (free tier is enough), and
+network access to `api.github.com` and `api.groq.com`.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt   # openminion==0.1.27
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python scripts/verify_evidence.py
+.venv/bin/python -m pytest -q
+export GROQ_API_KEY=your_key_here
+.venv/bin/python scripts/judge_setup.py --provider groq
+.venv/bin/python run.py --run-name judge-01 --max-items 1 --no-propose
 ```
 
-1. **Configure OpenMinion.** The live config lives in
-   `.openminion/agents.json` (gitignored; it contains absolute paths for
-   your machine). Generate it and apply the values from
-   `config/agents.example.json`:
-
-   ```bash
-   OPENMINION_HOME=$PWD .venv/bin/openminion config init --provider openrouter
-   ```
-
-   The primary route is Groq. OpenMinion ships a native `groq`
-   adapter (an OpenAI-compatible provider), so the Groq route lives in
-   the `providers.groq` block: `base_url http://127.0.0.1:8377/v1`
-   (the loopback relay below), `model openai/gpt-oss-120b`,
-   `tool_call_strategy native`, generous turn timeouts, the agent
-   profile's provider set to `groq`, and an action-policy rule that
-   auto-approves `memory.write` while everything else keeps the
-   default `require_confirm`. The earlier routes stay wired in the
-   relay: Gemini lives in the `providers.openai` block (its setup
-   preset runs on the OpenAI adapter, with `provider_identity` pinned
-   to the Gemini translation; profile provider `openai`, run with
-   `--provider gemini`), and the OpenRouter fallback keeps the
-   `providers.openrouter` block (`model cohere/north-mini-code:free`;
-   profile provider `openrouter`, run with `--provider openrouter`).
-
-2. **Give the relay a credential.** OpenMinion never sees a real API
-   key. `repositter/relay.py` listens on 127.0.0.1:8377, forwards each
-   request to the active provider's endpoint
-   (`https://api.groq.com/openai/v1/...` for Groq,
-   `https://generativelanguage.googleapis.com/v1beta/openai/...` for
-   Gemini, `https://openrouter.ai/api/v1/...` for OpenRouter), and
-   attaches the matching key held in the author's local credential connection
-   store through the dynamic-credential surrogate mechanism (the relay
-   process only ever holds the surrogate). The relay also sends a
-   browser user agent: Groq's Cloudflare front door refuses the
-   default Python client signature with HTTP 403 (`error code: 1010`),
-   which is a signature refusal, not a bad key (FINDINGS.md F17). To
-   run RepoSitter with your own key instead, point `base_url` at the
-   provider's endpoint and set `api_key_env`/`api_key` in the config
-   the normal OpenMinion way; the relay is only needed for the
-   credential-store setup. Either way, exactly one model is pinned per
-   route and no paid fallback exists.
-
-3. **Admit the rubric skill.** Skills are not usable straight after
-   ingestion; the version must be admitted (see FINDINGS.md for the full
-   story):
-
-   ```bash
-   OPENMINION_HOME=$PWD .venv/bin/openminion skill ingest \
-     --file skills/triage-rubric/SKILL.md --name triage-rubric \
-     --scope global --trust trusted_local
-   OPENMINION_HOME=$PWD .venv/bin/openminion skill admit \
-     --skill-id triage_rubric --version-hash <hash from ingest> \
-     --expected-active-version-hash none --target-status verified \
-     --verification-check manual-content-review \
-     --verification-result passed \
-     --verification-evidence-ref skills/triage-rubric/SKILL.md \
-     --reason "operator reviewed the rubric"
-   ```
-
-4. **Pick a target.** Edit `repositter.toml` (`[target] owner/repo`), or
-   pass `--target` per run. Public repos need no GitHub credential for
-   reads; if `GITHUB_TOKEN` is set it is used, otherwise reads are
-   unauthenticated (60 requests/hour per IP).
+`judge_setup.py` generates the OpenMinion config if needed, merges
+`config/agents.example.json`, admits the rubric skill, and runs doctor.
+On a public clone the loopback relay reads `GROQ_API_KEY` from the
+environment; Gemini and OpenRouter use `GEMINI_API_KEY` and
+`OPENROUTER_API_KEY` with the matching `--provider`. The author machine
+can still use its credential surrogate when no environment key is set.
+Public target repos need no GitHub credential for reads. `--no-propose`
+keeps a first judge run read only on GitHub.
 
 ## Running
 
@@ -226,7 +176,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-tests 52 passing (`tests/test_repositter.py`, no network, model or
+56 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -317,6 +267,9 @@ Details and evidence are in FINDINGS.md.
 - `repositter/relay.py` — loopback provider relay (credential seam;
   Groq primary; Gemini and OpenRouter also wired).
 - `repositter/schemas.py` — `TriageReport` / `ScanReport` models.
+- `JUDGE.md` — three minute offline evidence and own key run path.
+- `scripts/judge_setup.py` — one command config, skill admission, doctor.
+- `scripts/verify_evidence.py` — offline headline claim verifier.
 - `scripts/portal_probe.py` — unauthenticated Cortensor Portal and
   gemma4 capacity probe plus the sanitized authenticated follow up
   record (F21); the script itself never sends or stores a credential.

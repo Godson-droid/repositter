@@ -12,7 +12,7 @@ Nothing in this update has been published by this edit.
   27 seconds, captioned, published 2026-12-16)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
-- SDK pinned `openminion==0.1.27`; 52 tests passing; 21 numbered
+- SDK pinned `openminion==0.1.27`; 56 tests passing; 21 numbered
   findings, F1 to F21.
 - Proof on SDK 0.1.27: live deterministic scan fetched 25 open items;
   live classify returned a typed TriageReport for PR #1202; record
@@ -41,7 +41,7 @@ I built RepoSitter because maintainers drown in untriaged issues. It watches a G
 
 RepoSitter runs in four stages. First it scans and checks persistent memory for anything already triaged. Then a bounded classifier subagent returns a typed report with category, priority, a short summary, suggested labels, and a suggested next action. Then it records each verdict in memory and reads the store back, because a run can report success while doing nothing. Finally it proposes one label write through a dangerous tool, so the policy engine pauses the run until a human approves on the same thread. No approval, no write.
 
-Current state. Pinned to OpenMinion SDK 0.1.27, with 52 tests passing and 21 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Gemma returned HTTP 200 with empty reasoning and no usable JSON, plus HTTP 429 and HTTP 503 attempts, so I claim Portal access and routing only, not a usable typed JSON classifier route. That result is finding 21, with the key kept out of the repo and proof.
+Current state. Pinned to OpenMinion SDK 0.1.27, with 56 tests passing and 21 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Gemma returned HTTP 200 with empty reasoning and no usable JSON, plus HTTP 429 and HTTP 503 attempts, so I claim Portal access and routing only, not a usable typed JSON classifier route. That result is finding 21, with the key kept out of the repo and proof.
 
 Links
 Repo: https://github.com/Godson-droid/repositter
