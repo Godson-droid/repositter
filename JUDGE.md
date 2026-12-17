@@ -55,4 +55,4 @@ Findings: `FINDINGS.md`
 
 Dashboard interactive demo: recorded live items, Portal route replay,
 typed verdict and approval hold, with recorded replay stated plainly.
-Second upstream candidate: docs/upstream-issue-candidate.md, not filed.
+Second upstream issue filed: openminion/openminion issue 1230. Benchmark: docs/BENCHMARK.md, 36 labelled closed issues, 63.9 percent accuracy against 50.0 percent keyword baseline.
