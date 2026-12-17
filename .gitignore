@@ -7,3 +7,5 @@ __pycache__/
 
 # Relay request log is kept as budget evidence; rotate it locally if needed.
 # (It contains only timestamps, paths, model names, statuses and counts.)
+node_modules/
+web/dist/

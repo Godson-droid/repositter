@@ -8,7 +8,7 @@ the open issues and PRs, skips anything it has already triaged in an
 earlier run (using the SDK's persistent memory), classifies each new item
 through Cortensor Portal Gemma when a Portal key is set, else a delegated subagent, and saves a typed triage report: category,
 
-Preserved links: [Video (WZZ-s0sPzP8)](https://youtu.be/WZZ-s0sPzP8) · [DoraHacks BUIDL](https://dorahacks.io/build/51339) · [CI](https://github.com/Godson-droid/repositter/actions/workflows/ci.yml)
+Preserved links: [Video (WZZWMHsCNjQ)](https://youtu.be/WZZWMHsCNjQ) · [DoraHacks BUIDL](https://dorahacks.io/build/51339) · [CI](https://github.com/Godson-droid/repositter/actions/workflows/ci.yml)
 priority, a short summary, suggested labels, and a suggested next action.
 Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
