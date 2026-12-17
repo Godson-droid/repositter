@@ -9,7 +9,7 @@ def checks():
     scan=load("runs/run-0127-retest7/summary.json"); classify=load("runs/run-0127-retest8/summary.json")
     record=load("runs/run-0127-record-proof/summary.json"); held=load("runs/run-0127-propose-proof/summary.json")
     resume=load("runs/run-0127-propose-resume-proof/summary.json"); portal=load("runs/run-0127-portal-probe/proof.json"); live=load("runs/run-live-judge-demo/proof.json")
-    findings=(ROOT/"FINDINGS.md").read_text(); readme=(ROOT/"README.md").read_text(); demo=(ROOT/"DEMO.md").read_text()
+    findings=(ROOT/"FINDINGS.md").read_text(); readme=(ROOT/"README.md").read_text(); demo=(ROOT/"DEMO.md").read_text(); judge=(ROOT/"JUDGE.md").read_text(); publish=(ROOT/"scripts/publish.py").read_text()
     tests=ast.parse((ROOT/"tests/test_repositter.py").read_text())
     test_count=sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name.startswith("test_") for n in tests.body)
     return [
@@ -26,7 +26,7 @@ def checks():
       ("Portal classify route in pipeline","CORTENSOR_API_KEY" in (ROOT/"repositter/portal.py").read_text() and "portal-gemma" in (ROOT/"repositter/triage.py").read_text()),
       ("live judge demo proof honest",live["ok"] and live["steps"]["live_portal_health"]["status"]==200 and live["steps"]["fallback_contract"]["portal_status"]==503),
       ("record artifact present",(ROOT/"runs/run-0127-record-proof/summary.json").exists()),
-      ("benchmark expanded90 ensemble",load("runs/benchmark/proof-expanded90.json")["model"]["n"]==90 and load("runs/benchmark/proof-expanded90.json")["model"]["accuracy"]>load("runs/benchmark/proof-expanded90.json")["keyword_baseline"]["accuracy"] and load("runs/benchmark/proof-expanded90.json")["frozen_subset"]["model"]["n"]==36),
+      ("quorum chat in docs","quorum" in readme.lower() and "chat" in readme.lower() and "quorum" in judge.lower() and "chat" in judge.lower()),         ("upstream issue 1230 linked","openminion/openminion/issues/1230" in readme and "openminion/openminion/issues/1230" in judge and "narrowing" in readme and "narrowing" in judge),         ("publish message current",f"{test_count} tests" in publish and "quorum chat" in publish and "benchmark 90" in publish and "62 tests" not in publish),         ("benchmark expanded90 ensemble",load("runs/benchmark/proof-expanded90.json")["model"]["n"]==90 and load("runs/benchmark/proof-expanded90.json")["model"]["accuracy"]>load("runs/benchmark/proof-expanded90.json")["keyword_baseline"]["accuracy"] and load("runs/benchmark/proof-expanded90.json")["frozen_subset"]["model"]["n"]==36),
     ]
 def main():
     failed=[]
