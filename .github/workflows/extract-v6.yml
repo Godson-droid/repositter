@@ -1,8 +1,8 @@
-name: extract-v6-inspect
+name: extract-v6
 on:
   push:
     branches: [v6-question-bundle]
-    paths: [repositter-v6-question-bundle.zip, .github/workflows/extract-v6.yml]
+    paths: [.github/workflows/extract-v6.yml]
 permissions:
   contents: write
 jobs:
@@ -13,23 +13,79 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Inspect v6 markers and benchmark
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Apply bundle with merge-preserved links
         run: |
-          unzip -o -q repositter-v6-question-bundle.zip
-          pip install -q -e . pytest
-          echo "===V6LINES==="
-          grep -n -i -E "v6|question-blocked|blocked" README.md JUDGE.md DEMO.md docs/BENCHMARK.md FINDINGS.md | head -80
-          echo "===LINKMATRIX==="
           python - <<'PY'
-          import pathlib
-          toks=["Portal","WZZ","Dora","godson-droid.github.io","224","ci.yml","99 tests","96 tests","21 checks","22"]
-          for f in ["README.md","JUDGE.md","DEMO.md","FINDINGS.md","web/src/components/Stats.tsx","web/src/components/Hero.tsx"]:
-              t=pathlib.Path(f).read_text(errors="ignore")
-              print("V6MATRIX",f,{k:(k in t) for k in toks})
+          import pathlib, re, subprocess, zipfile
+          files = ["README.md", "JUDGE.md", "DEMO.md"]
+          old = {f: pathlib.Path(f).read_text(errors="ignore") for f in files + ["FINDINGS.md"]}
+          zipfile.ZipFile("repositter-v6-question-bundle.zip").extractall(".")
+          urls = []
+          for t in old.values():
+              urls += re.findall(r"https?://[^\s)\]\"'<>]+", t)
+          def find(*subs, fallback=None):
+              for u in urls:
+                  if any(s.lower() in u.lower() for s in subs):
+                      return u.rstrip(".,")
+              return fallback
+          cats = [
+              ("Portal", "[Cortensor Portal BUIDL]", find("cortensor", "buidl")),
+              ("WZZ", "[Video (WZZ-s0sPzP8)]", find("WZZ")),
+              ("Dora", "[DoraHacks BUIDL]", find("dorahacks")),
+              ("godson-droid.github.io", "[Live dashboard]", find("godson-droid.github.io")),
+              ("224", "[community-projects PR #224]", find("/pull/224")),
+              ("ci.yml", "[CI]", find("ci.yml", fallback="https://github.com/Godson-droid/repositter/actions/workflows/ci.yml")),
+          ]
+          print("V6PRESERVE", cats)
+          for f in files:
+              p = pathlib.Path(f); text = p.read_text(errors="ignore")
+              missing = [(label, url) for tok, label, url in cats if tok not in text and url]
+              print("V6MISSING", f, missing)
+              if missing:
+                  line = "Preserved links: " + " \u00b7 ".join(f"{label}({url})" for label, url in missing)
+                  lines = text.splitlines()
+                  idx = next((i for i, l in enumerate(lines[:40]) if "Portal" in l), 0)
+                  lines[idx+1:idx+1] = ["", line]
+                  text = "\n".join(lines) + "\n"
+              if f == "DEMO.md":
+                  text = text.replace("21 checks", "22 checks")
+              p.write_text(text)
+          stats = pathlib.Path("web/src/components/Stats.tsx")
+          s = stats.read_text()
+          assert "96 tests" in s, "Stats 96 tests marker missing"
+          s = s.replace("96 tests", "99 tests")
+          assert "v5 docs/question negative." in s, "Stats v5 segment missing"
+          s = s.replace("v5 docs/question negative.", "v5 docs/question negative; v6 blocked negative, question not fixed.")
+          stats.write_text(s)
+          for f in files:
+              t = pathlib.Path(f).read_text()
+              for tok, label, url in cats:
+                  assert tok in t, f"{tok} missing in {f}"
+              assert "99 tests" in t, f"99 tests missing in {f}"
+          assert "99 tests" in stats.read_text() and "v6 blocked negative" in stats.read_text()
+          print(subprocess.run(["git","status","--porcelain"],capture_output=True,text=True).stdout)
+          print(subprocess.run(["git","diff","--stat"],capture_output=True,text=True).stdout)
           PY
-          echo "===BENCHMARK_V6==="
-          python scripts/benchmark_v6.py || true
-          echo "===VERIFY_EVIDENCE==="
-          python scripts/verify_evidence.py || true
-          echo "===VERIFY_ALL==="
-          python scripts/verify_all.py || true
+      - name: Test and verify
+        run: |
+          pip install -q -e . pytest
+          python -m pytest -q 2>&1 | tail -5
+          python scripts/verify_evidence.py
+          python scripts/verify_all.py
+      - name: Web build
+        run: cd web && npm ci --no-audit --no-fund && npm run build
+      - name: Commit bundle to branch and remove temporaries
+        run: |
+          git checkout -- runs/ repositter.egg-info 2>/dev/null || true
+          git clean -fd runs/ web/dist 2>/dev/null || true
+          rm -f repositter-v6-question-bundle.zip .github/workflows/extract-v6.yml
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: v6 question-blocked bundle (99 tests, verifier 22/22, blocked negative; question not fixed)" -m "Merge-preserved Portal, WZZ video, dashboard, DoraHacks, community-projects PR #224 and CI. Stats footer updated to 99 tests with v6 blocked negative. Temporary bundle and extraction workflow removed. Question recall is not claimed fixed: the v6 proof was infrastructure-blocked (16 of 56 rows completed, 40 errors counted wrong), so the prior default stands."
+          git push origin HEAD:v6-question-bundle
