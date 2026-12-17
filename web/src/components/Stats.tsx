@@ -59,7 +59,7 @@ export function Stats() {
           </div>
         </div>
       </div>
-          <p className="mt-6 text-center text-sm text-slate-300">Benchmark (90 labelled closed issues, 6 repos, frozen before the run): 70.0% accuracy (63/90) vs 52.2% keyword baseline (47/90); frozen 36-issue control 66.7% (24/36); multi-repo scan 25 + 25, live classify endpoint, 93 tests. <a className="underline" href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></p>
+      <p className="mt-6 text-center text-sm text-slate-300">Benchmark (90 labelled closed issues, 6 repos, frozen): v4 taxonomy 81.1% accuracy (73/90), feature recall 95% (19/20); v2 70.0% and v3 preregistered negative 68.9% kept; untouched 33-item holdout 48.5% (16/33); multi-repo scan 25 + 25, live classify endpoint, 93 tests. <a className="underline" href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></p>
     </section>
   )
 }
