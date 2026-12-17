@@ -9,7 +9,7 @@ Nothing in this update has been published by this edit.
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
 - Current demo video: https://youtu.be/6Ao9e7vKWUw (2 minutes
-  1 second, captioned, published 2026-12-17)
+  24 seconds, captioned, published 2026-12-17)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
 - SDK pinned `openminion==0.1.27`; 80 tests passing; 22 numbered
