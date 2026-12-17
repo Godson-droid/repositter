@@ -21,11 +21,14 @@ jobs:
       - name: Extract v7 overlay, preserve markers, verify, commit
         run: |
           set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main v7-question-bundle
+          git log --oneline -3 origin/main
+          git rebase origin/main
           ls -lh repositter-v7-question-bundle.zip
           unzip -l repositter-v7-question-bundle.zip
           cp -a .github/workflows /tmp/workflows-main
-          git fetch origin v6-question-bundle main
-          git checkout origin/v6-question-bundle -- . ':(exclude)web/node_modules' ':(exclude).github/workflows/cleanup-v6.yml' ':(exclude).github/workflows/extract-v6.yml'
           python3 - <<'PY'
           import zipfile, os, pathlib, re
           z = zipfile.ZipFile('repositter-v7-question-bundle.zip')
@@ -46,7 +49,6 @@ jobs:
                   continue
               os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
               pathlib.Path(dest).write_bytes(z.read(n))
-          # Fix wrong WZZ variant in text sources (not runs/)
           for p in pathlib.Path('.').rglob('*'):
               if p.is_file() and p.suffix in {'.md','.tsx','.ts','.json','.py','.yml','.yaml'} and 'node_modules' not in p.parts and 'runs' not in p.parts and '.git' not in p.parts:
                   t = p.read_text(errors='ignore')
@@ -89,10 +91,11 @@ jobs:
           rm -f .github/workflows/extract-v7.yml .github/workflows/cleanup-v6.yml .github/workflows/extract-v6.yml
           ls -la .github/workflows
           echo '--- metrics grep ---'
-          grep -RIn --exclude-dir=node_modules --exclude-dir=.git -E '43\.3|73\.3|exploratory' README.md JUDGE.md FINDINGS.md DEMO.md docs runs 2>/dev/null | head -n 80 || true
-          grep -RIn -E 'guard[^0-9]{0,20}50|50[^0-9]{0,20}guard' README.md JUDGE.md FINDINGS.md docs runs 2>/dev/null | head -n 40 || true
+          grep -RIn --exclude-dir=node_modules --exclude-dir=.git -E '43.3|73.3|exploratory' README.md JUDGE.md FINDINGS.md DEMO.md docs runs 2>/dev/null | head -n 80 || true
+          echo '--- web stats grep ---'
+          grep -RIn -E '99 tests|102 tests|v6|v7|22/22|23/23' web/src 2>/dev/null | head -n 80 || true
           pip install -r requirements.txt -r requirements-dev.txt
-          python -m pytest -q 2>&1 | tee /tmp/pytest.txt
+          python -m pytest -q --color=no 2>&1 | tee /tmp/pytest.txt
           grep -E '102 passed' /tmp/pytest.txt
           python scripts/verify_all.py 2>&1 | tee /tmp/verify.txt
           tail -n 60 /tmp/verify.txt
@@ -107,12 +110,12 @@ jobs:
           git diff --cached --name-only
           echo '--- staged stat ---'
           git diff --cached --stat
-          if git diff --cached --name-only | grep -E '(^|/)node_modules/|\.zip$|extract-v7|cleanup-v6|extract-v6'; then echo 'BAD staged file'; exit 1; fi
+          echo '--- diff vs main stat ---'
+          git diff --cached origin/main --stat || true
+          if git diff --cached --name-only | grep -E '(^|/)node_modules/|.zip$|extract-v7|cleanup-v6|extract-v6'; then echo 'BAD staged file'; exit 1; fi
           count=$(git diff --cached --name-only | wc -l)
           echo "staged count=$count"
           test "$count" -lt 300
           test "$count" -gt 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'feat: v7 question bundle (102 tests, verifier 23, question 43.3, secondary 73.3, guard 50, exploratory)' -m 'Merge-preserved Portal, WZZ video, dashboard, DoraHacks, community-projects PR #224 and CI. Temporary bundle and extraction workflow removed.'
-          git push origin HEAD:v7-question-bundle
+          git push --force-with-lease origin HEAD:v7-question-bundle
