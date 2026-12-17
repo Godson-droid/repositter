@@ -306,4 +306,4 @@ maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 
 ## Demo video
 
-https://youtu.be/XEXhUsdk2YQ
+https://youtu.be/A8kSJLWZbfE

@@ -80,11 +80,11 @@ persistent memory.
 Same repo, new session.
 
 19
-00:01:44,240 --> 00:01:47,517
+00:01:44,240 --> 00:02:01,517
 The only reason it skips these is persistent memory.
 
 20
-00:01:47,517 --> 00:01:52,308
+00:02:01,517 --> 00:01:52,308
 That is the whole point of a sitter: it remembers
 what it already looked at.
 

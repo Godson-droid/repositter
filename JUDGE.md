@@ -49,7 +49,7 @@ proves the 503 fallback contract. Without a key the classify step is
 a labelled stub replay of the exact request shape; the proof at
 `runs/run-live-judge-demo/proof.json` says which happened.
 
-Demo: https://youtu.be/XEXhUsdk2YQ
+Demo: https://youtu.be/A8kSJLWZbfE
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 

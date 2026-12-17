@@ -681,7 +681,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/health",
             "status": 200,
             "request_id": None,
-            "at_utc": "2026-12-16T11:47:23+00:00",
+            "at_utc": "2026-12-16T12:01:23+00:00",
             "payload": {
                 "status": "ok",
                 "instance_id": "prod-example-1",
@@ -693,7 +693,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/v1/models",
             "status": 401,
             "request_id": "gw-models",
-            "at_utc": "2026-12-16T11:47:24+00:00",
+            "at_utc": "2026-12-16T12:01:24+00:00",
             "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
         },
         {
@@ -701,7 +701,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/v1/chat/completions",
             "status": 401,
             "request_id": "gw-chat",
-            "at_utc": "2026-12-16T11:47:25+00:00",
+            "at_utc": "2026-12-16T12:01:25+00:00",
             "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
         },
     ]
