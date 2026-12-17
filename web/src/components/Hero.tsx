@@ -132,7 +132,7 @@ export function Hero() {
               feature recall 45.0%, then v4 repo taxonomy profile learned from disjoint
               maintainer history: <span className="font-mono text-moon-100">81.1%</span> frozen
               accuracy, feature recall <span className="font-mono text-moon-100">95.0%</span>,
-              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, holdout blocked by free tier caps, negative published. V7 question bundle question recall 43.3% (13/30), secondary 73.3% (66/90), docs 33.3% failed the docs guard; exploratory docs-guard amendment accuracy 50.0% (45/90), docs 66.7% (8/12), fresh confirmation required.
+              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, holdout blocked by free tier caps, negative published. V7 question bundle question recall 43.3% (13/30), secondary 73.3% (22/30), docs 33.3% failed the docs guard; exploratory docs-guard amendment accuracy 50.0% (27/54), docs 66.7% (8/12), fresh confirmation required.
             </p>
           </a>
         </div>

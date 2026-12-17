@@ -35,7 +35,7 @@ FACTS = {
         "V6 symptom stated question preregistered, larger disjoint "
         "profiles bug dominated, fresh holdout 56 blocked by free "
         "tier caps at 16 completed, 40 errors counted wrong, "
-        "infrastructure blocked negative, question not fixed. "         "V7 question bundle: question recall 43.3 percent (13 of 30), "         "secondary 73.3 percent (66 of 90), docs 33.3 percent (4 of 12) "         "failed the docs guard; exploratory docs guard amendment "         "accuracy 50.0 percent (45 of 90), docs 66.7 percent (8 of 12), "         "exploratory and fresh confirmation required, prior default "         "stands. "
+        "infrastructure blocked negative, question not fixed. "         "V7 question bundle: question recall 43.3 percent (13 of 30), "         "secondary 73.3 percent (22 of 30), docs 33.3 percent (4 of 12) "         "failed the docs guard; exploratory docs guard amendment "         "accuracy 50.0 percent (27 of 54), docs 66.7 percent (8 of 12), "         "exploratory and fresh confirmation required, prior default "         "stands. "
         "V7 repo label semantics: conditional cells over all "
         "labelled history, secondary question proposal reported "
         "separately, maintainer correction learning on approval. "
