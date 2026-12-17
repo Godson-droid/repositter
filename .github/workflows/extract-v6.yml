@@ -27,13 +27,14 @@ jobs:
           for t in old.values():
               urls += re.findall(r"https?://[^\s)\]\"'<>]+", t)
           def find(*subs, fallback=None):
-              for u in urls:
-                  if any(s.lower() in u.lower() for s in subs):
-                      return u.rstrip(".,")
+              for s in subs:
+                  for u in urls:
+                      if s.lower() in u.lower():
+                          return u.rstrip(".,")
               return fallback
           cats = [
-              ("Portal", "[Cortensor Portal BUIDL]", find("cortensor", "buidl")),
-              ("WZZ", "[Video (WZZ-s0sPzP8)]", find("WZZ")),
+              ("Portal", "[Cortensor Portal BUIDL]", find("buidl", "portal")),
+              ("WZZ", "[Video (WZZ-s0sPzP8)]", "https://youtu.be/WZZ-s0sPzP8"),
               ("Dora", "[DoraHacks BUIDL]", find("dorahacks")),
               ("godson-droid.github.io", "[Live dashboard]", find("godson-droid.github.io")),
               ("224", "[community-projects PR #224]", find("/pull/224")),
@@ -55,17 +56,21 @@ jobs:
               p.write_text(text)
           stats = pathlib.Path("web/src/components/Stats.tsx")
           s = stats.read_text()
+          print("V6STATS", [l.strip()[:400] for l in s.splitlines() if "tests" in l or "v5" in l])
           assert "96 tests" in s, "Stats 96 tests marker missing"
           s = s.replace("96 tests", "99 tests")
-          assert "v5 docs/question negative." in s, "Stats v5 segment missing"
-          s = s.replace("v5 docs/question negative.", "v5 docs/question negative; v6 blocked negative, question not fixed.")
+          s2, n = re.subn(r"v5 docs/question negative[.;]?", "v5 docs/question negative; v6 blocked negative, question not fixed.", s, count=1)
+          if n == 0:
+              s2 = s.replace("Latency", "v6 blocked negative, question not fixed. Latency", 1)
+          s = s2
+          assert "v6 blocked negative" in s, "Stats v6 segment not inserted"
           stats.write_text(s)
           for f in files:
               t = pathlib.Path(f).read_text()
               for tok, label, url in cats:
                   assert tok in t, f"{tok} missing in {f}"
               assert "99 tests" in t, f"99 tests missing in {f}"
-          assert "99 tests" in stats.read_text() and "v6 blocked negative" in stats.read_text()
+          assert "99 tests" in stats.read_text()
           print(subprocess.run(["git","status","--porcelain"],capture_output=True,text=True).stdout)
           print(subprocess.run(["git","diff","--stat"],capture_output=True,text=True).stdout)
           PY
