@@ -1,0 +1,126 @@
+name: temp-demo-buidl-quorum
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/temp-demo-buidl-quorum.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply overlay, merge verifier, verify, clean up
+        run: |
+          set -euo pipefail
+          ZIP=repositter-demo-buidl-quorum-bundle.zip
+          test -f "$ZIP"
+          cp scripts/verify_evidence.py /tmp/published_verify.py
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          unzip -q "$ZIP" -d /tmp/bundle
+          echo "Bundle contents:"; find /tmp/bundle -type f | sort
+          python3 - <<'PY'
+          import os, shutil
+          root = '/tmp/bundle'
+          entries = [e for e in os.listdir(root) if e != '__MACOSX']
+          if len(entries) == 1:
+              only = os.path.join(root, entries[0])
+              markers = ('DEMO.md', 'JUDGE.md', 'README.md', 'scripts', 'demo')
+              if os.path.isdir(only) and any(os.path.exists(os.path.join(only, m)) for m in markers):
+                  for name in os.listdir(only):
+                      shutil.move(os.path.join(only, name), os.path.join(root, name))
+                  os.rmdir(only)
+                  print('Flattened wrapper folder:', entries[0])
+          PY
+          rm -rf /tmp/bundle/.git /tmp/bundle/__MACOSX
+          if [ -f /tmp/bundle/scripts/verify_evidence.py ]; then cp /tmp/bundle/scripts/verify_evidence.py /tmp/bundle_verify.py; fi
+          cp -a /tmp/bundle/. .
+          cp /tmp/published_verify.py scripts/verify_evidence.py
+          python3 - <<'PY'
+          import ast, os, re
+          pub = open('/tmp/published_verify.py').read()
+          def checks(src):
+              tree = ast.parse(src)
+              for node in tree.body:
+                  if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'CHECKS' for t in node.targets):
+                      out = []
+                      for elt in node.value.elts:
+                          out.append((elt.elts[0].value, ast.get_source_segment(src, elt)))
+                      return node, out, tree
+              raise SystemExit('CHECKS not found')
+          node, merged, tree = checks(pub)
+          print('Published checks:', len(merged), [n for n, _ in merged])
+          extra = []
+          if os.path.exists('/tmp/bundle_verify.py'):
+              bsrc = open('/tmp/bundle_verify.py').read()
+              _, bchecks, btree = checks(bsrc)
+              print('Bundle checks:', len(bchecks), [n for n, _ in bchecks])
+              bdict = dict(bchecks)
+              merged = [(n, bdict[n] if ('video' in n.lower() and n in bdict) else seg) for n, seg in merged]
+              names = {n for n, _ in merged}
+              for n, seg in bchecks:
+                  if n not in names:
+                      merged.append((n, seg)); names.add(n); print('Appended bundle-only check:', n)
+              defined = set()
+              for n in tree.body:
+                  if isinstance(n, ast.Assign):
+                      for t in n.targets:
+                          if isinstance(t, ast.Name): defined.add(t.id)
+                  elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                      defined.add(n.name)
+                  elif isinstance(n, ast.Import):
+                      for a in n.names: defined.add((a.asname or a.name).split('.')[0])
+                  elif isinstance(n, ast.ImportFrom):
+                      for a in n.names: defined.add(a.asname or a.name)
+              for n in btree.body:
+                  seg = ast.get_source_segment(bsrc, n)
+                  if isinstance(n, ast.Assign) and all(isinstance(t, ast.Name) for t in n.targets):
+                      new = [t.id for t in n.targets if t.id not in defined and t.id != 'CHECKS']
+                      if new and len(new) == len(n.targets):
+                          extra.append(seg); defined.update(new); print('Copied assignment:', new)
+                  elif isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name not in defined:
+                      extra.append(seg); defined.add(n.name); print('Copied helper:', n.name)
+                  elif isinstance(n, (ast.Import, ast.ImportFrom)):
+                      aliases = [(a.asname or a.name).split('.')[0] for a in n.names]
+                      if any(a not in defined for a in aliases):
+                          extra.append(seg); defined.update(aliases); print('Copied import:', seg)
+          assert len(merged) >= 17, 'verifier would downgrade to %s' % len(merged)
+          assert any('video' in n.lower() for n, _ in merged), 'video check missing'
+          lines = pub.splitlines()
+          block = []
+          if extra: block += extra + ['']
+          block.append('CHECKS = [')
+          for name, seg in merged:
+              block.append('    ' + seg.replace(chr(10), chr(10) + '    ') + ',')
+          block.append(']')
+          new = chr(10).join(lines[:node.lineno - 1] + block + lines[node.end_lineno:]) + chr(10)
+          assert '6Ao9e7vKWUw' in new, 'current video id missing from merged verifier'
+          compile(new, 'scripts/verify_evidence.py', 'exec')
+          open('scripts/verify_evidence.py', 'w').write(new)
+          print('Merged checks:', len(merged), [n for n, _ in merged])
+          for path in ['README.md', 'DEMO.md', 'JUDGE.md', 'demo/buidl-submission.md']:
+              if os.path.exists(path):
+                  text = open(path).read()
+                  fixed = re.sub(r'\b(?:14|17|18)(?=\s+(?:evidence\s+)?checks\b)', str(len(merged)), text)
+                  fixed = re.sub(r'\b(?:14|17|18)(?=-check\b)', str(len(merged)), fixed)
+                  if fixed != text:
+                      open(path, 'w').write(fixed); print('Fixed check count in', path, '->', len(merged))
+          PY
+          for f in README.md DEMO.md JUDGE.md demo/buidl-submission.md; do
+            if [ -f "$f" ]; then sed -i 's/KIV6jKdHowA/6Ao9e7vKWUw/g; s/A8kSJLWZbfE/6Ao9e7vKWUw/g; s/XEX4QYqP6fU/6Ao9e7vKWUw/g' "$f"; fi
+          done
+          echo "Doc evidence:"; grep -nE '6Ao9e7vKWUw|quorum|benchmark|checks' DEMO.md JUDGE.md demo/buidl-submission.md | head -80 || true
+          python3 scripts/verify_evidence.py
+          rm -f "$ZIP" .github/workflows/temp-demo-buidl-quorum.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "docs: demo buidl quorum benchmark90, verifier video check merged (17+ checks)"
+          git pull --rebase origin main
+          git push origin HEAD:main
