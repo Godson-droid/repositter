@@ -329,7 +329,7 @@ beside POST /classify.
 
 ## Links
 
-- Demo video: https://youtu.be/WZZWMHsCNjQ
+- Demo video: https://youtu.be/s-pxa3iJuQ8
 - DoraHacks: https://dorahacks.io/build/51339
 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
 - CI: https://github.com/Godson-droid/repositter/actions/workflows/ci.yml
