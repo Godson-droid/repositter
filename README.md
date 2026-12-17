@@ -317,3 +317,5 @@ GitHub write. Recorded run: four items, three unanimous, one Gemini
 HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
 runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
 beside POST /classify.
+
+Demo (public, not made for kids, AI disclosed, 2:24): https://youtu.be/6Ao9e7vKWUw
