@@ -59,6 +59,7 @@ export function Stats() {
           </div>
         </div>
       </div>
+          <p className="mt-6 text-center text-sm text-slate-300">Benchmark (50 items, endpoint mode): 63.9% overall vs 50.0% baseline, 100% bug recall, 1.648s mean latency, $0.2913 per 1,000 items, multi-repo 25 + 25 scan, 68 tests. <a className="underline" href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></p>
     </section>
   )
 }
