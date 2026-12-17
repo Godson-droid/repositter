@@ -333,3 +333,4 @@ beside POST /classify.
 - DoraHacks: https://dorahacks.io/build/51339
 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
 - CI: https://github.com/Godson-droid/repositter/actions/workflows/ci.yml
+- Live dashboard: https://godson-droid.github.io/repositter/
