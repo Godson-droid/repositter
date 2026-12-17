@@ -1,0 +1,813 @@
+{
+  "benchmark": "labelled-issues",
+  "labelled_repo": [
+    "pytest-dev/pytest",
+    "pallets/flask",
+    "psf/requests",
+    "vercel/next.js"
+  ],
+  "labels_stripped_before_classify": true,
+  "ground_truth": "single unambiguous maintainer category label on a closed issue",
+  "model": {
+    "n": 36,
+    "accuracy": 0.6389,
+    "correct": 23,
+    "per_category": {
+      "bug": {
+        "support": 16,
+        "precision": 0.7619,
+        "recall": 1.0
+      },
+      "feature": {
+        "support": 8,
+        "precision": 0.4,
+        "recall": 0.25
+      },
+      "docs": {
+        "support": 12,
+        "precision": 0.8333,
+        "recall": 0.4167
+      },
+      "question": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null
+      }
+    },
+    "latency_seconds": {
+      "mean": 1.648,
+      "p50": 1.731,
+      "p95": 2.112,
+      "max": 2.653
+    },
+    "prompt_tokens": 14573,
+    "completion_tokens": 13833
+  },
+  "keyword_baseline": {
+    "n": 36,
+    "accuracy": 0.5,
+    "correct": 18,
+    "per_category": {
+      "bug": {
+        "support": 16,
+        "precision": 0.65,
+        "recall": 0.8125
+      },
+      "feature": {
+        "support": 8,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "docs": {
+        "support": 12,
+        "precision": 0.3846,
+        "recall": 0.4167
+      },
+      "question": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null
+      }
+    },
+    "latency_seconds": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "cost": {
+    "input_usd_per_million": 0.15,
+    "output_usd_per_million": 0.6,
+    "total_usd": 0.010486,
+    "per_issue_usd": 0.000291,
+    "per_1000_issues_usd": 0.2913,
+    "note": "Modelled from returned token usage at caller supplied rates. Free tier runs are not invoiced at this amount."
+  },
+  "rows": [
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9582,
+      "url": "https://github.com/pytest-dev/pytest/issues/9582",
+      "title": "Assert statements in Enum subclass definitions case errors when assertion rewriting is enabled",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "topic: rewrite"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.947,
+      "prompt_tokens": 501,
+      "completion_tokens": 468,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9981,
+      "url": "https://github.com/pytest-dev/pytest/issues/9981",
+      "title": "TypeError: A Message class can only inherit from Message when using pytester and a per-test import google.api_core.exceptions",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "plugin: pytester"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.683,
+      "prompt_tokens": 460,
+      "completion_tokens": 382,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 14329,
+      "url": "https://github.com/pytest-dev/pytest/issues/14329",
+      "title": "get_closest_marker is working unexpectedly",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "topic: marks"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.467,
+      "prompt_tokens": 471,
+      "completion_tokens": 416,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 8042,
+      "url": "https://github.com/pytest-dev/pytest/issues/8042",
+      "title": "--durations=0 reports each test twice",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "status: help wanted",
+        "topic: reporting"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.529,
+      "prompt_tokens": 459,
+      "completion_tokens": 297,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12582,
+      "url": "https://github.com/pytest-dev/pytest/issues/12582",
+      "title": "Warn on `pytest.mark.skip(\"sys.version_info < (3, 6)\")` (should use `skipif`)",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "topic: marks"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.506,
+      "prompt_tokens": 435,
+      "completion_tokens": 369,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 13431,
+      "url": "https://github.com/pytest-dev/pytest/issues/13431",
+      "title": "ParameterSet is private",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "topic: parametrize",
+        "topic: typing"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.891,
+      "prompt_tokens": 453,
+      "completion_tokens": 503,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 2391,
+      "url": "https://github.com/pytest-dev/pytest/issues/2391",
+      "title": "pluginmanager does not run consider_module on setuptools plugins",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "type: backward compatibility",
+        "type: feature-branch",
+        "type: infrastructure"
+      ],
+      "predicted": "question",
+      "priority": "medium",
+      "suggested_labels": [
+        "question",
+        "enhancement"
+      ],
+      "seconds": 1.805,
+      "prompt_tokens": 254,
+      "completion_tokens": 459,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9436,
+      "url": "https://github.com/pytest-dev/pytest/issues/9436",
+      "title": "Performance: Don't compute traceback if it's not going to be printed",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "status: help wanted",
+        "topic: tracebacks",
+        "type: performance"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug",
+        "enhancement"
+      ],
+      "seconds": 2.078,
+      "prompt_tokens": 328,
+      "completion_tokens": 524,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12235,
+      "url": "https://github.com/pytest-dev/pytest/issues/12235",
+      "title": "Let `OutcomeException` inherit from `Exception` instead of `BaseException`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement",
+        "question"
+      ],
+      "seconds": 1.486,
+      "prompt_tokens": 323,
+      "completion_tokens": 427,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12876,
+      "url": "https://github.com/pytest-dev/pytest/issues/12876",
+      "title": "\"The handle is invalid\" error when trying to use a std stream saved before teh call to `pytest.main`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs",
+        "plugin: capture"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.597,
+      "prompt_tokens": 462,
+      "completion_tokens": 328,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 13369,
+      "url": "https://github.com/pytest-dev/pytest/issues/13369",
+      "title": "Plugins modifying output can break pytester",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.491,
+      "prompt_tokens": 481,
+      "completion_tokens": 341,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 14834,
+      "url": "https://github.com/pytest-dev/pytest/issues/14834",
+      "title": "endorse https://pypi.org/project/pytest-skip-slow/ for the slow marker",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs",
+        "good first issue"
+      ],
+      "predicted": "feature",
+      "priority": "low",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.784,
+      "prompt_tokens": 515,
+      "completion_tokens": 325,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 2007,
+      "url": "https://github.com/pallets/flask/issues/2007",
+      "title": "Prevent setting `SERVER_NAME` and `SESSION_COOKIE_DOMAIN` to an IP address",
+      "truth": "bug",
+      "maintainer_labels": [
+        "discussion",
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug",
+        "enhancement"
+      ],
+      "seconds": 2.112,
+      "prompt_tokens": 236,
+      "completion_tokens": 523,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4297,
+      "url": "https://github.com/pallets/flask/issues/4297",
+      "title": "Blueprint.errorhandler restricts type of result function which avoids chaining",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "typing"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.574,
+      "prompt_tokens": 478,
+      "completion_tokens": 330,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4295,
+      "url": "https://github.com/pallets/flask/issues/4295",
+      "title": "error handler type check fails",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.934,
+      "prompt_tokens": 472,
+      "completion_tokens": 494,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4355,
+      "url": "https://github.com/pallets/flask/issues/4355",
+      "title": "Async/await\uff0c read file error: greenlet.error: cannot switch to a different thread",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.794,
+      "prompt_tokens": 539,
+      "completion_tokens": 391,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 6165,
+      "url": "https://github.com/pallets/flask/issues/6165",
+      "title": "update docs for `MAX_CONTENT_LENGTH`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "enhancement"
+      ],
+      "seconds": 1.622,
+      "prompt_tokens": 476,
+      "completion_tokens": 398,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5825,
+      "url": "https://github.com/pallets/flask/issues/5825",
+      "title": "Document 415 on the receiving json section",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 1.731,
+      "prompt_tokens": 493,
+      "completion_tokens": 364,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5881,
+      "url": "https://github.com/pallets/flask/issues/5881",
+      "title": "asgiref fails with gevent patching",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 2.03,
+      "prompt_tokens": 543,
+      "completion_tokens": 543,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5817,
+      "url": "https://github.com/pallets/flask/issues/5817",
+      "title": "asyncio is not compatible with gevent",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 2.019,
+      "prompt_tokens": 495,
+      "completion_tokens": 547,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2925,
+      "url": "https://github.com/psf/requests/issues/2925",
+      "title": "Deadlock caused by local import in different thread.",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "planned"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.727,
+      "prompt_tokens": 512,
+      "completion_tokens": 360,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2708,
+      "url": "https://github.com/psf/requests/issues/2708",
+      "title": "user-agent not sent in CONNECT makes the request fail (proxy is used)",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.958,
+      "prompt_tokens": 359,
+      "completion_tokens": 469,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 4392,
+      "url": "https://github.com/psf/requests/issues/4392",
+      "title": "Streamed request with preset Host header sends two Host headers",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.982,
+      "prompt_tokens": 493,
+      "completion_tokens": 468,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 4592,
+      "url": "https://github.com/psf/requests/issues/4592",
+      "title": "Malformed `Set-Cookie` containing CRLF does not cause an error",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.515,
+      "prompt_tokens": 560,
+      "completion_tokens": 299,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5436,
+      "url": "https://github.com/psf/requests/issues/5436",
+      "title": "Add response.future_requests_uri, deprecate response.is_permanent_redirect",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 2.082,
+      "prompt_tokens": 278,
+      "completion_tokens": 521,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2766,
+      "url": "https://github.com/psf/requests/issues/2766",
+      "title": "Document threading contract for Session class",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation"
+      ],
+      "predicted": "docs",
+      "priority": "medium",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 1.8,
+      "prompt_tokens": 433,
+      "completion_tokens": 609,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5101,
+      "url": "https://github.com/psf/requests/issues/5101",
+      "title": "clarification of some items related to contributing ",
+      "truth": "docs",
+      "maintainer_labels": [
+        "feature request",
+        "contributor friendly",
+        "documentation"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "seconds": 2.653,
+      "prompt_tokens": 237,
+      "completion_tokens": 359,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5558,
+      "url": "https://github.com/psf/requests/issues/5558",
+      "title": "[Doc] ALL_PROXY is undocumented ",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation",
+        "pr(s) wanted"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "enhancement"
+      ],
+      "seconds": 1.542,
+      "prompt_tokens": 322,
+      "completion_tokens": 372,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 31021,
+      "url": "https://github.com/vercel/next.js/issues/31021",
+      "title": "Next 12 Build Performance on Windows",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "output",
+        "not stale"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.6,
+      "prompt_tokens": 505,
+      "completion_tokens": 341,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 21565,
+      "url": "https://github.com/vercel/next.js/issues/21565",
+      "title": "redirects don't work properly with i18n and basepath",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "internationalization (i18n)"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.612,
+      "prompt_tokens": 497,
+      "completion_tokens": 361,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 58094,
+      "url": "https://github.com/vercel/next.js/issues/58094",
+      "title": "[Next 14] Next.js with custom cache handler fails to serve pre-rendered pages",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "locked"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.791,
+      "prompt_tokens": 565,
+      "completion_tokens": 332,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 73679,
+      "url": "https://github.com/vercel/next.js/issues/73679",
+      "title": "Next.js Cache not working with CircleCI",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "webpack",
+        "performance"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.976,
+      "prompt_tokens": 549,
+      "completion_tokens": 445,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 80665,
+      "url": "https://github.com/vercel/next.js/issues/80665",
+      "title": "Docs: how to enable turbopack's polling feature for the file watcher?",
+      "truth": "feature",
+      "maintainer_labels": [
+        "turbopack",
+        "locked",
+        "improvement"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "question",
+        "help wanted"
+      ],
+      "seconds": 1.998,
+      "prompt_tokens": 389,
+      "completion_tokens": 468,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 61156,
+      "truth": "feature",
+      "predicted": "error",
+      "seconds": 0,
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 82387,
+      "truth": "feature",
+      "predicted": "error",
+      "seconds": 0,
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 53734,
+      "truth": "feature",
+      "predicted": "error",
+      "seconds": 0,
+      "error": "Remote end closed connection without response"
+    }
+  ],
+  "multi_repo_scan": [
+    {
+      "repo": "openminion/openminion",
+      "ok": true,
+      "seconds": 3.363,
+      "fetched": 25,
+      "kinds": {
+        "issue": 21,
+        "pull_request": 4
+      },
+      "newest": 1230
+    },
+    {
+      "repo": "cortensor/community-projects",
+      "ok": true,
+      "seconds": 2.85,
+      "fetched": 25,
+      "kinds": {
+        "pull_request": 25
+      },
+      "newest": 234
+    },
+    {
+      "repo": "Godson-droid/repositter",
+      "ok": true,
+      "seconds": 1.802,
+      "fetched": 0,
+      "kinds": {},
+      "newest": null
+    }
+  ],
+  "ok": true
+}

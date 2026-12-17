@@ -1,0 +1,35 @@
+{
+  "endpoint": "http://127.0.0.1:8765",
+  "health": {
+    "ok": true,
+    "service": "repositter-classify",
+    "portal_key_present": false
+  },
+  "wall_seconds": 22.737,
+  "classify": {
+    "ok": true,
+    "route": "groq",
+    "model": "openai/gpt-oss-120b",
+    "seconds": 22.735,
+    "prompt_tokens": 198,
+    "completion_tokens": 568,
+    "attempts": [
+      {
+        "status": 200,
+        "completion_id": "chatcmpl-219ba964-9fec-41e3-b23e-5f3ec4ac31cd"
+      }
+    ],
+    "report": {
+      "item_number": 1230,
+      "item_kind": "issue",
+      "title": "Crash on save loses work",
+      "category": "bug",
+      "priority": "critical",
+      "summary": "Saving a file triggers a crash, causing loss of unsaved work.",
+      "suggested_labels": [
+        "bug"
+      ],
+      "suggested_next_action": "Reproduce the crash, collect stack trace, identify the failing component in the save routine, write a failing test, fix the bug, and release a hotfix."
+    }
+  }
+}

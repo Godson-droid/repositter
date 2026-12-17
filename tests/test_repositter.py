@@ -942,3 +942,43 @@ def test_verify_all_three_proof_runs():
     verify = _script_module("verify_all")
     result = verify.three_proof_runs()
     assert all(result["checks"].values()) and len(result["runs"]) == 3
+
+def test_benchmark_metrics_and_cost():
+    from repositter.benchmark import heuristic_category, metrics, modelled_cost
+    rows=[{"truth":"bug","predicted":"bug","seconds":1.0,"prompt_tokens":1000,"completion_tokens":100},
+          {"truth":"docs","predicted":"bug","seconds":3.0,"prompt_tokens":1000,"completion_tokens":100}]
+    m=metrics(rows)
+    assert m["accuracy"]==0.5 and m["latency_seconds"]["p95"]==3.0
+    assert m["per_category"]["bug"]["precision"]==0.5
+    cost=modelled_cost(rows,0.15,0.60)
+    assert cost["per_1000_issues_usd"]>0 and "not invoiced" in cost["note"]
+    assert heuristic_category({"title":"How do I configure this?","body_excerpt":""})=="question"
+    assert heuristic_category({"title":"README example is wrong","body_excerpt":"documentation"})=="docs"
+
+def test_endpoint_classify_shape_with_fake_groq():
+    from repositter.benchmark import ClassifyOutcome
+    from repositter.endpoint import classify_item
+    from repositter.schemas import TriageReport
+    class Fake:
+        def classify(self,*,item,repo_slug):
+            return ClassifyOutcome(report=TriageReport(item_number=item["number"],item_kind="issue",title=item["title"],category="bug",priority="high",summary="Crash.",suggested_labels=["bug"],suggested_next_action="Reproduce."),seconds=0.1,prompt_tokens=10,completion_tokens=5,model="fake")
+    out=classify_item({"number":7,"kind":"issue","title":"Crash","body_excerpt":"boom"},"o/r",portal=None,groq=Fake()) if False else None
+    # portal_key_present may be true in some envs; force groq path via monkeypatch-free direct call below
+    from repositter import endpoint
+    orig=endpoint.portal_key_present
+    endpoint.portal_key_present=lambda: False
+    try:
+        out=endpoint.classify_item({"number":7,"kind":"issue","title":"Crash","body_excerpt":"boom"},"o/r",groq=Fake())
+    finally:
+        endpoint.portal_key_present=orig
+    assert out["ok"] and out["route"]=="groq" and out["report"]["category"]=="bug"
+    assert out["prompt_tokens"]==10
+
+def test_benchmark_proof_artifact():
+    from pathlib import Path
+    proof=json.loads((Path(__file__).resolve().parents[1]/"runs/benchmark/proof.json").read_text())
+    assert proof["labels_stripped_before_classify"] is True
+    assert proof["model"]["n"]>=20
+    assert proof["model"]["accuracy"]>proof["keyword_baseline"]["accuracy"]
+    assert len(proof["multi_repo_scan"])>=3 and all(r["ok"] for r in proof["multi_repo_scan"])
+    assert proof["cost"]["per_1000_issues_usd"]>0

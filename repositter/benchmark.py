@@ -1,0 +1,84 @@
+"""Labelled benchmark: accuracy, latency, tokens and cost.
+
+Ground truth is the maintainer label already on a closed issue. Labels are
+stripped before classification, so the classifier sees only title and body.
+A keyword baseline runs beside the model so the model lift is visible, not
+assumed. Cost is computed from returned token usage and explicit per million
+rates supplied by the caller; free tier runs report tokens and a modelled
+paid equivalent, never a claimed invoice.
+"""
+from __future__ import annotations
+import json, math, re, statistics, time, urllib.error, urllib.request
+from dataclasses import dataclass, field
+from .portal import _extract_json_object, _validate_report
+from .relay import attach_credential
+from .schemas import TriageReport
+
+LABEL_TO_CATEGORY={"bug":"bug","type: bug":"bug","enhancement":"feature","feature":"feature","type: enhancement":"feature","improvement":"feature","documentation":"docs","docs":"docs","type: docs":"docs","question":"question","*question":"question"}
+LABEL_QUERIES=[("bug","bug"),("type: bug","bug"),("enhancement","feature"),("type: enhancement","feature"),("improvement","feature"),("documentation","docs"),("docs","docs"),("type: docs","docs"),("question","question")]
+CATEGORIES=["bug","feature","docs","question"]
+INSTRUCTIONS="""Classify the GitHub issue. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action. bug=broken behaviour, feature=new capability, question=asking how, docs=documentation problem."""
+
+@dataclass
+class ClassifyOutcome:
+    report: TriageReport
+    seconds: float
+    prompt_tokens: int=0
+    completion_tokens: int=0
+    model: str=""
+    attempts: list=field(default_factory=list)
+
+class GroqClassifier:
+    """Direct Groq classify route; env key for judges, surrogate locally."""
+    def __init__(self, model="openai/gpt-oss-120b", opener=None):
+        self.model=model; self.opener=opener or urllib.request.urlopen
+    def classify(self, *, item, repo_slug):
+        prompt=f"{INSTRUCTIONS}\nRepo {repo_slug}\nNumber {item['number']}\nTitle {item['title']}\nBody:\n{item.get('body_excerpt','')[:1200]}"
+        body=json.dumps({"model":self.model,"messages":[{"role":"user","content":prompt}],"max_tokens":768,"temperature":0,"response_format":{"type":"json_object"}}).encode()
+        started=time.time()
+        for attempt in range(3):
+            req=urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",data=body,method="POST",headers={"Content-Type":"application/json","User-Agent":"RepoSitter benchmark"})
+            attach_credential(req,"custom.groq",["api.groq.com"],"GROQ_API_KEY")
+            try:
+                with self.opener(req,timeout=120) as resp:
+                    payload=json.loads(resp.read().decode())
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429,500,502,503) or attempt==2: raise
+                time.sleep(20*(attempt+1))
+            except (urllib.error.URLError,ConnectionError):
+                if attempt==2: raise
+                time.sleep(15*(attempt+1))
+        content=payload["choices"][0]["message"]["content"]
+        parsed=_extract_json_object(content)
+        if parsed is None: raise ValueError("no JSON in model reply")
+        usage=payload.get("usage") or {}
+        return ClassifyOutcome(report=_validate_report(parsed,item),seconds=round(time.time()-started,3),prompt_tokens=int(usage.get("prompt_tokens") or 0),completion_tokens=int(usage.get("completion_tokens") or 0),model=self.model,attempts=[{"status":200,"completion_id":payload.get("id")}])
+
+_KEYWORDS={"bug":["crash","error","fails","broken","regression","exception","wrong","bug","not working"],"feature":["add support","feature request","please add","enhancement","would be nice","allow"],"docs":["documentation","readme","docs","example","typo","guide"],"question":["how do","how to","is it possible","question","why does","can i"]}
+def heuristic_category(item):
+    text=(item["title"]+" "+item.get("body_excerpt","")).lower()
+    scores={c:sum(text.count(k) for k in words) for c,words in _KEYWORDS.items()}
+    best=max(scores,key=scores.get)
+    return best if scores[best] else "bug"
+
+def percentile(values,p):
+    if not values: return 0.0
+    s=sorted(values); idx=min(len(s)-1,max(0,math.ceil(p/100*len(s))-1)); return round(s[idx],3)
+
+def metrics(rows):
+    n=len(rows); correct=sum(r["predicted"]==r["truth"] for r in rows)
+    per={}
+    for c in CATEGORIES:
+        tp=sum(r["predicted"]==c and r["truth"]==c for r in rows)
+        fp=sum(r["predicted"]==c and r["truth"]!=c for r in rows)
+        fn=sum(r["predicted"]!=c and r["truth"]==c for r in rows)
+        per[c]={"support":tp+fn,"precision":round(tp/(tp+fp),4) if tp+fp else None,"recall":round(tp/(tp+fn),4) if tp+fn else None}
+    lat=[r["seconds"] for r in rows]
+    return {"n":n,"accuracy":round(correct/n,4) if n else 0,"correct":correct,"per_category":per,
+      "latency_seconds":{"mean":round(statistics.mean(lat),3) if lat else 0,"p50":percentile(lat,50),"p95":percentile(lat,95),"max":round(max(lat),3) if lat else 0},
+      "prompt_tokens":sum(r.get("prompt_tokens",0) for r in rows),"completion_tokens":sum(r.get("completion_tokens",0) for r in rows)}
+
+def modelled_cost(rows,input_per_million,output_per_million):
+    cost=sum(r.get("prompt_tokens",0) for r in rows)/1e6*input_per_million+sum(r.get("completion_tokens",0) for r in rows)/1e6*output_per_million
+    return {"input_usd_per_million":input_per_million,"output_usd_per_million":output_per_million,"total_usd":round(cost,6),"per_issue_usd":round(cost/len(rows),6) if rows else 0,"per_1000_issues_usd":round(cost/len(rows)*1000,4) if rows else 0,"note":"Modelled from returned token usage at caller supplied rates. Free tier runs are not invoiced at this amount."}

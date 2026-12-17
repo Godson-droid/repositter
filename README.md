@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-65 tests passing (`tests/test_repositter.py`, no network, model or
+68 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -293,4 +293,17 @@ A second genuine upstream issue candidate, skill admission invisibility
 from finding F2, is documented with reproduction in
 docs/upstream-issue-candidate.md and has not been filed yet.
 
-Upstream issue already filed: https://github.com/openminion/openminion/issues/1230 (Groq tool names leaking into submit_output-only internal calls).
+
+## Labelled benchmark and live endpoint
+
+36 closed issues from four public repositories, maintainer label as ground
+truth, labels stripped before classification: 63.9 percent accuracy
+against a 50.0 percent keyword baseline, p50 latency 1.731 seconds, p95
+2.112 seconds, modelled cost $0.2913 per 1000 issues. Multi repo scan and
+the live classify endpoint are documented in docs/BENCHMARK.md, with the
+maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
+
+
+## Demo video
+
+https://youtu.be/XEXhUsdk2YQ
