@@ -179,7 +179,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
   https://godson-droid.github.io/repositter/ (both verified by public
   read back; see FINDINGS.md).
 
-## Current state (2026-12-16, SDK 0.1.27)
+## Current state (2026-12-17, SDK 0.1.27)
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
@@ -212,7 +212,7 @@ gate. Approval resumed the same held thread and executed exactly
 one mock write, `add_labels` for PR #1202 with `documentation`,
 verified by mock read back. Raw GitHub request calls stayed zero,
 6 relay requests, 206.0 seconds. Twenty two numbered findings, F1 to F22, are in
-FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
+FINDINGS.md; issue [805](https://github.com/openminion/openminion/issues/805) was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md. Second upstream issue [1230](https://github.com/openminion/openminion/issues/1230) (Groq tool names leaking into submit_output-only internal calls) was filed 2026-12-17; maintainer J (wireindevice) accepted the narrowing to the internal/subagent tool-surface question and asked for the redacted evidence, which was replied on the issue.
 Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
 reproducible with `scripts/portal_probe.py`): public health returned
