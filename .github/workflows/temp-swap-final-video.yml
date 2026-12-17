@@ -33,8 +33,8 @@ jobs:
               p.write_text(t)
           p = pathlib.Path("scripts/verify_evidence.py")
           t = p.read_text()
-          a = '"WZZWMHsCNjQ" in demo and "A8kSJLWZbfE" not in demo + readme and "KIV6jKdHowA" not in demo + readme'
-          b = '"s-pxa3iJuQ8" in demo and "WZZWMHsCNjQ" not in demo + readme and "A8kSJLWZbfE" not in demo + readme and "KIV6jKdHowA" not in demo + readme'
+          a = '"WZZWMHsCNjQ" in demo and "A8kSJLWZbfE" not in demo+readme and "KIV6jKdHowA" not in demo+readme'
+          b = '"s-pxa3iJuQ8" in demo and "WZZWMHsCNjQ" not in demo+readme and "A8kSJLWZbfE" not in demo+readme and "KIV6jKdHowA" not in demo+readme'
           assert a in t
           p.write_text(t.replace(a, b))
           pathlib.Path(".github/workflows/temp-swap-final-video.yml").unlink()
