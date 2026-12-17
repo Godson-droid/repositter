@@ -46,7 +46,7 @@ export function Nav() {
           <ExtLink href={meta.scratchUrl} className="hidden text-moon-300 min-[1600px]:inline-flex">
             Scratch repo
           </ExtLink>
-          <ExtLink href={meta.eventUrl} className="hidden text-moon-300 sm:inline-flex">
+          <ExtLink href="https://dorahacks.io/build/51339" className="hidden text-moon-300 sm:inline-flex">
             DoraHacks
           </ExtLink>
         <ExtLink href="https://youtu.be/uADL-H1vrHY" className="hidden sm:inline-flex items-center gap-1.5 text-moon-300 hover:text-moon-100 transition-colors">Demo</ExtLink>
