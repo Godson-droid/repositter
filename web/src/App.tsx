@@ -3,6 +3,7 @@ import { Hero } from './components/Hero'
 import { Headlines } from './components/Headlines'
 import { Stats } from './components/Stats'
 import { Triage } from './components/Triage'
+import { InteractiveClassify } from './components/InteractiveClassify'
 import { Runs } from './components/Runs'
 import { Gate } from './components/Gate'
 import { Memory } from './components/Memory'
@@ -15,10 +16,11 @@ export default function App() {
     <div className="min-h-screen bg-night-950">
       <Nav />
       <main>
-        <Hero /><section style={{padding:"16px",textAlign:"center"}}><a href="https://github.com/Godson-droid/repositter/blob/main/JUDGE.md">JUDGE path: 65 tests, offline 11 checks, setup with your own key</a></section>
+        <Hero />
         <Headlines />
         <Stats />
         <Triage />
+        <InteractiveClassify />
         <Runs />
         <Gate />
         <Memory />

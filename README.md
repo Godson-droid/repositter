@@ -285,3 +285,10 @@ Details and evidence are in FINDINGS.md.
 - `FINDINGS.md` — building blocks tested and every friction point or
   bug found, with reproductions. `DEMO.md` — the demo recording
   runbook.
+
+Interactive dashboard demo: pick any of seven recorded live items and replay
+the Portal Gemma classify route, typed verdict and approval hold. The page
+states plainly that it replays recorded verdicts and exposes no API key.
+A second genuine upstream issue candidate, skill admission invisibility
+from finding F2, is documented with reproduction in
+docs/upstream-issue-candidate.md and has not been filed yet.
