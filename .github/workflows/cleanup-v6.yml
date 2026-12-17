@@ -13,8 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Remove node_modules and fix preserved video link
+      - name: Restore runs proof, remove node_modules, fix video link
         run: |
+          unzip -o repositter-v6-question-bundle.zip 'runs/*'
+          ls -la runs/benchmark/
           python - <<'PY'
           import pathlib
           for f in ["README.md", "JUDGE.md", "DEMO.md"]:
@@ -31,13 +33,12 @@ jobs:
           python -m pytest -q 2>&1 | tail -3
           python scripts/verify_evidence.py
           python scripts/verify_all.py
-          git checkout -- runs/ repositter.egg-info 2>/dev/null || true
-          git clean -fd runs/ 2>/dev/null || true
-          rm -f .github/workflows/cleanup-v6.yml
+          git checkout -- runs/verify-all/ repositter.egg-info 2>/dev/null || true
+          rm -f .github/workflows/cleanup-v6.yml repositter-v6-question-bundle.zip
           git add -A
           git status --short | head -20
           git diff --cached --stat | tail -5
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: remove web/node_modules from v6 branch, fix preserved WZZ video link, ignore node_modules"
+          git commit -m "chore: restore v6 runs proof, remove web/node_modules, fix preserved WZZ video link, ignore node_modules"
           git push origin HEAD:v6-question-bundle
