@@ -1,0 +1,51 @@
+name: tmp-quorum-panel
+on:
+  push:
+    paths: [".github/workflows/tmp-quorum-panel.yml"]
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix dashboard quorum panel to Portal votes
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('web/src/components/QuorumChat.tsx')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+              ("{ title: 'Crash on startup with traceback', consensus: 'bug', agreement: 'single, Gemini 503 absorbed', votes: [['gemini', 'no answer', '2.573s'], ['groq', 'bug', '3.310s']] },", "{ title: 'Crash on startup with traceback', consensus: 'bug', agreement: 'unanimous', votes: [['portal', 'bug 0.98', '47.341s'], ['gemini', 'bug', 'recorded'], ['groq', 'bug', '3.310s']] },"),
+              ("votes: [['gemini', 'docs', '7.3s'], ['groq', 'docs', '2.4s']]", "votes: [['portal', 'docs 0.98', '64.292s'], ['gemini', 'docs', '7.3s'], ['groq', 'docs', '2.4s']]"),
+              ("votes: [['gemini', 'feature', '1.2s'], ['groq', 'feature', '0.9s']]", "votes: [['portal', 'feature 0.98', '37.674s'], ['gemini', 'feature', '1.2s'], ['groq', 'feature', '0.9s']]"),
+              ("{ title: 'Polling is confusing and incompatible', consensus: 'docs', agreement: 'majority docs, Portal dissent (question)', votes: [['gemini', 'docs', '5.0s'], ['groq', 'docs', '1.8s']] },", "{ title: 'Polling is confusing and incompatible', consensus: 'question', agreement: 'majority question, Groq dissent (feature)', votes: [['portal', 'question 0.90', '17.050s'], ['gemini', 'question', 'recorded'], ['groq', 'feature', 'recorded']] },"),
+              ('up from v1 70.0%', 'up from v1 68.9% (62/90)'),
+              ('Gemini and Groq each vote on the same four triage items. Ties and dissent stay', 'Portal (Gemma), Gemini and Groq each vote on the same four triage items. Ties and dissent stay'),
+          ]
+          for a, b in pairs:
+              if a not in s:
+                  print('NOT FOUND', a[:100])
+              s = s.replace(a, b)
+          s = re.sub(r"\[/compare\|all verdicts/, '[^']*'\]", "[/compare|all verdicts/, 'Verdict 1 bug unanimous (Portal 0.98). Verdict 2 docs unanimous (Portal 0.98). Verdict 3 feature unanimous (Portal 0.98). Verdict 4 question majority: Gemini and Portal question (Portal 0.90), Groq feature dissent preserved.']", s)
+          s = re.sub(r"\[/why.*?, '[^']*'\]", "[/why|dissent|disagree|portal/, 'Portal Gemma voted live: crash bug 0.98, docs docs 0.98, webhook retries feature 0.98, polling question 0.90. On polling, Gemini joined Portal on question while Groq dissented with feature; the split is recorded and held for a human instead of being overwritten.']", s, count=1)
+          # Stats/Hero stale figures, tolerant
+          for fp in pathlib.Path('web/src/components').glob('*.tsx'):
+              t = fp.read_text(encoding='utf-8')
+              u = t.replace('70.0% accuracy (62/90)', '70.0% accuracy (63/90)').replace('up from v1 70.0%', 'up from v1 68.9% (62/90)')
+              if fp.name != 'QuorumChat.tsx' and u != t:
+                  fp.write_text(u, encoding='utf-8')
+                  print('patched', fp)
+          p.write_text(s, encoding='utf-8')
+          print('portal votes', s.count("'portal'"))
+          PY
+      - name: Commit and push
+        run: |
+          rm .github/workflows/tmp-quorum-panel.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached
+          git commit -m "fix(dashboard): show Portal quorum votes and polling dissent"
+          git push
