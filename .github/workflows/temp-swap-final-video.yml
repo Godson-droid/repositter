@@ -13,7 +13,7 @@ jobs:
       - name: Swap final demo video
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           old = "WZZWMHsCNjQ"
           new = "s-pxa3iJuQ8"
           files = ["README.md", "JUDGE.md", "DEMO.md", "demo/buidl-submission.md", "web/src/components/Nav.tsx"]
@@ -24,12 +24,13 @@ jobs:
               print(f, n)
               assert n >= 1, f
               p.write_text(t.replace(old, new))
-          reps = [("DEMO.md", "(3 minutes 4 seconds, captioned)", "(3 minutes 35 seconds, captioned)"), ("demo/buidl-submission.md", "(3 minutes 4 seconds, captioned", "(3 minutes 35 seconds, captioned")]
-          for f, a, b in reps:
+          for f in ["DEMO.md", "demo/buidl-submission.md"]:
               p = pathlib.Path(f)
               t = p.read_text()
-              assert a in t, (f, a)
-              p.write_text(t.replace(a, b))
+              t, n = re.subn(r"3 minutes\s+4 seconds", "3 minutes 35 seconds", t)
+              print(f, "duration", n)
+              assert n >= 1, f
+              p.write_text(t)
           p = pathlib.Path("scripts/verify_evidence.py")
           t = p.read_text()
           a = '"WZZWMHsCNjQ" in demo and "A8kSJLWZbfE" not in demo + readme and "KIV6jKdHowA" not in demo + readme'
