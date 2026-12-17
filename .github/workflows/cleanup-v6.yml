@@ -1,0 +1,43 @@
+name: cleanup-v6
+on:
+  push:
+    branches: [v6-question-bundle]
+    paths: [.github/workflows/cleanup-v6.yml]
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Remove node_modules and fix preserved video link
+        run: |
+          python - <<'PY'
+          import pathlib
+          for f in ["README.md", "JUDGE.md", "DEMO.md"]:
+              p = pathlib.Path(f); t = p.read_text()
+              t = t.replace("WZZ-s0sPzP8", "WZZWMHsCNjQ")
+              p.write_text(t)
+              print(f, "WZZWMHsCNjQ" in t, "96 tests" in t, "21 checks" in t)
+          gi = pathlib.Path(".gitignore"); g = gi.read_text()
+          if "node_modules" not in g:
+              gi.write_text(g.rstrip() + "\nnode_modules/\nweb/dist/\n")
+          PY
+          rm -rf web/node_modules web/dist
+          pip install -q -e . pytest
+          python -m pytest -q 2>&1 | tail -3
+          python scripts/verify_evidence.py
+          python scripts/verify_all.py
+          git checkout -- runs/ repositter.egg-info 2>/dev/null || true
+          git clean -fd runs/ 2>/dev/null || true
+          rm -f .github/workflows/cleanup-v6.yml
+          git add -A
+          git status --short | head -20
+          git diff --cached --stat | tail -5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: remove web/node_modules from v6 branch, fix preserved WZZ video link, ignore node_modules"
+          git push origin HEAD:v6-question-bundle
