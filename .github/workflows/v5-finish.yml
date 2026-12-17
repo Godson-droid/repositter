@@ -1,0 +1,66 @@
+name: Finish v5 publish (temporary)
+on:
+  push:
+    paths:
+      - .github/workflows/v5-finish.yml
+permissions:
+  contents: write
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tidy links, update Stats footer, verify, deploy dashboard, publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          readme=open('README.md',encoding='utf-8').read()
+          readme=readme.replace('<!-- preserved live links -->','## Links')
+          lines=[l for l in readme.splitlines() if not l.startswith('- Video: v3 cut')]
+          readme='\n'.join(lines).rstrip()+'\n'
+          for m in ['WZZWMHsCNjQ','dorahacks.io/build/51339','community-projects/pull/224','godson-droid.github.io/repositter','Portal','96 tests']:
+              assert m in readme, m
+          open('README.md','w',encoding='utf-8').write(readme)
+          stats_path='web/src/components/Stats.tsx'
+          stats=open(stats_path,encoding='utf-8').read()
+          if '5.957' not in stats:
+              assert '96 tests.' in stats
+              stats=stats.replace('96 tests.','96 tests. v5 docs/question negative (docs recall 61.5%, question 9.5%, mean latency 5.957s).',1)
+              open(stats_path,'w',encoding='utf-8').write(stats)
+          print('README Links and Stats footer updated')
+          PY
+          git diff --stat
+          pip install -q -r requirements-dev.txt
+          python -m pytest -q 2>&1 | tee /tmp/pytest.txt
+          grep -E '96 passed' /tmp/pytest.txt
+          python scripts/verify_evidence.py 2>&1 | tee /tmp/verify.txt
+          grep -E '21/21 evidence checks passed' /tmp/verify.txt
+          cd web
+          npm ci || npm install
+          npm run build
+          OUT=dist
+          test -f "$OUT/index.html"
+          touch "$OUT/.nojekyll"
+          cd "$OUT"
+          git init -q -b gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm 'deploy dashboard v5 docs/question'
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          cd "$GITHUB_WORKSPACE"
+          rm -rf web/dist web/node_modules .github/workflows/v5-finish.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'docs(web): Stats footer v5 docs/question negative; tidy preserved links'
+          git push
