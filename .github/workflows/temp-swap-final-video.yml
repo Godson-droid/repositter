@@ -1,0 +1,47 @@
+name: temp-swap-final-video
+on:
+  push:
+    paths:
+      - ".github/workflows/temp-swap-final-video.yml"
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap final demo video
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          old = "WZZWMHsCNjQ"
+          new = "s-pxa3iJuQ8"
+          files = ["README.md", "JUDGE.md", "DEMO.md", "demo/buidl-submission.md", "web/src/components/Nav.tsx"]
+          for f in files:
+              p = pathlib.Path(f)
+              t = p.read_text()
+              n = t.count(old)
+              print(f, n)
+              assert n >= 1, f
+              p.write_text(t.replace(old, new))
+          reps = [("DEMO.md", "(3 minutes 4 seconds, captioned)", "(3 minutes 35 seconds, captioned)"), ("demo/buidl-submission.md", "(3 minutes 4 seconds, captioned", "(3 minutes 35 seconds, captioned")]
+          for f, a, b in reps:
+              p = pathlib.Path(f)
+              t = p.read_text()
+              assert a in t, (f, a)
+              p.write_text(t.replace(a, b))
+          p = pathlib.Path("scripts/verify_evidence.py")
+          t = p.read_text()
+          a = '"WZZWMHsCNjQ" in demo and "A8kSJLWZbfE" not in demo + readme and "KIV6jKdHowA" not in demo + readme'
+          b = '"s-pxa3iJuQ8" in demo and "WZZWMHsCNjQ" not in demo + readme and "A8kSJLWZbfE" not in demo + readme and "KIV6jKdHowA" not in demo + readme'
+          assert a in t
+          p.write_text(t.replace(a, b))
+          pathlib.Path(".github/workflows/temp-swap-final-video.yml").unlink()
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: swap in final demo video s-pxa3iJuQ8"
+          git push
