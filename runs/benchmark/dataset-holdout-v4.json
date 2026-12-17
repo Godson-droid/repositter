@@ -1,0 +1,613 @@
+[
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 16417,
+      "kind": "issue",
+      "title": "0.142.0: app fails to start when OTEL_EXPORTER_OTLP_ENDPOINT is set but the opentelemetry extra isn't installed",
+      "body_excerpt": "\n### Discussed in https://github.com/fastapi/fastapi/discussions/16413\n\n<div type='discussions-op-text'>\n\n<sup>Originally posted by **kareem-modal** September 29, 2026</sup>\n### First Check\n\n- [X] I added a very descriptive title here.\n- [X] I used the GitHub search to find a similar question and didn't find it.\n- [X] I searched the FastAPI documentation, with the integrated search.\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/pydantic/pydantic).\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\n\n### Commit to Help\n\n- [X] I commit to help with one of those options \ud83d\udc46\n\n### Example Code\n\n```python\nexport OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 \r\n  uv run --with fastapi==0.142.0 --with uvicorn \\\r\n    python -c 'import uvicorn; from fastapi import FastAPI; uvicorn.run(FastAPI(), p",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-09-30T09:30:02Z",
+      "comments": 1
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/16417"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 15764,
+      "kind": "issue",
+      "title": "0.137.0: `APIRoute.tags` invisible to type checkers in generate_unique_id_function (regression from #15745)",
+      "body_excerpt": "\n### Discussed in https://github.com/fastapi/fastapi/discussions/15749\n\n<div type='discussions-op-text'>\n\n<sup>Originally posted by **tedserbinski** June 15, 2026</sup>\n### First check\n\n- I searched existing discussions and issues \u2014 no existing report for this.\n- This is about a **type-checker regression in 0.137.0**, not a runtime bug (runtime is unaffected).\n\n### Summary\n\nIn **0.137.0**, the documented `generate_unique_id_function` pattern from [Advanced \u2192 Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/) \u2014 which reads `route.tags` \u2014 now fails static type checking. Type checkers report that `APIRoute` has no attribute `tags`, even though the docs still show exactly this code and it works fine at runtime.\n\nThis appears to be an unintended side-effect of #15745 (\"Refactor internals to preserve APIRouter and APIRoute instances\"): `APIRoute.__init__` was changed to delegate state-setting to a helper that receives `self` cast to the `_APIRouteLike` Protocol, and `APIRoute` itself no longer carries a class-level `tags` annotation. So the attribute is still assigned at runtime, but it's invisible to type checkers looking at the `APIRoute` type.\n\n### Reproducible",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-06-15T11:12:03Z",
+      "comments": 2
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/15764"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 16010,
+      "kind": "issue",
+      "title": "app.frontend() with fallback=\"index.html\" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)",
+      "body_excerpt": "\n### Discussed in https://github.com/fastapi/fastapi/discussions/15979\n\n<div type='discussions-op-text'>\n\n<sup>Originally posted by **UditDewan** July 12, 2026</sup>\n### First Check\n\n- [x] I added a very descriptive title here.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I searched the FastAPI documentation, with the integrated search.\n- [x] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\n- [x] I already read and followed all the tutorial in the docs and didn't find an answer.\n- [x] I already checked if it is not related to FastAPI but to Pydantic.\n- [x] I already checked if it is not related to FastAPI but to Swagger UI.\n- [x] I already checked if it is not related to FastAPI but to ReDoc.\n\n### Commit to Help\n\n- [x] I commit to help with one of those options \ud83d\udc46\n\n### Example Code\n\n```python\nimport os\nimport tempfile\n\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\ndist = tempfile.mkdtemp()\nwith open(os.path.join(dist, \"index.html\"), \"w\") as f:\n    f.write(\"<html>SPA shell</html>\")\n\napp = FastAPI()\napp.frontend(\"/\", directory=dist, fallback=\"index.html\")\n\nclient = TestClient(app)\n\n# The",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-16T08:50:06Z",
+      "comments": 2
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/16010"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 13399,
+      "kind": "issue",
+      "title": "Dependency Models created from Form input data are loosing metadata(field set) and are enforcing validation on default values.",
+      "body_excerpt": "\n### Discussed in https://github.com/fastapi/fastapi/discussions/13380\n\n<div type='discussions-op-text'>\n\n<sup>Originally posted by **sneakers-the-rat** February 16, 2025</sup>\n### First Check\n\n- [X] I added a very descriptive title here.\n- [X] I used the GitHub search to find a similar question and didn't find it.\n- [X] I searched the FastAPI documentation, with the integrated search.\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/pydantic/pydantic).\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\n\n### Commit to Help\n\n- [X] I commit to help with one of those options \ud83d\udc46\n\n### Example Code\n\n**Short version (UPD by @YuriiMotov):**\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import FastAPI, Form\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\nclass Exampl",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-02-20T14:36:29Z",
+      "comments": 32
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/13399"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "question-migrate"
+    ],
+    "item": {
+      "number": 13175,
+      "kind": "issue",
+      "title": "Duplicated OperationID when adding route with multiple methods",
+      "body_excerpt": "### Discussed in https://github.com/fastapi/fastapi/discussions/8449\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **bruchar1** March 30, 2022</sup>\r\n### First Check\r\n\r\n- [X] I added a very descriptive title to this issue.\r\n- [X] I used the GitHub search to find a similar issue and didn't find it.\r\n- [X] I searched the FastAPI documentation, with the integrated search.\r\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\r\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\r\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/samuelcolvin/pydantic).\r\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\r\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\r\n\r\n### Commit to Help\r\n\r\n- [X] I commit to help with one of those options \ud83d\udc46\r\n\r\n### Example Code\r\n\r\n```python\r\nrouter.add_api_route(\r\n    \"/clear\",\r\n    clear,\r\n    methods=[\"POST\", \"DELETE\"]\r\n)\r\n```\r\n\r\n\r\n### Description\r\n\r\nSeems to be caused by #4650.\r\n\r\nThe new `generate_unique_i",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-08T08:52:57Z",
+      "comments": 5
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/13175"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 11215,
+      "kind": "issue",
+      "title": "Potential footgun when using custom `Response(background=<Task()>)` in conjunction with injected `BackgroundTasks` - the custom response overwrites the tasks",
+      "body_excerpt": "### Discussed in https://github.com/tiangolo/fastapi/discussions/11214\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **netanel-haber** February 28, 2024</sup>\r\n### First Check\r\n\r\n- [X] I added a very descriptive title here.\r\n- [X] I used the GitHub search to find a similar question and didn't find it.\r\n- [X] I searched the FastAPI documentation, with the integrated search.\r\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\r\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\r\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/pydantic/pydantic).\r\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\r\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\r\n\r\n### Commit to Help\r\n\r\n- [X] I commit to help with one of those options \ud83d\udc46\r\n\r\n### Example Code\r\n\r\n```python\r\nfrom fastapi import FastAPI, BackgroundTasks\r\nfrom starlette.responses import Response, BackgroundTask\r\nimport uvicorn\r\n\r\napp = FastAPI()\r\n\r\n@app.get(\"/\")\r\nasync def endpo",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-02-28T14:57:07Z",
+      "comments": 7
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/11215"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 12245,
+      "kind": "issue",
+      "title": "Optional form field not working with test client",
+      "body_excerpt": "### Discussed in https://github.com/fastapi/fastapi/discussions/12227\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **MartinAchtnerAA** September 19, 2024</sup>\r\n### First Check\r\n\r\n- [X] I added a very descriptive title here.\r\n- [X] I used the GitHub search to find a similar question and didn't find it.\r\n- [X] I searched the FastAPI documentation, with the integrated search.\r\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\r\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\r\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/pydantic/pydantic).\r\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\r\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\r\n\r\n### Commit to Help\r\n\r\n- [X] I commit to help with one of those options \ud83d\udc46\r\n\r\n### Example Code\r\n\r\n```python\r\nfrom typing import Annotated, Literal, Optional\r\n\r\nfrom fastapi import FastAPI, Form\r\nfrom fastapi.testclient import TestClient\r\n\r\napp = FastAPI()\r\n\r\n@app.post(\"/\")\r\nasy",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-09-22T07:25:15Z",
+      "comments": 11
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/12245"
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 11251,
+      "kind": "issue",
+      "title": "Breaking change with path parameters when updating to pydantic>=2 from pydantic<2",
+      "body_excerpt": "### Discussed in https://github.com/tiangolo/fastapi/discussions/11250\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **ThirVondukr** March  5, 2024</sup>\r\n### First Check\r\n\r\n- [X] I added a very descriptive title here.\r\n- [X] I used the GitHub search to find a similar question and didn't find it.\r\n- [X] I searched the FastAPI documentation, with the integrated search.\r\n- [X] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\r\n- [X] I already read and followed all the tutorial in the docs and didn't find an answer.\r\n- [X] I already checked if it is not related to FastAPI but to [Pydantic](https://github.com/pydantic/pydantic).\r\n- [X] I already checked if it is not related to FastAPI but to [Swagger UI](https://github.com/swagger-api/swagger-ui).\r\n- [X] I already checked if it is not related to FastAPI but to [ReDoc](https://github.com/Redocly/redoc).\r\n\r\n### Commit to Help\r\n\r\n- [X] I commit to help with one of those options \ud83d\udc46\r\n\r\n### Example Code\r\n\r\n```python\r\nfrom uuid import UUID\r\n\r\nfrom fastapi import FastAPI\r\n\r\napp = FastAPI()\r\n\r\n\r\n@app.get(\"/int/{path}\")\r\nasync def int_(path: int | str):\r\n    return str(type(path))\r\n\r\n\r\n@app.get",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-03-05T09:57:58Z",
+      "comments": 5
+    },
+    "url": "https://github.com/fastapi/fastapi/issues/11251"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "concurrency",
+      "pooling"
+    ],
+    "item": {
+      "number": 1171,
+      "kind": "issue",
+      "title": "PoolTimeout when num tasks in asyncio.gather() exceeds client max_connections",
+      "body_excerpt": "### Checklist\r\n\r\n- Reproducible on 0.13.3\r\n- [This issue](https://github.com/encode/httpx/issues/720) seems similar but it's closed and was supposedly fixed\r\n\r\n### Describe the bug\r\n\r\nIf the number of tasks executed via `asyncio.gather(...)` is greater than `max_connections`, i get a `PoolTimeout`. It seems like maybe this is happening because the tasks that have completed aren't releasing their connections upon completion.\r\n\r\nI'm new to `asyncio` so it's possible I'm doing something wrong, but haven't been able to find any documentation or issues that cover this case definitively.\r\n\r\n### To reproduce\r\n\r\n```python\r\nimport asyncio\r\nimport httpx\r\n\r\nasync def main() -> None:\r\n    url = \"https://www.example.com\"\r\n    max_connections = 2\r\n    timeout = httpx.Timeout(5.0, pool=2.0)\r\n    limits = httpx.Limits(max_connections=2)\r\n    client = httpx.AsyncClient(timeout=timeout, pool_limits=limits)\r\n\r\n    async with client:\r\n        tasks = []\r\n        for _ in range(max_connections + 1):\r\n            tasks.append(client.get(url))\r\n        await asyncio.gather(*tasks)\r\n\r\nif __name__ == \"__main__\":\r\n    loop = asyncio.get_event_loop()\r\n    try:\r\n        loop.run_until_complete(main())\r\n    fi",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-08-11T19:04:01Z",
+      "comments": 23
+    },
+    "url": "https://github.com/encode/httpx/issues/1171"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "discussion",
+      "external"
+    ],
+    "item": {
+      "number": 96,
+      "kind": "issue",
+      "title": "h11._util.RemoteProtocolError: can't handle event type ConnectionClosed when role=SERVER and state=SEND_RESPONSE",
+      "body_excerpt": "I intermittently got this error when load testing uvicorn endpoint.\r\n\r\nThis error comes from a proxy endpoint where I am also using `encode/http3` to perform HTTP client calls.\r\n\r\n```\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/client.py\", line 365, in post\r\n    timeout=timeout,\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/client.py\", line 497, in request\r\n    timeout=timeout,\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/client.py\", line 112, in send\r\n    allow_redirects=allow_redirects,\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/client.py\", line 145, in send_handling_redirects\r\n    request, verify=verify, cert=cert, timeout=timeout\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection_pool.py\", line 121, in send\r\n    raise exc\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection_pool.py\", line 116, in send\r\n    request, verify=verify, cert=cert, timeout=timeout\r\n  File \"/project/venv/lib/python3.7/site-packages/http3/dispatch/connection.py\", line 59, in send\r\n    response = await self.h11_connection.send(request, timeout=timeout)\r\n  File \"/project/venv/lib/python3.7/site-packages/http",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-06-18T16:36:16Z",
+      "comments": 110
+    },
+    "url": "https://github.com/encode/httpx/issues/96"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "concurrency",
+      "pooling",
+      "httpcore"
+    ],
+    "item": {
+      "number": 1461,
+      "kind": "issue",
+      "title": "Pool connection may not be closed correctly in AsyncClient when cancelling the request",
+      "body_excerpt": "### Checklist\r\n\r\n[x] The bug is reproducible in 0.16.1.\r\n\r\n### Describe the bug\r\n\r\nUsing AsyncClient, the connection of a request might not be closed correctly when cancelling the asynchroneous request using `task.cancel()`. This may lead to a PoolTimeout error since the connection pool may get full after several requests\r\n\r\n### To reporoduce\r\n```\r\nimport asyncio\r\nimport httpx\r\n\r\n\r\nasync def main():\r\n    limits = httpx.Limits(max_keepalive_connections=5, max_connections=10)\r\n    async with httpx.AsyncClient(limits=limits) as client:\r\n        await client.get('https://www.google.com')\r\n        while True:\r\n            print(await client._transport.get_connection_info())\r\n            done, pending = await asyncio.wait([asyncio.create_task(client.get('https://www.google.com')),\r\n                                             asyncio.create_task(client.get('https://www.microsoft.com'))],\r\n                                            return_when=asyncio.FIRST_COMPLETED)\r\n            for task in pending:\r\n                task.cancel()\r\n            for task in done:\r\n                if task.exception():\r\n                    raise task.exception()\r\nasyncio.run(main())\r\n``` \r\n\r\nRemoving the `t",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-02-08T13:59:36Z",
+      "comments": 3
+    },
+    "url": "https://github.com/encode/httpx/issues/1461"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 2985,
+      "kind": "issue",
+      "title": "Allow URLs where username or password contains unescaped '@'.",
+      "body_excerpt": "Discussed in https://github.com/encode/httpx/discussions/2984\r\n\r\nWe don't gracefully handle the case where a `@` character is present and unescaped in a URL userinfo/authority section.\r\nI've confirmed that this is a valid issue, and reduced it down to demonstrating against the `httpx.URL()` API.\r\n\r\nTested the behaviour for Chrome's URL parsing behaviour using username/password against `example.com`.\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-12-06T13:48:21Z",
+      "comments": 0
+    },
+    "url": "https://github.com/encode/httpx/issues/2985"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 309,
+      "kind": "issue",
+      "title": "h11._util.LocalProtocolError: Too little data for declared Content-Length",
+      "body_excerpt": "client POC:\r\n\r\n```python\r\nimport asyncio\r\nimport logging\r\nimport httpx\r\n\r\nlogging.basicConfig(level=logging.DEBUG)\r\n\r\n\r\nasync def test():\r\n    client = httpx.AsyncClient()\r\n    url = 'http://127.0.0.1:8000/debug'\r\n    resp = await client.post(url, data='debug', allow_redirects=True)\r\n    print(resp.content)\r\n\r\n\r\nif __name__ == '__main__':\r\n    asyncio.get_event_loop().run_until_complete(test())\r\n```\r\n\r\napp POC:\r\n\r\n```python\r\nfrom starlette.responses import RedirectResponse\r\nfrom starlette.applications import Starlette\r\nimport uvicorn\r\n\r\napp = Starlette(debug=True)\r\n\r\n@app.route('/debug', methods=['POST', 'GET'])\r\nasync def debug(request):\r\n    return RedirectResponse(url='https://httpbin.org/headers', status_code=302)\r\n\r\nif __name__ == '__main__':\r\n    uvicorn.run(app)\r\n```\r\n\r\nlog:\r\n```\r\nDEBUG:asyncio:Using selector: KqueueSelector\r\nDEBUG:httpx.dispatch.connection_pool:new_connection connection=HTTPConnection(origin=Origin(scheme='http' host='127.0.0.1' port=8000))\r\nDEBUG:httpx.dispatch.connection:start_connect host='127.0.0.1' port=8000 timeout=TimeoutConfig(timeout=5.0)\r\nDEBUG:httpx.dispatch.connection:connected http_version='HTTP/1.1'\r\nDEBUG:httpx.dispatch.http11:send_headers me",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-09-03T03:59:46Z",
+      "comments": 5
+    },
+    "url": "https://github.com/encode/httpx/issues/309"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "wontfix"
+    ],
+    "item": {
+      "number": 370,
+      "kind": "issue",
+      "title": "Disallow setting Cookies on domains suffixes on the Public Suffix List",
+      "body_excerpt": "This feature prevents putting a cookie on a domain prefix that multiple parties are capable of registering sub-domains with.\r\n\r\nPublic Suffix List: https://publicsuffix.org\r\n\r\nThere are two libraries in existence already (`publicsuffix` and `publicsuffixlist`) however they both are in the same boat of not providing a sans-I/O way of updating the list when it's too old and also don't update their pre-packaged list very often.\r\n\r\nMy proposed solution is to create a library with automated deployments similar to `hstspreload` and then also providing a mechanism that any HTTP library can update the packaged list via their own fetching mechanism.",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-09-21T16:33:26Z",
+      "comments": 5
+    },
+    "url": "https://github.com/encode/httpx/issues/370"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 1018,
+      "kind": "issue",
+      "title": "Replace chardet with plain UTF-8 detection",
+      "body_excerpt": "I'd suggest replacing `chardet` with dead-simple decoding logic:\r\n\r\n```python\r\nencoding = \"UTF-8\"\r\ntry:\r\n    text = databytes.decode(encoding)\r\nexcept UnicodeDecodeError:\r\n    encoding = \"ISO-8859-1\"\r\n    text = databytes.decode(encoding)\r\n```\r\n\r\nIt is *fairly* safe to assume that any valid UTF-8 sequence is in fact UTF-8, and should be decoded as such.\r\n\r\nOtherwise ISO-8859-1 (as specified in HTTP RFC) should be used instead of trying to detect languages, which is always quite unreliable. Further, ISO-8859-1 maps **all** possible byte values directly to Unicode code points 0-255, so the final decoding step in the above code will never raise UnicodeDecodeError.\r\n\r\nSince the chardet module has been around a long time and is known as the standard go-to solution for charset detection, many modules depend on it, and this is a frequent source of dependency conflicts such as the one reported here: https://github.com/huge-success/sanic/issues/1858\r\n\r\nA more serious problem is that chardet is notoriously unreliable. Especially its tendency to misdetect anything as Turkish is well known:\r\n\r\n```python\r\n>>> chardet.decode(\"Testi\u00e4\".encode(\"UTF-8\"))   # \"Testing\" in Finnish\r\n{'encoding': 'ISO-8",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-06-09T06:53:39Z",
+      "comments": 16
+    },
+    "url": "https://github.com/encode/httpx/issues/1018"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 755,
+      "kind": "issue",
+      "title": "Allow the specifying of which system IP address to use for client connections. ",
+      "body_excerpt": "Allow the specifying of which system IP address to use for client connections.  If you look at http.client.HTTPConnection, it allows you pass a source address:\r\n\r\nclass http.client.HTTPConnection(host, port=None, [timeout, ]**source_address**=None, blocksize=8192) \r\n\r\nhttps://docs.python.org/3/library/http.client.html\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-01-11T21:05:08Z",
+      "comments": 16
+    },
+    "url": "https://github.com/encode/httpx/issues/755"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 1149,
+      "kind": "issue",
+      "title": "Trailing Headers",
+      "body_excerpt": "One HTTP/1.1 feature that we don't currently support is trailing headers.\r\n\r\nHardly a high priority since it's seems so rarely used, but it might be worth our while someday.\r\nIt'd be interesting to hear from folks who *do* have use-cases here.\r\n\r\nOne option at the Transport API layer might be to update the `AsyncByteStream`/`SyncByteStream` APIs in order to handle this, without affecting the majority of code that *doesn't* expect or care about trailing headers, for example...\r\n\r\n```python\r\ndef get_trailing_headers() -> List[Tuple[byte, byte]]:\r\n    # This method depends on the state of `__iter__`/`__aiter__`.\r\n    # Once the byte stream has been fully consumed, any trailing headers may be accessed via this method.\r\n    return []\r\n```\r\n\r\nAt the `httpx` level we could expose this information by mutating the `response.headers` once the stream has been iterated over.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-08-08T10:49:55Z",
+      "comments": 11
+    },
+    "url": "https://github.com/encode/httpx/issues/1149"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 2721,
+      "kind": "issue",
+      "title": "Use percent-encoding for `/` in query params, for better robustness.",
+      "body_excerpt": "### Discussed in https://github.com/encode/httpx/discussions/2661\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **marban** April 15, 2023</sup>\r\nHaven't gotten into the details but by upgrading to 0.24 and using a regular dict as GET params that contains e.g. an url like {\"q\": \"http://example.com\"} will somehow break the request to, in this case, Twitter's API. If if urllib.parse.quote_plus the \"http://example.com\", everything works fine (The slash is the culprit). \r\nIf I urlencode the whole dict manually before passing it to httpx and call the r.url after the request the / is again not encoded, although it previously was.\r\nhttps://api.twitter.com/1.1/search/tweets.json?q=url%3Ahttp%3A//google.com\r\n\r\n\r\nI assume it has to do with\r\n- Query parameter encoding switches from using + for spaces and %2F for forward slash, to instead using %20 for spaces and treating forward slash as a safe, unescaped character. This differs from requests, but is in line with browser behavior in Chrome, Safari, and Firefox. Both options are RFC valid. (#2543)\r\n\r\n</div>",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-05-25T17:26:08Z",
+      "comments": 4
+    },
+    "url": "https://github.com/encode/httpx/issues/2721"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 3354,
+      "kind": "issue",
+      "title": "Intersphinx catalog to link to the documentation",
+      "body_excerpt": "Any way we can generate an Intersphinx catalog one can use to automatically link to the documentation?\r\n\r\nSomething like this would work to patch it:\r\n\r\n\r\n```python\r\ndef setup(app: Sphinx) -> None:  # noqa: D103\r\n    class PatchedPythonDomain(PythonDomain):\r\n        def resolve_xref(  # noqa: PLR0913, PLR0917\r\n            self,\r\n            env: BuildEnvironment,\r\n            fromdocname: str,\r\n            builder: Builder,\r\n            type: str,  # noqa: A002\r\n            target: str,\r\n            node: pending_xref,\r\n            contnode: Element,\r\n        ) -> Element:\r\n            if target in fixup:\r\n                return reference(\"\", text=target.split(\".\")[-1], refuri=fixup[target], internal=False)\r\n            return super().resolve_xref(env, fromdocname, builder, type, target, node, contnode)\r\n\r\n    fixup = {\r\n        \"httpx.AsyncClient\": \"https://www.python-httpx.org/api/#asyncclient\",\r\n        \"starlette.applications.Starlette\": \"https://www.starlette.io/applications/#instantiating-the-application\",\r\n        \"starlette.datastructures.Secret\": \"https://www.starlette.io/config/#secrets\",\r\n        \"starlette.testclient.TestClient\": \"https://www.starlette.io/testclient/\",\r",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-10-21T22:59:09Z",
+      "comments": 3
+    },
+    "url": "https://github.com/encode/httpx/issues/3354"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 2599,
+      "kind": "issue",
+      "title": "Document the `extensions` API.",
+      "body_excerpt": "We have some [documentation on the `extensions` API in the `httpcore` docs](https://www.encode.io/httpcore/extensions/), but I don't see anywhere that we're referencing it in `httpx`.\r\n\r\nMaybe we need an extra section in the \"[Advanced Usage](https://www.python-httpx.org/advanced/)\" docs?\r\n\r\n---\r\n\r\n### Prompted by https://github.com/encode/httpx/discussions/2552\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **al3x4kov** January 22, 2023</sup>\r\nHi!\r\n\r\ni have this code:\r\n`    async with httpx.AsyncClient(verify=False if not ca_bundle else ca_bundle,\r\n                                 timeout=timeout) as client:`\r\n `           rsp = await client.request(\r\n            method=\"GET\",\r\n            url=url,\r\n            headers=headers\r\n        )`\r\n \r\nca_bundle is a path like /tmp/ca_bundle\r\ntimeout = 30.0 \r\n\r\nEverything is ok, i get response but the main question is what i should add in my code to have in log strings like:\r\n`console.print(f\"* SSL established using {version!r} / {cipher[0]!r}\")`\r\nThis line from def trace from httpx/_main.py\r\n\r\nI found that in client.request i can add parameter `extensions`, but i can't really understand what to pass in\r\n\r\nI tried to use T",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-02-22T13:45:01Z",
+      "comments": 3
+    },
+    "url": "https://github.com/encode/httpx/issues/2599"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "discussion"
+    ],
+    "item": {
+      "number": 1980,
+      "kind": "issue",
+      "title": "Not following redirects should be added to the readme.",
+      "body_excerpt": "New release decided to change the behavior and disable redirects by default. This is clearly, and bold-faced, mentioned on the website documentation but is not mentioned in the GitHub readme.\r\n\r\nThis difference should probably be mentioned in where it says \"requests compatible API\" at the very least. Another good spot would be in the code to the first example.",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-12-23T15:42:29Z",
+      "comments": 8
+    },
+    "url": "https://github.com/encode/httpx/issues/1980"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "wontfix"
+    ],
+    "item": {
+      "number": 207,
+      "kind": "issue",
+      "title": "Improve README with the differentiators from other HTTP clients",
+      "body_excerpt": "See: https://twitter.com/cooperlees/status/1161466340286185472\r\n\r\nWe're doing awesome things, we should make sure users know why they should use our library. :)",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-08-14T02:47:38Z",
+      "comments": 7
+    },
+    "url": "https://github.com/encode/httpx/issues/207"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 2088,
+      "kind": "issue",
+      "title": "follow_redirects and  `.netrc` credentials",
+      "body_excerpt": "`httpx` uses `.netrc` credentials for automatic login when http call is triggered, but it does not apply `.netrc` credentials when doing redirecting (`follow_redirects=True`)\r\n\r\nSite 1 -> Site 2 -> Site 3\r\nIf the authorization is required on Site2, `follow_redirects` won't work even if `.netrc` contains an entry for that site.\r\n\r\n`requests` does apply `.netrc` for traversed sites.\r\n\r\nThis is especially useful if  the `Site 2` above is a Single Sign On server.\r\n\r\n_Originally posted by @jjagielka in https://github.com/encode/httpx/discussions/2087_",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-02-18T14:00:28Z",
+      "comments": 5
+    },
+    "url": "https://github.com/encode/httpx/issues/2088"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 1042,
+      "kind": "issue",
+      "title": "reutilisation of AsyncClient across multiple requests",
+      "body_excerpt": "Hi,\r\n\r\nI wanted to ask about what is the recommended way to use the client when we are going to schedule multiple requests, specifically if its ok (safe), even recommended, to reuse the client instance (like shown in the example below)\r\n\r\nFurthermore (after reading the usage of the client as a context manager) when and why would we want to close a client anyway and not leave it opened indefinitely for when someone calls for the next batch of concurrent requests ( to always get all those _significant performance improvements_  mentioned in the docs)\r\n\r\nHere is a small example, where I never close the client nor I am using the context manager way, that might help in order to clarify what is good and/or wrong:\r\n\r\n``` python\r\n# client.py\r\nclass ExampleConcurrentClient:\r\n    client = httpx.AsyncClient(headers=HEADERS, timeout=TIMEOUT)\r\n    loop = asyncio.get_event_loop()\r\n\r\n    async def _post(self, url, data, client):\r\n        return await client.post(url, json=data)\r\n\r\n    def _prepare_async_requests(self, requests):\r\n        return asyncio.gather(*[self._post(request[\"url\"], request[\"data\"]) for request in requests])\r\n\r\n    def post_all(self, targets, data):\r\n        # ... build requ",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-07-02T09:54:40Z",
+      "comments": 10
+    },
+    "url": "https://github.com/encode/httpx/issues/1042"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 895,
+      "kind": "issue",
+      "title": "How to correctly save and load cookies?",
+      "body_excerpt": "### Question\r\nI can only load cookies once and then it will occur **CookieConflict** Excpetion.\r\nCould you please tell me how to correctly load and save cookies?\r\n```\r\nimport pickle\r\nimport httpx\r\n\r\ndef save_cookies():\r\n    cookies_dict = dict()\r\n    for k, v in client.cookies.items():\r\n        cookies_dict[k] = v\r\n    with open(\"cookies.pk\", \"wb\") as f:\r\n        pickle.dump(cookies_dict, f)\r\n\r\ndef load_cookies():\r\n    if not os.path.isfile(\"cookies.pk\"):\r\n        return None\r\n    cookies_dict = None\r\n    with open(\"cookies.pk\", \"rb\") as f:\r\n        cookies_dict = pickle.load(f)\r\n    return cookies_dict\r\n\r\n# this can success load cookies\r\nclient = httpx.Client(cookies=load_cookies())\r\n# but could not save cookies again\r\n```\r\nWill cause CookieConflict error \r\n```\r\nCookieConflict                            Traceback (most recent call last)\r\n<ipython-input-7-0a74a4172586> in <module>\r\n      1 cookies_dict = dict()\r\n----> 2 for k, v in client.cookies.items():\r\n      3     cookies_dict[k] = v\r\n      4\r\n\r\n/usr/lib/python3.8/_collections_abc.py in __iter__(self)\r\n    742     def __iter__(self):\r\n    743         for key in self._mapping:\r\n--> 744             yield (key, self._mapping[key])",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-04-05T12:06:22Z",
+      "comments": 10
+    },
+    "url": "https://github.com/encode/httpx/issues/895"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 1331,
+      "kind": "issue",
+      "title": "Avoid SSL verification in AsyncClient()",
+      "body_excerpt": "```\r\nasync def do_request(urls):\r\n    for u in urls:\r\n        async with httpx.AsyncClient() as client:\r\n            client.verify = False\r\n            client.cert = None\r\n            try:\r\n                r = await client.get(u, timeout=20, allow_redirects=True)\r\n```\r\n\r\n```\r\nTraceback (most recent call last):\r\n  File \"light.py\", line 78, in <module>\r\n    asyncio.run(do_request(urls))\r\n  File \"/usr/local/lib/python3.8/asyncio/runners.py\", line 44, in run\r\n    return loop.run_until_complete(main)\r\n  File \"/usr/local/lib/python3.8/asyncio/base_events.py\", line 616, in run_until_complete\r\n    return future.result()\r\n  File \"light.py\", line 51, in do_request\r\n    r = await client.get(u, timeout=20, allow_redirects=True)\r\n  File \"/home/nasa/.local/lib/python3.8/site-packages/httpx/_client.py\", line 1544, in get\r\n    return await self.request(\r\n  File \"/home/nasa/.local/lib/python3.8/site-packages/httpx/_client.py\", line 1363, in request\r\n    response = await self.send(\r\n  File \"/home/nasa/.local/lib/python3.8/site-packages/httpx/_client.py\", line 1396, in send\r\n    response = await self._send_handling_auth(\r\n  File \"/home/nasa/.local/lib/python3.8/site-packages/httpx/_client.py\", line 1",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-09-28T21:30:18Z",
+      "comments": 4
+    },
+    "url": "https://github.com/encode/httpx/issues/1331"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 1028,
+      "kind": "issue",
+      "title": "verify argument seem unsupported by async client",
+      "body_excerpt": "### Checklist\r\n\r\n<!-- Please make sure you check all these items before submitting your bug report. -->\r\n\r\n- [x] The bug is reproducible against the latest release and/or `master`.\r\n- [x] There are no similar issues or pull requests to fix it yet.\r\n\r\n### Describe the bug\r\nGet error `TypeError: get() got an unexpected keyword argument 'verify'` when I try to disable ssl validation for a client.get call.\r\n\r\n### To reproduce\r\nOur environment uses proxy servers and local ssl certs, so I'd just like to disable ssl validation entirely.\r\n```\r\nasync with httpx.AsyncClient() as client:\r\n            r = await client.get(\r\n                \"https://someserver\", verify=False\r\n            )\r\n```\r\nReturns back\r\n```\r\n...\r\n File \"C:\\code\\gits\\project.py\", line 158, in get_support_matrix\r\n    \"https://someserver\", verify=False\r\nTypeError: get() got an unexpected keyword argument 'verify'\r\n```\r\n\r\n### Expected behavior\r\n`verify=False` to function as documented at https://www.python-httpx.org/advanced/\r\n\r\n> Or you can also disable the SSL verification entirely, which is not recommended.\r\nimport httpx\r\nr = httpx.get(\"https://example.org\", verify=False)\r\n\r\n### Actual behavior\r\nTypeError: get() got an une",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-06-18T10:54:25Z",
+      "comments": 4
+    },
+    "url": "https://github.com/encode/httpx/issues/1028"
+  },
+  {
+    "repo": "encode/httpx",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "tls+pki"
+    ],
+    "item": {
+      "number": 761,
+      "kind": "issue",
+      "title": "Is SSL certificate pinning supported?",
+      "body_excerpt": "I need SSL pinning for my app, does `httpx` support it? Is there a way to add logic to break the connection when I don't like the certificate?",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-01-13T15:07:59Z",
+      "comments": 6
+    },
+    "url": "https://github.com/encode/httpx/issues/761"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "truth": "docs",
+    "maintainer_labels": [
+      "site",
+      "documentation"
+    ],
+    "item": {
+      "number": 5568,
+      "kind": "issue",
+      "title": "Add localization files to your documentation",
+      "body_excerpt": "Hi, I'm middle Front-End developer from Ukraine, and know already 4 frameworks: Vue.js, React, AMP, Svelte. \r\n\r\nI want to be a volunteer and popularize your framework into Russian community, so I want to start translate your documentation, tutorials, etc... So how can I make this? \r\n\r\nPlease add plugin such as \"i18n\" into your Github repo, add fully localizated English file. We will make RU file and some volunteers other languages files, that will have the same object structure as your original English file. Watching Github issues we will update and correct our translations. Also need to configure your site with doc. If in some languages we don't find required object with translation or our translation is not up to date, it will borrow actual from original translation (ENG).",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-10-23T06:23:26Z",
+      "comments": 4
+    },
+    "url": "https://github.com/sveltejs/svelte/issues/5568"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "truth": "docs",
+    "maintainer_labels": [
+      "stale-bot",
+      "temp-stale",
+      "documentation"
+    ],
+    "item": {
+      "number": 3957,
+      "kind": "issue",
+      "title": "Updating a keyed {#each} triggers lifecycles in reverse order",
+      "body_excerpt": "**Describe the bug**\r\nUpdating a key list causes onDestroy/onMount lifecycles in reverse order\r\n\r\n**Logs**\r\n```\r\nmount {item: \"item 1\"}\r\nmount {item: \"item 2\"}\r\nmount {item: \"item 3\"}\r\nmount {item: \"item 4\"}\r\nmount {item: \"item 5\"}\r\nmount {item: \"item 1\"}\r\nmount {item: \"item 2\"}\r\nmount {item: \"item 3\"}\r\nmount {item: \"item 4\"}\r\nmount {item: \"item 5\"}\r\nswapping unkeyed list1\r\ndestroy {item: \"item 4\"}\r\ndestroy {item: \"item 5\"}\r\nswapping keyed list2\r\ndestroy {item: \"item 5\"}\r\ndestroy {item: \"item 4\"}\r\ndestroy {item: \"item 3\"}\r\ndestroy {item: \"item 2\"}\r\ndestroy {item: \"item 1\"}\r\nmount {item: \"item 8\"}\r\nmount {item: \"item 7\"}\r\nmount {item: \"item 6\"}\r\n```\r\n\r\n**To Reproduce**\r\nhttps://svelte.dev/repl/e8f06d587e3343ba8b4d1c61d94e380f?version=3.15.0\r\n\r\n**Expected Behavior**\r\nUpdating a keyed `{#each}` block calls lifecycles in natural DOM order\r\n\r\n**Additional context**\r\nI'm kind of relying on the initialization order to be \"correct\" because I have a set of components that (Parent/Child) and the child component registers itself with the parent. It would be nice if this registration happened in order so that I could use it for things like navigation, or other features.",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-11-20T02:47:40Z",
+      "comments": 4
+    },
+    "url": "https://github.com/sveltejs/svelte/issues/3957"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 15505,
+      "kind": "issue",
+      "title": "Array reactive: `$state([])` and JS `[]` behave differently `Array.push()`",
+      "body_excerpt": "### Describe the bug\n\nIn JS, `Array.push()` should preserve the original object reference.\nBut `$state([])` does not seem to follow that logic.\nThis breaks the expected behavior of Svelte Array reactivity.\n\n### Reproduction\n\n```svelte\n<script>\n\tlet array = $state([[1,2]]);\n\t$inspect(array);\n\tlet array2 = [[1,2]]; // JS Native Array for reference\n\n\tfunction click() {\n\t\t// order A\n\t\tconst a = [3,4];\n\t\tarray.push(a);\n\t\tarray2.push(a);\n\t\tsetTimeout(() => {\n\t\t\ta[1] = \"AAA\"; // \"4\" should change to \"AAA\"\n\t\t\tconsole.log(array2);\n\t\t}, 500);\n\n\t\t// order B\n\t\tarray.push([5,6]);\n\t\tconst b = array.at(-1);\n\t\tsetTimeout(() => {\n\t\t\tb[1] = \"BBB\"; // \"6\" should change to \"BBB\"\n\t\t}, 500);\n\t}\n\t\n</script>\n\n<button onclick={click}>add</button>\n\n{#each array as arr}\n\t<p>{arr[0]}/{arr[1]}</p>\n{/each}\n```\n\n[Playground](https://svelte.dev/playground/untitled?version=5.20.4#H4sIAAAAAAAAE4VSTY-bMBD9K5a7ByLRkKS7e0hIJHLsoZdtT8DBmMlildiWPUSNEP99BxO23Q-pJ8bP782bh6fnWpyBb_kvD1smJCqjWQ0enbmyChpxUcYxac5WOOWN5jE_qRY83-Y9x6sdpSNA-K1RZu3SX6DFEauEh89waTSCRmrDUy-dsngodIEtIBPOiSvbszuPAiHK83W8KcvFbry_U9pbkBgF0oS9ajYkurF3LEnY9yf2Q6C6AMtCyxMFcXACB1oCKUl76vSUWLZK_o4WrB_RAkltXA2OZdOZxvXkMhp8i-_L3YQG16XtfBOJxb_Y5h3oAX-qM5gOI_LY",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-13T16:11:48Z",
+      "comments": 5
+    },
+    "url": "https://github.com/sveltejs/svelte/issues/15505"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "truth": "docs",
+    "maintainer_labels": [
+      "site",
+      "documentation"
+    ],
+    "item": {
+      "number": 3719,
+      "kind": "issue",
+      "title": "Documentation crosslinking",
+      "body_excerpt": "Following [this conversation](https://github.com/sveltejs/svelte/issues/3694#issuecomment-541454741) I've started a spreadsheet to track down what parts of the API, the tutorial and the examples can eventually be interlinked [1].\r\n\r\nOnce we'll have figured out all the links we can figure out eventually how to add links in a non-intrusive/usable way in the site, depending on the links volume.\r\n\r\nAssigning to myself but please feel free to get onboard and help as this seems quite a bit of work (we can use comments in the spreadsheet for ease of use).\r\n\r\nThe json files extracted from the site as of now are at [2].\r\n\r\n----\r\n\r\nThese are the sections of the 3 types of doc, each having 2 columns on the right to add correspondences.\r\n\r\nIf a section in `/docs` has a correspondence in `/tutorial` we can add an \"x\" in the \"Tut\" column and link it to the correspondent cell under \"Tutorial\".\r\n\r\nFor example these cells are linked:\r\n\r\n<img width=\"1020\" alt=\"Screenshot 2019-10-16 at 12 41 43\" src=\"https://user-images.githubusercontent.com/1309648/66916070-64a31e00-f012-11e9-8239-ac94e28f4034.png\">\r\n\r\nIf we'll find sections with multiple links we can add more \"x cells\", say for example like this:\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-10-16T11:56:22Z",
+      "comments": 4
+    },
+    "url": "https://github.com/sveltejs/svelte/issues/3719"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "truth": "docs",
+    "maintainer_labels": [
+      "temp-stale",
+      "documentation"
+    ],
+    "item": {
+      "number": 4237,
+      "kind": "issue",
+      "title": "Portal in examples section",
+      "body_excerpt": "Can we add this Portal repl in the examples section?\r\n\r\nhttps://github.com/sveltejs/svelte/issues/3088#issuecomment-505785516\r\n\r\n```svelte\r\n<script>\r\n// src/components/Portal.svelte\r\nimport { onMount, onDestroy } from 'svelte'\r\nlet ref\r\nlet portal\r\n\r\nonMount(() => {\r\n  portal = document.createElement('div')\r\n  portal.className = 'portal'\r\n  document.body.appendChild(portal)\r\n  portal.appendChild(ref)\r\n})\r\n\r\nonDestroy(() => {\r\n  document.body.removeChild(portal)\r\n})\r\n\r\n</script>\r\n\r\n<div class=\"portal-clone\">\r\n  <div bind:this={ref}>\r\n    <slot></slot>\r\n  </div>\r\n</div>\r\n<style>\r\n  .portal-clone { display: none; }\r\n</style>\r\n```\r\n\r\nCopyright @ThomasJuster.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-01-09T18:20:57Z",
+      "comments": 11
+    },
+    "url": "https://github.com/sveltejs/svelte/issues/4237"
+  }
+]

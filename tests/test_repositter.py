@@ -1260,3 +1260,56 @@ def test_secondary_category_captures_docs_enhancement_boundary():
     capability={"title":"Docs: enable polling option","body_excerpt":"allow configuring"}
     assert secondary_category(capability,"feature")=="docs"
     assert secondary_category({"title":"Crash","body_excerpt":"traceback"},"bug") is None
+
+def test_taxonomy_promotion_only_on_profile_evidence():
+    from repositter.taxonomy import build_profile, promote
+    item={"title":"Docs: Contradiction in caching"}
+    strong=build_profile("o/r",[{"number":i,"title":"Docs: x","category":"feature"}
+                                for i in range(24)]+
+                               [{"number":99,"title":"Docs: y","category":"bug"}])
+    primary,secondary,record=promote(item,"docs","feature",strong)
+    assert (primary,secondary)==("feature","docs")
+    assert record["profile_n"]==25 and record["feature_rate"]==0.96
+    # symmetric docs taxonomy
+    docs_profile=build_profile("o/r",[{"number":i,"title":"Docs: x","category":"docs"}
+                                      for i in range(25)])
+    assert promote(item,"feature","docs",docs_profile)[:2]==("docs","feature")
+    # weak, small, mixed or missing profile never promotes
+    weak=build_profile("o/r",[{"number":i,"title":"Docs: x","category":"feature"}
+                              for i in range(10)])
+    assert promote(item,"docs","feature",weak)==("docs","feature",None)
+    mixed=build_profile("o/r",[{"number":i,"title":"Docs: x",
+        "category":"feature" if i<13 else "docs"} for i in range(25)])
+    assert promote(item,"docs","feature",mixed)[2] is None
+    assert promote(item,"docs","feature",None)[2] is None
+    assert promote({"title":"Crash"},"docs","feature",strong)[2] is None
+
+def test_taxonomy_profile_disjoint_from_benchmark():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v4.json").read_text())
+    dataset=json.loads((root/"runs/benchmark/dataset-expanded90.json").read_text())
+    frozen={}
+    for e in dataset: frozen.setdefault(e["repo"],set()).add(e["item"]["number"])
+    for repo,profile in proof["profiles"].items():
+        assert not set(profile["sampled_numbers"]) & frozen.get(repo,set())
+    if proof.get("holdout"):
+        holdout={(r["repo"],r["number"]) for r in proof["holdout"]["rows"]}
+        for repo,profile in proof["profiles"].items():
+            assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout
+
+def test_benchmark_v4_proof_and_decision():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v4.json").read_text())
+    frozen=proof["frozen90"]
+    assert frozen["v4_full_sample"]["promotions"]==[]
+    assert frozen["v4"]["accuracy"]>frozen["base_v2"]["accuracy"]
+    assert frozen["v4"]["per_category"]["feature"]["recall"]>0.45
+    assert frozen["v4"]["per_category"]["docs"]["recall"]>=0.50
+    assert all(p["helped"] and not p["hurt"] for p in frozen["promotions"])
+    recent=proof["recent25_profiles"]["vercel/next.js"]
+    assert recent["n"]==25 and recent["feature_rate"]>=0.60
+    assert recent["feature_wilson_lower"]>0.50

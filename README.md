@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-90 tests passing (`tests/test_repositter.py`, no network, model or
+93 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -311,7 +311,7 @@ A preregistered v2 capability remedy rubric, fixed before its run in
 docs/BENCHMARK_V2_PREREGISTRATION.md, reached 70.0 percent (63 of 90)
 expanded and 69.4 percent on the frozen 36, same model, every row
 counted. Feature recall rose 40.0 to 45.0 percent and remains the weak
-spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
+spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 

@@ -55,11 +55,11 @@ Findings: `FINDINGS.md`
 
 Dashboard interactive demo: recorded live items, Portal route replay,
 typed verdict and approval hold, with recorded replay stated plainly.
-Second upstream issue filed: [openminion issue 1230](https://github.com/openminion/openminion/issues/1230), with maintainer narrowing accepted on the issue and redacted relay evidence replied, no reconstruction, no paid rerun. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, v2 capability remedy ensemble, preregistered before its run, 70.0 percent accuracy (63 of 90) against 52.2 percent keyword baseline, up from v1 68.9 percent; frozen 36 subset 69.4 percent; feature recall 45.0 percent remains the weak spot. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency.
+Second upstream issue filed: [openminion issue 1230](https://github.com/openminion/openminion/issues/1230), with maintainer narrowing accepted on the issue and redacted relay evidence replied, no reconstruction, no paid rerun. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, v2 capability remedy ensemble, preregistered before its run, 70.0 percent accuracy (63 of 90) against 52.2 percent keyword baseline, up from v1 68.9 percent; frozen 36 subset 69.4 percent; feature recall 45.0 percent remains the weak spot. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak.
 
 Quorum and chat: docs/QUORUM_CHAT.md. POST /quorum votes Portal
 Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 90 tests passing.
+plainly. 93 tests passing.

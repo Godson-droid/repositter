@@ -67,3 +67,39 @@ Local DEMO, JUDGE and buidl files still carried the previous video
 link while the published surfaces carry the gap video. Bundle overlay
 must merge, not blind replace, and the verifier current video check
 must name the published gap video so a stale link fails loudly.
+
+## V4 taxonomy profile update, 17 December 2026
+
+Feature recall: fixed on the frozen set by learning repo taxonomy
+from disjoint maintainer history, not benchmark labels. Full sample
+profile mixed eras and fired zero promotions, published. Recent 25
+labelled Docs titled profile: vercel/next.js 24 feature 1 bug,
+feature rate 0.96 Wilson lower 0.8046, promotion fired on all 10
+docs predicted feature misses, all helped, none hurt. Frozen
+accuracy 70.0 to 81.1 percent, feature recall 45.0 to 95.0 percent,
+docs recall unchanged 56.7 percent, docs precision 1.0. Amendment
+was informed by profile data, so frozen is exploratory; fresh
+holdout in fastapi/fastapi, encode/httpx, sveltejs/svelte and
+vuejs/core is the confirmatory test in docs/BENCHMARK.md.
+Docs recall 56.7 percent remains open: docs truth misses are
+capability or bug shaped requests carrying documentation labels in
+pytest, flask and requests, whose Docs titled profiles are too
+small to promote on, so no honest promotion fires there.
+Latency: promotion is a cached profile lookup with no model call,
+measured per row in the proof; base ensemble p95 23.327 seconds
+and Portal deadline mode are unchanged.
+Question: frozen support still zero; holdout question support is
+reported from the holdout proof, not assumed.
+Portal: deadline mode bounds the 17 to 64 second legs, recorded
+never dropped; profile promotion adds no Portal call.
+Pull request 224 review and hidden rival builds remain external:
+no code change can merge the pull request or enumerate under
+review builds, route and limits stay in docs/PR_REVIEW_ROUTE.md.
+Holdout result: 33 items, base and v4 both 48.5 percent, zero
+promotions, question recall 20.0 percent and docs recall 40.0
+percent on unseen repositories, four rate limit errors counted
+wrong. Question is now measured and weak; docs remains weak.
+Neither is claimed fixed. Feature recall on holdout is 80.0
+percent and frozen feature recall is 95.0 percent after taxonomy
+promotion. Vuejs/core yielded zero unambiguous rows under the
+existing label map, an enumeration limit stated in the proof.

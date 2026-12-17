@@ -190,3 +190,49 @@ failure is recorded in the expanded proof instead of being hidden.
 Portal Gemma is used when CORTENSOR_API_KEY is set, otherwise Groq with
 GROQ_API_KEY. The response carries route, latency, token usage and the
 typed report. No key is echoed.
+
+## V4 repo taxonomy profile, preregistered with amendment
+
+V4 learns each repository label taxonomy from maintainer history
+disjoint from scored items: closed Docs titled issues, single mapped
+category, benchmark and holdout numbers excluded, sampled numbers
+recorded in runs/benchmark/proof-v4.json for audit. Preregistration
+and amendment: docs/BENCHMARK_V4_PREREGISTRATION.md. The full sample
+profile mixed eras (vercel/next.js 29 feature, 70 docs over 100) and
+fired zero promotions, published in the proof. Amendment before any
+holdout fetch: promotion profile is the most recent 25 labelled rows,
+same thresholds, rate at least 0.60, n at least 20, Wilson lower
+above 0.50, secondary promoted only on that evidence. Recent profile
+vercel/next.js: 24 feature, 1 bug, rate 0.96, Wilson lower 0.8046.
+sveltejs/svelte recent profile is 25 docs, rate 1.0. Other profiles
+are too small to fire, stated in the proof.
+
+Frozen expanded 90, exploratory after the amendment, v2 predictions
+plus promotion layer, no reclassification: accuracy 81.1 percent
+(73 of 90) against v2 70.0 percent, feature recall 95.0 percent
+(19 of 20) against 45.0 percent, docs recall unchanged 56.7 percent,
+docs precision 1.0, bug recall 92.5 percent. Ten promotions fired,
+all helped, none hurt. Promotion latency is a cached lookup measured
+per row in the proof, no model call.
+
+Fresh holdout, confirmatory, new repositories fastapi/fastapi,
+encode/httpx, sveltejs/svelte, vuejs/core (vuejs/core yielded zero
+unambiguous labelled rows under the existing label map): 33 closed
+issues, labels stripped, profile numbers excluded, v2 ensemble on
+Gemini gemini-3.5-flash-lite, errors counted wrong. Base and v4 both
+48.5 percent (16 of 33) against 45.5 percent keyword baseline, zero
+promotions fired because no holdout row sat on the Docs titled
+boundary with qualifying profile evidence. Holdout recall: bug 75.0,
+feature 80.0, docs 40.0, question 20.0 percent on support 8, 5, 10,
+10. Four rows errored under free tier rate limits and count wrong.
+Latency mean 25.739s p50 9.402s p95 93.224s including retry waits,
+reported as measured. The holdout shows question and docs are the
+remaining weak categories on unseen repositories, and promotion
+does not hurt where profile evidence is absent. Amended decision
+rule passes: holdout v4 at base, frozen docs recall above 50
+percent. Taxonomy promotion is therefore default beside the v2
+rubric; v3 stays a published negative.
+
+Rerun v4:
+
+    python scripts/benchmark_v4.py --holdout --per-class 5 --sleep 2

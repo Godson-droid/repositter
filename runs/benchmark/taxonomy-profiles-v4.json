@@ -1,0 +1,1750 @@
+{
+  "pytest-dev/pytest": {
+    "repo": "pytest-dev/pytest",
+    "n": 11,
+    "counts": {
+      "docs": 9,
+      "feature": 1,
+      "bug": 1
+    },
+    "feature_rate": 0.0909,
+    "docs_rate": 0.8182,
+    "feature_wilson_lower": 0.0162,
+    "docs_wilson_lower": 0.523,
+    "sampled_numbers": [
+      13155,
+      13476,
+      10709,
+      5105,
+      8252,
+      7880,
+      4064,
+      2493,
+      2262,
+      495,
+      163
+    ],
+    "sampled": [
+      {
+        "number": 13155,
+        "title": "DOCS, BUG: Using and clarifying the `request` fixture.",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs",
+          "topic: fixtures"
+        ]
+      },
+      {
+        "number": 13476,
+        "title": "docs: capteesys -- Typo in example",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs",
+          "good first issue"
+        ]
+      },
+      {
+        "number": 10709,
+        "title": "Docs request: inclusion of flake8-pytest-style",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs",
+          "good first issue"
+        ]
+      },
+      {
+        "number": 5105,
+        "title": "docs: plugins page no longer exists",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs"
+        ]
+      },
+      {
+        "number": 8252,
+        "title": "Docs: Add details on possible leakage when using test classes",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs"
+        ]
+      },
+      {
+        "number": 7880,
+        "title": "docs: Explain how to register multiple custom markers",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs",
+          "topic: marks"
+        ]
+      },
+      {
+        "number": 4064,
+        "title": "Docs: is setUpModule/tearDownModule supported?",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs",
+          "good first issue"
+        ]
+      },
+      {
+        "number": 2493,
+        "title": "Docs: API for pytest_collect_file",
+        "category": "docs",
+        "maintainer_labels": [
+          "status: help wanted",
+          "type: docs",
+          "good first issue"
+        ]
+      },
+      {
+        "number": 2262,
+        "title": "Docs clarification: using `yield` and `with`",
+        "category": "docs",
+        "maintainer_labels": [
+          "type: docs"
+        ]
+      },
+      {
+        "number": 495,
+        "title": "Docs search: setup.py should return a result",
+        "category": "feature",
+        "maintainer_labels": [
+          "type: enhancement"
+        ]
+      },
+      {
+        "number": 163,
+        "title": "Docs ambiguous on how to access marks",
+        "category": "bug",
+        "maintainer_labels": [
+          "type: bug"
+        ]
+      }
+    ],
+    "excluded_numbers": [
+      1552,
+      2353,
+      2391,
+      2649,
+      2781,
+      3721,
+      7524,
+      8042,
+      8443,
+      8928,
+      9236,
+      9436,
+      9582,
+      9981,
+      10332,
+      10434,
+      11783,
+      12175,
+      12235,
+      12582,
+      12697,
+      12857,
+      12876,
+      12979,
+      13319,
+      13369,
+      13431,
+      14329,
+      14675,
+      14834
+    ]
+  },
+  "pallets/flask": {
+    "repo": "pallets/flask",
+    "n": 3,
+    "counts": {
+      "docs": 3
+    },
+    "feature_rate": 0.0,
+    "docs_rate": 1.0,
+    "feature_wilson_lower": 0.0,
+    "docs_wilson_lower": 0.4385,
+    "sampled_numbers": [
+      5046,
+      4964,
+      4868
+    ],
+    "sampled": [
+      {
+        "number": 5046,
+        "title": "docs: Mention the passthrough_errors option in the External Debuggers section",
+        "category": "docs",
+        "maintainer_labels": [
+          "docs"
+        ]
+      },
+      {
+        "number": 4964,
+        "title": "docs show test_request_context data setting request args.",
+        "category": "docs",
+        "maintainer_labels": [
+          "docs"
+        ]
+      },
+      {
+        "number": 4868,
+        "title": "docs should explain the `@setupmethod` behavior",
+        "category": "docs",
+        "maintainer_labels": [
+          "docs"
+        ]
+      }
+    ],
+    "excluded_numbers": [
+      1167,
+      1173,
+      1330,
+      1348,
+      2007,
+      3776,
+      4037,
+      4295,
+      4297,
+      4355,
+      5342,
+      5422,
+      5556,
+      5688,
+      5718,
+      5763,
+      5817,
+      5825,
+      5881,
+      6165
+    ]
+  },
+  "psf/requests": {
+    "repo": "psf/requests",
+    "n": 0,
+    "counts": {},
+    "feature_rate": 0,
+    "docs_rate": 0,
+    "feature_wilson_lower": 0.0,
+    "docs_wilson_lower": 0.0,
+    "sampled_numbers": [],
+    "sampled": [],
+    "excluded_numbers": [
+      1573,
+      1880,
+      2279,
+      2573,
+      2708,
+      2766,
+      2925,
+      4362,
+      4392,
+      4592,
+      5101,
+      5436,
+      5558,
+      5773,
+      5855,
+      5891,
+      5902,
+      6027,
+      6104,
+      6544
+    ]
+  },
+  "vercel/next.js": {
+    "repo": "vercel/next.js",
+    "n": 100,
+    "counts": {
+      "bug": 1,
+      "feature": 29,
+      "docs": 70
+    },
+    "feature_rate": 0.29,
+    "docs_rate": 0.7,
+    "feature_wilson_lower": 0.2101,
+    "docs_wilson_lower": 0.6041,
+    "sampled_numbers": [
+      71996,
+      79935,
+      83264,
+      44654,
+      92601,
+      79087,
+      88832,
+      90425,
+      85088,
+      85034,
+      58877,
+      78465,
+      77451,
+      83146,
+      83109,
+      82662,
+      81227,
+      81521,
+      80499,
+      73699,
+      80790,
+      70885,
+      80800,
+      77190,
+      75692,
+      80419,
+      71071,
+      80346,
+      78255,
+      78063,
+      43893,
+      74986,
+      52925,
+      58411,
+      73141,
+      71864,
+      74121,
+      57403,
+      74700,
+      73809,
+      49761,
+      73782,
+      72158,
+      73267,
+      73205,
+      71629,
+      73175,
+      73109,
+      51848,
+      48988,
+      46964,
+      72566,
+      41851,
+      72615,
+      72499,
+      72507,
+      72378,
+      70670,
+      73002,
+      72266,
+      72244,
+      72152,
+      72213,
+      72303,
+      72325,
+      72937,
+      55558,
+      71839,
+      71593,
+      71679,
+      71675,
+      71614,
+      71676,
+      71634,
+      71655,
+      71637,
+      70935,
+      71496,
+      71321,
+      71282,
+      72025,
+      71133,
+      71931,
+      70960,
+      70728,
+      70923,
+      70915,
+      66266,
+      70473,
+      71252,
+      70559,
+      70201,
+      70370,
+      70211,
+      43674,
+      70702,
+      70124,
+      68228,
+      70137,
+      69791
+    ],
+    "sampled": [
+      {
+        "number": 71996,
+        "title": "Docs: Node.js version",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug",
+          "locked"
+        ]
+      },
+      {
+        "number": 79935,
+        "title": "Docs: inconsistent usage of \"server function\" and \"server action\"",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 83264,
+        "title": "Docs: Metadata documentation missing pagination",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 44654,
+        "title": "Docs: Middleware files needs same suffix as pages if pageExtensions config is used",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 92601,
+        "title": "Docs: Fix broken link in ci-build-caching",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 79087,
+        "title": "Docs: confusing cacheTag & cacheLife requirements",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "cache components",
+          "improvement"
+        ]
+      },
+      {
+        "number": 88832,
+        "title": "Docs: Wrong example on Pages router with Fonts in _document.tsx",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 90425,
+        "title": "Docs: `npx next upgrade` does not work",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 85088,
+        "title": "Docs UX: Main navigation overlay uses pure black background, inconsistent with site theme",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 85034,
+        "title": "Docs: demo how to build 1-page at a time to debug",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 58877,
+        "title": "Docs: No longer any reference to next-env.d.ts in documentation ",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 78465,
+        "title": "Docs: Docker examples use image `node:18-alpine` with vulnerability",
+        "category": "feature",
+        "maintainer_labels": [
+          "good first issue",
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 77451,
+        "title": "Docs: Optimizing:Opentelemetry should be updated",
+        "category": "feature",
+        "maintainer_labels": [
+          "good first issue",
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 83146,
+        "title": "Docs: Mismatch between the default caching behavior of the Fetch API in the documentation and its actual behavior",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 83109,
+        "title": "Docs: router.push and typedRoutes makes no mention of type requirements",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 82662,
+        "title": "Docs: `experimental.nodeMiddleware` is missing from latest `v15.4.2-canary.47` while docs states it is stable at future `v15.5`",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 81227,
+        "title": "Docs: Redirects with i18n support seems to be outdated in app router version",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 81521,
+        "title": "Docs: No Bluesky hover effect on Next.js website footer",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 80499,
+        "title": "Docs: generateMetadata - can we generate its output statically? Docs don't mention this.",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 73699,
+        "title": "Docs: CSS Modules and Global Styles section missing",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 80790,
+        "title": "Docs: Confusions around deduplication and memoization in docs",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 70885,
+        "title": "Docs: Prefetch documentation contradicts documentation on Router Cache.",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 80800,
+        "title": "Docs: Issue with Selective Icon Import from `react-icons` in Next.js",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 77190,
+        "title": "Docs: the checkIsAvailable() function is missing",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 75692,
+        "title": "Docs: search dialog background transition bug",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 80419,
+        "title": "Docs: Misleading information on Server Functions and useActionState",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 71071,
+        "title": "Docs: \"server-only\" package is referenced, but not documented",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 80346,
+        "title": "Docs:  fetch Data Cache , in the development environment is always revalidated",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 78255,
+        "title": "Docs: Intercepting routes folder convention",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 78063,
+        "title": "Docs: Not wrapping action returned by useActionState in transition",
+        "category": "feature",
+        "maintainer_labels": [
+          "locked",
+          "improvement"
+        ]
+      },
+      {
+        "number": 43893,
+        "title": "Docs: Explain asset path configuration in static html export",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked",
+          "stale"
+        ]
+      },
+      {
+        "number": 74986,
+        "title": "Docs: Static site cache data body property silently changed type from String to Buffer",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 52925,
+        "title": "Docs: link tag with rel=\"next\" and rel=\"prev\"",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 58411,
+        "title": "Docs: How to configure `eslint-config-next` in flat config",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 73141,
+        "title": "Docs: Installation Guide Causes React Compatibility Issues",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71864,
+        "title": "Docs: eslint instructions are still for v8",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 74121,
+        "title": "Docs: broken links in config-shared.d.ts",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 57403,
+        "title": "Docs: opengraph/twitter for catch-all routes",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 74700,
+        "title": "Docs: Multiple middleware",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 73809,
+        "title": "Docs: Vitest",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 49761,
+        "title": "Docs: i18n - how to translate routes using app directory?",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 73782,
+        "title": "Docs: There's no mention to open the mdx file to preview the mdx file",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72158,
+        "title": "Docs: Use `useActionState` over `useFormState`",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 73267,
+        "title": "Docs: NextJS compiler docs still list `swcMinify` config option",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 73205,
+        "title": "Docs: react essentials",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71629,
+        "title": "Docs: \"Getting Started\" Route Missing in Next.js Docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 73175,
+        "title": "Docs: Cookies function incorrectly documented as returning a Promise",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 73109,
+        "title": "Docs: nextjs 15 fetch with default no-store is static",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 51848,
+        "title": "Docs: Explain different export formats of `next.config.js`",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 48988,
+        "title": "Docs: Authentication in App Router",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 46964,
+        "title": "Docs: How to simulate an app/global-error.js | tsx",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 72566,
+        "title": "Docs: \"React Essentials\" does not exist",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 41851,
+        "title": "Docs: Next 13 static/dynamic without fetch() API",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72615,
+        "title": "Docs: 404: This page could not be found",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72499,
+        "title": "Docs: 404 Not Found ",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72507,
+        "title": "Docs: 404 occur in chapter TypeScript that about  link \"TypeScript plugin\" from /learn/dashboard-app/getting-started",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72378,
+        "title": "Docs: typos in `gitignore` files",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70670,
+        "title": "Docs: Generating a sitemap with `next export`",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 73002,
+        "title": "Docs: default image loader ignores image cache on new deployment, leading to higher usage costs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 72266,
+        "title": "Docs: `use-cache.mdx`'s \"caching entire routes with `use cache`\" has a typo error and false link",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72244,
+        "title": "Docs: Next.js homepage doesn't reference latest stable version",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72152,
+        "title": "Docs: Updating the docs about fetch being memoized",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72213,
+        "title": "Docs: It's confusing fetch 'no-store' cache option doesn't applied as a default on pre-renders",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72303,
+        "title": "Docs: https://nextjs.org/docs next routing error",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72325,
+        "title": "Docs: Cypress now supports Next.js 14",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72937,
+        "title": "Docs: Docs claim that React memoizes fetch results, which I don't see any React docs to support that claim",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 55558,
+        "title": "Docs: Incorrect Behavior in Matcher Configuration Documentation",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71839,
+        "title": "Docs: unstable_cache recommendation to use 'use cache' directive link leads to 404",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71593,
+        "title": "Docs: Not found next-config-js/partial-prerendering on stable Version",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71679,
+        "title": "Docs: Partial Prerendering page.tsx code block has wrong parameter types",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71675,
+        "title": "Docs: Partial Prerendering table.js code block contains TS code",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71614,
+        "title": "Docs: each version 15 change log item is duplicated ",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71676,
+        "title": "Docs: Static Indicator still use an old image",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71634,
+        "title": "Docs: Is onRequestError stable?",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71655,
+        "title": "Docs: ISR documentation is missing content",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71637,
+        "title": "Docs: Next 14 documentation is missing",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70935,
+        "title": "Docs: Dynamic Server Usage Error on Build with Missing Documentation Link",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71496,
+        "title": "Docs: V15 RC 2 was released as V15 RC 1",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71321,
+        "title": "Docs: Missing documentation about route groups and loading page behavior",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71282,
+        "title": "Docs: \"Incremental Static Regeneration\" links are broken in Stable docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 72025,
+        "title": "Docs: How to get started with turbopack?",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 71133,
+        "title": "Docs: Issue with Next Conf banner visibility in the right-hand menu",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71931,
+        "title": "Docs: missing documentation for react compiler \"compilationMode: annotation\"",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 70960,
+        "title": "Docs: https://nextjs.org/docs/app/building-your-application/data-fetching/fetching",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70728,
+        "title": "Docs: serverExternalPackages doesn't exist/isn't valid",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70923,
+        "title": "Docs: Error 404. Page not found when I go to https://nextjs.org/docs/messages/react-hydration-error",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70915,
+        "title": "Docs: All images are broken",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 66266,
+        "title": "Docs: .optimizePackageImports is showing compression docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70473,
+        "title": "Docs: next/link component - remove note about on hover",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 71252,
+        "title": "Docs: \"next/experimental/testmode/playwright\"' has no exported member 'rest'",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 70559,
+        "title": "Docs:  reactStrictMode.mdx enabled since 13.5.1 not 13.4",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70201,
+        "title": "Docs: Next Config Support For (Or Note not Supporting) next.config.mts",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70370,
+        "title": "Docs: Pages functions used as examples for App directory",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70211,
+        "title": "Docs: Import React from \"react\" not added on the manual installation",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 43674,
+        "title": "Docs: Direction for using `@next/font` with React Portal / Headless UI Dialogs",
+        "category": "docs",
+        "maintainer_labels": [
+          "font (next/font)",
+          "documentation"
+        ]
+      },
+      {
+        "number": 70702,
+        "title": "Docs: Command to install Nextjs 15 RC does not work",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 70124,
+        "title": "Docs: The explanation for \"Dynamic Routes\" is incorrect.",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 68228,
+        "title": "Docs: Clarity on the width and height properties of the Image component",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 70137,
+        "title": "Docs: The explanation of the \"prefetch\" property is incorrect",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      },
+      {
+        "number": 69791,
+        "title": "Docs: The docs say Next.JS 14 supports experimental PPR but anecdotal evidence says otherwise",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "locked"
+        ]
+      }
+    ],
+    "excluded_numbers": [
+      21565,
+      31021,
+      53734,
+      56025,
+      58094,
+      58137,
+      61156,
+      66016,
+      69043,
+      71889,
+      73679,
+      74012,
+      75709,
+      76998,
+      77343,
+      77598,
+      80665,
+      82387,
+      83324,
+      101501
+    ]
+  },
+  "fastapi/fastapi": {
+    "repo": "fastapi/fastapi",
+    "n": 11,
+    "counts": {
+      "question": 10,
+      "feature": 1
+    },
+    "feature_rate": 0.0909,
+    "docs_rate": 0.0,
+    "feature_wilson_lower": 0.0162,
+    "docs_wilson_lower": 0.0,
+    "sampled_numbers": [
+      1513,
+      5694,
+      28,
+      9,
+      329,
+      770,
+      1382,
+      1778,
+      3146,
+      5895,
+      80
+    ],
+    "sampled": [
+      {
+        "number": 1513,
+        "title": "docs for openID connect usage",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "investigate",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 5694,
+        "title": "Docs generating incorrectly for Post Request with Non-Pydantic Body",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 28,
+        "title": "docs broken when app served from sub path",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "answered",
+          "reviewed",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Docs for Bigger Application Docker File",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "answered",
+          "reviewed",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 329,
+        "title": "docs don't show nested enum attribute for body",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "answered",
+          "reviewed",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 770,
+        "title": "Docs: explain how to deploy HTTPS with own certificate",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "answered",
+          "reviewed",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 1382,
+        "title": "Docs search broken on iPad Safari",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "answered",
+          "reviewed",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 1778,
+        "title": "Docs been strange when I try to click the APIs",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 3146,
+        "title": "Docs difference in different languages",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 5895,
+        "title": "docs: clarify partial update exclude_unset",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "question-migrate"
+        ]
+      },
+      {
+        "number": 80,
+        "title": "Docs for HTTP/2 support",
+        "category": "feature",
+        "maintainer_labels": [
+          "feature",
+          "reviewed"
+        ]
+      }
+    ],
+    "excluded_numbers": []
+  },
+  "encode/httpx": {
+    "repo": "encode/httpx",
+    "n": 2,
+    "counts": {
+      "docs": 2
+    },
+    "feature_rate": 0.0,
+    "docs_rate": 1.0,
+    "feature_wilson_lower": 0.0,
+    "docs_wilson_lower": 0.3424,
+    "sampled_numbers": [
+      1252,
+      805
+    ],
+    "sampled": [
+      {
+        "number": 1252,
+        "title": "Docs incorrectly reference `HTTPError.message` attribute",
+        "category": "docs",
+        "maintainer_labels": [
+          "docs"
+        ]
+      },
+      {
+        "number": 805,
+        "title": "Docs page about community/third-party resources",
+        "category": "docs",
+        "maintainer_labels": [
+          "docs"
+        ]
+      }
+    ],
+    "excluded_numbers": []
+  },
+  "sveltejs/svelte": {
+    "repo": "sveltejs/svelte",
+    "n": 29,
+    "counts": {
+      "docs": 29
+    },
+    "feature_rate": 0.0,
+    "docs_rate": 1.0,
+    "feature_wilson_lower": 0.0,
+    "docs_wilson_lower": 0.883,
+    "sampled_numbers": [
+      3053,
+      10687,
+      15296,
+      17958,
+      17660,
+      16471,
+      16004,
+      10752,
+      10650,
+      15509,
+      15588,
+      14114,
+      13952,
+      14560,
+      14187,
+      13879,
+      13709,
+      13931,
+      13739,
+      13990,
+      13984,
+      13982,
+      8249,
+      13787,
+      11671,
+      10688,
+      8816,
+      8817,
+      6681
+    ],
+    "sampled": [
+      {
+        "number": 3053,
+        "title": "Docs: Add an example of modifying complex store data",
+        "category": "docs",
+        "maintainer_labels": [
+          "popular",
+          "documentation"
+        ]
+      },
+      {
+        "number": 10687,
+        "title": "Docs: The concept of \"component initialisation\" is mentioned several times in the docs without ever being explained.",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 15296,
+        "title": "Docs: Add a link from [svelte-transition](https://svelte.dev/docs/svelte-transition) to [svelte/transition](https://svelte.dev/docs/svelte/transition) page",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 17958,
+        "title": "docs: make `createContext` the recommended method",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 17660,
+        "title": "docs: clarify `$derived` `await` examples, dependency tracking",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 16471,
+        "title": "docs: improve action, attach documentation",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 16004,
+        "title": "Docs and Tutorial do not match",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 10752,
+        "title": "docs: Reorder svelte 5 rune docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 10650,
+        "title": "docs: testability of $state in class (in .svelte.js)",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 15509,
+        "title": "docs: order of attribute and props matter",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 15588,
+        "title": "Docs on `svelte/action` uses example of legacy mode",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 14114,
+        "title": "Docs: Playground snippet demo not showing letters in dark mode",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13952,
+        "title": "docs: update README.md banner",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 14560,
+        "title": "docs: add page for component comments",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 14187,
+        "title": "Docs: TS config requirements for compatibility with runes on class fields",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13879,
+        "title": "Docs: Problem trying to understand how to use runes\u2019 universal  reactivity to replace stores ",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13709,
+        "title": "Docs minor issue : onclick - rather than on:click",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13931,
+        "title": "docs: `tick` example uses deprecated `beforeUpdate` even though `tick` is not deprecated",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13739,
+        "title": "Docs showing setContext instead of getContext",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13990,
+        "title": "Docs : show or illustrate simple example for dynamic components in {#await} template section",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13984,
+        "title": "docs: deprecation notice missing from docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13982,
+        "title": "Docs: Links pointing to old Svelte 5 preview site",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 8249,
+        "title": "Docs on `$$props`/`$$restProps` optimisation are vague",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 13787,
+        "title": "docs (omnisite): TODO on docs",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 11671,
+        "title": "docs: svelte 5 event handler pass variables?",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 10688,
+        "title": "Docs: InitialiSation or initialiZation",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 8816,
+        "title": "Docs : White text on white BG in examples",
+        "category": "docs",
+        "maintainer_labels": [
+          "good first issue",
+          "documentation"
+        ]
+      },
+      {
+        "number": 8817,
+        "title": "Docs > Shorthand binding doesn't show the \"before\" attribute correctly",
+        "category": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ]
+      },
+      {
+        "number": 6681,
+        "title": "Docs: should \"component format\" section recommend script-markup-style order?",
+        "category": "docs",
+        "maintainer_labels": [
+          "good first issue",
+          "documentation"
+        ]
+      }
+    ],
+    "excluded_numbers": []
+  },
+  "vuejs/core": {
+    "repo": "vuejs/core",
+    "n": 0,
+    "counts": {},
+    "feature_rate": 0,
+    "docs_rate": 0,
+    "feature_wilson_lower": 0.0,
+    "docs_wilson_lower": 0.0,
+    "sampled_numbers": [],
+    "sampled": [],
+    "excluded_numbers": []
+  }
+}

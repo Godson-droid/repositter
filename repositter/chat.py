@@ -22,8 +22,12 @@ FACTS = {
         "remains the published weak spot; docs recall 56.7 percent. "
         "V3 boundary adjudication was preregistered and published as "
         "a negative result at 68.9 percent, feature recall unchanged, "
-        "so v2 stays default; secondary category capture records the "
-        "docs enhancement boundary for maintainer approval. "
+        "so v2 rubric stays base; secondary category capture records "
+        "the docs enhancement boundary. V4 repo taxonomy profile "
+        "learned from disjoint maintainer history promotes secondary "
+        "only on profile evidence: frozen 81.1 percent, feature "
+        "recall 95.0 percent, fresh holdout 48.5 percent base and v4, "
+        "question recall 20.0 and docs recall 40.0 percent weak. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (

@@ -67,10 +67,12 @@ does not call a model from the browser and no key is exposed.
 
 ## Tests
 
-90 tests passing, including quorum majority with dissent preserved,
+93 tests passing, including quorum majority with dissent preserved,
 unanimous and single agreement, tie broken by precedence and stated,
 router failure tolerated, all routers failing raises, concurrent
 latency, chat grounded intents, chat explaining dissent, chat
 classify through the quorum, multi turn compare, summary, verdict
 references, correction and note memory, the Portal quorum proof
 refusal without a key, and the recorded proof shape.
+
+Benchmark v4: repo taxonomy profile from disjoint maintainer history, frozen 81.1 percent, feature recall 95.0 percent, fresh holdout 48.5 percent, question and docs weak. See docs/BENCHMARK.md.
