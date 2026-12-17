@@ -1060,7 +1060,7 @@ def test_quorum_concurrent_latency_and_votes():
 def test_chat_grounded_intents():
     from repositter.chat import chat_reply
     assert chat_reply("benchmark accuracy?")["intent"]=="benchmark"
-    assert "68.9" in chat_reply("benchmark?")["reply"]
+    assert "70.0" in chat_reply("benchmark?")["reply"]
     assert chat_reply("apply the label now")["intent"]=="gate"
     assert "never" in chat_reply("help")["reply"].lower()
     assert chat_reply("findings?")["intent"]=="findings"
@@ -1097,3 +1097,101 @@ def test_quorum_chat_proof_recorded_honestly():
     assert proof["items"] and proof["chat_transcript"]
     assert all("votes" in r and "dissent" in r for r in proof["items"])
     assert {t["intent"] for t in proof["chat_transcript"]}>={"explain","benchmark","gate"}
+
+def _chat_verdict(category, agreement="majority", dissent=None):
+    if isinstance(agreement,dict): dissent,agreement=agreement,"majority"
+    votes=[{"router":"gemini","model":"g","ok":True,"category":category,"seconds":1.0},
+           {"router":"groq","model":"q","ok":True,
+            "category":(dissent or {}).get("category",category),"seconds":2.0}]
+    return {"consensus_category":category,"agreement":agreement,
+            "confidence":0.667 if dissent else 1.0,"votes":votes,
+            "dissent":[dissent] if dissent else [],
+            "report":{"summary":"s","suggested_labels":[category],
+                      "suggested_next_action":"n"}}
+
+def test_chat_compare_and_summary_across_turns():
+    from repositter.chat import chat_reply
+    history=[{"verdict":_chat_verdict("bug",{"router":"groq","category":"docs"})},
+             {"verdict":_chat_verdict("docs","unanimous")}]
+    out=chat_reply("compare the verdicts",history)
+    assert out["intent"]=="compare" and "Verdict 1: bug" in out["reply"]
+    assert "groq voted docs" in out["reply"] and "Verdict 2: docs" in out["reply"]
+    out=chat_reply("summarise the conversation so far",history)
+    assert out["intent"]=="summary" and "2 verdicts" in out["reply"]
+    assert "1 with dissent" in out["reply"]
+
+def test_chat_references_first_category_and_router_dissent():
+    from repositter.chat import chat_reply
+    history=[{"verdict":_chat_verdict("feature")},
+             {"verdict":_chat_verdict("bug",{"router":"groq","category":"docs"})}]
+    assert "Consensus feature" in chat_reply("explain the first verdict",history)["reply"]
+    assert "Consensus bug" in chat_reply("why the bug one?",history)["reply"]
+    assert "Consensus bug" in chat_reply("where groq dissented, explain",history)["reply"]
+    out=chat_reply("who dissented?",history)
+    assert out["intent"]=="dissent" and "groq voted docs" in out["reply"]
+
+def test_chat_correction_recorded_never_written():
+    from repositter.chat import chat_reply
+    history=[{"verdict":_chat_verdict("docs","unanimous")}]
+    out=chat_reply("actually it is a feature",history)
+    assert out["intent"]=="correction"
+    assert out["correction"]=={"from_category":"docs","to_category":"feature","verdict_index":1}
+    assert "does not apply" in out["reply"]
+    history.append(out)
+    out=chat_reply("what label is held?",history)
+    assert "feature" in out["reply"] and "correction" in out["reply"]
+
+def test_chat_notes_round_trip():
+    from repositter.chat import chat_reply
+    out=chat_reply("remember: polling issues go to the infra team")
+    assert out["intent"]=="note" and "infra team" in out["note"]
+    out=chat_reply("what did I ask you to remember?",[out])
+    assert out["intent"]=="notes" and "infra team" in out["reply"]
+
+def test_benchmark_v2_signals_and_boundary_adjudication():
+    from repositter.benchmark import signal_scores, CalibratedEnsembleClassifier
+    item={"number":1,"kind":"issue","title":"Docs: enable polling option",
+          "body_excerpt":"Please allow configuring the interval."}
+    assert signal_scores(item,"v2")["feature"]>signal_scores(item,"v1")["feature"]
+    calls=[]
+    class Fake:
+        model="fake"
+        def __init__(self,category): self.category=category
+        def classify(self,*,item,repo_slug,context=""):
+            from repositter.benchmark import ClassifyOutcome
+            from repositter.schemas import TriageReport
+            calls.append(context)
+            return ClassifyOutcome(report=TriageReport(
+                item_number=1,item_kind="issue",title=item["title"],
+                category=self.category,priority="low",summary="s",
+                suggested_labels=[],suggested_next_action="n"),seconds=0.1)
+    ens=CalibratedEnsembleClassifier(primary=Fake("docs"),
+                                     adjudicator=Fake("feature"),rubric="v2")
+    out=ens.classify(item=item,repo_slug="o/r")
+    # docs vote on the docs feature boundary must adjudicate under v2
+    assert len(calls)==2 and out.report.category=="feature"
+    assert out.attempts[0]["votes"]["rubric"]=="v2"
+
+def test_portal_quorum_proof_refuses_without_key(monkeypatch):
+    import importlib.util, pathlib
+    monkeypatch.delenv("CORTENSOR_API_KEY",raising=False)
+    root=pathlib.Path(__file__).resolve().parents[1]
+    spec=importlib.util.spec_from_file_location(
+        "portal_quorum_proof",root/"scripts/portal_quorum_proof.py")
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    assert module.main([])==2  # refuses, never simulates a Portal vote
+
+
+def test_benchmark_v2_proof_artifact_and_decision_rule():
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    v1=json.loads((root/"runs/benchmark/proof-expanded90.json").read_text())
+    v2=json.loads((root/"runs/benchmark/proof-expanded90-v2.json").read_text())
+    assert v2["rubric"]=="v2" and v2["model"]["n"]==90
+    assert all(r["predicted"]!="error" for r in v2["rows"])
+    # preregistered decision rule, docs/BENCHMARK_V2_PREREGISTRATION.md
+    assert v2["model"]["accuracy"]>=v1["model"]["accuracy"]
+    assert (v2["model"]["per_category"]["feature"]["recall"]
+            > v1["model"]["per_category"]["feature"]["recall"])
+    assert v2["model"]["per_category"]["docs"]["recall"]>=0.5
+    assert (root/"docs/BENCHMARK_V2_PREREGISTRATION.md").exists()

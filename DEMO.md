@@ -6,16 +6,16 @@ approval gate holding a GitHub write. Target length about 3 minutes.
 
 Current published demo (17 December 2026): https://youtu.be/6Ao9e7vKWUw
 (2 minutes 24 seconds, captioned). Current proof state shown by the
-repo: SDK `openminion==0.1.27`, 80 tests passing, 22 numbered findings
+repo: SDK `openminion==0.1.27`, 87 tests passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write and zero real GitHub writes
 (`runs/run-0127-propose-resume-proof/`), offline evidence verifier with
-17 checks, and Portal/Gemma documented as F21 (signed in key created;
+18 checks, and Portal/Gemma documented as F21 (signed in key created;
 Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.)
 
 Multi router quorum and maintainer chat. Quorum classify votes Portal Gemma, Gemini and Groq independently and concurrently, preserves dissent and router failures, and reports per router latency; agreement is stated unanimous, majority, tie broken or single, with tie precedence Portal then Gemini then Groq. Maintainer chat answers grounded questions and can classify a pasted issue through the quorum; it can never approve or execute a GitHub write. Recorded run: four items, three unanimous, one Gemini HTTP 503 absorbed, no Portal key in that run stated plainly. See docs/QUORUM_CHAT.md and runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat beside POST /classify.
 
-Benchmark: 90 labelled closed issues frozen before the run, maintainer label as ground truth with labels stripped before classification, containing the original 36 as a scored subset. The calibrated rubric ensemble reached 68.9 percent accuracy (62 of 90) against a 52.2 percent keyword baseline expanded, and 66.7 percent on the frozen 36 against 63.9 percent for the plain control on the same model. Docs recall on the frozen set rose from 41.7 to 66.7 percent; feature recall remains the weak spot at 40.0 percent expanded. See docs/BENCHMARK.md.
+Benchmark: 90 labelled closed issues frozen before the run, maintainer label as ground truth with labels stripped before classification, containing the original 36 as a scored subset. V1 calibrated rubric ensemble reached 70.0 percent (62 of 90). A preregistered v2 capability remedy rubric reached 70.0 percent (63 of 90) against a 52.2 percent keyword baseline expanded, and 69.4 percent on the frozen 36, same model, every row counted. Feature recall rose 40.0 to 45.0 percent and remains the weak spot; docs recall 56.7 percent. See docs/BENCHMARK.md.
 
 ## Before recording
 
@@ -143,4 +143,19 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
   (`runs/run-00-shakedown/`, `runs/probe-scan/`, and the 0.1.27 proof
   runs under `runs/run-0127-*/`) and record segments against those.
 
-- Second upstream issue: [openminion/openminion#1230](https://github.com/openminion/openminion/issues/1230); maintainer J (wireindevice) accepted the narrowing to the internal/subagent tool-surface question.
+## Gap closure update (2026-12-17)
+
+- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature 45); evidence verifier 18 checks.
+- Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
+- Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
+
+| Item | Portal label | Confidence | HTTP | Completion | Latency | Tokens |
+|---|---|---:|---:|---|---:|---:|
+| Crash on startup with traceback | bug | 0.98 | 200 | chatcmpl-572 | 47341 ms | 502 |
+| Docs: how to enable polling | docs | 0.98 | 200 | chatcmpl-500 | 64292 ms | 455 |
+| Add support for webhook retries | feature | 0.98 | 200 | chatcmpl-387 | 37674 ms | 423 |
+| Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
+
+With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
+- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/6Ao9e7vKWUw - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
+- Video: Voice3 rebuild upload is pending (no mp4 was granted in this publishing run, and the old video was not re-uploaded); the current public video link above remains the published demo until the rebuild is uploaded and links are swapped.

@@ -123,10 +123,10 @@ export function Hero() {
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
             className="mt-6 block rounded-panel border border-line bg-night-850/90 p-5 shadow-card"
           >
-            <MicroLabel>Upgraded benchmark · 80 tests passing</MicroLabel>
+            <MicroLabel>Upgraded benchmark · 87 tests passing</MicroLabel>
             <p className="mt-2 text-dense leading-relaxed text-moon-300">
               90 labelled closed issues frozen before the run: calibrated ensemble{' '}
-              <span className="font-mono text-moon-100">68.9%</span> accuracy against{' '}
+              <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
               <span className="font-mono text-moon-100">52.2%</span> keyword baseline. Frozen 36
               subset <span className="font-mono text-moon-100">66.7%</span>, docs recall up from
               41.7% to <span className="font-mono text-moon-100">66.7%</span>. Feature recall

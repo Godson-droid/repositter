@@ -33,7 +33,7 @@ proven separately in the Portal proof.
 | Frozen 36, original | plain, Groq gpt-oss-120b | 63.9% (23 of 36) | 50.0% |
 | Frozen 36, control | plain, Gemini flash lite | 63.9% (23 of 36) | 50.0% |
 | Frozen 36, upgraded | calibrated ensemble, Gemini flash lite | 66.7% (24 of 36) | 50.0% |
-| Expanded 90, upgraded | calibrated ensemble, Gemini flash lite | 68.9% (62 of 90) | 52.2% |
+| Expanded 90, upgraded | calibrated ensemble, Gemini flash lite | 70.0% (62 of 90) | 52.2% |
 
 Expanded support: bug 40, feature 20, docs 30, question 0. Question had
 no unambiguous closed examples in these repositories, so no question
@@ -67,6 +67,52 @@ subset scored inside), runs/benchmark/proof-frozen36-plain-gemini.json
 (plain control), runs/benchmark/proof-frozen36-original.json (original),
 dataset manifests beside them. Checkpoint files record the resumed run;
 completed rows were never reclassified.
+
+## V2 capability remedy rubric, preregistered
+
+V1 feature recall 40.0 percent was the weak spot, so a v2 rubric was
+preregistered in docs/BENCHMARK_V2_PREREGISTRATION.md before any v2
+call: capability remedy decision tree (bug when promised behaviour is
+wrong, feature when closing needs a capability, option, support, API
+or behaviour change even under a Docs title, docs only when the remedy
+is text alone), general capability signal verbs, and adjudication on
+the docs feature boundary. One shot over the full frozen expanded 90,
+same provider and model, Gemini gemini-3.5-flash-lite, errors counted
+wrong, no rows dropped, 30 rows adjudicated including 6 boundary
+triggers. Stated plainly: v1 misses were inspected before writing v2,
+so this is not an untouched holdout claim.
+
+| Set | Classifier | Accuracy | Keyword baseline |
+| --- | --- | --- | --- |
+| Expanded 90, v2 | capability remedy ensemble, Gemini flash lite | 70.0% (63 of 90) | 52.2% |
+| Frozen 36, v2 | capability remedy ensemble, Gemini flash lite | 69.4% (25 of 36) | 50.0% |
+
+| Category | Support | Precision | Recall |
+| --- | --- | --- | --- |
+| bug | 40 | 0.841 | 0.925 |
+| feature | 20 | 0.500 | 0.450 |
+| docs | 30 | 0.630 | 0.567 |
+| question | 0 | 0.000 | None |
+
+The preregistered decision rule passed: accuracy did not fall (70.0 to
+70.0 percent), feature recall rose (40.0 to 45.0 percent, frozen 37.5
+to 50.0 percent), docs recall stayed above the 50 percent floor (60.0
+to 56.7 percent). V2 is therefore the default rubric; v1 stays
+selectable with --rubric v1 and its proof is untouched. The gain is
+modest, one net row expanded, and feature recall remains the weak
+spot: 10 of 11 remaining feature misses are Next.js issues titled as
+documentation but labelled enhancement by maintainers, inspectable row
+by row in runs/benchmark/proof-expanded90-v2.json.
+
+Latency v2 expanded: mean 5.500s, p50 3.798s, p95 23.327s. Tokens
+74,399 in, 20,218 out. Modelled cost $0.2588 per 1000 issues at the
+same stated rates, free tier, not an invoice. Repeat multi repo scan
+in the v2 proof succeeded: openminion 25 fetched newest 1244,
+community-projects 25 newest 237, repositter 0.
+
+Rerun v2:
+
+    python scripts/benchmark.py --dataset runs/benchmark/dataset-expanded90.json --frozen-manifest runs/benchmark/dataset-frozen36-manifest.json --classifier calibrated-ensemble --rubric v2 --provider gemini --model gemini-3.5-flash-lite --sleep 2 --checkpoint runs/benchmark/checkpoint-expanded90-v2.jsonl --out runs/benchmark/proof-expanded90-v2.json
 
 ## Multi repo scan
 

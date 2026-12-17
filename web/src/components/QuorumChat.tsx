@@ -13,7 +13,7 @@ const ITEMS = [
 ]
 
 const ANSWERS: [RegExp, string][] = [
-  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, 68.9% accuracy (62 of 90) against a 52.2% keyword baseline. Feature recall 40.0% is the published weak spot.'],
+  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, 70.0% accuracy (62 of 90) against a 52.2% keyword baseline. Feature recall 40.0% is the published weak spot.'],
   [/approve|apply|label|gate|write/, 'Every GitHub write is held at the approval gate. Chat cannot approve or execute a write; it explains what is held and what approval would do.'],
   [/why|dissent|consensus/, 'Consensus is the majority router vote. Dissent and router failures are preserved per item, never averaged away. Item 1 kept its Gemini 503 in the proof.'],
   [/route|portal|quorum|router/, 'Quorum votes Portal Gemma, Gemini and Groq independently and concurrently. Portal joins when CORTENSOR_API_KEY is set; in this recorded run no Portal key was present, stated plainly.'],

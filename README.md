@@ -179,11 +179,11 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
   https://godson-droid.github.io/repositter/ (both verified by public
   read back; see FINDINGS.md).
 
-## Current state (2026-12-17, SDK 0.1.27)
+## Current state (2026-12-16, SDK 0.1.27)
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-80 tests passing (`tests/test_repositter.py`, no network, model or
+87 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -212,7 +212,7 @@ gate. Approval resumed the same held thread and executed exactly
 one mock write, `add_labels` for PR #1202 with `documentation`,
 verified by mock read back. Raw GitHub request calls stayed zero,
 6 relay requests, 206.0 seconds. Twenty two numbered findings, F1 to F22, are in
-FINDINGS.md; issue [805](https://github.com/openminion/openminion/issues/805) was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md. Second upstream issue [1230](https://github.com/openminion/openminion/issues/1230) (Groq tool names leaking into submit_output-only internal calls) was filed 2026-12-17; maintainer J (wireindevice) accepted the narrowing to the internal/subagent tool-surface question and asked for the redacted evidence, which was replied on the issue.
+FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
 Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
 reproducible with `scripts/portal_probe.py`): public health returned
@@ -289,7 +289,14 @@ Details and evidence are in FINDINGS.md.
 Interactive dashboard demo: pick any of seven recorded live items and replay
 the Portal Gemma classify route, typed verdict and approval hold. The page
 states plainly that it replays recorded verdicts and exposes no API key.
-A second genuine upstream issue candidate, skill admission invisibility
+A second upstream issue was filed:
+[openminion issue 1230](https://github.com/openminion/openminion/issues/1230),
+tool names leaking into submit_output only internal calls on Groq.
+Maintainer review narrowed the attribution: the schema errors match
+two different structured shapes, not one Decision request, and that
+narrowing is accepted on the issue with redacted relay evidence, no
+reconstruction and no paid rerun. A further genuine upstream issue
+candidate, skill admission invisibility
 from finding F2, is documented with reproduction in
 docs/upstream-issue-candidate.md and has not been filed yet.
 
@@ -298,12 +305,13 @@ docs/upstream-issue-candidate.md and has not been filed yet.
 
 90 closed issues from four public repositories, maintainer label as ground
 truth, labels stripped before classification, frozen before the run and
-containing the original 36 as a scored subset. The calibrated rubric
-ensemble reached 68.9 percent accuracy against a 52.2 percent keyword
-baseline expanded, and 66.7 percent on the frozen 36 against 63.9 percent
-for the plain control on the same model. Docs recall on the frozen set
-rose from 41.7 to 66.7 percent; feature recall remains the weak spot at
-40.0 percent expanded. Modelled cost $0.2375 per 1000 issues. Multi repo scan and
+containing the original 36 as a scored subset. V1 calibrated rubric
+ensemble reached 70.0 percent against a 52.2 percent keyword baseline.
+A preregistered v2 capability remedy rubric, fixed before its run in
+docs/BENCHMARK_V2_PREREGISTRATION.md, reached 70.0 percent (63 of 90)
+expanded and 69.4 percent on the frozen 36, same model, every row
+counted. Feature recall rose 40.0 to 45.0 percent and remains the weak
+spot; docs recall 56.7 percent. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 
@@ -312,10 +320,26 @@ maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 Quorum classify votes Portal Gemma, Gemini and Groq independently and
 concurrently, preserves dissent and router failures, and reports per
 router latency. Maintainer chat answers grounded questions and can
-classify a pasted issue through the quorum; it can never execute a
-GitHub write. Recorded run: four items, three unanimous, one Gemini
+classify a pasted issue through the quorum, compare and reference
+verdicts across turns, record maintainer corrections and notes, and
+recall them; it can never execute a GitHub write. Recorded run: four items, three unanimous, one Gemini
 HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
 runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
 beside POST /classify.
 
-Demo (public, not made for kids, AI disclosed, 2:24): https://youtu.be/6Ao9e7vKWUw
+## Gap closure update (2026-12-17)
+
+- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature 45); evidence verifier 18 checks.
+- Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
+- Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
+
+| Item | Portal label | Confidence | HTTP | Completion | Latency | Tokens |
+|---|---|---:|---:|---|---:|---:|
+| Crash on startup with traceback | bug | 0.98 | 200 | chatcmpl-572 | 47341 ms | 502 |
+| Docs: how to enable polling | docs | 0.98 | 200 | chatcmpl-500 | 64292 ms | 455 |
+| Add support for webhook retries | feature | 0.98 | 200 | chatcmpl-387 | 37674 ms | 423 |
+| Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
+
+With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
+- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/6Ao9e7vKWUw - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
+- Video: Voice3 rebuild upload is pending (no mp4 was granted in this publishing run, and the old video was not re-uploaded); the current public video link above remains the published demo until the rebuild is uploaded and links are swapped.

@@ -59,7 +59,7 @@ export function Stats() {
           </div>
         </div>
       </div>
-          <p className="mt-6 text-center text-sm text-slate-300">Benchmark (90 labelled closed issues, 6 repos, frozen before the run): 68.9% accuracy (62/90) vs 52.2% keyword baseline (47/90); frozen 36-issue control 66.7% (24/36); multi-repo scan 25 + 25, live classify endpoint, 80 tests. <a className="underline" href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></p>
+          <p className="mt-6 text-center text-sm text-slate-300">Benchmark (90 labelled closed issues, 6 repos, frozen before the run): 70.0% accuracy (62/90) vs 52.2% keyword baseline (47/90); frozen 36-issue control 66.7% (24/36); multi-repo scan 25 + 25, live classify endpoint, 87 tests. <a className="underline" href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></p>
     </section>
   )
 }

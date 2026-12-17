@@ -14,13 +14,14 @@ import re
 
 FACTS = {
     "benchmark": (
-        "Benchmark: 90 labelled closed issues frozen before the run, "
-        "calibrated ensemble 68.9 percent accuracy (62 of 90) against a "
-        "52.2 percent keyword baseline. Frozen 36 subset 66.7 percent "
-        "against 63.9 percent plain control on the same model. Docs "
-        "recall on the frozen set rose 41.7 to 66.7 percent; feature "
-        "recall 40.0 percent expanded is the published weak spot. "
-        "Proof: runs/benchmark/proof-expanded90.json, docs/BENCHMARK.md."),
+        "Benchmark: 90 labelled closed issues frozen before the run. "
+        "V2 capability remedy ensemble, preregistered before its run, "
+        "70.0 percent accuracy (63 of 90) against a 52.2 percent "
+        "keyword baseline; v1 was 68.9 percent. Frozen 36 subset v2 "
+        "69.4 percent. Feature recall rose 40.0 to 45.0 percent and "
+        "remains the published weak spot; docs recall 56.7 percent. "
+        "Proof: runs/benchmark/proof-expanded90-v2.json, "
+        "docs/BENCHMARK.md."),
     "findings": (
         "22 numbered findings in FINDINGS.md. Headlines: F21 Portal "
         "Gemma reasoning starves low token budgets, usable JSON needs "
@@ -49,18 +50,49 @@ FACTS = {
 
 HELP = (
     "Ask me to classify an issue (paste title and body), why a verdict "
-    "got its category, what the benchmark or findings say, how the "
-    "approval gate works, which classify routes exist, or what "
-    "RepoSitter remembers. I answer from recorded proof and I never "
+    "got its category, to compare verdicts in this conversation, who "
+    "dissented, what label is held, to record a correction or a note, "
+    "what the benchmark or findings say, how the approval gate works, "
+    "which classify routes exist, or what RepoSitter remembers. I "
+    "answer from recorded proof and this conversation, and I never "
     "execute a GitHub write from chat.")
+
+CATEGORIES = ("bug", "feature", "docs", "question")
+
+
+def _verdicts(history: list[dict]) -> list[dict]:
+    return [turn["verdict"] for turn in (history or [])
+            if isinstance(turn, dict) and turn.get("verdict")]
 
 
 def _last_verdict(history: list[dict]) -> dict | None:
-    for turn in reversed(history or []):
-        verdict = turn.get("verdict") if isinstance(turn, dict) else None
-        if verdict:
-            return verdict
-    return None
+    verdicts = _verdicts(history)
+    return verdicts[-1] if verdicts else None
+
+
+def _corrections(history: list[dict]) -> list[dict]:
+    return [turn["correction"] for turn in (history or [])
+            if isinstance(turn, dict) and turn.get("correction")]
+
+
+def _notes(history: list[dict]) -> list[str]:
+    return [turn["note"] for turn in (history or [])
+            if isinstance(turn, dict) and turn.get("note")]
+
+
+def _verdict_line(index: int, verdict: dict) -> str:
+    dissent = ", ".join(
+        f"{d.get('router')} voted {d.get('category')}"
+        for d in verdict.get("dissent") or []) or "no dissent"
+    failed = ", ".join(
+        vote["router"] for vote in verdict.get("votes") or []
+        if not vote.get("ok"))
+    line = (f"Verdict {index}: {verdict.get('consensus_category')} "
+            f"({verdict.get('agreement')}, confidence "
+            f"{verdict.get('confidence')}, {dissent}")
+    if failed:
+        line += f", no answer from {failed}"
+    return line + ")."
 
 
 def _explain_verdict(verdict: dict) -> str:
@@ -97,15 +129,138 @@ def chat_reply(message: str, history: list[dict] | None = None,
     low = text.lower()
     history = history or []
 
-    def answer(intent, reply, grounding, verdict=None):
+    def answer(intent, reply, grounding, verdict=None, **extra):
         out = {"ok": True, "intent": intent, "reply": reply,
                "grounding": grounding}
         if verdict is not None:
             out["verdict"] = verdict
+        out.update(extra)
         return out
 
     if not text or low in {"help", "hi", "hello", "hey"}:
         return answer("help", HELP, "chat capabilities")
+    # Conversation memory intents come before fact intents: they refer
+    # to this conversation, not to recorded proof.
+    verdicts = _verdicts(history)
+    if re.search(r"\b(what did i (ask|tell) you to remember|"
+                 r"my notes|notes i (gave|left))\b", low):
+        notes = _notes(history)
+        reply = ("Notes you left in this conversation: "
+                 + "; ".join(notes) + ".") if notes else (
+            "You have not left any notes in this conversation yet. "
+            "Say remember followed by the note and I will keep it here.")
+        return answer("notes", reply, "conversation notes")
+    note_match = re.match(r"(?:please\s+)?(?:remember|note)(?:\s+that)?"
+                          r"[:\s]+(.+)", text, flags=re.I)
+    if note_match and not re.search(r"\b(benchmark|finding)", low):
+        note = note_match.group(1).strip()
+        return answer(
+            "note",
+            f"Noted in this conversation: {note}. It stays in this "
+            "conversation history; nothing is written to GitHub.",
+            "conversation notes", note=note)
+    correction = re.search(
+        r"\b(?:actually|override|correct(?:ion)?|mark|change|set)"
+        r"\b[^.]*?\b(bug|feature|docs|question)\b", low)
+    if correction and verdicts and not low.startswith("classify"):
+        category = correction.group(1)
+        held = verdicts[-1].get("consensus_category")
+        record = {"from_category": held, "to_category": category,
+                  "verdict_index": len(verdicts)}
+        return answer(
+            "correction",
+            f"Correction recorded for verdict {len(verdicts)}: "
+            f"maintainer category {category} replaces quorum consensus "
+            f"{held} in this conversation. The correction is held with "
+            "the proposal at the approval gate; chat does not apply "
+            "the label or execute any GitHub write.",
+            "maintainer correction in this conversation",
+            correction=record)
+    if re.search(r"\b(compare|comparison|all verdicts|every verdict)\b",
+                 low):
+        if not verdicts:
+            return answer(
+                "compare",
+                "No verdicts in this conversation yet. Classify an "
+                "issue first, then ask me to compare.",
+                "conversation history")
+        lines = [_verdict_line(i + 1, v) for i, v in enumerate(verdicts)]
+        corrections = _corrections(history)
+        if corrections:
+            lines.append("Maintainer corrections: " + "; ".join(
+                f"verdict {c['verdict_index']} {c['from_category']} to "
+                f"{c['to_category']}" for c in corrections) + ".")
+        return answer("compare", " ".join(lines),
+                      "all quorum verdicts in this conversation")
+    if re.search(r"\b(how many|summary|summarise|summarize|recap)\b",
+                 low) and re.search(
+                     r"\b(classif|verdict|conversation|session|so far)\b",
+                     low):
+        counts = {c: sum(v.get("consensus_category") == c
+                          for v in verdicts) for c in CATEGORIES}
+        dissent_count = sum(1 for v in verdicts if v.get("dissent"))
+        reply = (
+            f"This conversation: {len(verdicts)} verdicts "
+            f"({', '.join(f'{c} {counts[c]}' for c in CATEGORIES)}), "
+            f"{dissent_count} with dissent preserved, "
+            f"{len(_corrections(history))} maintainer corrections, "
+            f"{len(_notes(history))} notes. Every label write remains "
+            "held at the approval gate.")
+        return answer("summary", reply, "conversation history")
+    reference = None
+    if re.search(r"\bfirst verdict\b", low) and verdicts:
+        reference = verdicts[0]
+    elif re.search(r"\b(previous|earlier) verdict\b", low) \
+            and len(verdicts) > 1:
+        reference = verdicts[-2]
+    else:
+        category_ref = re.search(
+            r"\bthe (bug|feature|docs|question) one\b", low)
+        router_ref = re.search(
+            r"\bwhere (portal|gemini|groq)\b[^.]*\b(dissent|disagree)",
+            low)
+        if category_ref:
+            reference = next(
+                (v for v in reversed(verdicts)
+                 if v.get("consensus_category") == category_ref.group(1)),
+                None)
+        elif router_ref:
+            reference = next(
+                (v for v in reversed(verdicts)
+                 if any(router_ref.group(1) in str(d.get("router", ""))
+                        for d in v.get("dissent") or [])), None)
+    if reference is not None:
+        return answer("explain", _explain_verdict(reference),
+                      "referenced quorum verdict in this conversation")
+    if re.search(r"\bwho dissented\b", low):
+        dissenters = [
+            f"verdict {i + 1}: " + ", ".join(
+                f"{d.get('router')} voted {d.get('category')}"
+                for d in v.get("dissent") or [])
+            for i, v in enumerate(verdicts) if v.get("dissent")]
+        reply = ("Dissent preserved: " + "; ".join(dissenters) + "."
+                 ) if dissenters else (
+            "No dissent in this conversation yet; every verdict so far "
+            "was unanimous or single router.")
+        return answer("dissent", reply, "conversation verdicts")
+    if re.search(r"\bwhat label\b", low) and verdicts:
+        verdict = verdicts[-1]
+        labels = (verdict.get("report") or {}).get("suggested_labels")
+        correction_list = _corrections(history)
+        if correction_list and correction_list[-1]["verdict_index"] \
+                == len(verdicts):
+            held_label = correction_list[-1]["to_category"]
+            source = "your recorded correction"
+        else:
+            held_label = ", ".join(labels) if labels else \
+                verdict.get("consensus_category")
+            source = "the quorum verdict"
+        return answer(
+            "label",
+            f"Held label from {source}: {held_label}. It is proposed "
+            "only; the approval gate holds the write until a "
+            "maintainer approves outside chat.",
+            "last quorum verdict and approval gate")
     if re.search(r"\b(benchmark|accuracy|baseline|recall)\b", low):
         return answer("benchmark", FACTS["benchmark"], "docs/BENCHMARK.md")
     if re.search(r"\b(finding|findings|upstream|issue 805|issue 1230|f21|f22)\b", low):

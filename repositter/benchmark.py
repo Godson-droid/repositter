@@ -26,6 +26,17 @@ Rubric, apply in this order:
 4 question: the reporter only seeks an explanation and requests no code, capability or documentation change.
 A title beginning Docs or Documentation is strong docs evidence. Words such as error, fails or incompatible do not by themselves make a bug. Words such as how, why or can I do not by themselves make a question."""
 ADJUDICATION_INSTRUCTIONS="""You are adjudicating one GitHub issue category. Two independent first pass votes disagree. Re-read the issue and apply this maintainer intent rubric: docs when documentation, examples, clarification or endorsement is the primary remedy, even for confusing or incompatible behaviour; feature when a new or changed capability, support, optimisation or behaviour change is requested, even if phrased as a question or limitation; bug only when existing promised behaviour is reproducibly wrong and code is the remedy; question only when no change is requested. Symptom words and question phrasing are weak evidence. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
+# V2 capability remedy rubric, preregistered in
+# docs/BENCHMARK_V2_PREREGISTRATION.md before the v2 run. V1 constants
+# above stay frozen so the v1 proof remains reproducible.
+CALIBRATED_V2_INSTRUCTIONS="""Classify the GitHub issue by remedy: what change would close it. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action.
+Decision tree, apply in this order:
+1 bug: existing promised behaviour is reproducibly wrong against its specification, and restoring the promised behaviour closes it. Documentation itself being wrong, missing or contradictory is not a bug.
+2 feature: closing requires a new or changed capability, option, configuration, platform or integration support, API surface, default, deprecation, replacement or performance work. Choose feature even when the title begins Docs or Documentation, and even when phrased as a question or a current limitation: a Docs title shows where the reporter filed it, not what remedy closes it. If a code, config or behaviour change is needed, it is not docs.
+3 docs: the remedy is text only. Correct, clarify or add documentation, an example or a guide, endorse or link a resource, or explain supported behaviour. No code or behaviour change is requested.
+4 question: the reporter only seeks an explanation and requests no change of any kind.
+Words such as error, fails or incompatible do not by themselves make a bug. Words such as how, why or can I do not by themselves make a question."""
+ADJUDICATION_V2_INSTRUCTIONS="""You are adjudicating one GitHub issue category. First pass votes disagree or sit on the docs feature boundary. Re-read the issue and apply the capability remedy tree: bug only when existing promised behaviour is reproducibly wrong against its specification and restoring it closes the issue, documentation being wrong is not a bug; feature when closing requires a new or changed capability, option, configuration, support, API surface, default, deprecation or performance work, even under a Docs title or question phrasing; docs only when the remedy is text alone, documentation, example, guide, clarification or endorsement with no code or behaviour change; question only when no change is requested. A Docs title is filing location, not remedy. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 
 @dataclass
 class ClassifyOutcome:
@@ -82,13 +93,25 @@ _SIGNAL_PATTERNS={
  "bug":[r"\bcrash(?:es|ed)?\b",r"\bregression\b",r"\btraceback\b",r"\bexception\b",r"\bnot working\b",r"\bbroken\b"],
  "question":[r"^\s*how (?:do|to|can)\b",r"\bis it possible\b",r"\bcan i\b",r"\bwhy does\b"],
 }
-def signal_scores(item):
-    """Deterministic maintainer intent signals; title evidence weighs double."""
+_SIGNAL_PATTERNS_V2={
+ **_SIGNAL_PATTERNS,
+ "feature":_SIGNAL_PATTERNS["feature"]+[
+  r"\ballow(?:s|ing)?\b",r"\benable(?:s|d)?\b",r"\boption\b",
+  r"\bexpose\b",r"\bintroduce\b",r"\bimplement\b",r"\bability to\b",
+  r"\bopt[ -](?:in|out)\b",r"\bconfigur(?:e|able|ation) option\b",
+  r"\bmake it possible\b",r"\bdeprecat\w*\b",r"\badd (?:a|an|the)\b"],
+}
+def signal_scores(item,version="v1"):
+    """Deterministic maintainer intent signals; title evidence weighs double.
+
+    Versioned so v1 benchmark signals stay reproducible after v2.
+    """
+    patterns=_SIGNAL_PATTERNS_V2 if version=="v2" else _SIGNAL_PATTERNS
     title=item["title"].lower(); body=item.get("body_excerpt","").lower()
     return {c:sum(2*len(re.findall(p,title))+len(re.findall(p,body)) for p in pats)
-            for c,pats in _SIGNAL_PATTERNS.items()}
-def signal_category(item):
-    scores=signal_scores(item); best=max(scores,key=scores.get)
+            for c,pats in patterns.items()}
+def signal_category(item,version="v1"):
+    scores=signal_scores(item,version); best=max(scores,key=scores.get)
     return best if scores[best] else "bug"
 def heuristic_category(item):
     text=(item["title"]+" "+item.get("body_excerpt","")).lower()
@@ -104,17 +127,26 @@ class CalibratedEnsembleClassifier:
     second model adjudication with the rubric. Every vote is recorded in
     attempts so the proof shows the ensemble path, not just the answer.
     """
-    def __init__(self, primary=None, adjudicator=None, provider="groq", model=None):
-        self.provider=provider
-        self.primary=primary or GroqClassifier(instructions=CALIBRATED_INSTRUCTIONS,provider=provider,model=model)
-        self.adjudicator=adjudicator or GroqClassifier(instructions=ADJUDICATION_INSTRUCTIONS,provider=provider,model=model)
+    def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2"):
+        self.provider=provider; self.rubric=rubric
+        primary_instructions=CALIBRATED_V2_INSTRUCTIONS if rubric=="v2" else CALIBRATED_INSTRUCTIONS
+        adjudication_instructions=ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
+        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model)
+        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model)
         self.model=getattr(self.primary,"model","ensemble")
     def classify(self, *, item, repo_slug):
         started=time.time()
         first=self.primary.classify(item=item,repo_slug=repo_slug)
-        scores=signal_scores(item); signal=signal_category(item)
-        votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores}
+        scores=signal_scores(item,self.rubric); signal=signal_category(item,self.rubric)
+        votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores,"rubric":self.rubric}
         needs_adjudication=signal!=first.report.category and max(scores.values())>0
+        if self.rubric=="v2" and not needs_adjudication:
+            # Docs feature boundary: a docs vote with feature signals
+            # close behind is adjudicated, not accepted silently. This
+            # trigger was fixed in the v2 preregistration.
+            if (first.report.category=="docs" and scores["feature"]>0
+                    and scores["feature"]>=scores["docs"]-2):
+                needs_adjudication=True; votes["boundary"]="docs_feature"
         if not needs_adjudication:
             first.seconds=round(time.time()-started,3)
             first.attempts=[{"stage":"ensemble","votes":votes,"adjudicated":False}]+first.attempts

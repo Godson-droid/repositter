@@ -55,10 +55,10 @@ def main():
     p.add_argument("--dataset",help="frozen dataset JSON with bodies; skips live fetch")
     p.add_argument("--frozen-manifest",help="manifest JSON marking the frozen subset to score separately")
     p.add_argument("--classifier",choices=["plain","calibrated-ensemble"],default="plain"); p.add_argument("--provider",choices=["groq","gemini","openrouter"],default="groq"); p.add_argument("--model")
-    p.add_argument("--sleep",type=float,default=6); p.add_argument("--checkpoint",help="JSONL checkpoint; completed rows resume, never reclassified")
+    p.add_argument("--sleep",type=float,default=6); p.add_argument("--rubric",choices=["v1","v2"],default="v2"); p.add_argument("--checkpoint",help="JSONL checkpoint; completed rows resume, never reclassified")
     a=p.parse_args()
     dataset=json.loads((ROOT/a.dataset).read_text()) if a.dataset else [row for slug in a.labelled for row in fetch_labelled(slug,a.per_class)]
-    clf=CalibratedEnsembleClassifier(provider=a.provider,model=a.model) if a.classifier=="calibrated-ensemble" else GroqClassifier(provider=a.provider,model=a.model); rows=[]; baseline=[]
+    clf=CalibratedEnsembleClassifier(provider=a.provider,model=a.model,rubric=a.rubric) if a.classifier=="calibrated-ensemble" else GroqClassifier(provider=a.provider,model=a.model); rows=[]; baseline=[]
     done={}
     if a.checkpoint and (ROOT/a.checkpoint).exists():
         for line in (ROOT/a.checkpoint).read_text().splitlines():
@@ -87,7 +87,7 @@ def main():
         frozen_keys={(r["repo"],r["number"]) for r in json.loads((ROOT/a.frozen_manifest).read_text())}
     frozen_rows=[r for r in rows if (r["repo"],r["number"]) in frozen_keys]
     frozen_base=[b for b,r in zip(baseline,rows) if (r["repo"],r["number"]) in frozen_keys]
-    proof={"benchmark":"labelled-issues","classifier":a.classifier,"provider":a.provider,"model_name":a.model,"labelled_repo":a.labelled,"labels_stripped_before_classify":True,
+    proof={"benchmark":"labelled-issues","classifier":a.classifier,"rubric":a.rubric,"provider":a.provider,"model_name":a.model,"labelled_repo":a.labelled,"labels_stripped_before_classify":True,
       "dataset":{"n":len(dataset),"source":a.dataset or "live fetch","frozen_subset_n":len(frozen_rows),
                  "selection":"closed issues, single unambiguous maintainer category label, labels stripped, errors counted wrong, no rows dropped"},
       "frozen_subset":{"model":metrics(frozen_rows),"keyword_baseline":metrics(frozen_base),
