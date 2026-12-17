@@ -208,3 +208,15 @@ Proof is finalized from checkpoint with remaining rows counted
 error and wrong, publish regardless. Rerunning the script when
 caps reset resumes error rows only and supersedes this proof;
 completed rows are never reclassified.
+
+Eighth amendment, same day, before completing remaining rows:
+OpenRouter free router openrouter/free answered with a 2048 token
+budget where 384 token reasoning models returned empty content.
+Remaining error rows only run on openrouter/free, base vote and
+adjudicator alike within each row, max tokens 2048, concurrency 1.
+Completed rows are never reclassified. Provider and token budget
+mix is recorded per row and disclosed; latency includes the larger
+budget and is not claimed as a latency improvement.
+Completion timeout amended to 120 seconds, one attempt, because
+the free router reasoning route exceeded 45 seconds; errors still
+count wrong and completed rows are never reclassified.
