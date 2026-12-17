@@ -2,7 +2,7 @@ name: extract-v6-inspect
 on:
   push:
     branches: [v6-question-bundle]
-    paths: [repositter-v6-question-bundle.zip]
+    paths: [repositter-v6-question-bundle.zip, .github/workflows/extract-v6.yml]
 permissions:
   contents: write
 jobs:
@@ -13,46 +13,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Inspect bundle overlay
-        run: |
-          python - <<'PY'
-          import pathlib, re, subprocess, zipfile
-          z = zipfile.ZipFile("repositter-v6-question-bundle.zip")
-          names = z.namelist()
-          print(f"V6ZIP count={len(names)}")
-          for n in names:
-              print("V6ZIP", n)
-          z.extractall(".")
-          print(subprocess.run(["git","status","--porcelain"],capture_output=True,text=True).stdout)
-          print(subprocess.run(["git","diff","--stat"],capture_output=True,text=True).stdout)
-          keys = ["99 tests","96 tests","22/22","21/21","verify_all","question","blocked","negative","merge","Portal","WZZ","Dora","dashboard","github.io","v6","v5"]
-          for f in ["README.md","JUDGE.md","DEMO.md","FINDINGS.md","web/src/components/Stats.tsx","scripts/verify_all.py"]:
-              p = pathlib.Path(f)
-              if not p.exists():
-                  print("V6FILE missing", f); continue
-              for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
-                  if any(k.lower() in line.lower() for k in keys):
-                      print(f"V6LINE {f}:{i}: {line.strip()[:300]}")
-          print("V6SCRIPTS", sorted(str(p) for p in pathlib.Path("scripts").glob("*")))
-          PY
-      - name: Install and test
-        if: always()
+      - name: Inspect v6 markers and benchmark
         run: |
           unzip -o -q repositter-v6-question-bundle.zip
           pip install -q -e . pytest
-          python -m pytest -q 2>&1 | tail -20
-          python scripts/verify_all.py 2>&1 | tail -40
-      - name: Category accuracy if present
-        if: always()
-        run: |
-          unzip -o -q repositter-v6-question-bundle.zip
-          ls scripts
-          for s in scripts/category_accuracy.py scripts/eval_categories.py scripts/category_eval.py; do if [ -f "$s" ]; then echo "V6EVAL $s"; python "$s" || true; fi; done
-      - name: Web build
-        if: always()
-        run: |
-          unzip -o -q repositter-v6-question-bundle.zip
-          cd web && npm ci --no-audit --no-fund && npm run build
+          echo "===V6LINES==="
+          grep -n -i -E "v6|question-blocked|blocked" README.md JUDGE.md DEMO.md docs/BENCHMARK.md FINDINGS.md | head -80
+          echo "===LINKMATRIX==="
+          python - <<'PY'
+          import pathlib
+          toks=["Portal","WZZ","Dora","godson-droid.github.io","224","ci.yml","99 tests","96 tests","21 checks","22"]
+          for f in ["README.md","JUDGE.md","DEMO.md","FINDINGS.md","web/src/components/Stats.tsx","web/src/components/Hero.tsx"]:
+              t=pathlib.Path(f).read_text(errors="ignore")
+              print("V6MATRIX",f,{k:(k in t) for k in toks})
+          PY
+          echo "===BENCHMARK_V6==="
+          python scripts/benchmark_v6.py || true
+          echo "===VERIFY_EVIDENCE==="
+          python scripts/verify_evidence.py || true
+          echo "===VERIFY_ALL==="
+          python scripts/verify_all.py || true
