@@ -32,6 +32,10 @@ FACTS = {
         "docs recall 61.5 percent, question recall 9.5 percent, "
         "latency mean 5.957s p95 15.71s, 17 errors counted wrong, "
         "mixed negative, prior default stands. "
+        "V6 symptom stated question preregistered, larger disjoint "
+        "profiles bug dominated, fresh holdout 56 blocked by free "
+        "tier caps at 16 completed, 40 errors counted wrong, "
+        "infrastructure blocked negative, question not fixed. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (

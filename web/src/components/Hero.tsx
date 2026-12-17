@@ -123,16 +123,16 @@ export function Hero() {
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
             className="mt-6 block rounded-panel border border-line bg-night-850/90 p-5 shadow-card"
           >
-            <MicroLabel>Upgraded benchmark · 96 tests passing</MicroLabel>
+            <MicroLabel>Upgraded benchmark · 99 tests passing</MicroLabel>
             <p className="mt-2 text-dense leading-relaxed text-moon-300">
               90 labelled closed issues frozen before the run: preregistered v2
               ensemble <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
               <span className="font-mono text-moon-100">52.2%</span> keyword baseline, up from v1
-              81.1%. Frozen 36 subset <span className="font-mono text-moon-100">69.4%</span>,
+              68.9%. Frozen 36 subset <span className="font-mono text-moon-100">69.4%</span>,
               feature recall 45.0%, then v4 repo taxonomy profile learned from disjoint
               maintainer history: <span className="font-mono text-moon-100">81.1%</span> frozen
               accuracy, feature recall <span className="font-mono text-moon-100">95.0%</span>,
-              fresh holdout 48.5% with question and docs stated weak.
+              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, holdout blocked by free tier caps, negative published.
             </p>
           </a>
         </div>

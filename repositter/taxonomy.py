@@ -103,3 +103,32 @@ def promote_v5(item,primary,secondary,profiles,question_intent=False):
       f"{target}_rate":profile["rates"][target],
       f"{target}_wilson_lower":profile["wilson_lower"][target]}
     return target,primary,record
+
+# V6 symptom stated maintainer question profile, preregistered in
+# docs/BENCHMARK_V6_PREREGISTRATION.md. Larger disjoint history:
+# symptom surface and symptom uncertainty surface, recent 100 each,
+# scanned from up to 2000 recent closed issues per repository.
+def promote_v6(item,primary,secondary,profiles,symptom=False):
+    """Profile promotion on the symptom uncertainty surface.
+
+    Same thresholds as v4 and v5. Recorded with evidence, never
+    silent. Zero promotions when no profile meets thresholds is a
+    publishable result, not a reason to lower the bar.
+    """
+    profiles=profiles or {}
+    profile=profiles.get("symptom_uncertainty_surface")
+    target=None
+    if symptom and primary in ("bug","feature","docs") and _surface_evidence(profile,"question"):
+        target="question"
+    elif primary=="question":
+        for cand in ("bug","feature","docs"):
+            if _surface_evidence(profile,cand):
+                target=cand; break
+    if not target:
+        return primary,secondary,None
+    record={"from":primary,"to":target,"repo":profile["repo"],
+      "surface":"symptom_uncertainty_surface",
+      "profile_n":profile["n"],"profile_counts":profile["counts"],
+      f"{target}_rate":profile["rates"][target],
+      f"{target}_wilson_lower":profile["wilson_lower"][target]}
+    return target,primary,record

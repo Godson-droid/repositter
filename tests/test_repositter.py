@@ -1363,3 +1363,54 @@ def test_benchmark_v5_proof_disjoint_and_decision():
     assert decision["v5_default"]==all(v for k,v in decision.items() if k!="v5_default")
     assert proof["holdout"]["v5"]["per_category"]["docs"]["support"]>10
     assert proof["holdout"]["v5"]["per_category"]["question"]["support"]>10
+
+def test_benchmark_v6_symptom_question_gate():
+    from repositter.benchmark import symptom_stated, uncertainty_score, symptom_gate
+    symptom={"title":"model_copy extra forbid not applied correctly",
+             "body_excerpt":"I expected it to apply, is this intended?"}
+    assert symptom_stated(symptom) and uncertainty_score(symptom)>=2
+    assert symptom_gate(symptom,"bug")=="symptom_question"
+    # asserted crash with no uncertainty never adjudicates, latency bound
+    crash={"title":"Crash on save","body_excerpt":"traceback, data lost, regression"}
+    assert symptom_stated(crash) and symptom_gate(crash,"bug") is None
+    # interrogative titles are v5 question intent, not symptom stated
+    how={"title":"How do I enable polling?","body_excerpt":""}
+    assert not symptom_stated(how)
+    assert symptom_gate(how,"feature")=="question_intent"
+    # explicit change request is never symptom question
+    change={"title":"Add support for webhook retries","body_excerpt":"please add, expected soon"}
+    assert not symptom_stated(change)
+    assert symptom_gate(change,"feature") is None
+
+def test_benchmark_v6_profile_promotion_thresholds():
+    from repositter.taxonomy import build_surface_profile, promote_v6
+    strong=build_surface_profile("o/r","symptom_uncertainty_surface",
+        [{"number":i,"category":"question"} for i in range(24)]
+        +[{"number":100+i,"category":"bug"} for i in range(6)])
+    primary,secondary,record=promote_v6({"title":"x fails"},"bug",None,
+        {"symptom_uncertainty_surface":strong},symptom=True)
+    assert (primary,secondary)==("question","bug")
+    assert record["surface"]=="symptom_uncertainty_surface"
+    # below n threshold or no profile: no promotion, bar never lowered
+    weak=build_surface_profile("o/r","symptom_uncertainty_surface",
+        [{"number":i,"category":"question"} for i in range(10)])
+    assert promote_v6({"title":"x fails"},"bug",None,
+        {"symptom_uncertainty_surface":weak},symptom=True)[2] is None
+    assert promote_v6({"title":"x fails"},"bug",None,{},symptom=True)[2] is None
+    # non symptom items never promote on this surface
+    assert promote_v6({"title":"How do I?"},"bug",None,
+        {"symptom_uncertainty_surface":strong},symptom=False)[2] is None
+
+def test_benchmark_v6_proof_disjoint_and_decision():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v6.json").read_text())
+    holdout={(r["repo"],r["number"]) for r in proof["holdout"]["rows"]}
+    assert proof["holdout"]["n"]>=40
+    for repo,surfaces in proof["profiles"].items():
+        for profile in surfaces.values():
+            assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout
+    decision=proof["decision"]
+    assert decision["v6_default"]==all(v for k,v in decision.items() if k!="v6_default")
+    assert proof["holdout"]["v6"]["per_category"]["question"]["support"]>5

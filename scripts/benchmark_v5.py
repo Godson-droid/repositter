@@ -146,8 +146,8 @@ def apply_promotion(rows,profiles_by_repo):
             promotions.append({"repo":r["repo"],"number":r["number"],
               "truth":r["truth"],"from":record["from"],"to":record["to"],
               "surface":record["surface"],
-              "helped":primary==r["truth"] and r["gated_predicted"]!=r["truth"],
-              "hurt":primary!=r["truth"] and r["gated_predicted"]==r["truth"]})
+              "helped":primary==r["truth"] and row["gated_predicted"]!=r["truth"],
+              "hurt":primary!=r["truth"] and row["gated_predicted"]==r["truth"]})
         out.append(row)
     return out,promotions
 

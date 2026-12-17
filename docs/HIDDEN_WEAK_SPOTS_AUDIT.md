@@ -103,3 +103,21 @@ Neither is claimed fixed. Feature recall on holdout is 80.0
 percent and frozen feature recall is 95.0 percent after taxonomy
 promotion. Vuejs/core yielded zero unambiguous rows under the
 existing label map, an enumeration limit stated in the proof.
+
+## V6 symptom question update, 17 December 2026
+
+Question recall 9.5 percent is not fixed. V6 preregistered symptom
+stated maintainer question taxonomy profiles from larger disjoint
+history (1000 updated plus 1000 created closed issues per
+repository after the GitHub 1000 result pagination cap) and a
+symptom uncertainty adjudication gate, fresh holdout 56 issues in
+eight new repositories, two yielding zero rows under the label
+map. Profiles showed symptom stated history is bug dominated
+(celery uncertainty surface 49 bug of 51), one promotion fired and
+hurt a question row, and free tier caps across Gemini, Groq both
+models and OpenRouter free routes blocked completion at 16 of 56
+rows, 40 errors counted wrong, question recall 8.3 percent on that
+blocked proof. Published as infrastructure blocked negative in
+docs/BENCHMARK.md; rerun resumes error rows only. Docs recall
+61.5 percent and latency mean 5.957s p95 15.71s from the completed
+v5 holdout stand. No gate tuning on holdout titles was done.

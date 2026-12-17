@@ -1,0 +1,2769 @@
+{
+  "sympy/sympy": {
+    "symptom_surface": {
+      "repo": "sympy/sympy",
+      "surface": "symptom_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "sympy/sympy",
+      "surface": "symptom_uncertainty_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    }
+  },
+  "celery/celery": {
+    "symptom_surface": {
+      "repo": "celery/celery",
+      "surface": "symptom_surface",
+      "n": 77,
+      "counts": {
+        "bug": 74,
+        "docs": 1,
+        "feature": 2
+      },
+      "rates": {
+        "bug": 0.961,
+        "feature": 0.026,
+        "docs": 0.013,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.8916,
+        "feature": 0.0072,
+        "docs": 0.0023,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        11206,
+        5286,
+        11092,
+        3029,
+        11189,
+        8588,
+        11086,
+        5927,
+        4071,
+        11090,
+        11138,
+        11087,
+        11088,
+        11034,
+        11028,
+        11054,
+        10781,
+        10883,
+        10724,
+        10910,
+        4697,
+        10875,
+        6767,
+        6430,
+        10835,
+        8890,
+        10762,
+        6197,
+        10788,
+        7851,
+        10700,
+        4670,
+        8887,
+        9772,
+        10211,
+        8336,
+        6176,
+        6200,
+        4750,
+        5321,
+        3888,
+        9894,
+        10526,
+        9913,
+        6382,
+        4603,
+        9541,
+        9370,
+        7250,
+        4003,
+        10489,
+        9705,
+        5863,
+        4868,
+        9674,
+        6487,
+        6692,
+        8541,
+        9026,
+        8957,
+        9613,
+        4222,
+        7277,
+        9462,
+        10322,
+        10302,
+        10284,
+        10215,
+        10205,
+        10188,
+        10180,
+        10128,
+        10109,
+        10101,
+        10097,
+        9951,
+        9926
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 11206,
+          "title": "CouchDB backend fails with credentials containing URL-reserved characters",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 5286,
+          "title": "Chain of chords takes all resources and fail",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "status: needs verification \u2718",
+            "component: task serialization"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 11092,
+          "title": "A cold shutdown by SIGQUIT does not send worker_shutdown",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 3029,
+          "title": "beat reports error Bad file descriptor when celery worker embedded beat whose logger use syslog handler start ",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11189,
+          "title": "Database result backend: a short DB outage makes send_task fail and stops the worker from starting",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 8588,
+          "title": "Tasks silently fail with result None if Redis result backend goes away",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: redis results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 11086,
+          "title": "gevent: a cold shutdown acknowledges a late-ack task it interrupts, and the task is lost (regression in 5.5.0)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 5927,
+          "title": "Rate limit not working as expect with redis in celery 4.2.x, 4.3.x and 4.4.x",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: consumer"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4071,
+          "title": "add_to_chord fails when in \"eager\" mode",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 11090,
+          "title": "A hard time limit runs the failure handling twice: errbacks, task_failure and task-failed",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11138,
+          "title": "Regression in 5.7.0: gevent/eventlet workers wait ~100 ms between tasks (synloop event dispatcher drain, #10500)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 11087,
+          "title": "DynamoDB backend: pool processes race to create a missing table, and tasks that ran are stored as FAILURE",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11088,
+          "title": "A task name the worker does not have leaves its chain and chord pending and skips its errback",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11034,
+          "title": "Database backend: a second app with its own database_table_names can't create its tables",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: sqlalchemy",
+            "issue type: bug report",
+            "component: sqlalchemy database results backend",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11028,
+          "title": "gevent Timer.cancel() fails to stop recurring callbacks after the first tick",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 11054,
+          "title": "5.7 regression: worker dies with AttributeError ('NoneType' object has no attribute 'hostname') when the Redis broker restarts while a prefetched task waits",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: kombu",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10781,
+          "title": "chord.apply_async(link=...) raises \"TypeError: Cannot add link to group\", and a chain ending in a chord with a callback fails on the worker",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10883,
+          "title": "Request.revoked() ignores later stamped headers: revoke_by_stamped_headers fails to revoke a task when an earlier flagged header doesn't match",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10724,
+          "title": "A task whose SUCCESS is stored still fires its error callback: a pool child lost after the store, or a raising on_success",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend",
+            "component: result backend",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10910,
+          "title": "Redis backend: a chord header that runs twice makes the body run early with the wrong input",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "component: redis results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4697,
+          "title": "`MultiParser` does not instantiate the `MultiParser.Node` class.",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "multi"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10875,
+          "title": "Worker executes task after rejecting it when ETA timestamp conversion fails",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: eta/countdown",
+            "worker"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 6767,
+          "title": "chain.freeze() doesn't work",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6430,
+          "title": "errback arity check does not account for args in the errback signature",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "category: results backend",
+            "component: result backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10835,
+          "title": "Regression: task failure handling is interrupted for chains without a result backend",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "category: results backend",
+            "issue type: regression",
+            "component: result backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8890,
+          "title": "Error \"Recursive result parents\" on some tasks trees",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10762,
+          "title": "`EagerResult` loses name on `copy()` / pickling ( `__reduce_args__` doesn't include it)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 6197,
+          "title": "Using chords throws NotImplementedError even if a result backend is configured",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 10788,
+          "title": "`after_return` raising marks a successful task as failed, and fires errbacks twice for a failed task",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 7851,
+          "title": "Canvas starting with a group does not respect a countdown applied to whole canvas",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "component: eta/countdown"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10700,
+          "title": "ArangoDB: `ArangoDbBackend.delete()` raises when deleting a missing document",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: arangodb results backend"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 4670,
+          "title": "The pubsub of redis is not thread safe, cause race condition error.",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: gevent workers pool",
+            "issue type: bug report",
+            "component: redis results backend",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 8887,
+          "title": "Stamping doesn't work with database result backend",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "component: sqlalchemy database results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9772,
+          "title": "`chain(group([task1, task2]), group(), group())()` throws `AttributeError: 'NoneType' object has no attribute 'parent'`",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10211,
+          "title": "chain(group([t1, t2]), group(), group()) crashes with AttributeError on NoneType",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: duplicate \u2718",
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8336,
+          "title": "database backend does not store children",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: sqlalchemy database results backend",
+            "component: result backend"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 6176,
+          "title": "Possible backward incompatible changes in celery 4.4.3",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6200,
+          "title": "Chain of a Chain with .apply() - fails to pass the right arguments",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4750,
+          "title": "[Docs] Example for asynchronous subtasks missing decorator",
+          "category": "docs",
+          "maintainer_labels": [
+            "status: not a bug",
+            "issue type: documentation"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 5321,
+          "title": "query_task does not return task",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: eta/countdown"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 3888,
+          "title": "Rate limit ignored when ETA specified",
+          "category": "feature",
+          "maintainer_labels": [
+            "issue type: feature request"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9894,
+          "title": "Crash in setproctitle on macOS Tahoe (26.0) #9893",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: prefork workers pool",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10526,
+          "title": "`_revoke()` does not pass `Request` to `mark_as_revoked()`, preventing chord bookkeeping",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: not a bug",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 9913,
+          "title": "New `--disable-prefetch` worker option doesn't work with RabbitMQ broker",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: rabbitmq broker",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6382,
+          "title": "celery_worker fixture doesn't close redis connections",
+          "category": "bug",
+          "maintainer_labels": [
+            "category: tests",
+            "issue type: bug report",
+            "component: pytest integration"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4603,
+          "title": "`silent=True` option in `Celery.config_from_object` does not ignore `ModuleNotFoundError`",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 9541,
+          "title": "Error | celery qos: disabled: prefetch_count exceeds 65535",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 9370,
+          "title": "result_compression does not work",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 7250,
+          "title": "Celery does not start all amqp connections with heartbeats",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: rabbitmq broker",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4003,
+          "title": "Celery autoscale not working",
+          "category": "bug",
+          "maintainer_labels": [
+            "needs help",
+            "component: autoscaling",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 10489,
+          "title": "Memory-leak fix (traceback_clear) silently fails in Request.on_timeout()",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "memory leak"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 9705,
+          "title": "Failing to re-establish connection to redis",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: logging",
+            "redis-py"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 5863,
+          "title": "result_extended does not work as documented. ",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4868,
+          "title": "Ignore semipredicate does not cancel subsequent tasks in a chain when executed in eager mode",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9674,
+          "title": "Inconsistent behavior with failed task in nested chains and groups result in chord_unlock to retry eternity",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6487,
+          "title": "Worker events missing when it be published failed twice",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "status: needs verification \u2718",
+            "events",
+            "worker"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 6692,
+          "title": "Explicit queues not working with CELERY_CREATE_MISSING_QUEUES set to False",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "component: task routing"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 8541,
+          "title": "Upon connection error the ongoing tasks are not being marked as processed",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9026,
+          "title": "Unable to run tasks on my django app",
+          "category": "bug",
+          "maintainer_labels": [
+            "operating system: windows",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8957,
+          "title": "use fastapi+celery\uff0crun task failed\uff0c cause an error",
+          "category": "bug",
+          "maintainer_labels": [
+            "operating system: windows",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9613,
+          "title": "RedisBackend does not retry on store_result even with result_backend_always_retry=True",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4222,
+          "title": "Reject exception doesn't cause the task to fail",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 7277,
+          "title": "Celery with concurrency does not use all workers while multiple tasks reserved",
+          "category": "bug",
+          "maintainer_labels": [
+            "worker hangs",
+            "status: needs testcase \u2718",
+            "issue type: bug report",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9462,
+          "title": "Worker starts consuming unexpected queue after RecoverableConnectionError (--pool=threads)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "pyamqp"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10322,
+          "title": "make_aware() silently mishandles spring-forward DST gap \u2014 crontab tasks scheduled in a non-existent local time are skipped or run with wrong UTC offset",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10302,
+          "title": "Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically - Reopen #10205",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 10284,
+          "title": "TimeoutError and Reconnect Regression in 5.6.3",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10215,
+          "title": "Missing dependency extra group for Google Cloud PubSub",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10205,
+          "title": "Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: redis broker",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 10188,
+          "title": "`BaseResultConsumer` is missing a shared `reconnect_on_error` contract",
+          "category": "feature",
+          "maintainer_labels": [
+            "issue type: enhancement"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 10180,
+          "title": "Warm shutdown does not cancel prefetched tasks when using thread-pool concurrency",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10128,
+          "title": "Acknowledgment of task's failure and timeout should be decoupled",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10109,
+          "title": "[Database Backend & SQLAlchemy Broker Transport] Stale connection failures due to missing pool health defaults",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: sqlalchemy",
+            "issue type: bug report",
+            "component: sqlalchemy database results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10101,
+          "title": "Solar schedule dusk astronomical wrong sun elevation",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10097,
+          "title": "[Database Backend] Missing index on `date_done` causes lock contention and task state corruption during `cleanup()`",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: sqlalchemy",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9951,
+          "title": "Celery beat crashes with: UnpicklingError - invalid load key",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: celerybeat",
+            "issue type: bug report",
+            "component: task serialization"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 9926,
+          "title": "Sphinx extension doesn't register role properly",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "celery/celery",
+      "surface": "symptom_uncertainty_surface",
+      "n": 51,
+      "counts": {
+        "bug": 49,
+        "docs": 1,
+        "feature": 1
+      },
+      "rates": {
+        "bug": 0.9608,
+        "feature": 0.0196,
+        "docs": 0.0196,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.8678,
+        "feature": 0.0035,
+        "docs": 0.0035,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        11206,
+        8588,
+        5927,
+        11138,
+        11054,
+        10781,
+        10883,
+        10724,
+        10910,
+        4697,
+        10875,
+        6767,
+        6430,
+        10835,
+        8890,
+        7851,
+        10700,
+        8887,
+        9772,
+        10211,
+        6176,
+        6200,
+        4750,
+        3888,
+        9894,
+        9913,
+        6382,
+        4603,
+        9370,
+        7250,
+        9705,
+        5863,
+        4868,
+        9674,
+        8541,
+        9026,
+        8957,
+        9613,
+        4222,
+        7277,
+        9462,
+        10322,
+        10302,
+        10284,
+        10215,
+        10180,
+        10128,
+        10109,
+        10101,
+        10097,
+        9926
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 11206,
+          "title": "CouchDB backend fails with credentials containing URL-reserved characters",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 8588,
+          "title": "Tasks silently fail with result None if Redis result backend goes away",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: redis results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 5927,
+          "title": "Rate limit not working as expect with redis in celery 4.2.x, 4.3.x and 4.4.x",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: consumer"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 11138,
+          "title": "Regression in 5.7.0: gevent/eventlet workers wait ~100 ms between tasks (synloop event dispatcher drain, #10500)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 11054,
+          "title": "5.7 regression: worker dies with AttributeError ('NoneType' object has no attribute 'hostname') when the Redis broker restarts while a prefetched task waits",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: kombu",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10781,
+          "title": "chord.apply_async(link=...) raises \"TypeError: Cannot add link to group\", and a chain ending in a chord with a callback fails on the worker",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10883,
+          "title": "Request.revoked() ignores later stamped headers: revoke_by_stamped_headers fails to revoke a task when an earlier flagged header doesn't match",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10724,
+          "title": "A task whose SUCCESS is stored still fires its error callback: a pool child lost after the store, or a raising on_success",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend",
+            "component: result backend",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10910,
+          "title": "Redis backend: a chord header that runs twice makes the body run early with the wrong input",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "component: redis results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4697,
+          "title": "`MultiParser` does not instantiate the `MultiParser.Node` class.",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "multi"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10875,
+          "title": "Worker executes task after rejecting it when ETA timestamp conversion fails",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: eta/countdown",
+            "worker"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 6767,
+          "title": "chain.freeze() doesn't work",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6430,
+          "title": "errback arity check does not account for args in the errback signature",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "category: results backend",
+            "component: result backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10835,
+          "title": "Regression: task failure handling is interrupted for chains without a result backend",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "category: results backend",
+            "issue type: regression",
+            "component: result backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8890,
+          "title": "Error \"Recursive result parents\" on some tasks trees",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 7851,
+          "title": "Canvas starting with a group does not respect a countdown applied to whole canvas",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "component: eta/countdown"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10700,
+          "title": "ArangoDB: `ArangoDbBackend.delete()` raises when deleting a missing document",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: arangodb results backend"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 8887,
+          "title": "Stamping doesn't work with database result backend",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "component: sqlalchemy database results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9772,
+          "title": "`chain(group([task1, task2]), group(), group())()` throws `AttributeError: 'NoneType' object has no attribute 'parent'`",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10211,
+          "title": "chain(group([t1, t2]), group(), group()) crashes with AttributeError on NoneType",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: duplicate \u2718",
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6176,
+          "title": "Possible backward incompatible changes in celery 4.4.3",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6200,
+          "title": "Chain of a Chain with .apply() - fails to pass the right arguments",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4750,
+          "title": "[Docs] Example for asynchronous subtasks missing decorator",
+          "category": "docs",
+          "maintainer_labels": [
+            "status: not a bug",
+            "issue type: documentation"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 3888,
+          "title": "Rate limit ignored when ETA specified",
+          "category": "feature",
+          "maintainer_labels": [
+            "issue type: feature request"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9894,
+          "title": "Crash in setproctitle on macOS Tahoe (26.0) #9893",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: prefork workers pool",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9913,
+          "title": "New `--disable-prefetch` worker option doesn't work with RabbitMQ broker",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: rabbitmq broker",
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 6382,
+          "title": "celery_worker fixture doesn't close redis connections",
+          "category": "bug",
+          "maintainer_labels": [
+            "category: tests",
+            "issue type: bug report",
+            "component: pytest integration"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4603,
+          "title": "`silent=True` option in `Celery.config_from_object` does not ignore `ModuleNotFoundError`",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 9370,
+          "title": "result_compression does not work",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 7250,
+          "title": "Celery does not start all amqp connections with heartbeats",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: rabbitmq broker",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9705,
+          "title": "Failing to re-establish connection to redis",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "component: logging",
+            "redis-py"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 5863,
+          "title": "result_extended does not work as documented. ",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "category: results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4868,
+          "title": "Ignore semipredicate does not cancel subsequent tasks in a chain when executed in eager mode",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report",
+            "status: needs verification \u2718"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9674,
+          "title": "Inconsistent behavior with failed task in nested chains and groups result in chord_unlock to retry eternity",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: canvas",
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8541,
+          "title": "Upon connection error the ongoing tasks are not being marked as processed",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9026,
+          "title": "Unable to run tasks on my django app",
+          "category": "bug",
+          "maintainer_labels": [
+            "operating system: windows",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 8957,
+          "title": "use fastapi+celery\uff0crun task failed\uff0c cause an error",
+          "category": "bug",
+          "maintainer_labels": [
+            "operating system: windows",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9613,
+          "title": "RedisBackend does not retry on store_result even with result_backend_always_retry=True",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 4222,
+          "title": "Reject exception doesn't cause the task to fail",
+          "category": "bug",
+          "maintainer_labels": [
+            "status: has testcase \u2714",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 7277,
+          "title": "Celery with concurrency does not use all workers while multiple tasks reserved",
+          "category": "bug",
+          "maintainer_labels": [
+            "worker hangs",
+            "status: needs testcase \u2718",
+            "issue type: bug report",
+            "worker"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9462,
+          "title": "Worker starts consuming unexpected queue after RecoverableConnectionError (--pool=threads)",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "pyamqp"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10322,
+          "title": "make_aware() silently mishandles spring-forward DST gap \u2014 crontab tasks scheduled in a non-existent local time are skipped or run with wrong UTC offset",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10302,
+          "title": "Celery worker stops consuming Redis tasks after broker connection reset (Connection reset by peer) and does not recover automatically - Reopen #10205",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 10284,
+          "title": "TimeoutError and Reconnect Regression in 5.6.3",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report",
+            "issue type: regression"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10215,
+          "title": "Missing dependency extra group for Google Cloud PubSub",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10180,
+          "title": "Warm shutdown does not cancel prefetched tasks when using thread-pool concurrency",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10128,
+          "title": "Acknowledgment of task's failure and timeout should be decoupled",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 10109,
+          "title": "[Database Backend & SQLAlchemy Broker Transport] Stale connection failures due to missing pool health defaults",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: sqlalchemy",
+            "issue type: bug report",
+            "component: sqlalchemy database results backend"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10101,
+          "title": "Solar schedule dusk astronomical wrong sun elevation",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10097,
+          "title": "[Database Backend] Missing index on `date_done` causes lock contention and task state corruption during `cleanup()`",
+          "category": "bug",
+          "maintainer_labels": [
+            "component: sqlalchemy",
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 9926,
+          "title": "Sphinx extension doesn't register role properly",
+          "category": "bug",
+          "maintainer_labels": [
+            "issue type: bug report"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    }
+  },
+  "aio-libs/aiohttp": {
+    "symptom_surface": {
+      "repo": "aio-libs/aiohttp",
+      "surface": "symptom_surface",
+      "n": 6,
+      "counts": {
+        "bug": 6
+      },
+      "rates": {
+        "bug": 1.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.6097,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        13495,
+        13751,
+        13894,
+        13756,
+        13758,
+        1800
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 13495,
+          "title": "MultipartWriter.as_bytes() does not apply part Content-Encoding / Content-Transfer-Encoding, diverging from write()",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 13751,
+          "title": "Dependency graph action is failing",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "infra",
+            "waiting-for-upstream"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 13894,
+          "title": "Possible regression from patch for CVE-2025-69224",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 13756,
+          "title": "BaseConnector: keepalive_timeout=None crashes on connection reuse (TypeError comparing float and NoneType)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 13758,
+          "title": "BodyPartReader.read_chunk() crashes with AssertionError on a body part with Content-Length: 0",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 1800,
+          "title": "Marking response.force_close() doesn't prevent lingering",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "aio-libs/aiohttp",
+      "surface": "symptom_uncertainty_surface",
+      "n": 3,
+      "counts": {
+        "bug": 3
+      },
+      "rates": {
+        "bug": 1.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.4385,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        13751,
+        13894,
+        1800
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 13751,
+          "title": "Dependency graph action is failing",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "infra",
+            "waiting-for-upstream"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 13894,
+          "title": "Possible regression from patch for CVE-2025-69224",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 1800,
+          "title": "Marking response.force_close() doesn't prevent lingering",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    }
+  },
+  "urllib3/urllib3": {
+    "symptom_surface": {
+      "repo": "urllib3/urllib3",
+      "surface": "symptom_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "urllib3/urllib3",
+      "surface": "symptom_uncertainty_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    }
+  },
+  "redis/redis-py": {
+    "symptom_surface": {
+      "repo": "redis/redis-py",
+      "surface": "symptom_surface",
+      "n": 12,
+      "counts": {
+        "bug": 10,
+        "feature": 1,
+        "question": 1
+      },
+      "rates": {
+        "bug": 0.8333,
+        "feature": 0.0833,
+        "docs": 0.0,
+        "question": 0.0833
+      },
+      "wilson_lower": {
+        "bug": 0.552,
+        "feature": 0.0149,
+        "docs": 0.0,
+        "question": 0.0149
+      },
+      "sampled_numbers": [
+        2807,
+        4653,
+        4176,
+        4128,
+        2967,
+        4110,
+        4086,
+        3997,
+        1884,
+        3957,
+        2592,
+        3706
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 2807,
+          "title": "Blocking command `timeout` cannot exceed client's `socket_timeout`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 8
+        },
+        {
+          "number": 4653,
+          "title": "Async MultiDBClient concurrent first commands can fail with KeyError during initialization",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 4176,
+          "title": "Async Redis cannot use hiredis pack_command",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 4128,
+          "title": "RESP3 + hiredis does not recover from stale pooled connection",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 2967,
+          "title": "Possible regression in 5.0.1: AttributeError: 'NoneType' object has no attribute 'feed'",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 4110,
+          "title": "Async RedisCluster: ClusterNode.execute_command leaks a pool connection on every write-side error (send_packed_command outside try/finally) -> permanent MaxConnectionsError",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 4086,
+          "title": "Redis-py 8.0.0 - Cannot enable maintenance notifications for connection object that doesn't have a host attribute.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 3997,
+          "title": "Cluster error handling raises AttributeError: 'ClusterNode' object has no attribute 'db' after connection timeout",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 1884,
+          "title": "running dump() fails when decode_responses=True in a pipeline",
+          "category": "bug",
+          "maintainer_labels": [
+            "stale",
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 3957,
+          "title": "Regression from #3954",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 2592,
+          "title": "Error in redis parser when using client tracking",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 3706,
+          "title": "Return partial results from pipeline in the case of failure",
+          "category": "question",
+          "maintainer_labels": [
+            "question"
+          ],
+          "uncertainty_score": 3
+        }
+      ]
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "redis/redis-py",
+      "surface": "symptom_uncertainty_surface",
+      "n": 3,
+      "counts": {
+        "bug": 2,
+        "question": 1
+      },
+      "rates": {
+        "bug": 0.6667,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.3333
+      },
+      "wilson_lower": {
+        "bug": 0.2077,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0615
+      },
+      "sampled_numbers": [
+        2807,
+        4086,
+        3706
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 2807,
+          "title": "Blocking command `timeout` cannot exceed client's `socket_timeout`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 8
+        },
+        {
+          "number": 4086,
+          "title": "Redis-py 8.0.0 - Cannot enable maintenance notifications for connection object that doesn't have a host attribute.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 3706,
+          "title": "Return partial results from pipeline in the case of failure",
+          "category": "question",
+          "maintainer_labels": [
+            "question"
+          ],
+          "uncertainty_score": 3
+        }
+      ]
+    }
+  },
+  "scikit-learn/scikit-learn": {
+    "symptom_surface": {
+      "repo": "scikit-learn/scikit-learn",
+      "surface": "symptom_surface",
+      "n": 41,
+      "counts": {
+        "bug": 35,
+        "feature": 2,
+        "docs": 4
+      },
+      "rates": {
+        "bug": 0.8537,
+        "feature": 0.0488,
+        "docs": 0.0976,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.7156,
+        "feature": 0.0135,
+        "docs": 0.0386,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        35341,
+        35330,
+        35221,
+        35645,
+        35317,
+        22262,
+        22849,
+        35681,
+        35583,
+        17655,
+        17624,
+        35347,
+        35440,
+        34744,
+        34734,
+        35104,
+        24486,
+        16593,
+        25594,
+        35164,
+        35032,
+        5602,
+        35052,
+        35031,
+        35224,
+        33152,
+        35115,
+        28368,
+        8755,
+        34883,
+        35119,
+        34651,
+        34732,
+        35014,
+        10796,
+        32585,
+        34863,
+        34529,
+        34521,
+        34396,
+        34344
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 35341,
+          "title": "BUG: FrozenEstimator.set_params returns None instead of self, breaking the documented set_params(...).predict(...) chaining idiom",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "low priority"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35330,
+          "title": "inverse_transform of feature selectors fails when no features are selected",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 35221,
+          "title": "Categorical trees: error message and docstring state the wrong limit for categorical_features",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "module:tree"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 35645,
+          "title": "BUG: HalvingGridSearchCV / HalvingRandomSearchCV crash with ZeroDivisionError / IndexError for factor <= 1",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35317,
+          "title": "BUG Sparse coordinate descent gives wrong results on a constant column without penalty",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "low priority",
+            "numerical stability"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 22262,
+          "title": "Failing test test_quantile_estimates_calibration with q=.9",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "module:linear_model"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 22849,
+          "title": "Verbosity option is not working in GridSearchCV (Jupyter notebook)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "module:model_selection",
+            "needs investigation"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 35681,
+          "title": "PyPI landing page doc for 1.10 doesn't render",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35583,
+          "title": "GaussianMixture returns wrong scores and probabilities for integer X since 1.7",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 17655,
+          "title": "GridSearchCV's fir function doesn't accept a list of inputs",
+          "category": "feature",
+          "maintainer_labels": [
+            "new feature",
+            "module:model_selection"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 17624,
+          "title": "BayesianRidge fails when input and output data are of very different sizes",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "module:linear_model"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 35347,
+          "title": "BUG: `partial_fit` returns `None` in `MultiOutputRegressor` and `BernoulliRBM`, contradicting its documented `Returns self`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "low priority"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35440,
+          "title": "BUG:  `copy=False` estimators modify a DataFrame NOT passed to the estimator when using pandas Copy-on-Write",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 34744,
+          "title": "BUG: Two ProgressBar on the same estimator raises a KeyErr",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "callbacks"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34734,
+          "title": "BUG: Callback's _worker_connections cache grows too big",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "callbacks"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35104,
+          "title": "BUG `GridSearchCV(n_jobs=8)` is 10x to 50x slower than in 1.8 on many small tasks: every task pickles the whole callback context tree",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "performance",
+            "regression",
+            "callbacks"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 24486,
+          "title": "GroupShuffleSplit chokes on pd.Int16Dtype() with a cryptic error",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "module:model_selection"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 16593,
+          "title": "OneHotEncoder.get_feature_names doesn't work with integer column names",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "module:preprocessing"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 25594,
+          "title": "KBinsDiscretizer creates wrong bins.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "module:preprocessing"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35164,
+          "title": "BUG: HGB threshold extraction raises IndexError on valid all-missing support",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 35032,
+          "title": "BUG: Explicit validation data does not enable HistGradientBoosting automatic early stopping",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 5602,
+          "title": "BUG: StandardScaler partial_fit overflows",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "moderate",
+            "module:preprocessing"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 35052,
+          "title": "FeatureAgglomeration.inverse_transform fails on list/DataFrame input, including its own set_output result",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35031,
+          "title": "BUG: Pipeline.fit_predict skips transform_input for final-step metadata",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35224,
+          "title": "BUG: metrics.auc returns incorrect areas for decreasing unsigned coordinates and fails monotonicity validation",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 33152,
+          "title": "Free-threaded failure in `gaussian_process/tests/test_gpc.py::test_multi_class_n_jobs[kernel3]` with `dictionary changed size during iteration`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "free-threading"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35115,
+          "title": "[BUG] MLPRegressor incorrectly exposes partial_fit when solver=\"lbfgs\"",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 28368,
+          "title": "Crash in T-SNE",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "help wanted",
+            "module:manifold",
+            "cython"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 8755,
+          "title": "train_test_split fails for too many values (32bit only)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "help wanted",
+            "module:model_selection"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 34883,
+          "title": "[BUG] `compute_class_weight` coerces class labels to int in 1.9, breaking dict lookup for string labels",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35119,
+          "title": "BUG: HistGradientBoosting merges distinct values at upward-rounded midpoints",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34651,
+          "title": "\u26a0\ufe0f CI failed on Unit tests Linux x86-64 pylatest_free_threaded (last failure: Oct 07, 2026) \u26a0\ufe0f",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs investigation",
+            "free-threading"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 34732,
+          "title": "\u26a0\ufe0f CI failed on Unit tests Linux pymin_conda_forge_arm (last failure: Aug 12, 2026) \u26a0\ufe0f",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs investigation"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 35014,
+          "title": "Sharing links from scikit-learn.org gives the wrong link",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 10796,
+          "title": "Reduced-rank regression",
+          "category": "feature",
+          "maintainer_labels": [
+            "new feature",
+            "help wanted",
+            "module:linear_model"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 32585,
+          "title": "BUG: `QuantileTransformer(ignore_implicit_zeros=True)` sub-sampling behavior is incorrect",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34863,
+          "title": "missing import of `numpy`",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "needs triage"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 34529,
+          "title": "Failing wheel builds removed sklearn from anaconda nightly wheels, causing downstream CI failure",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 5
+        },
+        {
+          "number": 34521,
+          "title": "Doc CI failure due to seaborn bug",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "build / ci"
+          ],
+          "uncertainty_score": 0
+        },
+        {
+          "number": 34396,
+          "title": "DOC: n_jobs parameter in LogisticRegression missing inline deprecation notice",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "needs triage"
+          ],
+          "uncertainty_score": 1
+        },
+        {
+          "number": 34344,
+          "title": "\u26a0\ufe0f CI failed on Unit tests Linux x86-64 pylatest_pip_scipy_dev (last failure: Jul 20, 2026) \u26a0\ufe0f",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 0
+        }
+      ]
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "scikit-learn/scikit-learn",
+      "surface": "symptom_uncertainty_surface",
+      "n": 13,
+      "counts": {
+        "bug": 13
+      },
+      "rates": {
+        "bug": 1.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.7719,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        35645,
+        35681,
+        34744,
+        34734,
+        24486,
+        25594,
+        35164,
+        35224,
+        28368,
+        35119,
+        35014,
+        32585,
+        34529
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 35645,
+          "title": "BUG: HalvingGridSearchCV / HalvingRandomSearchCV crash with ZeroDivisionError / IndexError for factor <= 1",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35681,
+          "title": "PyPI landing page doc for 1.10 doesn't render",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34744,
+          "title": "BUG: Two ProgressBar on the same estimator raises a KeyErr",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "callbacks"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34734,
+          "title": "BUG: Callback's _worker_connections cache grows too big",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "callbacks"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 24486,
+          "title": "GroupShuffleSplit chokes on pd.Int16Dtype() with a cryptic error",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "module:model_selection"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 25594,
+          "title": "KBinsDiscretizer creates wrong bins.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs decision",
+            "module:preprocessing"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35164,
+          "title": "BUG: HGB threshold extraction raises IndexError on valid all-missing support",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 35224,
+          "title": "BUG: metrics.auc returns incorrect areas for decreasing unsigned coordinates and fails monotonicity validation",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 3
+        },
+        {
+          "number": 28368,
+          "title": "Crash in T-SNE",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "help wanted",
+            "module:manifold",
+            "cython"
+          ],
+          "uncertainty_score": 4
+        },
+        {
+          "number": 35119,
+          "title": "BUG: HistGradientBoosting merges distinct values at upward-rounded midpoints",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 35014,
+          "title": "Sharing links from scikit-learn.org gives the wrong link",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 32585,
+          "title": "BUG: `QuantileTransformer(ignore_implicit_zeros=True)` sub-sampling behavior is incorrect",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ],
+          "uncertainty_score": 2
+        },
+        {
+          "number": 34529,
+          "title": "Failing wheel builds removed sklearn from anaconda nightly wheels, causing downstream CI failure",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ],
+          "uncertainty_score": 5
+        }
+      ]
+    }
+  },
+  "matplotlib/matplotlib": {
+    "symptom_surface": {
+      "repo": "matplotlib/matplotlib",
+      "surface": "symptom_surface",
+      "n": 2,
+      "counts": {
+        "feature": 1,
+        "docs": 1
+      },
+      "rates": {
+        "bug": 0.0,
+        "feature": 0.5,
+        "docs": 0.5,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0945,
+        "docs": 0.0945,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        32145,
+        31971
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 32145,
+          "title": "[ENH]: Missing documentation (or functional) info on how to create hyperlinks to specific legend text",
+          "category": "feature",
+          "maintainer_labels": [
+            "new feature",
+            "first-contribution"
+          ],
+          "uncertainty_score": 5
+        },
+        {
+          "number": 31971,
+          "title": "[Bug]: Changing GridSpec column/row ratios after axes creation does not update the figure layout",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "community support"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "matplotlib/matplotlib",
+      "surface": "symptom_uncertainty_surface",
+      "n": 2,
+      "counts": {
+        "feature": 1,
+        "docs": 1
+      },
+      "rates": {
+        "bug": 0.0,
+        "feature": 0.5,
+        "docs": 0.5,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0945,
+        "docs": 0.0945,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        32145,
+        31971
+      ],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": [
+        {
+          "number": 32145,
+          "title": "[ENH]: Missing documentation (or functional) info on how to create hyperlinks to specific legend text",
+          "category": "feature",
+          "maintainer_labels": [
+            "new feature",
+            "first-contribution"
+          ],
+          "uncertainty_score": 5
+        },
+        {
+          "number": 31971,
+          "title": "[Bug]: Changing GridSpec column/row ratios after axes creation does not update the figure layout",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "community support"
+          ],
+          "uncertainty_score": 2
+        }
+      ]
+    }
+  },
+  "django/django": {
+    "symptom_surface": {
+      "repo": "django/django",
+      "surface": "symptom_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    },
+    "symptom_uncertainty_surface": {
+      "repo": "django/django",
+      "surface": "symptom_uncertainty_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 2000,
+      "excluded_prior_numbers": [],
+      "question_co_labels": {},
+      "sampled": []
+    }
+  }
+}
