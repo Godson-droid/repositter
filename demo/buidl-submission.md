@@ -8,7 +8,7 @@ Nothing in this update has been published by this edit.
 - BUIDL 51339: https://dorahacks.io/build/51339
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
-- Current demo video: https://youtu.be/uADL-H1vrHY (3 minutes
+- Current demo video: https://youtu.be/WZZWMHsCNjQ (3 minutes
   4 seconds, captioned, published 2026-12-17)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
@@ -50,7 +50,7 @@ Benchmark: 90 labelled closed issues frozen before the run, maintainer label as 
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
-Demo video: https://youtu.be/uADL-H1vrHY
+Demo video: https://youtu.be/WZZWMHsCNjQ
 Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815
