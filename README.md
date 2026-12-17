@@ -327,6 +327,5 @@ HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
 runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
 beside POST /classify.
 
-<!-- preserved live links -->
+## Links
 - Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/WZZWMHsCNjQ - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
-- Video: v3 cut is public at https://youtu.be/WZZWMHsCNjQ (3:14).
