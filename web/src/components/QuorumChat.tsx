@@ -8,7 +8,7 @@ const ITEMS = [
     votes: [['gemini', 'docs', '7.313s'], ['groq', 'docs', '2.207s']] },
   { title: 'Add support for webhook retries', consensus: 'feature', agreement: 'unanimous',
     votes: [['gemini', 'feature', '2.047s'], ['groq', 'feature', '2.527s']] },
-  { title: 'Polling is confusing and incompatible with our proxy', consensus: 'docs', agreement: 'unanimous',
+  { title: 'Polling is confusing and incompatible with our proxy', consensus: 'docs', agreement: 'majority docs, Portal dissent (question)',
     votes: [['gemini', 'docs', '2.180s'], ['groq', 'docs', '4.618s']] },
 ]
 

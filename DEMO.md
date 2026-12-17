@@ -4,7 +4,7 @@ Goal: one continuous screen recording that shows the problem, the agent
 running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
-Current published demo (17 December 2026): https://youtu.be/6Ao9e7vKWUw
+Current published demo (17 December 2026): https://youtu.be/uADL-H1vrHY
 (2 minutes 24 seconds, captioned). Current proof state shown by the
 repo: SDK `openminion==0.1.27`, 87 tests passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
@@ -157,5 +157,5 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
 | Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
 
 With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
-- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/6Ao9e7vKWUw - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
-- Video: Voice3 rebuild upload is pending (no mp4 was granted in this publishing run, and the old video was not re-uploaded); the current public video link above remains the published demo until the rebuild is uploaded and links are swapped.
+- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/uADL-H1vrHY - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
+- Video: gap Voice3 cut is public at https://youtu.be/uADL-H1vrHY (3:04).

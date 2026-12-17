@@ -49,7 +49,7 @@ proves the 503 fallback contract. Without a key the classify step is
 a labelled stub replay of the exact request shape; the proof at
 `runs/run-live-judge-demo/proof.json` says which happened.
 
-Demo: https://youtu.be/6Ao9e7vKWUw
+Demo: https://youtu.be/uADL-H1vrHY
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 
@@ -78,5 +78,5 @@ plainly. 87 tests passing.
 | Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
 
 With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
-- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/6Ao9e7vKWUw - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
-- Video: Voice3 rebuild upload is pending (no mp4 was granted in this publishing run, and the old video was not re-uploaded); the current public video link above remains the published demo until the rebuild is uploaded and links are swapped.
+- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/uADL-H1vrHY - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
+- Video: gap Voice3 cut is public at https://youtu.be/uADL-H1vrHY (3:04).
