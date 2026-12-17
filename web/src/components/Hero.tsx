@@ -125,12 +125,12 @@ export function Hero() {
           >
             <MicroLabel>Upgraded benchmark · 87 tests passing</MicroLabel>
             <p className="mt-2 text-dense leading-relaxed text-moon-300">
-              90 labelled closed issues frozen before the run: calibrated ensemble{' '}
-              <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
-              <span className="font-mono text-moon-100">52.2%</span> keyword baseline. Frozen 36
-              subset <span className="font-mono text-moon-100">66.7%</span>, docs recall up from
-              41.7% to <span className="font-mono text-moon-100">66.7%</span>. Feature recall
-              remains the published weak spot.
+              90 labelled closed issues frozen before the run: preregistered v2
+              ensemble <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
+              <span className="font-mono text-moon-100">52.2%</span> keyword baseline, up from v1
+              70.0%. Frozen 36 subset <span className="font-mono text-moon-100">69.4%</span>,
+              feature recall up 40.0% to <span className="font-mono text-moon-100">45.0%</span> and
+              still the published weak spot.
             </p>
           </a>
         </div>

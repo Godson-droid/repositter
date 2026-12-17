@@ -145,7 +145,7 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
 
 ## Gap closure update (2026-12-17)
 
-- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature 45); evidence verifier 18 checks.
+- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature recall 45%); evidence verifier 18 checks.
 - Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
 - Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
 

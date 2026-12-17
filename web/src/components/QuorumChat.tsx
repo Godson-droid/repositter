@@ -13,7 +13,10 @@ const ITEMS = [
 ]
 
 const ANSWERS: [RegExp, string][] = [
-  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, 70.0% accuracy (62 of 90) against a 52.2% keyword baseline. Feature recall 40.0% is the published weak spot.'],
+  [/compare|all verdicts/, 'Verdict 1 bug, single, Gemini 503 absorbed. Verdict 2 docs unanimous. Verdict 3 feature unanimous. Verdict 4 docs unanimous. No dissent in this recorded run; failures stay in the proof.'],
+  [/actually|override|correction/, 'A maintainer correction is recorded in the conversation and held with the proposal at the approval gate. Chat never applies the label or executes a write.'],
+  [/remember|note/, 'Notes and corrections live in conversation history and can be recalled later in the chat. Nothing is written to GitHub from chat.'],
+  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, v2 preregistered ensemble 70.0% accuracy (63 of 90) against a 52.2% keyword baseline, up from v1 70.0%. Feature recall rose 40.0% to 45.0% and remains the published weak spot.'],
   [/approve|apply|label|gate|write/, 'Every GitHub write is held at the approval gate. Chat cannot approve or execute a write; it explains what is held and what approval would do.'],
   [/why|dissent|consensus/, 'Consensus is the majority router vote. Dissent and router failures are preserved per item, never averaged away. Item 1 kept its Gemini 503 in the proof.'],
   [/route|portal|quorum|router/, 'Quorum votes Portal Gemma, Gemini and Groq independently and concurrently. Portal joins when CORTENSOR_API_KEY is set; in this recorded run no Portal key was present, stated plainly.'],
@@ -80,7 +83,7 @@ export function QuorumChat() {
           <div className="mt-4 flex gap-3">
             <input value={draft} onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') send() }}
-              placeholder="Why did docs win? Benchmark?"
+              placeholder="Compare verdicts? Why did docs win? Benchmark?"
               className="w-full rounded-full border border-line bg-night-900 px-5 py-3 text-dense text-moon-100" />
             <button onClick={send} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950">Ask</button>
           </div>
