@@ -79,7 +79,7 @@ structural rhythm; every section, card group and stat is introduced by one.
 | `Runs` | `components/Runs.tsx` | Vertical timeline: failed attempt (rose), shakedown + probe (mint/iris), completed runs folded in from artifacts, then scheduled runs (amber) with dates, commands, and what each proves |
 | `Gate` | `components/Gate.tsx` | The action-policy table as configured, the three-step hold/approve/execute flow, the scratch-repo proof card, and FINDINGS.md's own "Pending" paragraph quoted verbatim |
 | `Memory` | `components/Memory.tsx` | The memory-store dump rendered as registry cards, the `openminion doctor` summary (22 OK / 4 WARN, warnings shown), and the relay budget card |
-| `Findings` | `components/Findings.tsx` | All 21 findings as an accordion (F8 open by default — the request-economics finding), bodies parsed from FINDINGS.md at build time |
+| `Findings` | `components/Findings.tsx` | All 22 findings as an accordion (F8 open by default — the request-economics finding), bodies parsed from FINDINGS.md at build time |
 | `Blocks` | `components/Blocks.tsx` | The 11 tested building blocks from the FINDINGS.md table, each with its evidence artifact path |
 | `Footer` | `components/Footer.tsx` | Builder credit, deadline, stack, and the data-provenance note |
 
