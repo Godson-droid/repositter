@@ -1,0 +1,27 @@
+name: temp-video-swap
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-video-swap.yml'
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap demo video to v3 cut
+        run: |
+          set -e
+          git grep -lz 'uADL-H1vrHY' -- ':!.github/workflows/temp-video-swap.yml' | xargs -0 sed -i 's/uADL-H1vrHY/WZZWMHsCNjQ/g'
+          sed -i 's/gap Voice3 cut/v3 cut/g; s/(3:04)/(3:14)/g; s/Watch the 3:04 demo/Watch the 3:14 demo/g; s/(3:04, v3 cut)/(3:14, v3 cut)/g' README.md DEMO.md JUDGE.md docs/QUORUM_CHAT.md
+          sed -i 's/Demo video (2:24)/Demo video (3:14)/g' docs/buidl-submission.md 2>/dev/null || true
+          sed -i 's/(2 minutes/(3 minutes/g; s/24 seconds/14 seconds/g' demo/buidl-submission.md
+          sed -i 's/"A8kSJLwZbfE" not in/"uADL-H1vrHY" not in demo+readme and "A8kSJLwZbfE" not in/' scripts/verify_evidence.py
+          rm .github/workflows/temp-video-swap.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'docs: swap demo video to v3 cut (3:14, WZZWMHsCNjQ)'
+          git push
