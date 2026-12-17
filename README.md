@@ -289,9 +289,9 @@ Details and evidence are in FINDINGS.md.
 Interactive dashboard demo: pick any of seven recorded live items and replay
 the Portal Gemma classify route, typed verdict and approval hold. The page
 states plainly that it replays recorded verdicts and exposes no API key.
-A second genuine upstream issue candidate, skill admission invisibility
+A further genuine upstream issue candidate, skill admission invisibility
 from finding F2, is documented with reproduction in
-docs/upstream-issue-candidate.md and has not been filed yet.
+docs/upstream-issue-candidate.md and has not been filed yet. A second filed upstream issue covers the Groq tool-name leak described above: https://github.com/openminion/openminion/issues/1230.
 
 
 ## Labelled benchmark and live endpoint
