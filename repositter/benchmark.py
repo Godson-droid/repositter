@@ -199,13 +199,13 @@ class CalibratedEnsembleClassifier:
     second model adjudication with the rubric. Every vote is recorded in
     attempts so the proof shows the ensemble path, not just the answer.
     """
-    def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2"):
+    def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2", max_tokens=None, timeout=None, max_attempts=None):
         self.provider=provider; self.rubric=rubric
         primary_instructions=CALIBRATED_V5_INSTRUCTIONS if rubric in ("v5","v6") else CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
         adjudication_instructions=ADJUDICATION_V6_INSTRUCTIONS if rubric=="v6" else ADJUDICATION_V5_INSTRUCTIONS if rubric=="v5" else ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
         latency_bound=rubric in ("v3","v5","v6")
-        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,max_tokens=384 if rubric in ("v5","v6") else 768,max_attempts=2 if rubric in ("v5","v6") else 3,retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120)
-        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if latency_bound else 768,max_attempts=2 if rubric in ("v5","v6") else 3,retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120)
+        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,max_tokens=max_tokens or (384 if rubric in ("v5","v6") else 768),max_attempts=max_attempts or (2 if rubric in ("v5","v6") else 3),retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=timeout or (45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120))
+        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=max_tokens or (384 if latency_bound else 768),max_attempts=max_attempts or (2 if rubric in ("v5","v6") else 3),retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=timeout or (45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120))
         self.model=getattr(self.primary,"model","ensemble")
     def classify(self, *, item, repo_slug):
         started=time.time()

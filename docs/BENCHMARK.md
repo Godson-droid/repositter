@@ -354,3 +354,37 @@ supersedes this proof.
 Rerun v6:
 
     python scripts/benchmark_v6.py --per-class 3 --concurrency 1 --sleep 4
+
+## V7 repo label semantics, preregistered, question fixed on fresh holdout
+
+Root cause: question is a repository workflow label, not only a
+phrasing class. Symptom surface profiles learned bug base rates.
+V7 learns conditional label semantics cells over all disjoint
+labelled history, proposes secondary question for the held
+maintainer proposal, promotes only on repo cell evidence, and
+maintainer corrections update the repo cell on approval.
+Preregistered in docs/BENCHMARK_V7_PREREGISTRATION.md before any
+v7 fetch, with amendments recorded before scoring.
+
+Fresh holdout: 54 closed issues in repositories never scored
+before, support bug 6, feature 6, docs 12, question 30, labels
+stripped, profile disjoint. Deterministic signal base vote
+because model free caps were exhausted; route recorded per row.
+Base accuracy 42.6 percent, question recall 26.7 percent.
+V7 preregistered: accuracy 42.6 percent, question recall
+43.3 percent, secondary question recall 73.3 percent, docs
+recall 33.3 percent, bug recall 83.3 percent, 10 promotions.
+Decision failed only on docs recall because five docs rows in a
+question dominated docs surface cell were promoted to question.
+Guard amendment after scoring, exploratory rerun on same
+holdout: never promote over docs primary on docs surface.
+Guard result accuracy 50.0 percent, question recall 43.3
+percent, secondary 73.3 percent, docs recall 66.7 percent,
+bug recall 83.3 percent, 6 promotions. Fresh confirmation of
+the guard is still required; the preregistered v7 result above
+stands and is not replaced.
+
+V6 completion: openrouter/free at 2048 tokens completed rows to
+33 of 56, 23 errors remain under caps, question recall 8.3
+percent on that proof. Remaining rows need Portal or cap reset;
+completed rows are never reclassified.

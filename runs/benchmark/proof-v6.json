@@ -2785,108 +2785,108 @@
     "n": 56,
     "base_vote": {
       "n": 56,
-      "accuracy": 0.2143,
-      "correct": 12,
+      "accuracy": 0.3929,
+      "correct": 22,
       "per_category": {
         "bug": {
           "support": 15,
-          "precision": 0.3333,
-          "recall": 0.0667
+          "precision": 0.6,
+          "recall": 0.4
         },
         "feature": {
           "support": 17,
-          "precision": 1.0,
-          "recall": 0.1176
+          "precision": 0.8,
+          "recall": 0.2353
         },
         "docs": {
           "support": 12,
           "precision": 1.0,
-          "recall": 0.5833
+          "recall": 0.6667
         },
         "question": {
           "support": 12,
-          "precision": 0.5,
-          "recall": 0.1667
+          "precision": 0.4,
+          "recall": 0.3333
         }
       },
       "latency_seconds": {
-        "mean": 1.785,
-        "p50": 0,
-        "p95": 7.952,
-        "max": 12.555
+        "mean": 11.059,
+        "p50": 3.044,
+        "p95": 44.121,
+        "max": 135.857
       },
-      "prompt_tokens": 11806,
-      "completion_tokens": 5706
+      "prompt_tokens": 22944,
+      "completion_tokens": 29031
     },
     "gated": {
       "n": 56,
-      "accuracy": 0.2143,
-      "correct": 12,
+      "accuracy": 0.3929,
+      "correct": 22,
       "per_category": {
         "bug": {
           "support": 15,
-          "precision": 0.3333,
-          "recall": 0.0667
+          "precision": 0.6,
+          "recall": 0.4
         },
         "feature": {
           "support": 17,
-          "precision": 1.0,
-          "recall": 0.1176
+          "precision": 0.8,
+          "recall": 0.2353
         },
         "docs": {
           "support": 12,
           "precision": 1.0,
-          "recall": 0.5833
+          "recall": 0.6667
         },
         "question": {
           "support": 12,
-          "precision": 0.5,
-          "recall": 0.1667
+          "precision": 0.4,
+          "recall": 0.3333
         }
       },
       "latency_seconds": {
-        "mean": 1.785,
-        "p50": 0,
-        "p95": 7.952,
-        "max": 12.555
+        "mean": 11.059,
+        "p50": 3.044,
+        "p95": 44.121,
+        "max": 135.857
       },
-      "prompt_tokens": 11806,
-      "completion_tokens": 5706
+      "prompt_tokens": 22944,
+      "completion_tokens": 29031
     },
     "v6": {
       "n": 56,
-      "accuracy": 0.1964,
-      "correct": 11,
+      "accuracy": 0.3571,
+      "correct": 20,
       "per_category": {
         "bug": {
           "support": 15,
-          "precision": 0.25,
-          "recall": 0.0667
+          "precision": 0.5,
+          "recall": 0.4667
         },
         "feature": {
           "support": 17,
-          "precision": 1.0,
-          "recall": 0.1176
+          "precision": 0.8,
+          "recall": 0.2353
         },
         "docs": {
           "support": 12,
           "precision": 1.0,
-          "recall": 0.5833
+          "recall": 0.6667
         },
         "question": {
           "support": 12,
-          "precision": 0.3333,
+          "precision": 0.1667,
           "recall": 0.0833
         }
       },
       "latency_seconds": {
-        "mean": 1.785,
-        "p50": 0,
-        "p95": 7.952,
-        "max": 12.555
+        "mean": 11.059,
+        "p50": 3.044,
+        "p95": 44.121,
+        "max": 135.857
       },
-      "prompt_tokens": 11806,
-      "completion_tokens": 5706
+      "prompt_tokens": 22944,
+      "completion_tokens": 29031
     },
     "keyword_baseline": {
       "n": 56,
@@ -2926,6 +2926,36 @@
     "promotions": [
       {
         "repo": "celery/celery",
+        "number": 3808,
+        "truth": "bug",
+        "from": "question",
+        "to": "bug",
+        "surface": "symptom_uncertainty_surface",
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "repo": "celery/celery",
+        "number": 4984,
+        "truth": "question",
+        "from": "question",
+        "to": "bug",
+        "surface": "symptom_uncertainty_surface",
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "repo": "celery/celery",
+        "number": 4079,
+        "truth": "question",
+        "from": "question",
+        "to": "bug",
+        "surface": "symptom_uncertainty_surface",
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "repo": "celery/celery",
         "number": 4070,
         "truth": "question",
         "from": "question",
@@ -2936,16 +2966,16 @@
       }
     ],
     "adjudicated_rows": 1,
-    "errors": 40,
-    "error_passes": 0,
-    "wall_seconds_classify": 0.0,
+    "errors": 23,
+    "error_passes": 3,
+    "wall_seconds_classify": 108.017,
     "concurrency": 2,
     "cost": {
       "input_usd_per_million": 0.15,
       "output_usd_per_million": 0.6,
-      "total_usd": 0.005195,
-      "per_issue_usd": 9.3e-05,
-      "per_1000_issues_usd": 0.0928,
+      "total_usd": 0.02086,
+      "per_issue_usd": 0.000373,
+      "per_1000_issues_usd": 0.3725,
       "note": "Modelled from returned token usage at caller supplied rates. Free tier runs are not invoiced at this amount."
     },
     "rows": [
@@ -2961,14 +2991,40 @@
           "bug",
           "core.evalf"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "feature",
+        "predicted": "feature",
+        "priority": "low",
+        "seconds": 19.31,
+        "prompt_tokens": 485,
+        "completion_tokens": 1050,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "feature",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "feature"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525482-wcRVZdyMzG3Z2p4xZWzD"
+          }
+        ],
+        "gated_predicted": "feature",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 0.000676,
+        "promotion_seconds": 0.000685,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -2994,11 +3050,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 4.7e-05,
+        "promotion_seconds": 3.7e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3024,11 +3080,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.7e-05,
+        "promotion_seconds": 3.8e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3082,7 +3138,7 @@
         "gated_predicted": "question",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.9e-05,
+        "promotion_seconds": 4.9e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3108,11 +3164,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.9e-05,
+        "promotion_seconds": 3e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -3137,11 +3193,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.9e-05,
+        "promotion_seconds": 3e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3196,7 +3252,7 @@
         "gated_predicted": "docs",
         "secondary_category": "feature",
         "promotion": null,
-        "promotion_seconds": 3.1e-05,
+        "promotion_seconds": 3.2e-05,
         "signal_scores_v5": {
           "docs": 15,
           "feature": 2,
@@ -3304,7 +3360,7 @@
         "gated_predicted": "docs",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.8e-05,
+        "promotion_seconds": 2.9e-05,
         "signal_scores_v5": {
           "docs": 5,
           "feature": 0,
@@ -3390,14 +3446,53 @@
           "component: redis results backend",
           "status: needs verification \u2718"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
-        "secondary_category": null,
-        "promotion": null,
-        "promotion_seconds": 3.3e-05,
+        "base_predicted": "question",
+        "predicted": "bug",
+        "priority": "medium",
+        "seconds": 19.673,
+        "prompt_tokens": 810,
+        "completion_tokens": 1101,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "question",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 1
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525568-tCx3ADlCzbJIPw2vkm5M"
+          }
+        ],
+        "gated_predicted": "question",
+        "secondary_category": "question",
+        "promotion": {
+          "from": "question",
+          "to": "bug",
+          "repo": "celery/celery",
+          "surface": "symptom_uncertainty_surface",
+          "profile_n": 51,
+          "profile_counts": {
+            "bug": 49,
+            "docs": 1,
+            "feature": 1
+          },
+          "bug_rate": 0.9608,
+          "bug_wilson_lower": 0.8678
+        },
+        "promotion_seconds": 4.6e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3421,14 +3516,40 @@
           "issue type: bug report",
           "component: redis results backend"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 8.817,
+        "prompt_tokens": 790,
+        "completion_tokens": 555,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525589-8YfBv5911curfbfjO751"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.7e-05,
+        "promotion_seconds": 3.8e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3451,11 +3572,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 4e-05,
+        "promotion_seconds": 3.9e-05,
         "signal_scores_v5": {
           "docs": 4,
           "feature": 8,
@@ -3479,7 +3600,7 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
@@ -3537,7 +3658,7 @@
         "gated_predicted": "feature",
         "secondary_category": "docs",
         "promotion": null,
-        "promotion_seconds": 5.1e-05,
+        "promotion_seconds": 4.4e-05,
         "signal_scores_v5": {
           "docs": 4,
           "feature": 5,
@@ -3560,11 +3681,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 4e-05,
+        "promotion_seconds": 3.9e-05,
         "signal_scores_v5": {
           "docs": 4,
           "feature": 1,
@@ -3674,7 +3795,7 @@
         "gated_predicted": "docs",
         "secondary_category": "feature",
         "promotion": null,
-        "promotion_seconds": 3.3e-05,
+        "promotion_seconds": 3.1e-05,
         "signal_scores_v5": {
           "docs": 6,
           "feature": 0,
@@ -3696,14 +3817,53 @@
           "component: redis broker",
           "issue type: question"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
-        "secondary_category": null,
-        "promotion": null,
-        "promotion_seconds": 2.6e-05,
+        "base_predicted": "question",
+        "predicted": "bug",
+        "priority": "medium",
+        "seconds": 27.962,
+        "prompt_tokens": 517,
+        "completion_tokens": 1370,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525695-0Hm0ZaEd3dYAQdfHGEOw"
+          }
+        ],
+        "gated_predicted": "question",
+        "secondary_category": "question",
+        "promotion": {
+          "from": "question",
+          "to": "bug",
+          "repo": "celery/celery",
+          "surface": "symptom_uncertainty_surface",
+          "profile_n": 51,
+          "profile_counts": {
+            "bug": 49,
+            "docs": 1,
+            "feature": 1
+          },
+          "bug_rate": 0.9608,
+          "bug_wilson_lower": 0.8678
+        },
+        "promotion_seconds": 3.3e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3725,14 +3885,53 @@
           "status: needs verification \u2718",
           "issue type: question"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
-        "secondary_category": null,
-        "promotion": null,
-        "promotion_seconds": 3.6e-05,
+        "base_predicted": "question",
+        "predicted": "bug",
+        "priority": "medium",
+        "seconds": 30.219,
+        "prompt_tokens": 486,
+        "completion_tokens": 1884,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "question",
+              "signal_scores": {
+                "docs": 1,
+                "feature": 0,
+                "bug": 0,
+                "question": 2
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525725-WMUItVOefCBIj0AHOdsj"
+          }
+        ],
+        "gated_predicted": "question",
+        "secondary_category": "question",
+        "promotion": {
+          "from": "question",
+          "to": "bug",
+          "repo": "celery/celery",
+          "surface": "symptom_uncertainty_surface",
+          "profile_n": 51,
+          "profile_counts": {
+            "bug": 49,
+            "docs": 1,
+            "feature": 1
+          },
+          "bug_rate": 0.9608,
+          "bug_wilson_lower": 0.8678
+        },
+        "promotion_seconds": 3.8e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -3801,7 +4000,7 @@
           "bug_rate": 0.9608,
           "bug_wilson_lower": 0.8678
         },
-        "promotion_seconds": 4.2e-05,
+        "promotion_seconds": 3.1e-05,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 0,
@@ -3825,11 +4024,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 7.4e-05,
+        "promotion_seconds": 6.4e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3849,11 +4048,37 @@
         "maintainer_labels": [
           "bug"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 135.857,
+        "prompt_tokens": 667,
+        "completion_tokens": 1848,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "feature",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 1,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525769-23yxVvMT0g6TtGvjDvsI"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
         "promotion_seconds": 3.1e-05,
@@ -3879,11 +4104,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.4e-05,
+        "promotion_seconds": 3.3e-05,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 0,
@@ -3908,11 +4133,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 5e-06,
+        "promotion_seconds": 4e-06,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -3932,14 +4157,40 @@
         "maintainer_labels": [
           "enhancement"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "question",
+        "predicted": "question",
+        "priority": "medium",
+        "seconds": 22.838,
+        "prompt_tokens": 597,
+        "completion_tokens": 1580,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "question",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 2
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525888-neBVLquqKcEMBbNZNDhN"
+          }
+        ],
+        "gated_predicted": "question",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.8e-05,
+        "promotion_seconds": 3.1e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -3962,11 +4213,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.7e-05,
+        "promotion_seconds": 3.5e-05,
         "signal_scores_v5": {
           "docs": 7,
           "feature": 1,
@@ -4020,7 +4271,7 @@
         "gated_predicted": "docs",
         "secondary_category": "feature",
         "promotion": null,
-        "promotion_seconds": 3.5e-05,
+        "promotion_seconds": 3.4e-05,
         "signal_scores_v5": {
           "docs": 4,
           "feature": 6,
@@ -4040,14 +4291,40 @@
         "maintainer_labels": [
           "documentation"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "docs",
+        "predicted": "docs",
+        "priority": "medium",
+        "seconds": 44.121,
+        "prompt_tokens": 654,
+        "completion_tokens": 1814,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "docs",
+              "signal": "docs",
+              "signal_scores": {
+                "docs": 2,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "docs"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525913-DjdCpb9TzVP3RQWtWcxY"
+          }
+        ],
+        "gated_predicted": "docs",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 5.2e-05,
+        "promotion_seconds": 4.8e-05,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 0,
@@ -4072,11 +4349,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 6e-06,
+        "promotion_seconds": 1e-05,
         "signal_scores_v5": {
           "docs": 3,
           "feature": 5,
@@ -4096,14 +4373,40 @@
         "maintainer_labels": [
           "question"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 18.868,
+        "prompt_tokens": 749,
+        "completion_tokens": 539,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 1,
+                "question": 1
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797525976-V9AfbAu12bMFoe7I0c9b"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.5e-05,
+        "promotion_seconds": 6.4e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4156,7 +4459,7 @@
         "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.8e-05,
+        "promotion_seconds": 6.6e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4180,11 +4483,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 4.1e-05,
+        "promotion_seconds": 7.8e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 3,
@@ -4204,14 +4507,40 @@
         "maintainer_labels": [
           "bug"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 48.79,
+        "prompt_tokens": 693,
+        "completion_tokens": 1919,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526011-T1dyTSj7aQaM4SZ7GDiX"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 7.2e-05,
+        "promotion_seconds": 0.000157,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4234,11 +4563,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 5.4e-05,
+        "promotion_seconds": 8.1e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4258,14 +4587,40 @@
         "maintainer_labels": [
           "bug"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 23.94,
+        "prompt_tokens": 668,
+        "completion_tokens": 1694,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526062-IHqmFqtrRvqcraQij9PJ"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 5.2e-05,
+        "promotion_seconds": 0.000101,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4319,7 +4674,7 @@
         "gated_predicted": "feature",
         "secondary_category": "docs",
         "promotion": null,
-        "promotion_seconds": 3.7e-05,
+        "promotion_seconds": 8e-05,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 3,
@@ -4374,7 +4729,7 @@
         "gated_predicted": "question",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.8e-05,
+        "promotion_seconds": 5.3e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 1,
@@ -4397,11 +4752,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.1e-05,
+        "promotion_seconds": 5.7e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4455,7 +4810,7 @@
         "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 0.000531,
+        "promotion_seconds": 0.000709,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4476,14 +4831,40 @@
           "stale",
           "question"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "medium",
+        "seconds": 41.705,
+        "prompt_tokens": 869,
+        "completion_tokens": 1997,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "docs",
+              "signal_scores": {
+                "docs": 1,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526096-HQg9MjDilvMqiCU09PJV"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.8e-05,
+        "promotion_seconds": 7.5e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -4506,11 +4887,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 4.6e-05,
+        "promotion_seconds": 8.6e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 1,
@@ -4530,14 +4911,40 @@
         "maintainer_labels": [
           "bug"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "bug",
+        "predicted": "bug",
+        "priority": "high",
+        "seconds": 13.648,
+        "prompt_tokens": 675,
+        "completion_tokens": 811,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "bug",
+              "signal": "feature",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 1,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "bug"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526166-frGhA2CvJDrLPuG1RqSD"
+          }
+        ],
+        "gated_predicted": "bug",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 7.6e-05,
+        "promotion_seconds": 7.5e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 1,
@@ -4560,11 +4967,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.8e-05,
+        "promotion_seconds": 7.5e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 1,
@@ -4587,11 +4994,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.9e-05,
+        "promotion_seconds": 4.9e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -4613,14 +5020,40 @@
           "help wanted",
           "module:cross_decomposition"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "question",
+        "predicted": "question",
+        "priority": "low",
+        "seconds": 26.876,
+        "prompt_tokens": 739,
+        "completion_tokens": 1976,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "bug",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 0,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526216-Ot1h3w5XcY9C8kdTHbmi"
+          }
+        ],
+        "gated_predicted": "question",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.5e-05,
+        "promotion_seconds": 5.2e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4643,14 +5076,40 @@
           "moderate",
           "module:linear_model"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "feature",
+        "predicted": "feature",
+        "priority": "medium",
+        "seconds": 16.041,
+        "prompt_tokens": 477,
+        "completion_tokens": 848,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "feature",
+              "signal": "feature",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 3,
+                "bug": 1,
+                "question": 1
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "feature"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526244-KcEtQzVR9z6RjGiH9jLX"
+          }
+        ],
+        "gated_predicted": "feature",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.7e-05,
+        "promotion_seconds": 5.6e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 3,
@@ -4703,7 +5162,7 @@
         "gated_predicted": "docs",
         "secondary_category": "feature",
         "promotion": null,
-        "promotion_seconds": 4.3e-05,
+        "promotion_seconds": 7.9e-05,
         "signal_scores_v5": {
           "docs": 7,
           "feature": 1,
@@ -4725,14 +5184,40 @@
           "help wanted",
           "module:decomposition"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
-        "secondary_category": null,
+        "base_predicted": "question",
+        "predicted": "question",
+        "priority": "medium",
+        "seconds": 7.958,
+        "prompt_tokens": 706,
+        "completion_tokens": 524,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "question",
+              "signal": "question",
+              "signal_scores": {
+                "docs": 3,
+                "feature": 0,
+                "bug": 0,
+                "question": 6
+              },
+              "rubric": "v6",
+              "secondary_category": "docs",
+              "base_category": "question"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526248-jsKWkvCBIBKaokt6MCKg"
+          }
+        ],
+        "gated_predicted": "question",
+        "secondary_category": "docs",
         "promotion": null,
-        "promotion_seconds": 7e-06,
+        "promotion_seconds": 1.1e-05,
         "signal_scores_v5": {
           "docs": 3,
           "feature": 0,
@@ -4755,11 +5240,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.4e-05,
+        "promotion_seconds": 6e-05,
         "signal_scores_v5": {
           "docs": 3,
           "feature": 0,
@@ -4784,11 +5269,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 0.000229,
+        "promotion_seconds": 0.000362,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 0,
@@ -4812,11 +5297,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 0.000185,
+        "promotion_seconds": 0.00041,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4871,7 +5356,7 @@
         "gated_predicted": "question",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.1e-05,
+        "promotion_seconds": 6.9e-05,
         "signal_scores_v5": {
           "docs": 1,
           "feature": 0,
@@ -4892,14 +5377,40 @@
           "new feature",
           "topic: hatch"
         ],
-        "base_predicted": "error",
-        "predicted": "error",
-        "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
-        "gated_predicted": "error",
+        "base_predicted": "feature",
+        "predicted": "feature",
+        "priority": "medium",
+        "seconds": 12.719,
+        "prompt_tokens": 556,
+        "completion_tokens": 1815,
+        "model": "openrouter/free",
+        "attempts": [
+          {
+            "stage": "ensemble",
+            "votes": {
+              "calibrated_model": "feature",
+              "signal": "feature",
+              "signal_scores": {
+                "docs": 0,
+                "feature": 2,
+                "bug": 0,
+                "question": 0
+              },
+              "rubric": "v6",
+              "secondary_category": null,
+              "base_category": "feature"
+            },
+            "adjudicated": false
+          },
+          {
+            "status": 200,
+            "completion_id": "gen-1797526286-QCzt97f1uNNqP3JIMHIJ"
+          }
+        ],
+        "gated_predicted": "feature",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 2.6e-05,
+        "promotion_seconds": 4.8e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 2,
@@ -4923,11 +5434,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.5e-05,
+        "promotion_seconds": 6.4e-05,
         "signal_scores_v5": {
           "docs": 0,
           "feature": 0,
@@ -4950,11 +5461,11 @@
         "base_predicted": "error",
         "predicted": "error",
         "seconds": 0,
-        "error": "provider free tier cap, finalized from checkpoint",
+        "error": "HTTP Error 429: Too Many Requests",
         "gated_predicted": "error",
         "secondary_category": null,
         "promotion": null,
-        "promotion_seconds": 3.9e-05,
+        "promotion_seconds": 6.8e-05,
         "signal_scores_v5": {
           "docs": 2,
           "feature": 4,

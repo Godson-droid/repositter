@@ -7,8 +7,6 @@ RepoSitter watches a configured GitHub repository. On each run it fetches
 the open issues and PRs, skips anything it has already triaged in an
 earlier run (using the SDK's persistent memory), classifies each new item
 through Cortensor Portal Gemma when a Portal key is set, else a delegated subagent, and saves a typed triage report: category,
-
-Preserved links: [Video (WZZWMHsCNjQ)](https://youtu.be/WZZWMHsCNjQ) · [DoraHacks BUIDL](https://dorahacks.io/build/51339) · [CI](https://github.com/Godson-droid/repositter/actions/workflows/ci.yml)
 priority, a short summary, suggested labels, and a suggested next action.
 Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
@@ -185,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-99 tests passing (`tests/test_repositter.py`, no network, model or
+102 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -313,7 +311,7 @@ A preregistered v2 capability remedy rubric, fixed before its run in
 docs/BENCHMARK_V2_PREREGISTRATION.md, reached 70.0 percent (63 of 90)
 expanded and 69.4 percent on the frozen 36, same model, every row
 counted. Feature recall rose 40.0 to 45.0 percent and remains the weak
-spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 symptom stated maintainer question, preregistered before any v6 fetch, learned larger disjoint symptom taxonomy profiles from 2000 recent closed issues per repository and ran a fresh holdout of 56 issues in new repositories. Profiles showed symptom stated history is bug dominated, one promotion fired and hurt, and free tier caps across Gemini, Groq and OpenRouter blocked completion at 16 of 56 rows with 40 errors counted wrong, question recall 8.3 percent on that blocked proof. V6 is an infrastructure blocked negative result, question recall 9.5 percent from v5 is not fixed, docs 61.5 percent and latency improvement from v5 stand, prior default stands, rerun resumes error rows only. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
+spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 symptom stated maintainer question, preregistered before any v6 fetch, learned larger disjoint symptom taxonomy profiles from 2000 recent closed issues per repository and ran a fresh holdout of 56 issues in new repositories. Profiles showed symptom stated history is bug dominated, one promotion fired and hurt, and free tier caps across Gemini, Groq and OpenRouter blocked completion at 16 of 56 rows with 40 errors counted wrong, question recall 8.3 percent on that blocked proof. V6 is an infrastructure blocked negative result, question recall 9.5 percent from v5 is not fixed, docs 61.5 percent and latency improvement from v5 stand, prior default stands, rerun resumes error rows only. V7 repo label semantics preregistered: fresh holdout 54, question recall 43.3 percent, secondary question recall 73.3 percent, docs guard exploratory accuracy 50.0 percent, maintainer correction learning on approval. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 
@@ -328,3 +326,11 @@ recall them; it can never execute a GitHub write. Recorded run: four items, thre
 HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
 runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
 beside POST /classify.
+
+## Links
+
+- Demo video: https://youtu.be/WZZWMHsCNjQ
+- DoraHacks: https://dorahacks.io/build/51339
+- Community-projects PR: https://github.com/cortensor/community-projects/pull/224
+- CI: https://github.com/Godson-droid/repositter/actions/workflows/ci.yml
+- Live dashboard: https://godson-droid.github.io/repositter/

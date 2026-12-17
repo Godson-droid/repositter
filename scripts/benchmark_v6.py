@@ -178,6 +178,9 @@ def main():
     p.add_argument("--concurrency",type=int,default=2)
     p.add_argument("--sleep",type=float,default=0)
     p.add_argument("--finalize-only",action="store_true")
+    p.add_argument("--provider",default="openrouter")
+    p.add_argument("--model",default="openrouter/free")
+    p.add_argument("--max-tokens",type=int,default=2048)
     p.add_argument("--out",default="runs/benchmark/proof-v6.json")
     p.add_argument("--checkpoint",default="runs/benchmark/checkpoint-holdout-v6.jsonl")
     a=p.parse_args()
@@ -204,8 +207,8 @@ def main():
             print("holdout",slug,len(got),flush=True); entries+=got
         dataset_path.write_text(json.dumps(entries,indent=2))
     print("holdout total",len(entries),flush=True)
-    clf=CalibratedEnsembleClassifier(provider="openrouter",
-          model="z-ai/glm-5.3:free",rubric="v6")
+    clf=CalibratedEnsembleClassifier(provider=a.provider,
+          model=a.model,rubric="v6",max_tokens=a.max_tokens,timeout=120,max_attempts=1)
     done={}
     cp=ROOT/a.checkpoint
     if cp.exists():

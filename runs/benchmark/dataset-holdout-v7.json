@@ -1,0 +1,1059 @@
+[
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 26854,
+      "kind": "issue",
+      "title": "UP012: Description does not match website documentation, and some cases are missed",
+      "body_excerpt": "### Summary\n\n```python\nclient.wfile.write((f\"Fail: {e}\\n\").encode(\"utf-8\"))\n\nUnnecessary UTF-8 `encoding` argument to `encode`\n\nhelp: Remove unnecessary `encoding` argumentRuff[UP012](https://docs.astral.sh/ruff/rules/unnecessary-encode-utf8)\n```\n\nIn this example, in VSC I see the problem is the `encoding=\"utf-8\"` argument, and I should just do `.encode()` instead.\n\nThe website however claims something else:\n\n`Checks for unnecessary calls to encode as UTF-8.` - https://docs.astral.sh/ruff/rules/unnecessary-encode-utf8/\n\nIt wants me to remove the entire `encode()` function call and replace it with a literal `b\"something\"`.\n\nIs the check then for:\n\nA) Unnecessary use of encode() function  \nB) Unnecessary default encoding argument  \nC) Both  \n\n?\n\nIf the answer is C, then the check is not working great, because this line produces no errors, whereas I think it should tell me to remove the encoding argument as it is default anyways:\n\n```python\ntb = str(exc).encode(\"utf-8\").decode(\"unicode_escape\").encode(\"latin1\")\n```\n\nI target Python 3.11 if that matters.\n\n### Version\n\nruff 0.15.21 (3e1f63645 2026-07-09)",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-15T15:13:21Z",
+      "comments": 2
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/26854"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "configuration"
+    ],
+    "item": {
+      "number": 17097,
+      "kind": "issue",
+      "title": "Document `lint.flake8-import-conventions.extend-aliases` as being able to somewhat revert a default alias / enforce non-aliased",
+      "body_excerpt": "### Summary\n\n[lint.flake8-import-conventions.extend-aliases](https://docs.astral.sh/ruff/settings/#lint_flake8-import-conventions_extend-aliases) can be used to \"undo\" default aliases one doesn't want from [lint.flake8-import-conventions.extend-aliases](https://docs.astral.sh/ruff/settings/#lint_flake8-import-conventions_aliases).\n\nI didn't initially think about this as it wasn't documented, until someone else brought the idea.\nSee how that improves configuration\n![Image](https://github.com/user-attachments/assets/10d96b25-282c-43e5-aad2-35b253ee5004)\n\nI think that also now forces to use the non-aliased version, so it's not truly \"removing\" it. But it still promotes consistency.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-31T16:59:08Z",
+      "comments": 1
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/17097"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 26819,
+      "kind": "issue",
+      "title": "S101: should mention how to handle mypy validation",
+      "body_excerpt": "I often need to use:\n`assert self.x is not None`\n\nto silent mypy or ty.\n\ne.g. if `self.x` is initialized with None in the constructor and later ensured to be assigned.\n\nThe `ruff rule S101` docs should mention that this is a valid use case or give examples how to mitigate it in a better way.",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-15T00:13:05Z",
+      "comments": 3
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/26819"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 14353,
+      "kind": "issue",
+      "title": "Misleading documentation for uncapitalized-environment-variables (SIM112)",
+      "body_excerpt": "https://docs.astral.sh/ruff/rules/uncapitalized-environment-variables/\r\n\r\n> On Windows, environment variables are case-insensitive and are converted to uppercase, so using lowercase environment variables can lead to subtle bugs.\r\n\r\nThe current wording is a little vague, and makes it sound like it is Windows that converts the environment variable names to uppercase. In reality, Windows  preserves the case of environment variables. Some environment variables that are built into windows use mixed / lower case (for example `Path`, `SystemRoot`, `windir`). The limitation / case conversion seems to be in `os.environ` (more in https://github.com/python/cpython/issues/73010). \r\n\r\nAlso, it doesn't explain or give any examples of how using lowercase variable names might lead to the \"subtle bugs\".",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-15T07:24:16Z",
+      "comments": 1
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/14353"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 21894,
+      "kind": "issue",
+      "title": "Document argfile support",
+      "body_excerpt": "I was just using ruff to add linting to our CI. Since the idea of comparing to baseline errors seems stuck for a while it would be nice if there was a nicer way to provide a bunch of input paths besides passing them as arguments. \n\nEspecially since some paths may have special characters or spaces.\n\nPlus isn't there a maximum # of arguments which can be passed on the command line?\n\n`echo $null_sep_filenames|ruff -0` or \n\n`echo $line_sep_filenames>line_sep_filenames;ruff --F line_sep_filenames`\n\nwould make it a lot easier to pass a large number of files to ruff.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-10T13:57:59Z",
+      "comments": 3
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/21894"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 23392,
+      "kind": "issue",
+      "title": "Disallow `datetime.today()` in favor of `datetime.now()`",
+      "body_excerpt": "### Summary\n\n(Written pretty authoritatively, just my opinion, makes sense to me. Feel free to challenge, or give a difference between `datetime.today()` and `datetime.now()`.)\n\n[`datetime.today()` has the same behavior as `datetime.now()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.today). I propose to disallow `datetime.today()` and to recommend (and unsafely replace it with) `datetime.now()`, for the following reasons:\n* The user and/or reader might assume it has the same behavior as `datetime.combine(date.today(), datetime.min.time())`\n* The user may have intended to write `date.today()`\n* The name `today` is (IMO) incorrect, or at least confusing; if I ask someone \"what day is it?\" I don't expect to hear \"18 Feb 2026 15:17:09\". The name `now` is clearer.\n* `now` has the possibility to add a `tz` argument\n* AFAICT it's only there because `datetime` inherits from `date`\n\nClarification:\n```python\n>>> from datetime import datetime, date\n>>> date.today()\ndatetime.date(2026, 2, 18)\n>>> datetime.today()\ndatetime.datetime(2026, 2, 18, 15, 5, 43, 133921)\n>>> datetime.now()\ndatetime.datetime(2026, 2, 18, 15, 5, 47, 289484)\n>>> datetime.combine(date.today(), dateti",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-18T14:19:50Z",
+      "comments": 6
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/23392"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 19748,
+      "kind": "issue",
+      "title": "Rule UP007 suggests to substitute type hints with Union with a pipe | even with Python 3.9",
+      "body_excerpt": "### Summary\n\nI found that in my code there was a potential part that Ruff would suggest to fix regarding the usage of type hints. The fix would substitute a type hint using Union with the new pipe operator even if the Python target version is still 3.9 and not 3.10 as [PEP 604](https://peps.python.org/pep-0604/) would allow. I suspect the rule that is affected is the UP007 but I am not sure.\n\nThe following command list should explain everything by itself anyway.\n```\n# work on an empty directory\ncd $(mktemp -d)\n\n# ensure Python 3.9 is actually used inside a venv\npython3.9 -m venv .venv\n\n. ./.venv/bin/activate\n\npython --version\nPython 3.9.23\n\n# install Ruff\npip install ruff\n\nruff --version\nruff 0.12.7\n\n# verify the minimal configuration that will show the rule\ncat ~/.config/ruff/ruff.toml\n# Assume Python 3.9\ntarget-version = \"py39\"\n\nlint.select = [\"ALL\"]\nlint.ignore = [\"D\", \"T201\"]\n\n# show the source\ncat test.py \nfrom typing import Union\n\n\ndef foo_bar() -> Union[str, int]:\n    print(\"foo\")\n    return \"bar\"\n\ndef main() -> None:\n    print(foo_bar())\n\nif __name__ == \"__main__\":\n    main()\n\n# check it actually works as intended\npython test.py \nfoo\nbar\n\nruff check .\ntest.py:4:18: FA100 Ad",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-04T18:41:27Z",
+      "comments": 1
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/19748"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 9023,
+      "kind": "issue",
+      "title": "Exclude applied to root, when used with pre-commit",
+      "body_excerpt": "<!--\r\nThank you for taking the time to report an issue! We're glad to have you involved with Ruff.\r\nI'm not sure if this is an issue of Ruff or pre-commit.\r\n\r\nIf you're filing a bug report, please consider including the following information:\r\n\r\n* A minimal code snippet that reproduces the bug.\r\n* The command you invoked (e.g., `ruff /path/to/file.py --fix`), ideally including the `--isolated` flag.\r\n* The current Ruff settings (any relevant sections from your `pyproject.toml`).\r\n* The current Ruff version (`ruff --version`).\r\n-->\r\n\r\nFiles are not checked with Ruff running in pre-commit, if the git repository is inside a build directory. \r\n\r\n### Steps to reproduce\r\n\r\nThe setup is very basic.\r\nCreate a directory `build`.\r\nInitialize git inside this directory. \r\nCreate a Python file, which is violating Ruff rules.\r\nInstall pre-commit hook (with the pre-commit Python package).\r\nRun pre-commit on all files -> the Python file will not be checked.\r\n\r\n\r\n### Project structure\r\n```\r\nbuild\r\n    |- .git\r\n    |- .pre-commit-config.yaml\r\n    |- test.py\r\n```\r\n\r\n### Executed commands: \r\n``` shell\r\n> mkdir build\r\n> cd build\r\n> git init\r\n# Add .pre-commit-config.yaml and test.py to git\r\n> python -m",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-12-06T12:31:37Z",
+      "comments": 10
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/9023"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 16945,
+      "kind": "issue",
+      "title": "Configuring for Neovim - invalid client settings",
+      "body_excerpt": "### Question\n\nI am getting an error in neovim `LSP[ruff] Ruff received invalid client settings - falling back to default client settings.` I'd really appreciate help on how to fix this.\n\nI have installed ruff via micromamba into a virtual environment. I set up neovim for ruff using the docs, and not much else. I am using pyright alongside ruff.\n\nHere are my config files:\n\n<details>\n <summary>Micromamba config: environment.yml</summary>\n\n```yaml\nname: tesseract\nvariables:\n  PYTHONBREAKPOINT: ipdb.set_trace\nchannels:\n  - conda-forge\ndependencies:\n  - python=3\n  - click=8.1.8\n  - fastapi=0.115.11\n  - httpx=0.28.1\n  - ipdb\n  - ipython\n  - jinja2=3.1.6\n  - jsf=0.11.2\n  - jupyterlab\n  - jupyterlab-lsp\n  - jupyterlab_vim\n  - numpy=2.2.4\n  - pandas\n  - pip\n  - plotly\n  - pre-commit=4.1.0\n  - pybase64=1.4.1\n  - pydantic=2.10.6\n  - pytest-cov=6.0.0\n  - pytest-mock=3.14.0\n  - pytest=8.3.5\n  - pyyaml=6.0.1\n  - requests=2.32.3\n  - rich=13.9.4\n  - setuptools\n  - tqdm\n  - typeguard=4.4.2\n  - typer=0.15.2\n  - uvicorn=0.34.0\n  - ruff\n  - pip:\n    - \"tesseract-core\"\n    - \"jax\"\n    - \"moto[server]==5.1.1\"\n    - \"fsspec[http,s3]==2025.3.0\"\n    - \"msgpack==1.1.0\"\n```\n\n</details>\n\n<details>\n\n <summary>",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-24T11:14:39Z",
+      "comments": 2
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/16945"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 21661,
+      "kind": "issue",
+      "title": "DTZ011 flags `datetime.date.today()` unnecessarily for pure date usage",
+      "body_excerpt": "### Summary\n\n\n#### **Description**\nThe `DTZ011` rule currently flags `datetime.date.today()` as a violation, suggesting the use of `datetime.datetime.now(tz=...).date()` instead. While this makes sense for timezone-aware **datetime** operations, it feels overly strict when the requirement is for a **date only**, without any time component.\n\nFor example:\n\n```python\nfrom datetime import date\n\nregistration_date = date.today().strftime(\"%d/%m/%Y\")\n```\n\nThis is a common and reasonable pattern when working with dates in isolation (e.g., formatting for display, storing a date-only field). Time zones are irrelevant in this context because there is no ambiguity about hours or minutes.\n\n---\n\n#### **Why this matters**\n- Enforcing timezone awareness for pure dates adds unnecessary complexity.\n- The suggested alternative (`datetime.now(tz=...).date()`) introduces overhead without practical benefit for date-only use cases.\n- Many projects (especially tests or business logic dealing with dates) will need to add `# noqa: DTZ011` or disable the rule entirely, reducing the value of linting.\n\n---\n\n#### **Proposed Solutions**\n1. **Allow `date.today()` by default**  \n   Exempt `datetime.date.today()` f",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-27T12:39:49Z",
+      "comments": 3
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/21661"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "formatter"
+    ],
+    "item": {
+      "number": 15181,
+      "kind": "issue",
+      "title": "Ruff format generates code that has an invalid syntax in Python 3.8",
+      "body_excerpt": "If you have a `with` statement with two context managers with fairly long name, running `ruff format` will put them on a separate line:\n```\nwith (\n    GenericContextManagerWithAFairlyLongName() as some_volume,\n    GenericContextManagerWithAFairlyLongName() as gcm2,\n):\n```\n\nI don't quite understand why, but this is considered invalid syntax in Python 3.8.\n\nA reproduction can be found here:\nhttps://github.com/bblommers/ruff-py3.8-compat/pull/2\n\nThe original source is included in the PR.\n\nThe CI workflow formats it using `ruff`, and you can see that the invocation of the original file succeeds - but invoking the formatted file fails in Python 3.7/3.8:\n\nhttps://github.com/bblommers/ruff-py3.8-compat/actions/runs/12535710649/job/34957895029?pr=2",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-29T13:14:05Z",
+      "comments": 3
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/15181"
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "formatter",
+      "style"
+    ],
+    "item": {
+      "number": 26418,
+      "kind": "issue",
+      "title": "Ability to suppress PEP 758 check",
+      "body_excerpt": "### Summary\n\nSupport was added in #15506 but many other tools don't support this syntax and complain about it being incorrect, so the ability to ignore this check would be helpful. Currently, the only way to have all of the other tools not complain is to stay on `py313` and that's a really sad solution.",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-06-26T19:42:16Z",
+      "comments": 5
+    },
+    "url": "https://github.com/astral-sh/ruff/issues/26418"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module: performance",
+      "module: cpu",
+      "triaged",
+      "enhancement",
+      "actionable",
+      "module: reductions",
+      "bot-triaged"
+    ],
+    "item": {
+      "number": 203418,
+      "kind": "issue",
+      "title": "CPU cumsum is ~10x slower along non-last dimensions",
+      "body_excerpt": "While working on CPU reductions (#202533, #202882), I noticed that `cumsum` along a non-last dimension, like `x.cumsum(0)`, is about 10x slower than along the last dimension on CPU. `torch.compile` doesn't improve this either, since it ends up using the same kernel. There's already a related issue for CUDA (#122170).\n\nI used Claude to help track down the cause and put together an initial fix, then checked the code and benchmark results myself. The outputs are bit-identical to the current kernel.\n\nI have a branch with the fix ready and can open a PR if this looks worth pursuing.\n\ncc @jgong5 @mingfeima @XiaobingSuper @sanchitintel @ashokei @jingxu10 @aditew01 @ngimel @frost-intel\n\n> _Drafted by Claude (AI) for @egeboy35._\n>\n> **Repro** (CPU, 1 thread):\n>\n> ```python\n> import torch, torch.utils.benchmark as tb\n> torch.set_num_threads(1)\n> x = torch.rand(4096, 4096)\n> for d in (0, -1):\n>     t = tb.Timer(\"x.cumsum(d)\", globals={\"x\": x, \"d\": d}).blocked_autorange().median\n>     print(f\"dim={d}: {t * 1e3:.0f} ms\")\n> ```\n>\n> On an i7-11800H (AVX512, WSL2) this prints about 560 ms for `dim=0` and 60 ms for `dim=-1`. `torch.compile` gives the same times, because inductor falls back to the e",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-04T19:06:03Z",
+      "comments": 4
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/203418"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module: performance",
+      "module: rocm",
+      "triaged",
+      "enhancement",
+      "actionable",
+      "oncall: pt2",
+      "module: inductor",
+      "module: compile-time",
+      "module: flex attention",
+      "bot-triaged"
+    ],
+    "item": {
+      "number": 207411,
+      "kind": "issue",
+      "title": "[ROCm] Duplicate max-autotune candidates on RDNA from `matrix_instr_nonkdim`",
+      "body_excerpt": "### \ud83d\udc1b Describe the bug\n\n\nOn RDNA GPUs (gfx11 / gfx12), Inductor's ROCm autotune lists try `matrix_instr_nonkdim` 0 and 16 for every config. This option picks the MFMA instruction size, so it only matters on CDNA. On RDNA, each pair of configs that differ only in this option builds the same kernel, but Inductor compiles and benchmarks both.\n\nThe most common case is `flex_attention` backward with plain `mode=\"max-autotune\"`: 22 candidates, and only 11 of them are different kernels. The EXHAUSTIVE search spaces have the same 2x (mm `max_autotune_gemm_search_space=\"EXHAUSTIVE\"`, and flex fwd / bwd with `max_autotune_flex_search_space=\"EXHAUSTIVE\"`). The EXHAUSTIVE flex decode list also hardcodes `kpack` [1, 2], so it is 4x there.\n\nThis costs compile and benchmark time only. The chosen kernel and the results do not change.\n\n## How to reproduce\n\nOn an RDNA GPU (gfx1151 here), get the backward candidate list that max-autotune uses for head_dim 64, bf16:\n\n```python\nimport torch\nfrom torch._inductor import config\nfrom torch._inductor.heuristics.template.triton import ROCmConfigHeuristic\n\nwith config.patch(max_autotune=True):\n    cfgs = ROCmConfigHeuristic().get_flex_attn_bwd_configs(64, tor",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-12-02T03:33:43Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/207411"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module: performance",
+      "triaged",
+      "enhancement",
+      "actionable",
+      "module: fx",
+      "oncall: pt2",
+      "module: proxytensor",
+      "module: compile-time",
+      "module: pt2-dispatcher",
+      "bot-triaged"
+    ],
+    "item": {
+      "number": 204667,
+      "kind": "issue",
+      "title": "[fx] _ModuleStackTracer re-walks scope_root.named_modules() for every HOP branch sub-tracer",
+      "body_excerpt": "### Bug description\n\nI have been working on exporting large mixture-of-experts models (Qwen3-30B-A3B and Qwen3.5-35B-A3B) from Torch to ONNX, and have noticed roughly quadratic scaling with respect to the number of cond operators/subgraphs. I have been realizing MoE layers with one cond per expert, meaning that there are approximately 6,144 of them in the Qwen3-30B-A3B graph, resulting in an export time of approximately 12 hours using the latest torch release. \n\nUsing a toy model with 2048 conds, this single fix reduced export time from ~3500s to ~2600s, and the output was identical (same graph, nn_module_stack, ONNX graph). This seems like a pretty mechanical fix, so happy to put up a PR for this if a maintainer is willing to review.\n\n#### Analysis (AI-generated: drafted with Claude)\n\nContext: exporting a predicated mixture-of-experts (one `torch.cond` per expert per layer; Qwen3-30B-A3B is 48 x 128 = 6,144 conds) with non-strict `torch.export` + `torch.onnx.export` took ~12 h. Several export steps do work proportional to the whole program once per cond, so total time is quadratic in the number of conds. This issue is one of those steps.\n\nOn today's nightly the repro model below t",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-13T00:10:33Z",
+      "comments": 0
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/204667"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module: performance",
+      "module: memory usage",
+      "triaged",
+      "enhancement",
+      "has workaround",
+      "module: codegen",
+      "bot-triaged"
+    ],
+    "item": {
+      "number": 203613,
+      "kind": "issue",
+      "title": "[CPU/CUDA] aten.copy.out allocates a full backing-storage temporary for arena views",
+      "body_excerpt": "### \ud83d\udc1b Describe the bug\n\n`torch.ops.aten.copy.out(self, src, False, out=out)` allocates a temporary proportional to the entire backing storage of `self`, even when the logical tensor is a smaller contiguous view and `out` is already allocated with the correct shape, dtype, and device.\n\nI encountered this while replaying an arena-based memory plan using ATen operators' `out` overloads. On CUDA, the peak allocation was approximately one arena above the planned peak, and the allocator snapshot attributed the additional allocation to `aten.copy.out`. Replacing this copy with `out.copy_(src)` avoided that extra allocation for the matching-shape, matching-dtype cases involved.\n\nThe standalone reproduction below also reproduces the storage-sized allocation on CPU. It includes an independently allocated `out`, so the behavior does not require `self` and `out` to share storage.\n\n## Reproduction\n\n```python\nimport platform\nimport sys\n\nimport torch\nfrom torch.profiler import ProfilerActivity, profile\n\n\nMIB = 1 << 20\n\n\ndef sync(device):\n    if device.type == \"cuda\":\n        torch.cuda.synchronize(device)\n\n\ndef measure(fn, device, details):\n    if device.type == \"cuda\":\n        sync(device)\n     ",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-05T18:18:04Z",
+      "comments": 0
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/203613"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "triaged",
+      "enhancement",
+      "module: docker",
+      "module: arm"
+    ],
+    "item": {
+      "number": 145716,
+      "kind": "issue",
+      "title": "support arm architectures in your Docker images on docker hub? (",
+      "body_excerpt": "### \ud83d\ude80 The feature, motivation and pitch\n\n`pytorch` images on Docker Hub are still only available for amd64 architectures.  Nvidia/cuda images support both arm64 and amd64.  I believe we are seeing more and more devices offering Nvidia GPUs witth ARM cpu architecture, and multi-arch builds are commonplace. It would be great to have pytorch docker images that support these.   \n\nThanks!\n\n### Alternatives\n\n_No response_\n\n### Additional context\n\n_No response_\n\ncc @malfet @snadampal @milpuz01",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-27T03:45:17Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/145716"
+  },
+  {
+    "repo": "pytorch/pytorch",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module: binaries",
+      "module: ci",
+      "triaged",
+      "enhancement",
+      "module: xpu",
+      "bot-triaged"
+    ],
+    "item": {
+      "number": 202395,
+      "kind": "issue",
+      "title": "[XPU] Upgrade the XPU support packages version to 2026.2 and OMIX to 0.5.0 in CI/CD",
+      "body_excerpt": "As the XPU support packages [deep learning essential 2026.2](https://www.intel.com/content/www/us/en/developer/tools/oneapi/oneapi-toolkit-download.html?packages=dl-essentials&dl-essentials-os=linux&dl-lin=offline) has been public released.\n\n- [x] **Dependency.**\n  - [x] OMIX 0.5 public release\n  - [x] Update new dependencies name in test-infra\n  - [x] `libfabric` published to PyPI, required by `oneccl` 2022.2.0\n- [x] **Step 1.** Upgrade 2026.2 / OMIX 0.5.0\n  - [x] Upgrade DLE 2026.2 CI test both for Linux & Windows https://github.com/pytorch/pytorch/pull/202396\n  - [x] Upgrade CD build with 2026.2 and update runtime Pypi packages dependencies both for Linux & Windows CD whls https://github.com/pytorch/pytorch/pull/202396\n  - [x] Bump OMIX to 0.5.0 https://github.com/pytorch/pytorch/pull/202396\n  - [x] Move n-1 image forward to DLE 2026.1 + OMIX 0.4.1 https://github.com/pytorch/pytorch/pull/202396\n  - [x] pytorch/test-infra repo update https://github.com/pytorch/test-infra/pull/9535\n  - [x] pytorch libs repo update if need\n\n### Version matrix\n\n| | n-1 | n |\n|---|---|---|\n| DLE | 2026.0 \u2192 **2026.1** | 2026.1 \u2192 **2026.2** |\n| OMIX | none \u2192 **0.4.1** | 0.4.1 \u2192 **0.5.0** |\n\ncc @malfet ",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-28T14:37:11Z",
+      "comments": 0
+    },
+    "url": "https://github.com/pytorch/pytorch/issues/202395"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "help wanted",
+      "needsinvestigation",
+      "frozenduetoage",
+      "pkgsite",
+      "pkgsite/license"
+    ],
+    "item": {
+      "number": 76119,
+      "kind": "issue",
+      "title": "x/pkgsite: link to HPND not valid - author withdrew the license",
+      "body_excerpt": "<!--\nPlease answer these questions before submitting your issue. Thanks!\n\nIf you would like to have your package removed, please file an issue at https://golang.org/s/pkgsite-package-removal.\n-->\n \n### What is the URL of the page with the issue?\n \n https://pkg.go.dev/license-policy\n \n### What is your user agent?\n \nMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 Edg/141.0.0.0\n \n \n \n### Screenshot\n\n \n<img width=\"901\" height=\"270\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e42af0a4-4e28-4db7-9722-d72e9d86ffc1\" />\n\n \n### What did you do?\n \nI klicked the link [HPND](https://opensource.org/licenses/HPND)\n \n### What did you expect to see?\n \nThe page for SPDX short identifier: HPND. \n\nBut according to https://opensource.org/licenses-old/category it was withdrawn by the author \n\n### What did you see instead?\n\n> Oops! That page can\u2019t be found.\n> Would you like to search for a license?\n\n\n\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-30T16:08:13Z",
+      "comments": 5
+    },
+    "url": "https://github.com/golang/go/issues/76119"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "needsinvestigation"
+    ],
+    "item": {
+      "number": 40490,
+      "kind": "issue",
+      "title": "bytes: articulate the doc to show results of Split() given various inputs",
+      "body_excerpt": "It would be nice if `bytes.Split()` documented whether it returns an empty slice as the first/last slice of subslices if the input starts with the separator sequence or ends with the separator sequence, and also what does `bytes.Split()` return given an empty input: empty slice or a slice containing a single element - an empty slice.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-07-30T09:39:32Z",
+      "comments": 4
+    },
+    "url": "https://github.com/golang/go/issues/40490"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "needsfix",
+      "frozenduetoage",
+      "compiler/runtime"
+    ],
+    "item": {
+      "number": 76431,
+      "kind": "issue",
+      "title": "runtime: documentation update for Pinner",
+      "body_excerpt": "After reading https://pkg.go.dev/runtime#Pinner, I am unsure (given the risks involved) if I am permitted to reuse a `Pinner` after calling `unpin`.\n\nThe docs do not elucidate.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-24T08:01:35Z",
+      "comments": 8
+    },
+    "url": "https://github.com/golang/go/issues/76431"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "proposal",
+      "frozenduetoage"
+    ],
+    "item": {
+      "number": 76707,
+      "kind": "issue",
+      "title": "proposal: Support for Hosting Private Module Documentation with Access Control & Token-Based Authentication",
+      "body_excerpt": "### Proposal Details\n\n**Summary:**\nCurrently, pkgsite works seamlessly for **public Go modules**, but documentation hosting for **private repositories** requires setting up and maintaining a custom local instance of pkgsite. For organizations with large monorepos or many private Go modules, this adds significant operational overhead.\n\n**Problem:**\nMy organization uses Go extensively, with **100+ private repositories stored in Bitbucket**. Developers struggle to understand internal modules because **pkgsite does not natively support documentation for private repositories**. We must maintain separate markdown files or run our own pkgsite instance behind nginx, which requires manual code updates, server maintenance, and does not scale well.\n\n**Requested Feature:**\nEnable pkgsite.golang.org (or a separate hosted service) to:\n\n1. **Read private Go modules directly from Git providers (e.g., Bitbucket, GitHub, GitLab)**\n2. **Authenticate using access tokens (PAT), SSH keys, or OAuth**\n3. **Allow organization-level access control** so only authorized users can view private module documentation\n4. A way to **automatically rebuild documentation** when repositories change\n5. Optional: Integra",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-05T08:27:26Z",
+      "comments": 1
+    },
+    "url": "https://github.com/golang/go/issues/76707"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "needsfix",
+      "frozenduetoage"
+    ],
+    "item": {
+      "number": 31716,
+      "kind": "issue",
+      "title": "errors: examples need improvement",
+      "body_excerpt": "There is a total of 4 examples in the package. Two are for `New`, one doesn't use the package at all, and one incorrectly uses `As` by dropping the error on the floor if it's not a `os.PathError`.\r\n\r\n```\r\n\t_, err := os.Open(\"non-existing\")\r\n\tif err != nil {\r\n\t\tvar pathError *os.PathError\r\n\t\tif errors.As(err, &pathError) {\r\n\t\t\tfmt.Println(\"Failed at path:\", pathError.Path)\r\n\t\t}\r\n\t}\r\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-04-27T16:50:51Z",
+      "comments": 5
+    },
+    "url": "https://github.com/golang/go/issues/31716"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "help wanted",
+      "needsfix"
+    ],
+    "item": {
+      "number": 42239,
+      "kind": "issue",
+      "title": "testing: document -test.benchmem and ReportAllocs output format",
+      "body_excerpt": "Filing this bug on behalf of someone who prefers not to do it directly:\r\n\r\nThe `\u2060(*testing.B).ReportAllocs` function's documentation says that its output is the same as setting -test.benchmem. However, there is as far as I can tell no explanation anywhere of what, exactly, -test.benchmem is or what it does. There is also no explanation as to what the output format is. For instance, in an output line like\r\n\r\n    BenchmarkF-34         \t    9718\t    672043 ns/op\t   34474 B/op\t     508 allocs/op\r\n\r\nI can see the lines with four numbers, but one of them is completely dimensionless and the others aren't entirely clear.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-10-28T00:38:46Z",
+      "comments": 2
+    },
+    "url": "https://github.com/golang/go/issues/42239"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "frozenduetoage",
+      "proxy.golang.org",
+      "question"
+    ],
+    "item": {
+      "number": 76491,
+      "kind": "issue",
+      "title": "sum.golang.org fails to connect to github.com on port 443 ?",
+      "body_excerpt": "This command fails:\n> curl \"https://sum.golang.org/lookup/github.com/yurivict/ollama@v0.13.0\"\n\nThe output is:\n```\n$ curl \"https://sum.golang.org/lookup/github.com/yurivict/ollama@v0.13.0\"\nnot found: github.com/yurivict/ollama@v0.13.0: invalid version: git ls-remote -q https://github.com/yurivict/ollama in /tmp/gopath/pkg/mod/cache/vcs/e3b1ab6096041beeaf6e41ad81b8c20cc541c72666f41825657d37e0df56737b: exit status 128:\n        fatal: unable to access 'https://github.com/yurivict/ollama/': Failed to connect to github.com port 443: Connection refused \n```\n\nA similar command 'curl \"https://sum.golang.org/lookup/github.com/ollama/ollama@v0.13.0' succeeds.\n\nBoth repos have the tag v0.13.0\n\n* Why does the message say \"invalid version\" ? What version is invalid?\n* Why \"Failed to connect to github.com port 443\" ? Are GoLang servers broken?\n\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-27T17:27:32Z",
+      "comments": 5
+    },
+    "url": "https://github.com/golang/go/issues/76491"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "frozenduetoage",
+      "mobile",
+      "question"
+    ],
+    "item": {
+      "number": 76640,
+      "kind": "issue",
+      "title": "x/mobile: android support 1kb page size",
+      "body_excerpt": "new go mobile bind now support one file export for 4kb page size and 16kb page size? or must compile two .so file in one arr for android and load it by code?",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-01T13:28:51Z",
+      "comments": 3
+    },
+    "url": "https://github.com/golang/go/issues/76640"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "frozenduetoage",
+      "question"
+    ],
+    "item": {
+      "number": 76295,
+      "kind": "issue",
+      "title": "path/filepath: argument parsing fails when using filepath.WalkDir with a direct argument usage of file.Name()",
+      "body_excerpt": "### Go version\n\ngo version go1.24.6 linux/amd64\n\n### Output of `go env` in your module/workspace:\n\n```shell\nAR='ar'\nCC='gcc'\nCGO_CFLAGS='-O2 -g'\nCGO_CPPFLAGS=''\nCGO_CXXFLAGS='-O2 -g'\nCGO_ENABLED='1'\nCGO_FFLAGS='-O2 -g'\nCGO_LDFLAGS='-O2 -g'\nCXX='g++'\nGCCGO='gccgo'\nGO111MODULE=''\nGOAMD64='v1'\nGOARCH='amd64'\nGOAUTH='netrc'\nGOBIN=''\nGOCACHE='/home/nixos/.cache/go-build'\nGOCACHEPROG=''\nGODEBUG=''\nGOENV='/home/nixos/.config/go/env'\nGOEXE=''\nGOEXPERIMENT=''\nGOFIPS140='off'\nGOFLAGS=''\nGOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3836414173=/tmp/go-build -gno-record-gcc-switches'\nGOHOSTARCH='amd64'\nGOHOSTOS='linux'\nGOINSECURE=''\nGOMOD='/dev/null'\nGOMODCACHE='/home/nixos/go/pkg/mod'\nGONOPROXY=''\nGONOSUMDB=''\nGOOS='linux'\nGOPATH='/home/nixos/go'\nGOPRIVATE=''\nGOPROXY='https://proxy.golang.org,direct'\nGOROOT='/nix/store/5gkj2kc7drgf6pclxcl4fyg8zlcaqqmd-go-1.24.6/share/go'\nGOSUMDB='sum.golang.org'\nGOTELEMETRY='local'\nGOTELEMETRYDIR='/home/nixos/.config/go/telemetry'\nGOTMPDIR=''\nGOTOOLCHAIN='auto'\nGOTOOLDIR='/nix/store/5gkj2kc7drgf6pclxcl4fyg8zlcaqqmd-go-1.24.6/share/go/pkg/tool/linux_amd64'\nGOVCS=''\nGOVERSION='go1.24.6'\nGOWORK=''\nPKG_CONF",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-13T17:14:21Z",
+      "comments": 4
+    },
+    "url": "https://github.com/golang/go/issues/76295"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "frozenduetoage",
+      "question"
+    ],
+    "item": {
+      "number": 76288,
+      "kind": "issue",
+      "title": "GNU Emacs, Flycheck and asm.go file",
+      "body_excerpt": "### Go version\n\ngo version go1.25.0 linux/amd64\n\n### Output of `go env` in your module/workspace:\n\n```shell\n# This file contains the initial defaults for go command configuration.\n# Values set by 'go env -w' and written to the user's go/env file override these.\n# The environment overrides everything else.\n\n# Use the Go module mirror and checksum database by default.\n# See https://proxy.golang.org for details.\nGOPROXY=https://proxy.golang.org,direct\nGOSUMDB=sum.golang.org\n\n# Automatically download newer toolchains as directed by go.mod files.\n# See https://go.dev/doc/toolchain for details.\nGOTOOLCHAIN=auto\n```\n\n### What did you do?\n\nI tried to read asm.go file with GNU Emacs and Flycheck package but I see that warning written below\n\n### What did you see happen?\n\nSuspicious state from syntax checker go-vet: Flycheck checker go-vet returned 1, but its output contained no errors: go: downloading go1.26.0 (linux/amd64) go: download go1.26.0 for linux/amd64: toolchain not available Try installing a more recent version of go-vet, and please open a bug report if the issue persists in the latest release. Thanks! Suspicious state from syntax checker go-build: Flycheck checker go-build return",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-13T02:55:55Z",
+      "comments": 2
+    },
+    "url": "https://github.com/golang/go/issues/76288"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "frozenduetoage",
+      "question"
+    ],
+    "item": {
+      "number": 76278,
+      "kind": "issue",
+      "title": "import/path: issue title",
+      "body_excerpt": "### Go version\n\ngo version go1.25.4 windows/amd64\n\n### Output of `go env` in your module/workspace:\n\n```shell\nProblems arose with the fyne library and gcc.\nIt produces these errors.\n-------------------------------------------\nPS C:\\Users\\Nikita_Dan\\Desktop\\Zadachnik> go run main.go\n# github.com/go-gl/gl/v2.1/gl\ncgo: cannot parse gcc output $WORK\\b292\\\\_cgo_.o as ELF, Mach-O, PE, XCOFF object\n# github.com/go-gl/glfw/v3.3/glfw\ncgo: cannot parse gcc output $WORK\\b302\\\\_cgo_.o as ELF, Mach-O, PE, XCOFF object\n-------------------------------------------\nBefore reinstalling Go, it was throwing these errors.\n-------------------------------------------\nPS C:\\Users\\Nikita_Dan\\Desktop\\Zadachnik> go run main.go\n# github.com/go-gl/gl/v2.1/gl\ncgo: cannot parse gcc output $WORK\\b291\\\\_cgo_.o as ELF, Mach-O, PE, XCOFF object\n# github.com/go-gl/glfw/v3.3/glfw\ncgo: cannot parse gcc output $WORK\\b301\\\\_cgo_.o as ELF, Mach-O, PE, XCOFF object\n-------------------------------------------\nIf I call gcc directly, I get this.\n-------------------------------------------\nPS C:\\Users\\Nikita_Dan\\Desktop\\Zadachnik> gcc main.go   \ngcc.exe: error: main.go: Go compiler not installed on this system\nPS C:\\Users\\Nik",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-12T09:20:10Z",
+      "comments": 3
+    },
+    "url": "https://github.com/golang/go/issues/76278"
+  },
+  {
+    "repo": "golang/go",
+    "truth": "question",
+    "maintainer_labels": [
+      "waitingforinfo",
+      "frozenduetoage",
+      "compiler/runtime",
+      "question"
+    ],
+    "item": {
+      "number": 75839,
+      "kind": "issue",
+      "title": "runtime: unexpected return pc in Android Sandbox",
+      "body_excerpt": "Hello everyone, I have encountered an issue where a Go program encountered an error while running in my sandbox. This is my mistake\n09-17 15:14:15.034 E/Go      (22603): runtime: unexpected return pc for internal/poll.runtime_pollWait called from 0x71601cf000\n09-17 15:14:15.034 E/Go      (22603): stack: frame={sp:0x400005a470, fp:0x400005a4a0} stack=[0x400005a000,0x400005a800)\n09-17 15:14:15.034 E/Go      (22603): 0x000000400005a370:  0x0000006bfb696758 <runtime.exitsyscallfast+0x0000000000000098>  0x0000000000000000 \n09-17 15:14:15.034 E/Go      (22603): 0x000000400005a380:  0x00000040000a81a0  0x0000000000000000 \n09-17 15:14:15.034 E/Go      (22603): 0x000000400005a390:  0x00000040000a81a0  0x000000400005a3e8 \n09-17 15:14:15.034 E/Go      (22603): 0x000000400005a3a0:  0x0000006bfb6b8310 <runtime.exitsyscall+0x0000000000000110>  0x000000400003ca00 \n09-17 15:14:15.035 E/Go      (22603): 0x000000400005a3b0:  0x0000006bfb66af60 <runtime.heapBits.forwardOrBoundary+0x0000000000000050>  0x000000400005a3f8 \n09-17 15:14:15.035 E/Go      (22603): 0x000000400005a3c0:  0x00000040000a81a0  0x00000040000a81a0 \n09-17 15:14:15.035 E/Go      (22603): 0x000000400005a3d0:  0x0000000300000002  0x000",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-10T02:17:01Z",
+      "comments": 3
+    },
+    "url": "https://github.com/golang/go/issues/75839"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "doc",
+      "fs",
+      "stale"
+    ],
+    "item": {
+      "number": 36585,
+      "kind": "issue",
+      "title": "doc: Clarify what <string> means in path option of fs.readFile, fs.readFileSync etc. ",
+      "body_excerpt": "- **Version**:  14.15.3 x64 \r\n- **Platform**:  Windows 10 64-bit\r\n- **Subsystem**: fs\r\n\r\nAffected URL(s):\r\nhttps://nodejs.org/dist/latest-v14.x/docs/api/fs.html#fs_fs_readfile_path_options\r\nhttps://nodejs.org/dist/latest-v14.x/docs/api/fs.html#fs_fs_readfilesync_path_options\r\n\r\n## Description\r\n\r\nI am not sure if this a documentation issue or a bug. I get a ENOENT error when I use a url string as path for fs.readFile. However, if I convert the url string to a file path, I am able to read the file.  \r\n\r\nIt needs to be clarified if path strings are exclusively file paths and not urls. If it can also be a url string (and I see no reason for not supporting them?) , then this is bug/feature request! \r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-12-20T05:37:28Z",
+      "comments": 18
+    },
+    "url": "https://github.com/nodejs/node/issues/36585"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "sqlite"
+    ],
+    "item": {
+      "number": 63826,
+      "kind": "issue",
+      "title": "sqlite integer parameters should not be bound as doubles",
+      "body_excerpt": "### Version\n\nv26.2.0\n\n### Platform\n\n```text\nDarwin rocksteady 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:40:51 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8112 arm64\n```\n\n### Subsystem\n\nsqlite\n\n### What steps will reproduce the bug?\n\nI am assuming parameters that are number are always bound as type ```double```, but integers should be bound as type ```integer``` so that SQLite performs integer arithmetic and returns a type of integer instead of a type of ```double```.\n\n```js\nconst db = new DatabaseSync(':memory:', { readBigInts: true });\nconst big = db.prepare('select 2 * 2');\nconst bigResult = big.all();\nconst notBig = db.prepare('select 2 * ?');\nconst notResult = notBig.all(2);\n```\nThis is the offending code in nodejs:\nhttps://github.com/nodejs/node/blob/19c46abbefdb8711b913d7237b3c1299367f87d7/src/node_sqlite.cc#L2703\n\n### How often does it reproduce? Is there a required condition?\n\nEvery time\n\n### What is the expected behavior? Why is that the expected behavior?\n\nIntegers should be bound as integers not double as they are integers.\n\n### What do you see instead?\n\nIntegers being bound as double.\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-06-10T03:28:33Z",
+      "comments": 7
+    },
+    "url": "https://github.com/nodejs/node/issues/63826"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "stream",
+      "performance",
+      "stale"
+    ],
+    "item": {
+      "number": 31979,
+      "kind": "issue",
+      "title": "Performance of for await of (async iteration)",
+      "body_excerpt": "I hope this is the right place to ask the question and that this hasn't already been discussed to death elsewhere. Feel free to direct me elsewhere or close the issue if I've missed something.\r\n\r\nIn short, I am one of the maintainers of exceljs (which is basically a transfrom stream taking in a read stream, unzipping its contents, running an xml parser on the unzipped chunks and then emitting back excel-related events) and we're in the process of adding support for async iteration via for await of (https://github.com/exceljs/exceljs/pull/1135).\r\n\r\nIn doing that, we've noticed that for await of is significantly slower than the current `.on('data',..)` based approach. Our benchmark is not a microbenchmark, but a full end-to-end benchmark incl. creating and analyzing excel objects in memory (https://github.com/exceljs/exceljs/pull/1139). Switching to for await of (vs. handling the events in sync callbacks) decreased performance by around 60%.\r\n\r\nI have debugged this issue (https://github.com/lddubeau/saxes/issues/32) and in short, the issue arises because for every chunk/event passed into our transform stream, we emit out a magnitude greater of chunks/events. And so what's causing the",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-02-27T06:18:34Z",
+      "comments": 68
+    },
+    "url": "https://github.com/nodejs/node/issues/31979"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "security"
+    ],
+    "item": {
+      "number": 66630,
+      "kind": "issue",
+      "title": "CVE-2026-48932 commit",
+      "body_excerpt": "### Version\n\n22\n\n### Platform\n\n```text\nlinux\n```\n\n### Subsystem\n\nnone\n\n### What steps will reproduce the bug?\n\nOn debian side we could not found the commit on your tree fixing CVE-2026-48932...\n\nIs it the same then fix of CVE-2026-58044\nhttps://github.com/nodejs/node/commit/c8525ac3a6974f1db795d7fb5ac63e9f97a6fba5\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\ndocument the commit that fix CVE\n\n### What do you see instead?\n\nnot applicatble\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-09T15:13:05Z",
+      "comments": 7
+    },
+    "url": "https://github.com/nodejs/node/issues/66630"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "sqlite"
+    ],
+    "item": {
+      "number": 66381,
+      "kind": "issue",
+      "title": "sqlite can NOT handle big number: [ Value is too large to be represented as a JavaScript number: 13435075631098976]",
+      "body_excerpt": "### Version\n\nWelcome to Node.js v26.2.0.\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.26200.0 x64\n```\n\n### Subsystem\n\n_No response_\n\n### What steps will reproduce the bug?\n\n\nWelcome to Node.js v26.2.0.\nType \".help\" for more information.\n>\n> function     exec_sql_once(dbpath, sql) {\n|         const { DatabaseSync } = require('node:sqlite');\n|         const db = new DatabaseSync(dbpath, { readOnly: true });\n|         return db.prepare(sql).all();\n|     }\nundefined\n> s='D:/FFMPEG-RTSP-CLIENT/rtsp-win-server/rtsp_server/PUBLISH/___webvw___/userDataFolder/EBWebView/Default/History'\n'D:/FFMPEG-RTSP-CLIENT/rtsp-win-server/rtsp_server/PUBLISH/___webvw___/userDataFolder/EBWebView/Default/History'\n> exec_sql_once(s,\"SELECT * FROM urls;\")\nUncaught:\nRangeError: Value is too large to be represented as a JavaScript number: 13435075631098976\n    at exec_sql_once (REPL6:4:32) {\n  code: 'ERR_OUT_OF_RANGE'\n}\n>\n>\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nto bigint OR string instead of  'ERR_OUT_OF_RANGE'\n\n### What do you see instead?\n\nUncaught:\nRangeError: Value is too large to be represented as",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-09-28T15:48:10Z",
+      "comments": 3
+    },
+    "url": "https://github.com/nodejs/node/issues/66381"
+  },
+  {
+    "repo": "nodejs/node",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 65725,
+      "kind": "issue",
+      "title": "child_process: spawn()'s execArgv option is silently ignored (fork() honors it)",
+      "body_excerpt": "### Version\n\nv26.0.0 (official linux-x64 build from nodejs.org \u2014 primary repro)\nalso: v22.23.2 (x64), v24.20.0 / v26.0.0 (unofficial-builds riscv64)\n\n### Platform\n\n```\nLinux Acidmoon-PC 6.6.127-amd64-desktop-hwe #25.01.00.17 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux (deepin; primary repro with the official node-v26.0.0-linux-x64 build)\n```\n\n### Subsystem\n\nchild process\n\n### What steps will reproduce the bug?\n\n```js\n// child.js\nconsole.log(\"child execArgv =\", JSON.stringify(process.execArgv));\nconsole.log(\"child typeof WebAssembly =\", typeof WebAssembly);\n```\n\n```js\n// repro.js \u2014 run: node repro.js   (same directory)\nconst { spawn, fork } = require(\"child_process\");\n\nconsole.log(\"\u2014 spawn() with execArgv option:\");\nspawn(process.execPath, [\"child.js\"], {\n  stdio: \"inherit\",\n  execArgv: [\"--jitless\"],          // should make WebAssembly unavailable in child\n});\n\n// fork() for comparison, after the spawn child exits:\nsetTimeout(() => {\n  console.log(\"\u2014 fork() with execArgv option:\");\n  fork(\"child.js\", [], { stdio: \"inherit\", execArgv: [\"--jitless\"] });\n}, 1500);\n```\n\nExpected per docs (`child_process.spawn()` options.execArgv: \u201cList of string arguments passed to the executable. Default: `p",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-09-01T18:49:25Z",
+      "comments": 1
+    },
+    "url": "https://github.com/nodejs/node/issues/65725"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "web",
+      "streams"
+    ],
+    "item": {
+      "number": 24495,
+      "kind": "issue",
+      "title": "ReadableStream pipeTo signal inconsistency",
+      "body_excerpt": "Version: Deno 1.44.4\r\n\r\nI've noticed a significant discrepancy between how deno is handling pipeTo abort signals compared with other runtimes. My motivation was to change the sink of a stream without losing data, in a cross runtime library.\r\n\r\n<details>\r\n<summary>\r\ncode:\r\n</summary>\r\n\r\n```javascript\r\nconst t = new TransformStream();\r\nconst a = new AbortController();\r\nconst iterator = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10][Symbol.iterator]();\r\nconst r = new ReadableStream({\r\n  pull(controller) {\r\n    const next = iterator.next();\r\n    if (next.done === true) {\r\n      controller.close();\r\n    } else {\r\n      controller.enqueue(next.value);\r\n    }\r\n  },\r\n});\r\n\r\nr.pipeTo(t.writable, { signal: a.signal, preventCancel: true }).catch((e) => console.log(\"pipeToError\", e));\r\n\r\nawait readOne(t.readable);\r\na.abort(\"a.abort()\");\r\nawait readOne(t.readable);\r\nawait new Promise((r) => setTimeout(r, 0)); // remove this line and only deno will error\r\nawait readOne(t.readable);\r\nawait readOne(r);\r\n\r\nasync function readOne(r) {\r\n  const reader = r.getReader();\r\n  console.log(\"read\", await reader.read().catch((e) => e));\r\n  reader.releaseLock();\r\n}\r\n```\r\n</details>\r\n\r\n<details>\r\n<summary>\r\ndeno output:\r\n</su",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-07-10T04:33:06Z",
+      "comments": 6
+    },
+    "url": "https://github.com/denoland/deno/issues/24495"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "node compat"
+    ],
+    "item": {
+      "number": 26927,
+      "kind": "issue",
+      "title": "`glob` does not exist in `node:fs` and `node:fs/promises`",
+      "body_excerpt": "Version: Deno 2.0.6\r\nThe Deno docs specify that [`glob`](https://docs.deno.com/api/node/fs/~/glob) and [`globSync`](https://docs.deno.com/api/node/fs/~/globSync) should be exported from `node:fs` and [`glob`](https://docs.deno.com/api/node/fs/promises/~/glob) from `node:fs/promises`, but these seem to not be exported or defined.\r\n```\r\nerror: Uncaught SyntaxError: The requested module 'node:fs' does not provide an export named 'glob'\r\nimport { glob } from \"node:fs\";\r\n         ^\r\n```\r\n```\r\nerror: Uncaught SyntaxError: The requested module 'node:fs' does not provide an export named 'globSync'\r\nimport { globSync } from \"node:fs\";\r\n         ^\r\n```\r\n```\r\nerror: Uncaught SyntaxError: The requested module 'node:fs/promises' does not provide an export named 'glob'\r\nimport { glob } from \"node:fs/promises\";\r\n         ^\r\n```\r\n```ts\r\nimport fs from \"node:fs\";\r\nimport fsp from \"node:fs/promises\";\r\nconsole.log(fs.glob, fs.globSync, fsp.glob); // undefined undefined undefined\r\n```\r\n\r\nedit: also, if Deno is actually supposed to add `glob` and `globSync`, shouldn't an equivalent function be available from Deno's built-in filesystem api? it seems strange to _only_ add it to `node:fs`",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-19T12:49:45Z",
+      "comments": 9
+    },
+    "url": "https://github.com/denoland/deno/issues/26927"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "ext/net"
+    ],
+    "item": {
+      "number": 26819,
+      "kind": "issue",
+      "title": "`Deno.connect()` can't be canceled if unreachable hostname and port specified",
+      "body_excerpt": "If unreachable hostname and port pair is specified in `Deno.connect`, it can't be canceled until it times out with OS Error.\r\n\r\n```js\r\nconst conn = await Deno.connect({ hostname: \"104.20.22.46\", port: 50000 });\r\n// This times out with os error 60 in about 75 sec on mac os.\r\n```\r\n\r\nThis situation is inconvenient for some of the node.js compat unit test cases (for example, a case in `tests/node_compat/test/parallel/test-net-autoselectfamily.js` connects to the above server and the above hang happens, which wastes about 1 min before the connection is closed from the server (See #26661))",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-11T11:56:52Z",
+      "comments": 7
+    },
+    "url": "https://github.com/denoland/deno/issues/26819"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "ext/http"
+    ],
+    "item": {
+      "number": 27223,
+      "kind": "issue",
+      "title": "Non-Uint8Array chunk in a `Deno.serve` Response stream hangs the connection and swallows the error",
+      "body_excerpt": "deno 2.1.2 (stable, release, aarch64-apple-darwin)\r\nv8 13.0.245.12-rusty\r\ntypescript 5.6.2\r\n\r\nUsing `Deno.serve` and returning a Response with readable stream generates an error during this line: `controller.enqueue(\"<!DOCTYPE html>\");`. However, if instead of `Deno.serve` I use `import https from 'node:https';` then it works fine with Deno.\r\n\r\nTo reproduce it:\r\n\r\n```ts\r\nconst stream = new ReadableStream({\r\n  start(controller) {\r\n    controller.enqueue(\"<!DOCTYPE html>\");\r\n    controller.close();\r\n  }\r\n});\r\n\r\n\r\nDeno.serve({ handler: (req) => {\r\n  return new Response(stream, { headers: { \"Content-Type\": \"text/html\" } });\r\n}, port: 3000 })\r\n```\r\n\r\nThen:\r\n\r\n```sh\r\nTerminating Deno.serve loop due to unexpected error TypeError: expected typed ArrayBufferView\r\n    at readableStreamWriteChunkFn (ext:deno_web/06_streams.js:785:15)\r\n    at readableStreamReadFn (ext:deno_web/06_streams.js:848:5)\r\n    at resourceForReadableStream (ext:deno_web/06_streams.js:883:3)\r\n    at fastSyncResponseOrStream (ext:deno_http/00_serve.ts:357:11)\r\n    at mapped (ext:deno_http/00_serve.ts:437:5)\r\n    at eventLoopTick (ext:core/01_core.js:175:7)\r\n```\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-03T23:27:52Z",
+      "comments": 8
+    },
+    "url": "https://github.com/denoland/deno/issues/27223"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "lint",
+      "dx"
+    ],
+    "item": {
+      "number": 27226,
+      "kind": "issue",
+      "title": "bad error message in `deno lint` when workspace member version is missing patch component",
+      "body_excerpt": "Repro:\r\n\r\n```\r\n// deno.jsonc\r\n{\r\n  \"workspace\": [\r\n    \"./foo\"\r\n  ]\r\n}\r\n\r\n// foo/deno.jsonc\r\n{\r\n  \"name\": \"@test/foo\",\r\n  \"version\": \"1.0\"\r\n  \"exports\": \"./mod.ts\",\r\n}\r\n\r\n// foo/mod.ts\r\nexport const hi: string = \"hi\";\r\n```\r\n\r\n```\r\n\u276f deno lint\r\nerror: Invalid version: Unexpected character.\r\n  1.0\r\n  ~\r\n```\r\n\r\nThe actual issue is that the version `1.0` is missing the patch component.\r\n\r\nAt a minimum, this should show what file the error is in or give some more context. Ideally, we could give a better diagnostic than this though (improving the error message itself would likely have to happen in deno_semver)",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-04T02:46:48Z",
+      "comments": 0
+    },
+    "url": "https://github.com/denoland/deno/issues/27226"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 24529,
+      "kind": "issue",
+      "title": "Deno panics when detailed coverage output is piped to quiet grep on macos terminal",
+      "body_excerpt": "\r\nSteps to reproduce:\r\n\r\n```\r\n% deno test -A --coverage\r\n\r\n...\r\n\r\n% deno coverage --detailed | grep '100[.]'\r\n\r\ncover file:///... ... 100.000% (1/1)\r\ncover file:///... ... 100.000% (1/1)\r\ncover file:///... ... 100.000% (28/28)\r\n\r\n% deno coverage --detailed | grep -q '100[.]'\r\n\r\n\r\n============================================================\r\nDeno has panicked. This is a bug in Deno. Please report this\r\nat https://github.com/denoland/deno/issues/new.\r\nIf you can reliably reproduce this panic, include the\r\nreproduction steps and re-run with the RUST_BACKTRACE=1 env\r\nvar set and include the backtrace in your report.\r\n\r\nPlatform: macos x86_64\r\nVersion: 1.45.0\r\nArgs: [\"deno\", \"coverage\", \"--detailed\"]\r\n\r\nthread 'main' panicked at library/std/src/io/stdio.rs:1118:9:\r\nfailed printing to stdout: Broken pipe (os error 32)\r\nstack backtrace:\r\n   0: _rust_begin_unwind\r\n   1: core::panicking::panic_fmt\r\n   2: std::io::stdio::_print\r\n   3: <deno::tools::coverage::reporter::DetailedCoverageReporter as deno::tools::coverage::reporter::CoverageReporter>::report\r\n   4: deno::tools::coverage::cover_files::{{closure}}\r\n   5: deno::spawn_subcommand::{{closure}}\r\n   6: <deno_unsync::task::MaskFutureAsSen",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-07-11T15:41:20Z",
+      "comments": 1
+    },
+    "url": "https://github.com/denoland/deno/issues/24529"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 28148,
+      "kind": "issue",
+      "title": "`deno -A npm:create-vite@latest` doesn't use latest version",
+      "body_excerpt": "Version: 2.1.10\n\nRunning `-A npm:create-vite@latest` initializes projects with old (non-latest) version.\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-02-17T13:18:37Z",
+      "comments": 5
+    },
+    "url": "https://github.com/denoland/deno/issues/28148"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "runtime"
+    ],
+    "item": {
+      "number": 31904,
+      "kind": "issue",
+      "title": "Deno.CommandStatus signal is null when code is 137 (SIGKILL)",
+      "body_excerpt": "Version: Deno 2.6.3\n\n### Description\nWhen running a command that gets killed by the OOM (Out of Memory) killer, `Deno.Command` reports the exit code `137` but leaves the `signal` field as `null`.\n\nHowever, when manually killing a process with `SIGKILL`, the `signal` field is correctly populated. I expected the OOM kill (which effectively sends `SIGKILL`) to also populate the `signal` field, or for Deno to recognize code 137 as a signal termination event.\n\n### Reproduction Steps\n\n**1. OOM Killer Example**\nRunning a script wrapped in `sh` that consumes memory until the system OOM killer terminates it.\n\n```ts\nconst cmd = new Deno.Command(\"sh\", {\n  args: [\n    \"-c\",\n    \"cat /dev/urandom | perl -0777 -ne 'push @x, $_'\",\n  ],\n});\nconst status = await cmd.spawn().status;\nconsole.log(status);\n```\n\n**Actual Output:**\n```\nKilled\n[Object: null prototype] { \n  success: false, \n  code: 137, \n  signal: null \n}\n```\n\n**2. Manual SIGKILL Example**\nRunning a sleep command and manually sending `kill -9` to the spawned process ID.\n\n```ts\nconst cmd = new Deno.Command(\"sh\", {\n  args: [\n    \"-c\",\n    \"sleep 120\",\n  ],\n});\nconst status = await cmd.spawn().status;\nconsole.log(status);\n```\n\n**Actual Output",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-01-21T12:01:50Z",
+      "comments": 2
+    },
+    "url": "https://github.com/denoland/deno/issues/31904"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 27298,
+      "kind": "issue",
+      "title": "`deno add --dev` not working?",
+      "body_excerpt": "deno 2.1.3 (stable, release, aarch64-apple-darwin)\r\nv8 13.0.245.12-rusty\r\ntypescript 5.6.2\r\n\r\nHi!\r\n\r\nI am trying to install `@playwright/browser-chromium` as a dev dependency.\r\n\r\nBut if I run `deno add --dev @playwright/browser-chromium` or `deno add @playwright/browser-chromium`, my `deno.json` is the same.\r\n\r\nIs there something that I don't understand? Or is `--dev` not working?\r\n\r\nCheers\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-09T21:27:56Z",
+      "comments": 5
+    },
+    "url": "https://github.com/denoland/deno/issues/27298"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 26293,
+      "kind": "issue",
+      "title": "Turbo/ core pack support",
+      "body_excerpt": "I am liking Deno but I have one thing before I can switch, the ability to work with Turbo and put Deno as the package manager in my existing package.json",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-10-16T06:56:41Z",
+      "comments": 9
+    },
+    "url": "https://github.com/denoland/deno/issues/26293"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 26192,
+      "kind": "issue",
+      "title": "Overlapping LTS releases",
+      "body_excerpt": "I'm not sure if this is the right place, but couldn't find anywhere else.\r\n\r\nI just read the Deno 2.0 blog post, showing the upcoming release schedule, and was surprised to see LTS versions not having any overlap.\r\n\r\nBasically, what I'm aiming for is; always running the most stable (often means \"oldest\") version still receiving security patches. I currently practice this in Node.js by jumping from LTS to LTS. As an example, I would not want to run into https://github.com/nodejs/node/issues/54543 in production.\r\nNode.js LTS overlaps provide plenty of migration time.\r\n\r\nIf overlapping LTS versions is not the strategy for Deno, what's the recommendation?",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-10-12T18:29:08Z",
+      "comments": 3
+    },
+    "url": "https://github.com/denoland/deno/issues/26192"
+  },
+  {
+    "repo": "denoland/deno",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "workspaces"
+    ],
+    "item": {
+      "number": 26764,
+      "kind": "issue",
+      "title": "When a monorepo uses import maps to reference other modules in the same monorepo, references from other projects can fail",
+      "body_excerpt": "deno 2.0.2 (stable, release, x86_64-apple-darwin)\r\nv8 12.9.202.13-rusty\r\ntypescript 5.6.2\r\n\r\nThis may be a question more than a bug. However I am not finding a solution by reading the [workspace](https://docs.deno.com/runtime/fundamentals/workspaces/) or [import maps](https://docs.deno.com/runtime/fundamentals/modules/#import-maps) documents, and my interpretation of these documents is that this should work.\r\n\r\nThe issue is\r\n- if I create a module (repo2)\r\n- and it references a module in repo1  `import * as bmod from \"@jpravetz/bmod\";`\r\n- and repo1 is a monorepo with workspaces (amod and bmod)\r\n- and the reference is via a relative path `\"@jpravetz/bmod\": \"../repo1/bmod/mod.ts\"`\r\n- and the referenced module (bmod) references a different module (amod) in repo1 `import { add } from '@scope/amod';`\r\n- and the reference is in the repo1/bmod import map `\"@scope/amod\": \"../amod/mod.ts\"`\r\n- then when I run `deno lint` on repo2 I get a relative import path error\r\n\r\n\r\nTo reproduce\r\n\r\n```sh\r\ngit clone https://github.com/jpravetz/repo1.git\r\ngit clone https://github.com/jpravetz/repo2.git\r\ncd repo2\r\ndeno lint\r\n```\r\n\r\nError message\r\n\r\n```sh\r\nerror: Relative import path \"@scope/amod\" not prefixe",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-06T17:47:11Z",
+      "comments": 8
+    },
+    "url": "https://github.com/denoland/deno/issues/26764"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 64167,
+      "kind": "issue",
+      "title": "LSP completion echoes the unresolved identifier currently being typed as a Text item",
+      "body_excerpt": "### \ud83d\udd0e Search Terms\n\ncompletion echoes current identifier\ncompletion suggests typed word itself\nunresolved identifier completion\nexact-match completion item\nno-op completion item\ncompletion item identical to current text\nJavaScript IntelliSense current word\nLSP completion Text item\n\n\n\n### \ud83d\udd57 Version & Regression Information\n\nTypeScript version: 7.0.2\nServer command: `tsc --lsp --stdio`\n\n\n### \u23ef Playground Link\n\n_No response_\n\n### \ud83d\udcbb Code\n\n```ts\nsomenonsenseicameupwithwhattheheck\n```\n\n\n### \ud83d\ude41 Actual behavior\n\nThe completion response contains an item identical to the text currently being\ntyped:\n\n```json\n{\n  \"label\": \"somenonsenseicameupwithwhattheheck\",\n  \"kind\": 1,\n  \"sortText\": \"18\",\n  \"data\": {\n    \"fileName\": \"/path/to/index.js\",\n    \"name\": \"somenonsenseicameupwithwhattheheck\",\n    \"position\": 34\n  }\n}\n```\n\nResolving the item with `completionItem/resolve` returns the same item without\ndocumentation, detail, edits, a command, or any other side effect.\n\nAs a result, an LSP client can display a completion menu whose only candidate\nis exactly the text already present. Accepting it does nothing.\n\nThis is the raw response from `tsc`; no editor-side word-completion provider is\ninvolved.\n\n\n#",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-09-04T11:02:03Z",
+      "comments": 4
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/64167"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 64076,
+      "kind": "issue",
+      "title": "Regression for function types in JSDoc",
+      "body_excerpt": "### \ud83d\udd0e Search Terms\n\nJSDoc Regression\nparameters with function type\n\n### \ud83d\udd57 Version & Regression Information\n\n- This changed between versions 6.0.3 and 7.0.2\n\n\n\n### \u23ef Playground Link\n\nhttps://www.typescriptlang.org/play/?ts=6.0.3&filetype=js#code/PQKhCgAIUgBAHAhgJ0QW0gbwGYFcB2AxgC4CWA9vgBQCUAXJPrmgEYCmyAvpIlDLMjbFcyfAGcsTVh059g4NgA945ZMUh4iZShvLkqiGliiRTg4aJ60A3OFnY9VWpAC8APkgAWAEw1wQA\n\n### \ud83d\udcbb Code\n\n```ts\n/**\n * @param {function(): number} a\n * @returns {number}\n */\nexport function foo(a) {\n    return a();\n}\nfoo(() => 42)\n```\n\n\n### \ud83d\ude41 Actual behavior\n\nwith tsc version `7.0.2` the following error was generated by this command `npx tsc`\n```\nindex.js:2:20 - error TS1005: '}' expected.\n\n2  * @param {function(): number} a\n                     ~\n\n\nFound 1 error in index.js:2\n```\n\nAnd the following typescript `.d.ts` was generated:\n```ts\n/**\n * @param {function(): number} a\n * @returns {number}\n */\nexport declare function foo(a: Function): number;\n//# sourceMappingURL=index.d.ts.map\n```\n\n### \ud83d\ude42 Expected behavior\n\nI would expect no errors, and the previously generated `d.ts` by tsc version `6.0.3` was\n```\n/**\n * @param {function(): number} a\n * @returns {number}\n */\nexport function foo(a: () =>",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-28T16:28:09Z",
+      "comments": 3
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/64076"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 63942,
+      "kind": "issue",
+      "title": "`tsc -b -w` won't catch error on file changed across project",
+      "body_excerpt": "### Acknowledgement\n\n- [x] I acknowledge that issues using this template may be closed without further explanation at the maintainer's discretion.\n\n### Comment\n\n#### TS Version\n\n7.1.0-dev.20260819.1\n\n#### Repository Layout\n\n```text\nmain/\n|-- a.ts\n|-- b.ts\n|-- tsconfig.a.json\n|-- tsconfig.b.json\n`-- tsconfig.json\n```\n\n#### Code\n\n```ts\n// a.ts\n\nexport type X = {\n    a: number\n    b: string\n    c: boolean // comment and uncomment this line\n}\n```\n\n```ts\n// b.ts\n\nimport { X } from \"./a\"\n\ndeclare const { a, b, c }: X\n```\n\n```json5\n// tsconfig.a.json\n\n{\n    \"compilerOptions\": { \"noEmit\": true },\n    \"include\": [\"./a.ts\"]\n}\n```\n\n```json5\n// tsconfig.b.json\n\n{\n    \"compilerOptions\": { \"noEmit\": true },\n    \"include\": [\"./b.ts\"]\n}\n```\n\n```json5\n// tsconfig.json\n\n{\n    \"files\": [],\n    \"references\": [\n        { \"path\": \"./tsconfig.a.json\" },\n        { \"path\": \"./tsconfig.b.json\" }\n    ]\n}\n```\n\n#### Steps\n\n1. Start watcher by `tsc -b -w`.\n2. Comment and uncomment `c: boolean` in `a.ts`.\n3. An error should occur in `b.ts` when `c: boolean` is commented: no property `c` in type `X`. But the watcher fails to catch it.\n\n#### Video\n\nhttps://github.com/user-attachments/assets/2da9c98e-27f5-45f0-a8ef",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-21T05:17:34Z",
+      "comments": 2
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/63942"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 63686,
+      "kind": "issue",
+      "title": "`!` does not narrow discriminated unions when `strict` is `false`",
+      "body_excerpt": "### Search Terms\n\nTested on:\n\n* TypeScript 6.0.3\n* TypeScript 7.0.2\n\nwith \"strict\": false in compilerOptions\n\nhttps://www.typescriptlang.org/play/?strict=false&jsx=0&ssl=13&ssc=2&pln=2&pc=1#code/C4TwDgpgBAShDOBXANsKBeAUFKAfKA3lAPYDWAXFMAE6IQDcUAbgIbJ2Xw0CWAdgOZQAvtjyESFKADM28BlAjVqxapx4Dh9TJgAmEAMbIW1aPuK8uUE0lSU4N4FszcpUABQBCaymAA6MgCUhKLeqL6KytSMAPTRUAAKypDUoFAA5BEqaVA6xAhQvMRoEAAe3FyYIs6ubqF+ZBjo6NKyEEEEIQg+4UoqMXEA6iqk8JVAA\n\n```ts\ntype Result =\n  | { ok: true; value: string }\n  | { ok: false; error: string };\n\ndeclare const result: Result;\n\nif (!result.ok) {\n  result.error; // Property 'error' does not exist\n}\n\nif (result.ok === false) {\n  result.error; // Works\n}\n```\n\n### Actual behavior\n\nWhen `strict` is `false`, `!result.ok` does not narrow the discriminated union, while `result.ok === false` does.\n\n### Expected behavior\n\n`if (!result.ok)` should narrow `result` to the `{ ok: false; error: string }` branch, just like `if (result.ok === false)`.\n\n### Additional information about the issue\n\nNot sure whether this is intended behavior or a bug. Either way would love to learn why",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-28T15:38:56Z",
+      "comments": 2
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/63686"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 63637,
+      "kind": "issue",
+      "title": "v7 missing GitHub releases",
+      "body_excerpt": "### tl:dr;\n\nhttps://github.com/microsoft/typescript-go/releases/tag/typescript%2Fv7.0.2\n\n- See `typescript-go` for release tags for now\n- Bugs can be filed in `typescript` or `typescript-go`\n\n### Acknowledgement\n\n- [x] I acknowledge that issues using this template may be closed without further explanation at the maintainer's discretion.\n\n### Comment\n\nWould have loved an email notification.\n\n- https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/\n- https://www.npmjs.com/package/typescript/v/7.0.2 (17 hours ago)\n\n<img width=\"2472\" height=\"1367\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/6b630cdd-7c8a-4759-95f6-20befee1aa27\" />",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-09T09:05:45Z",
+      "comments": 5
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/63637"
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 63635,
+      "kind": "issue",
+      "title": "Question: should (type) assertion functions be \"if-and-only-if\" or just \"only if\"",
+      "body_excerpt": "### Acknowledgement\n\n- [x] I acknowledge that issues using this template may be closed without further explanation at the maintainer's discretion.\n\n### Comment\n\nOriginally [posted this question on discord](https://discord.com/channels/508357248330760243/508357638677856287/1506002990086098996), but [was advised by](https://discord.com/channels/508357248330760243/508357638677856287/1524071231710560346) @jakebailey to create an issue here in order to get a response from the TS team.\n\nThe question is:  is it acceptable to type assertion functions with a type predicate whose converse is not true? I know that boolean-returning type guards must be \"if and only if\" (along the lines of https://github.com/microsoft/TypeScript/issues/15048)\n\n```ts\n// This is NOT a well-formed type predicate\nfunction isLuckyNumber(x: unknown): x is number {\n   return x === Math.random();\n}\n\n// because the false branch is unsound\nconst three = 3 as number | string;\nif (isLuckyNumber(three)) {\n  three.toExponential(); // safe because of type predicate\n} else {\n  three.toLowerCase(); // throws at runtime! \n}\n```\n\n**However, is it allowed to do a \"one-way\" type predicate with `asserts`?** For example like so:\n\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-08T22:04:25Z",
+      "comments": 3
+    },
+    "url": "https://github.com/microsoft/TypeScript/issues/63635"
+  }
+]

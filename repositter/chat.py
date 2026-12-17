@@ -36,6 +36,9 @@ FACTS = {
         "profiles bug dominated, fresh holdout 56 blocked by free "
         "tier caps at 16 completed, 40 errors counted wrong, "
         "infrastructure blocked negative, question not fixed. "
+        "V7 repo label semantics: conditional cells over all "
+        "labelled history, secondary question proposal reported "
+        "separately, maintainer correction learning on approval. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (
@@ -181,8 +184,12 @@ def chat_reply(message: str, history: list[dict] | None = None,
     if correction and verdicts and not low.startswith("classify"):
         category = correction.group(1)
         held = verdicts[-1].get("consensus_category")
+        verdict = verdicts[-1]
         record = {"from_category": held, "to_category": category,
-                  "verdict_index": len(verdicts)}
+                  "verdict_index": len(verdicts),
+                  "repo": verdict.get("repo"),
+                  "cell": verdict.get("surface_cell") or "other",
+                  "learning": "repo semantics profile cell updates on approval"}
         return answer(
             "correction",
             f"Correction recorded for verdict {len(verdicts)}: "

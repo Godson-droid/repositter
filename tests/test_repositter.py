@@ -1135,7 +1135,7 @@ def test_chat_correction_recorded_never_written():
     history=[{"verdict":_chat_verdict("docs","unanimous")}]
     out=chat_reply("actually it is a feature",history)
     assert out["intent"]=="correction"
-    assert out["correction"]=={"from_category":"docs","to_category":"feature","verdict_index":1}
+    assert out["correction"]["from_category"]=="docs" and out["correction"]["to_category"]=="feature" and out["correction"]["learning"]
     assert "does not apply" in out["reply"]
     history.append(out)
     out=chat_reply("what label is held?",history)
@@ -1414,3 +1414,53 @@ def test_benchmark_v6_proof_disjoint_and_decision():
     decision=proof["decision"]
     assert decision["v6_default"]==all(v for k,v in decision.items() if k!="v6_default")
     assert proof["holdout"]["v6"]["per_category"]["question"]["support"]>5
+
+
+def test_v7_repo_semantics_secondary_question_and_promotion():
+    from repositter.taxonomy import (build_semantics_profile, promote_v7,
+        secondary_question_proposal, surface_cell)
+    rows=[]
+    for i in range(14):
+        rows.append({"number":i,"title":"setting not honored","body_excerpt":"is this intended?","category":"question"})
+    for i in range(10):
+        rows.append({"number":100+i,"title":"option ignored","body_excerpt":"expected it to work, maybe help","category":"bug"})
+    profile=build_semantics_profile("o/r",rows)
+    item={"title":"no_proxy setting is not honored","body_excerpt":"is this intended or am I missing something?"}
+    assert surface_cell(item)=="symptom_uncertainty"
+    assert secondary_question_proposal(item,"bug")=="question"
+    primary,secondary,record=promote_v7(item,"bug","question",profile)
+    assert (primary,secondary)==("question","bug") and record["cell_n"]>=12
+    # specification assertion vetoes secondary and promotion
+    crash={"title":"Crash on save","body_excerpt":"traceback regression, expected saved actual lost"}
+    assert secondary_question_proposal(crash,"bug") is None
+    assert promote_v7(crash,"bug","question",profile)[2] is None
+    # explicit change veto
+    change={"title":"Please add support for retries","body_excerpt":"is this supported?"}
+    assert secondary_question_proposal(change,"feature") is None
+
+def test_v7_correction_learning_updates_profile_cell():
+    from repositter.taxonomy import build_semantics_profile, apply_correction, promote_v7
+    rows=[{"number":i,"title":"setting not honored","body_excerpt":"is this intended?","category":"bug"} for i in range(13)]
+    rows+=[{"number":100+i,"title":"setting ignored","body_excerpt":"maybe help","category":"question"} for i in range(5)]
+    profile=build_semantics_profile("o/r",rows)
+    item={"title":"flag not honored","body_excerpt":"is this intended?"}
+    assert promote_v7(item,"bug","question",profile)[2] is None
+    for _ in range(6):
+        profile=apply_correction(profile,{"repo":"o/r","cell":"symptom_uncertainty","to_category":"question"})
+    assert profile["corrections_applied"]==6
+    assert promote_v7(item,"bug","question",profile)[0]=="question"
+    # wrong repo correction never applies
+    assert apply_correction(profile,{"repo":"x/y","cell":"symptom_uncertainty","to_category":"question"})["corrections_applied"]==6
+
+def test_v7_proof_disjoint_and_decision():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v7.json").read_text())
+    holdout={(r["repo"],r["number"]) for r in proof["holdout"]["rows"]}
+    assert proof["holdout"]["n"]>=30
+    for repo,profile in proof["profiles"].items():
+        assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout
+    decision=proof["decision"]
+    assert decision["v7_success"]==all(v for k,v in decision.items() if k!="v7_success")
+    assert proof["holdout"]["secondary_question_recall"] is not None
