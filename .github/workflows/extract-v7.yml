@@ -112,7 +112,7 @@ jobs:
           git diff --cached --stat
           echo '--- diff vs main stat ---'
           git diff --cached origin/main --stat || true
-          if git diff --cached --name-only | grep -E '(^|/)node_modules/|.zip$|extract-v7|cleanup-v6|extract-v6'; then echo 'BAD staged file'; exit 1; fi
+          if git diff --cached origin/main --name-only | grep -E '(^|/)node_modules/|.zip$|extract-v7|cleanup-v6|extract-v6'; then echo 'BAD file vs main'; exit 1; fi
           count=$(git diff --cached --name-only | wc -l)
           echo "staged count=$count"
           test "$count" -lt 300
