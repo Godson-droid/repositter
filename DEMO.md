@@ -5,7 +5,7 @@ running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
 Current published demo (16 December 2026): https://youtu.be/A8kSJLWZbfE
-(about 1 minute 35 seconds, captioned). Current proof state shown by the
+(2 minutes 1 second, captioned). Current proof state shown by the
 repo: SDK `openminion==0.1.27`, 68 tests passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write and zero real GitHub writes

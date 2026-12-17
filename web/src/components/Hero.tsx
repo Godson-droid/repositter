@@ -20,7 +20,7 @@ const STAGES: Stage[] = [
     n: '02',
     name: 'Classify',
     tool: 'subagent() · typed TriageReport',
-    body: 'Each new item goes to a bounded classifier subagent, which returns a Pydantic-validated report: category, priority, summary, labels, next action.',
+    body: 'Each new item goes to Portal Gemma first when a key is set, with a bounded classifier subagent as fallback. Either route returns a Pydantic-validated report: category, priority, summary, labels, next action.',
   },
   {
     n: '03',
@@ -101,7 +101,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-moon-300">
             RepoSitter watches a GitHub repository so its maintainers don’t have to. It scans the
-            open issues and pull requests, classifies the new ones with a delegated subagent,
+            open issues and pull requests, classifies the new ones through Portal Gemma first with subagent fallback,
             remembers every verdict in persistent memory — and never writes to GitHub without a
             human saying yes.
           </p>

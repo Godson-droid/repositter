@@ -8,8 +8,8 @@ Nothing in this update has been published by this edit.
 - BUIDL 51339: https://dorahacks.io/build/51339
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
-- Current demo video: https://youtu.be/A8kSJLWZbfE (1 minute
-  47 seconds, captioned, published 2026-12-17)
+- Current demo video: https://youtu.be/A8kSJLWZbfE (2 minutes
+  1 second, captioned, published 2026-12-17)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
 - SDK pinned `openminion==0.1.27`; 68 tests passing; 22 numbered

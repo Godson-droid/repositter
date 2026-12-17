@@ -23,7 +23,7 @@ export function Triage() {
       <SectionHeading
         eyebrow="Triage reports"
         title="One real verdict, exactly as the agent wrote it"
-        lede="This is the typed TriageReport the classifier subagent returned during the shakedown run — Pydantic-validated, saved as a run artifact, and recorded in memory. Nothing on this page is a mock-up."
+        lede="This is the typed TriageReport returned during the historical shakedown run, before the Portal Gemma first route — Pydantic-validated, saved as a run artifact, and recorded in memory. Nothing on this page is a mock-up."
       />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-5">
