@@ -1,0 +1,27 @@
+name: publish-stale-bundle
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -l repositter-stale-fix-bundle.zip
+          mkdir -p /tmp/bundle
+          unzip -o repositter-stale-fix-bundle.zip -d /tmp/bundle
+          src=/tmp/bundle
+          top=$(find /tmp/bundle -mindepth 1 -maxdepth 1 ! -name __MACOSX)
+          if [ "$(printf '%s\n' "$top" | wc -l)" -eq 1 ] && [ -d "$top" ] && { [ -f "$top/DEMO.md" ] || [ -f "$top/JUDGE.md" ] || [ -d "$top/demo" ]; }; then src="$top"; fi
+          cp -a "$src"/. .
+          rm -rf __MACOSX
+          rm repositter-stale-fix-bundle.zip .github/workflows/publish-stale-bundle.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Publish stale-fix overlay (DEMO, BUIDL, JUDGE)"
+          git push
