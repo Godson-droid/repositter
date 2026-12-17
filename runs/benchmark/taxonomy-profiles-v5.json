@@ -1,0 +1,2779 @@
+{
+  "pydantic/pydantic": {
+    "docs_surface": {
+      "repo": "pydantic/pydantic",
+      "surface": "docs_surface",
+      "n": 50,
+      "counts": {
+        "bug": 43,
+        "feature": 5,
+        "question": 1,
+        "docs": 1
+      },
+      "rates": {
+        "bug": 0.86,
+        "feature": 0.1,
+        "docs": 0.02,
+        "question": 0.02
+      },
+      "wilson_lower": {
+        "bug": 0.7381,
+        "feature": 0.0435,
+        "docs": 0.0035,
+        "question": 0.0035
+      },
+      "sampled_numbers": [
+        14556,
+        14551,
+        14573,
+        14527,
+        14421,
+        11023,
+        14345,
+        9545,
+        14328,
+        14291,
+        14237,
+        14234,
+        13938,
+        14211,
+        14089,
+        14063,
+        14064,
+        11223,
+        14021,
+        14034,
+        14041,
+        13173,
+        11454,
+        14010,
+        14001,
+        13993,
+        13971,
+        13969,
+        13965,
+        13957,
+        13647,
+        11709,
+        13845,
+        13833,
+        13840,
+        13888,
+        13834,
+        13860,
+        13842,
+        11922,
+        13802,
+        10546,
+        12960,
+        13780,
+        13017,
+        13207,
+        8998,
+        13771,
+        11329,
+        13760
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 14556,
+          "title": "Mypy plugin: `model_construct` called through `type[T]` returns the bound, not `T`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-mypy plugin"
+          ]
+        },
+        {
+          "number": 14551,
+          "title": "`Url` and `MultiHostUrl` type stubs are missing `preserve_empty_path`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-type checking"
+          ]
+        },
+        {
+          "number": 14573,
+          "title": "NewPath accepts a path whose parent is a regular file",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14527,
+          "title": "Redundant safe_get_annotations() call per field makes collect_dataclass_fields() quadratic on Python 3.14+",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14421,
+          "title": "Sign the Windows pydantic-core binaries so Smart App Control does not block them",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 11023,
+          "title": "PostgresDsn does not accept correct postgresql:///dbname since 2.10, was accepted before",
+          "category": "question",
+          "maintainer_labels": [
+            "question"
+          ]
+        },
+        {
+          "number": 14345,
+          "title": "Test test_exceptions_and_markers_report_python_references may pass unexpectedly",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 9545,
+          "title": "Spurious detections of cyclic references",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "awaiting author response"
+          ]
+        },
+        {
+          "number": 14328,
+          "title": "Strict Literal validation accepts values of different types that compare equal",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        },
+        {
+          "number": 14291,
+          "title": "`strict=True` passed at validation time is ignored for `complex`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14237,
+          "title": "ValidationError traceback cycles retain failed model instances after gc.collect()",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14234,
+          "title": "pydantic-core 2.50.2: model_validate_json retains ~25% more memory than 2.50.1 for large JSON payloads",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13938,
+          "title": "JSON Schema of function arguments is wrong for `**kwargs: Unpack[TypedDict]`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14211,
+          "title": "[BUG] `ByteSize` silently ignores invalid trailing characters and suffixes instead of failing validation",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        },
+        {
+          "number": 14089,
+          "title": "copy.copy() of a defer_build model's __pydantic_validator__ raises RecursionError",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14063,
+          "title": "Way to show fields in help() output",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 14064,
+          "title": "`typing.Self` in a parametrized generic dataclass now fails schema generation",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 11223,
+          "title": "Type variables wrongly replaced when two models share the same type variable instance",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-generics"
+          ]
+        },
+        {
+          "number": 14021,
+          "title": "model_rebuild() fails with NameError: name 'T' is not defined on PEP 695 generic models with forward references`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-generics"
+          ]
+        },
+        {
+          "number": 14034,
+          "title": "KeyError when unpickling (some) ValidationErrors",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 14041,
+          "title": "Nested class attribute docstrings overwrite outer field descriptions",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13173,
+          "title": "Add support for Python 3.15",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 11454,
+          "title": "AssertionError for the mypy plugin if type variables are defined before their bound",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-mypy plugin"
+          ]
+        },
+        {
+          "number": 14010,
+          "title": "model_validator(mode=\"after\") runs twice when a model from an already-rebuilt recursive cycle is embedded in a later model",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        },
+        {
+          "number": 14001,
+          "title": "Negative fractional Unix timestamps produce the wrong datetime",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13993,
+          "title": "model_json_schema() does not honor by_alias=True for validation",
+          "category": "bug",
+          "maintainer_labels": [
+            "topic-json schema",
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13971,
+          "title": "models_json_schema reuses a serialization body for a nested validation model",
+          "category": "bug",
+          "maintainer_labels": [
+            "topic-json schema",
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13969,
+          "title": "Huge int input to a timedelta field wraps to a small wrong timedelta",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13965,
+          "title": "`max_digits` whole-digit limit not enforced when a validator precedes `Field` on `Decimal`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13957,
+          "title": "TypeError: ForwardRef.__init__() got an unexpected keyword argument 'is_class` on Python 3.10",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13647,
+          "title": "`SerializeAsAny` fails on a deferred model: `TypeError: 'MockValSer' object is not an instance of 'SchemaSerializer'`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 11709,
+          "title": "Allow computed fields (and methods) to be provided with `create_model()`",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature request",
+            "v3"
+          ]
+        },
+        {
+          "number": 13845,
+          "title": "JSON schema ignores propagated config for stdlib dataclasses (`extra='forbid'` validates but no `additionalProperties: false`)",
+          "category": "bug",
+          "maintainer_labels": [
+            "topic-json schema",
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13833,
+          "title": "Field(init=False) is not reflected in dataclass metadata",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13840,
+          "title": "Validation JSON schema keeps a numeric temporal `default` under `type: string`",
+          "category": "bug",
+          "maintainer_labels": [
+            "topic-json schema",
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13888,
+          "title": "IPv4Address accepts integer in JSON in non-strict mode",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation"
+          ]
+        },
+        {
+          "number": 13834,
+          "title": "`create_model`'s `__validators__` annotation excludes the descriptor proxy returned by `model_validator`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        },
+        {
+          "number": 13860,
+          "title": "Field(multiple_of=0) panics with an uncatchable PanicException instead of raising a user error",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13842,
+          "title": "cvinvnte",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature request"
+          ]
+        },
+        {
+          "number": 11922,
+          "title": "Some Field attributes lost in JSON schema when using RootModel",
+          "category": "bug",
+          "maintainer_labels": [
+            "topic-json schema",
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13802,
+          "title": "Three error-reference examples no longer raise the error they document, and the docs test suite cannot detect it",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 10546,
+          "title": "Union of Annotated Enum and Constrained string does not respect enum strictness",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 12960,
+          "title": "`model_validate` and `model_validate_json` works differently with `Enum._missing_` method.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13780,
+          "title": "Concurrent TypeAdapter construction raises RuntimeError on free-threaded Python",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 13017,
+          "title": "Decimal JSON schema pattern uses lookahead regex unsupported by pydantic-core",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        },
+        {
+          "number": 13207,
+          "title": "Cannot use `None` as type argument",
+          "category": "bug",
+          "maintainer_labels": [
+            "deferred",
+            "bug v2",
+            "topic-pep747"
+          ]
+        },
+        {
+          "number": 8998,
+          "title": "Missing type for PEP695 `TypeAliasType` vs `TypeAlias` when using `TypeAdapter`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-pep747"
+          ]
+        },
+        {
+          "number": 13771,
+          "title": "`validate_call` cannot call a function with a keyword parameter named `self`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2"
+          ]
+        },
+        {
+          "number": 11329,
+          "title": "Bug: false `Unexpected keyword argument` in pydantic.mypy plugin (in very specific case)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "topic-mypy plugin"
+          ]
+        },
+        {
+          "number": 13760,
+          "title": "InstanceOf is callable at runtime but typed as non-callable, preventing runtime annotation introspection",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "pydantic/pydantic",
+      "surface": "question_surface",
+      "n": 1,
+      "counts": {
+        "bug": 1
+      },
+      "rates": {
+        "bug": 1.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.2065,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        13017
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 13017,
+          "title": "Decimal JSON schema pattern uses lookahead regex unsupported by pydantic-core",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug v2",
+            "pending"
+          ]
+        }
+      ]
+    }
+  },
+  "sqlalchemy/sqlalchemy": {
+    "docs_surface": {
+      "repo": "sqlalchemy/sqlalchemy",
+      "surface": "docs_surface",
+      "n": 50,
+      "counts": {
+        "docs": 6,
+        "bug": 44
+      },
+      "rates": {
+        "bug": 0.88,
+        "feature": 0.0,
+        "docs": 0.12,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.7619,
+        "feature": 0.0,
+        "docs": 0.0562,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        13856,
+        13845,
+        13822,
+        13831,
+        13636,
+        13829,
+        13830,
+        13818,
+        13805,
+        13770,
+        13773,
+        13767,
+        13762,
+        13654,
+        13724,
+        13714,
+        13689,
+        13687,
+        13686,
+        13695,
+        13680,
+        9213,
+        13666,
+        13650,
+        13643,
+        13640,
+        13626,
+        13616,
+        13622,
+        13609,
+        13610,
+        10380,
+        13566,
+        13564,
+        13472,
+        13451,
+        13509,
+        13523,
+        13525,
+        13518,
+        13485,
+        13157,
+        13481,
+        13227,
+        10748,
+        13420,
+        11250,
+        13396,
+        13392,
+        12877
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 13856,
+          "title": "Add aiospanner to the external dialects documentation",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13845,
+          "title": "testing.combinations() per-parameter-set exclusions leak into later parameter sets, skipping tests",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "tests"
+          ]
+        },
+        {
+          "number": 13822,
+          "title": "Add rustmy to the external dialects documentation",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13831,
+          "title": "aiosqlite: a cancellation during execute() or a fetch leaves the database locked",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sqlite",
+            "asyncio"
+          ]
+        },
+        {
+          "number": 13636,
+          "title": "asyncpg dialect raises DBAPIError, not DataError, for SQLSTATE class 22 errors",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "dialects",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13829,
+          "title": "Cached statement is reused with the wrong JSON key in the Oracle dialect",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "oracle",
+            "blocker",
+            "statement caching",
+            "near-term release"
+          ]
+        },
+        {
+          "number": 13830,
+          "title": "compiler placeholder tokens are replaced inside quoted identifiers",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql"
+          ]
+        },
+        {
+          "number": 13818,
+          "title": "`ordering_list()` relationship rejects `default_factory=list` under `MappedAsDataclass` in 2.1",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "regression",
+            "dataclasses"
+          ]
+        },
+        {
+          "number": 13805,
+          "title": "KeyError in _collection_gced when a collection runs inside _stored_in_collection",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "events"
+          ]
+        },
+        {
+          "number": 13770,
+          "title": "URL.update_query_pairs() nests a tuple when a key repeats with a list value",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "engine"
+          ]
+        },
+        {
+          "number": 13773,
+          "title": "Add Opteryx to the external dialects documentation",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "use case",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13767,
+          "title": "correlate(None) not in cache key, correlated query's cached SQL gets reused",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql",
+            "statement caching"
+          ]
+        },
+        {
+          "number": 13762,
+          "title": "PostgreSQL reflection does not recognize tsquery (returns NullType although TSQUERY exists)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "postgresql",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13654,
+          "title": "Improve sa.Column automatic typing",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "typing"
+          ]
+        },
+        {
+          "number": 13724,
+          "title": "hide_parameters not honored by logging in Connection._cursor_execute()",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "engine"
+          ]
+        },
+        {
+          "number": 13714,
+          "title": "with_loader_criteria() causes a RecursionError when two criteria refer each other (2.1 regression)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "high priority",
+            "orm",
+            "regression"
+          ]
+        },
+        {
+          "number": 13689,
+          "title": "AsyncResult.freeze() returns a FrozenResult holding an unawaited coroutine",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "asyncio",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13687,
+          "title": "Delete.return_defaults() missing from the cache key, RETURNING lost on warm cache",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "statement caching",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13686,
+          "title": "Insert.from_select(include_defaults=False) reuses the default form's cached SQL",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "statement caching",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13695,
+          "title": "Expanded IN parameter overwrites a bind named <name>_1 in the same query",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13680,
+          "title": "typing.Generic connects unrelated classes during instrumentation conflict detection",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "code review in progress",
+            "orm - annotated declarative"
+          ]
+        },
+        {
+          "number": 9213,
+          "title": "document `@classmethod` add for all `@declared_attr` to work w/ typing",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "typing"
+          ]
+        },
+        {
+          "number": 13666,
+          "title": "docs: two ORM examples import names that don't exist (Blob, Mapped from orm.collections)",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13650,
+          "title": "Excluded properties are included if the column has a `default`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "regression",
+            "dataclasses"
+          ]
+        },
+        {
+          "number": 13643,
+          "title": "MutableDict |= and MutableList *= do not emit change events; changes are not persisted",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "code review in progress",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13640,
+          "title": "DDL and special transaction SQL lost \"autoclose\" since 1.4",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "engine",
+            "regression",
+            "great mcve"
+          ]
+        },
+        {
+          "number": 13626,
+          "title": "regression in 2.1: selectinload ignores extra primaryjoin criteria on many-to-many relationships",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "loader options",
+            "regression",
+            "great mcve"
+          ]
+        },
+        {
+          "number": 13616,
+          "title": "tstring() string portions should not parse :param bind names or \\: escapes",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql"
+          ]
+        },
+        {
+          "number": 13622,
+          "title": "Repeated cancellation during asyncpg connection recycling leaks a pool slot",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "connection pool",
+            "asyncio"
+          ]
+        },
+        {
+          "number": 13609,
+          "title": "literal_binds: a string literal containing %(name)s is rendered as '?' (qmark) or '%%s' (format) in 2.x",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13610,
+          "title": "mssql+pyodbc DATETIMEOFFSET: years before 1000 are formatted without zero padding on Linux, year 1 is stored as 2001",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql server",
+            "datatypes",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 10380,
+          "title": "Declaring Composite Column Types as Optional leads to NULL data type for constituent columns in table definition",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "orm - annotated declarative"
+          ]
+        },
+        {
+          "number": 13566,
+          "title": "Disposed declarative classes are kept alive by _track_overlapping_sync_targets",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "declarative",
+            "memory"
+          ]
+        },
+        {
+          "number": 13564,
+          "title": "Disposed declarative classes are kept alive by _track_overlapping_sync_targets and by the __declare_last__ \"after_configured\" listener",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "declarative",
+            "memory"
+          ]
+        },
+        {
+          "number": 13472,
+          "title": "get_schema_names() silently drops Postgres schemas that start with pg (not just pg_)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "postgresql",
+            "reflection",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13451,
+          "title": "[mssql] reflection sets a spurious length on TEXT/NTEXT columns, yielding invalid TEXT(16) DDL",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql server",
+            "reflection",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13509,
+          "title": "Reflection raises ArgumentError on a PostgreSQL FK with duplicate source columns instead of skipping it",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "postgresql",
+            "schema",
+            "reflection",
+            "robots involved :robot:"
+          ]
+        },
+        {
+          "number": 13523,
+          "title": "The DDL compiler handles mysql_xyz args nondeterministically",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "schema",
+            "mysql",
+            "mariadb"
+          ]
+        },
+        {
+          "number": 13525,
+          "title": "Reflection should skip a foreign key constraint it cannot construct rather than raising",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "reflection"
+          ]
+        },
+        {
+          "number": 13518,
+          "title": "Authors file referenced in license, but not shipped in wheels",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "setup",
+            "near-term release"
+          ]
+        },
+        {
+          "number": 13485,
+          "title": "A failed  bulk_* call leaves Session in flushing state",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "great mcve",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13157,
+          "title": "PostgreSQL check constraint reflection strips brackets naively",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "postgresql",
+            "reflection",
+            "great mcve"
+          ]
+        },
+        {
+          "number": 13481,
+          "title": "Fully copy column items",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "schema"
+          ]
+        },
+        {
+          "number": 13227,
+          "title": "WriteOnlyMapped: default_factory=list broken in 2.1 due to new declarative_scan validation",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "regression"
+          ]
+        },
+        {
+          "number": 10748,
+          "title": "schemes that attempt to reload modules are blocked by the inspection registry",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "external library/application issues",
+            "code review in progress"
+          ]
+        },
+        {
+          "number": 13420,
+          "title": "oracledb async dialect enters cursors synchronously, silently breaking async cursor wrappers",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "task",
+            "oracle",
+            "asyncio"
+          ]
+        },
+        {
+          "number": 11250,
+          "title": "Login fails when odbc_connect PWD= includes a plus sign",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql server",
+            "quagmire"
+          ]
+        },
+        {
+          "number": 13396,
+          "title": "methods like Select.get_final_froms() use a default compiler which is subject to dialect-specific warnings / errors, these must be quashed",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql",
+            "near-term release"
+          ]
+        },
+        {
+          "number": 13392,
+          "title": "fix class-scoped fixtures with \"self\"",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "tests"
+          ]
+        },
+        {
+          "number": 12877,
+          "title": "Incorrect PSQL Quotes for postgresql_inherits (document quoted_name for this, and also clean up old things in quoted_name docs)",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "postgresql",
+            "schema"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "sqlalchemy/sqlalchemy",
+      "surface": "question_surface",
+      "n": 7,
+      "counts": {
+        "bug": 4,
+        "question": 3
+      },
+      "rates": {
+        "bug": 0.5714,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.4286
+      },
+      "wilson_lower": {
+        "bug": 0.2505,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.1582
+      },
+      "sampled_numbers": [
+        13346,
+        13319,
+        13150,
+        5562,
+        5613,
+        12907,
+        12703
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 13346,
+          "title": "shouldnt new session-level execution options work with schema_translate_map?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "engine"
+          ]
+        },
+        {
+          "number": 13319,
+          "title": "Is `with_polymorphic()` supposed to work on subclasses of a joined table inheritance base class?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "orm",
+            "near-term release"
+          ]
+        },
+        {
+          "number": 13150,
+          "title": "Reflection of Oracle RAW column doesn't get the length?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "oracle",
+            "reflection"
+          ]
+        },
+        {
+          "number": 5562,
+          "title": "How to compare two SQL expressions for equality?",
+          "category": "question",
+          "maintainer_labels": [
+            "duplicate",
+            "question",
+            "sql",
+            "use case"
+          ]
+        },
+        {
+          "number": 5613,
+          "title": "Why `nullable` in Column arguments is False by default?",
+          "category": "question",
+          "maintainer_labels": [
+            "question"
+          ]
+        },
+        {
+          "number": 12907,
+          "title": "ForeignKeyConstraint with duplicate source column references are not supported: Caused by MSSQL Dialect",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "sql server",
+            "reflection"
+          ]
+        },
+        {
+          "number": 12703,
+          "title": "Running on Firebird database ends up with error \"unsupported operand type for +: 'int' and 'str'\"",
+          "category": "question",
+          "maintainer_labels": [
+            "question",
+            "sql",
+            "third party integration issues"
+          ]
+        }
+      ]
+    }
+  },
+  "Textualize/rich": {
+    "docs_surface": {
+      "repo": "Textualize/rich",
+      "surface": "docs_surface",
+      "n": 9,
+      "counts": {
+        "bug": 5,
+        "feature": 3,
+        "docs": 1
+      },
+      "rates": {
+        "bug": 0.5556,
+        "feature": 0.3333,
+        "docs": 0.1111,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.2666,
+        "feature": 0.1206,
+        "docs": 0.0199,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        3299,
+        164,
+        2027,
+        1535,
+        98,
+        3213,
+        2411,
+        3176,
+        3115
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 3299,
+          "title": "[BUG] Segment._split_cells doesn't handle non-unit characters well",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 164,
+          "title": "Implement 'colspan' for tables",
+          "category": "feature",
+          "maintainer_labels": [
+            "enhancement"
+          ]
+        },
+        {
+          "number": 2027,
+          "title": "[BUG] `rich.print_json()` produces incorrect syntax highlighting with `indent=None`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 1535,
+          "title": "Add pause() and resume() methods to progress bars",
+          "category": "feature",
+          "maintainer_labels": [
+            "enhancement"
+          ]
+        },
+        {
+          "number": 98,
+          "title": "Display Pandas DataFrames",
+          "category": "feature",
+          "maintainer_labels": [
+            "enhancement"
+          ]
+        },
+        {
+          "number": 3213,
+          "title": "Export `rich.text.TextType` so it shows up in the reference",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation"
+          ]
+        },
+        {
+          "number": 2411,
+          "title": "[BUG] UnicodeEncodeError on Windows with ruler.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 3176,
+          "title": "[BUG] Chunks of text go missing when writing Asian text (wrapping issue)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 3115,
+          "title": "[BUG] Rich markdown printed to console only shows a single link in a column/ table cell",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "accepted"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "Textualize/rich",
+      "surface": "question_surface",
+      "n": 0,
+      "counts": {},
+      "rates": {
+        "bug": 0,
+        "feature": 0,
+        "docs": 0,
+        "question": 0
+      },
+      "wilson_lower": {
+        "bug": 0.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": []
+    }
+  },
+  "python/mypy": {
+    "docs_surface": {
+      "repo": "python/mypy",
+      "surface": "docs_surface",
+      "n": 50,
+      "counts": {
+        "bug": 40,
+        "feature": 7,
+        "docs": 3
+      },
+      "rates": {
+        "bug": 0.8,
+        "feature": 0.14,
+        "docs": 0.06,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.6696,
+        "feature": 0.0695,
+        "docs": 0.0206,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        22647,
+        22600,
+        22514,
+        22513,
+        22511,
+        8478,
+        22396,
+        12247,
+        21532,
+        20219,
+        19304,
+        18267,
+        18236,
+        15569,
+        15087,
+        5874,
+        5311,
+        4150,
+        22358,
+        22259,
+        17566,
+        19693,
+        21068,
+        22184,
+        11887,
+        16175,
+        8592,
+        20061,
+        19341,
+        20579,
+        22103,
+        16749,
+        22085,
+        22075,
+        17383,
+        22028,
+        20771,
+        22018,
+        12379,
+        18566,
+        21994,
+        21604,
+        21477,
+        21971,
+        21178,
+        21515,
+        21944,
+        15414,
+        19275,
+        12919
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 22647,
+          "title": "Any variable named `MYPY` or `TYPE_CHECKING` is treated as true",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 22600,
+          "title": "Jcodepy not in use",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 22514,
+          "title": "[regression] List of enumerator literal tuples not accepted as argument with Sequence parameter",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-literal-types",
+            "topic-inference"
+          ]
+        },
+        {
+          "number": 22513,
+          "title": "[regression] Error on optional dict where value type is generic union of callables",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-union-types",
+            "topic-inference"
+          ]
+        },
+        {
+          "number": 22511,
+          "title": "invalid unreachable warnings in match statement with tuple union",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 8478,
+          "title": "Collapsed Optionals in TypeVar cause weird error messages",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-variables",
+            "priority-1-normal",
+            "false-positive"
+          ]
+        },
+        {
+          "number": 22396,
+          "title": "False positive: Final dataclass field with type variable",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 12247,
+          "title": "Unexpected \"incompatible type\" error when chaining bytes(filter())",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-context"
+          ]
+        },
+        {
+          "number": 21532,
+          "title": "redefinition-new does not apply type narrowing on cast-like function calls",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 20219,
+          "title": "Parameter TypeVar unexpectedly becomes optional when unpacking call results",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-context"
+          ]
+        },
+        {
+          "number": 19304,
+          "title": "Assigning to intermediate variable changes type checking results",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-context"
+          ]
+        },
+        {
+          "number": 18267,
+          "title": "mypy incorrectly complains about incompatible type error",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-context"
+          ]
+        },
+        {
+          "number": 18236,
+          "title": "False positive `[operator]` on union of dicts with heterogeneous value types",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-context"
+          ]
+        },
+        {
+          "number": 15569,
+          "title": "attribute failure when unpacking from tuple and wait_for",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 15087,
+          "title": "Spurious error when adding two list",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 5874,
+          "title": "Mypy is still too eager about outer context",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-variables",
+            "priority-1-normal",
+            "topic-union-types",
+            "false-positive"
+          ]
+        },
+        {
+          "number": 5311,
+          "title": "error in argument when using chained function-call",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-type-variables",
+            "priority-1-normal",
+            "false-positive",
+            "topic-overloads"
+          ]
+        },
+        {
+          "number": 4150,
+          "title": "Apparent false positive when using reduce with dictionaries",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "priority-1-normal",
+            "false-positive"
+          ]
+        },
+        {
+          "number": 22358,
+          "title": "error: Name \"sentinel\" is not defined in Python 3.15 on mypy 2.4.1",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 22259,
+          "title": "`--allow-redefinition` discards narrowing done in `if TYPE_CHECKING`/`if True` block",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 17566,
+          "title": "1.11 regression: \"generic\" mapping failing with confusing error message",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 19693,
+          "title": "Implement a check when float-only operations are used",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature"
+          ]
+        },
+        {
+          "number": 21068,
+          "title": "Mypy suggests `types-Pygments` but `--install-types` doesn't install it",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 22184,
+          "title": "T-string below Python 3.14 also reports import-not-found for string.templatelib on line 1",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-parser"
+          ]
+        },
+        {
+          "number": 11887,
+          "title": "Implicit type aliases not recognised with PEP 604 + import cycles",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "priority-0-high",
+            "topic-pep-604",
+            "topic-type-alias"
+          ]
+        },
+        {
+          "number": 16175,
+          "title": "Error location show incorrect file.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "priority-0-high",
+            "topic-usability"
+          ]
+        },
+        {
+          "number": 8592,
+          "title": "Covariance error inferred for lambda has invalid line number associated with it",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "priority-0-high",
+            "topic-error-reporting"
+          ]
+        },
+        {
+          "number": 20061,
+          "title": "Issue when `self` is typed as a `Protocol`",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-protocols",
+            "topic-self-types"
+          ]
+        },
+        {
+          "number": 19341,
+          "title": "`self` annotation not checked in `__index__`?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-protocols",
+            "topic-calls",
+            "topic-self-types"
+          ]
+        },
+        {
+          "number": 20579,
+          "title": "Create tool to help migration to --local-partial-types",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "priority-0-high"
+          ]
+        },
+        {
+          "number": 22103,
+          "title": "2.4.0: massive test suite failure",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-developer",
+            "topic-tests"
+          ]
+        },
+        {
+          "number": 16749,
+          "title": "Running mypy on script with pd.pivot_table gets exponentially slower with more columns",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "performance"
+          ]
+        },
+        {
+          "number": 22085,
+          "title": "[2.4 regression] type-ignore comments with mixed type-checker rule names broken",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "topic-parser",
+            "topic-type-ignore"
+          ]
+        },
+        {
+          "number": 22075,
+          "title": "Incorrect end column for `type-arg` in function args",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 17383,
+          "title": "Having a function that takes `Optional[T]` as an input and returns `T` (A type var) works incorrectly if T is an union",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "priority-0-high",
+            "topic-join-v-union"
+          ]
+        },
+        {
+          "number": 22028,
+          "title": "error: Incompatible default for argument \"argv\" (default has type \"list[str]\", argument has type \"list[str | PathLike[str]]\")  [assignment]",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation"
+          ]
+        },
+        {
+          "number": 20771,
+          "title": "TypeVarTuple inference yields Never when splitting *Ts into (T, *Rest) with protocol",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-pep-646"
+          ]
+        },
+        {
+          "number": 22018,
+          "title": "Possible bug:  `*tuple[int, *tuple[Any, ...]]` is not treated as unbounded like  `*tuple[*tuple[Any, ...]]` is (and `*tuple[Any, ...]` by itself) (passes pyright 1.1.414 , pyrefly 1.3.1)",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 12379,
+          "title": "Incompatible override when overriding non-overload with overload",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-overloads",
+            "topic-inheritance"
+          ]
+        },
+        {
+          "number": 18566,
+          "title": "mypy infers `numpy.float64` instead of `Any` for `numpy.ndarray.__iter__` in numpy 2.2.2",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-overloads"
+          ]
+        },
+        {
+          "number": 21994,
+          "title": "Narrow built-in signature hook return types to CallableType",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "topic-plugins"
+          ]
+        },
+        {
+          "number": 21604,
+          "title": "Narrowing of enum types can cause false positives after mutating method calls",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 21477,
+          "title": "Detect number of CPUs with `--num-workers auto`",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "parallel checking"
+          ]
+        },
+        {
+          "number": 21971,
+          "title": "PEP 661 sentinel loses type information when reassigned",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 21178,
+          "title": "`python-version` based syntax checks should not block",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "topic-error-reporting",
+            "topic-pep-695"
+          ]
+        },
+        {
+          "number": 21515,
+          "title": "We need equivalent of parse_type_string() in native parser",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "parallel checking"
+          ]
+        },
+        {
+          "number": 21944,
+          "title": "match statement of callable enums thinks they aren't callable",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-enum"
+          ]
+        },
+        {
+          "number": 15414,
+          "title": "Document that stubtest will not flag private names",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation",
+            "topic-stubtest"
+          ]
+        },
+        {
+          "number": 19275,
+          "title": "mypy 1.16 has new dependency pathspec",
+          "category": "docs",
+          "maintainer_labels": [
+            "documentation"
+          ]
+        },
+        {
+          "number": 12919,
+          "title": "Unexpected type binding when wrapping functions",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "python/mypy",
+      "surface": "question_surface",
+      "n": 4,
+      "counts": {
+        "feature": 1,
+        "bug": 3
+      },
+      "rates": {
+        "bug": 0.75,
+        "feature": 0.25,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.3006,
+        "feature": 0.0456,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        3933,
+        19341,
+        14461,
+        20391
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 3933,
+          "title": " Unsupported operand types for + (List[A] and List[B]) when B extends A",
+          "category": "feature",
+          "maintainer_labels": [
+            "feature",
+            "needs discussion"
+          ]
+        },
+        {
+          "number": 19341,
+          "title": "`self` annotation not checked in `__index__`?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-protocols",
+            "topic-calls",
+            "topic-self-types"
+          ]
+        },
+        {
+          "number": 14461,
+          "title": " Decorators on top of @property are not supported ",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-descriptors"
+          ]
+        },
+        {
+          "number": 20391,
+          "title": "Defaulted TypeVar cannot be set to Never?",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "topic-pep-696"
+          ]
+        }
+      ]
+    }
+  },
+  "numpy/numpy": {
+    "docs_surface": {
+      "repo": "numpy/numpy",
+      "surface": "docs_surface",
+      "n": 50,
+      "counts": {
+        "bug": 42,
+        "docs": 8
+      },
+      "rates": {
+        "bug": 0.84,
+        "feature": 0.0,
+        "docs": 0.16,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.7149,
+        "feature": 0.0,
+        "docs": 0.0834,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        33721,
+        28784,
+        33574,
+        22059,
+        33499,
+        33665,
+        33608,
+        21461,
+        33594,
+        22459,
+        25007,
+        13765,
+        31036,
+        27435,
+        25580,
+        25548,
+        20114,
+        12935,
+        29477,
+        28205,
+        27580,
+        26701,
+        26366,
+        25936,
+        17310,
+        12426,
+        33610,
+        27674,
+        33613,
+        20121,
+        30768,
+        20859,
+        23273,
+        13349,
+        33460,
+        33469,
+        5422,
+        33267,
+        17463,
+        21476,
+        33487,
+        29442,
+        33491,
+        32532,
+        33492,
+        31794,
+        33514,
+        29117,
+        20022,
+        28360
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 33721,
+          "title": "BUG: flatnotmasked_edges returns invalid indices for empty arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 28784,
+          "title": "BUG: segfault from `random_raw` from instance initialized from invalid value",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.random"
+          ]
+        },
+        {
+          "number": 33574,
+          "title": "DOC: Incorrect documentation about `NPY_DISABLE_CPU_FEATURES` warnings",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation"
+          ]
+        },
+        {
+          "number": 22059,
+          "title": "DOC: Add documentation for `NPY_DISABLE_CPU_FEATURES`",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "sprintable"
+          ]
+        },
+        {
+          "number": 33499,
+          "title": "BUG: `histogram` and `histogram2d` overflow while building representable equal-width bin edges",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "57 - close?"
+          ]
+        },
+        {
+          "number": 33665,
+          "title": "BUG: TypeError: '<' not supported between instances of 'bytes' and 'str' on numpy.load",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 33608,
+          "title": "BUG: `ndarray.astype` with `casting=\"same_value\"` silently permits lossy casts to boolean",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 21461,
+          "title": "DOC: Improve the existing Examples given in the Docs - Tracking Issue",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation"
+          ]
+        },
+        {
+          "number": 33594,
+          "title": "BUG: Heap use-after-free / double-finalization in `OBJECT_setitem()` when `__del__` re-entrantly assigns to the same object-array slot",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 22459,
+          "title": "DOC: numpy.ma.expand_dims examples are not properly documented",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 25007,
+          "title": "BUG: Eigenvectors generated via linalg.eigh are not orthonormal in v1.26.0",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 13765,
+          "title": "view does not work on indexed structured arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "50 - duplicate"
+          ]
+        },
+        {
+          "number": 31036,
+          "title": "BUG: defining __array_interface__ without __array_struct__ leads to silent bad values",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 27435,
+          "title": "BUG: cross() fails with 1D arrays, int numbers, and dtype=object",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 25580,
+          "title": "BUG: `dtype(<generic>).type` has different output than deprecated `obj2sctype`?",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 25548,
+          "title": "BUG: masked_array mean/sum not aligned with array",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 20114,
+          "title": "BUG: slogdet does not return -inf when det returns 0",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 12935,
+          "title": "NaN comparison allowed on slices of N-D array with floating-point invlaid error set to 'raise'",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 29477,
+          "title": "BUG: numpy.unwrap Incorrect Behavior on Integer Inputs",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.lib"
+          ]
+        },
+        {
+          "number": 28205,
+          "title": "BUG: allclose does not warn for invalid value encountered in multiply or alternativly checks for validity of tolerances",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 27580,
+          "title": "BUG: numpy.ma.min fails for uint dtypes",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 26701,
+          "title": "BUG: `clongdouble(str)` parses string to `float64` and loses precision in string conversion.",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy._core",
+            "sprintable - c"
+          ]
+        },
+        {
+          "number": 26366,
+          "title": "BUG: Spurious `TypeError` exception upon calling `asarray` on empty array buffer",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 25936,
+          "title": "`np.vectorize` fails with output dtype `datetime64[ns]`",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 17310,
+          "title": "nanmean of all masked values returns value error",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 12426,
+          "title": "`np.fromfile()` raises non-helpful error when reading non-numerical text",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 33610,
+          "title": "BUG: random.Generator.multinomial silently truncates fractional n",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation"
+          ]
+        },
+        {
+          "number": 27674,
+          "title": "BUG:  numpy 2 ptp returns nan when applied to masked arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 33613,
+          "title": "BLD: Add PyPy 3.12 (pp312) binary wheels for NumPy 2.6.0",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 20121,
+          "title": "DOC: List API reference for numpy.random",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "component: numpy.random",
+            "sustain-2026"
+          ]
+        },
+        {
+          "number": 30768,
+          "title": "BUG: bitwise operations don\u2019t work on void arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 20859,
+          "title": "BUG: Inconsistency in `np.nanmin` and similar with `nat` in non-array",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 23273,
+          "title": "BUG: np.datetime64.astype(date) return datetime",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 13349,
+          "title": "np.arange outputs very unexpected with integer dtype and floating point step",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 33460,
+          "title": "BUG: `trim_zeros` raises `TypeError` for multidimensional lists",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 33469,
+          "title": "BUG: `require` rejects the full `F_CONTIGUOUS` flag string",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 5422,
+          "title": "Vectors containing zero get incorrect norm with negative order",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.linalg"
+          ]
+        },
+        {
+          "number": 33267,
+          "title": "BUG: ndarray.any and ndarray.all take their second positional argument as dtype, not out",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 17463,
+          "title": "np.split throws AttributeError for list/ tuple `ary` and int sections, np.array_split does not",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.lib"
+          ]
+        },
+        {
+          "number": 21476,
+          "title": "BUG: array_split with list ary and nonzero axis returns wrong result",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 33487,
+          "title": "BUG: `average` fails with object `dtype` and `returned=True`",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 29442,
+          "title": "BUG: `linalg.inv` crashing on windows arm64",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.linalg",
+            "27 - openblas"
+          ]
+        },
+        {
+          "number": 33491,
+          "title": "BUG: np.arange gives wrong length when start/stop are small NumPy integer scalars",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 32532,
+          "title": "DOC: In `ufunc` class documentation the `identity` attribute points to the `identity()` function",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation"
+          ]
+        },
+        {
+          "number": 33492,
+          "title": "BUG: cumulative_sum(include_initial=True) prepends '0' for StringDType arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 31794,
+          "title": "DOC/TYP: weird new behaviour around `timedelta64` after 2.5.0",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "41 - static typing"
+          ]
+        },
+        {
+          "number": 33514,
+          "title": "BUG: `inv` and `solve` detect the same singular matrix differently",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 29117,
+          "title": "BUG: masked array: nanmean(), nanstd(), nanpercentile () raised ValueError in edge cases (all values masked)",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug",
+            "component: numpy.ma"
+          ]
+        },
+        {
+          "number": 20022,
+          "title": "BUG: np.ma.testutils.assert_equal error on two np.nan",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 28360,
+          "title": "BUG: `dtype(ctypes.c_longdouble_complex)` results in `dtype('complex64')`",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "numpy/numpy",
+      "surface": "question_surface",
+      "n": 5,
+      "counts": {
+        "bug": 2,
+        "docs": 3
+      },
+      "rates": {
+        "bug": 0.4,
+        "feature": 0.0,
+        "docs": 0.6,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.1176,
+        "feature": 0.0,
+        "docs": 0.2307,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        33665,
+        25580,
+        32868,
+        21864,
+        31073
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 33665,
+          "title": "BUG: TypeError: '<' not supported between instances of 'bytes' and 'str' on numpy.load",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 25580,
+          "title": "BUG: `dtype(<generic>).type` has different output than deprecated `obj2sctype`?",
+          "category": "bug",
+          "maintainer_labels": [
+            "00 - bug"
+          ]
+        },
+        {
+          "number": 32868,
+          "title": "DOC: Remove versionadded/versionchanged directives referencing unsupported NumPy releases",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "sustain-2026"
+          ]
+        },
+        {
+          "number": 21864,
+          "title": "DOC: Which header files for Array API?",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation"
+          ]
+        },
+        {
+          "number": 31073,
+          "title": "DOC: If I build numpy with `-Dcpu-baseline=\"none\"`, will it still generate optimised code paths for newer CPUs?",
+          "category": "docs",
+          "maintainer_labels": [
+            "04 - documentation",
+            "component: simd",
+            "sustain-2026"
+          ]
+        }
+      ]
+    }
+  },
+  "pandas-dev/pandas": {
+    "docs_surface": {
+      "repo": "pandas-dev/pandas",
+      "surface": "docs_surface",
+      "n": 16,
+      "counts": {
+        "bug": 15,
+        "docs": 1
+      },
+      "rates": {
+        "bug": 0.9375,
+        "feature": 0.0,
+        "docs": 0.0625,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.7167,
+        "feature": 0.0,
+        "docs": 0.0111,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        66673,
+        62154,
+        72977,
+        72449,
+        72326,
+        52579,
+        72444,
+        73067,
+        73063,
+        73062,
+        72964,
+        21574,
+        71918,
+        56696,
+        72442,
+        17931
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 66673,
+          "title": "BUG: DataFrame.unstack(sort=False) mislabels columns when the unstacked level has unused entries",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "reshaping"
+          ]
+        },
+        {
+          "number": 62154,
+          "title": "BUG: resampling with origin=end_date includes extra elements in the bucket",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "duplicate report",
+            "resample"
+          ]
+        },
+        {
+          "number": 72977,
+          "title": "BUG: Styler.to_latex(environment=\"longtable\") ignores convert_css for header and index cells",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "io latex",
+            "styler"
+          ]
+        },
+        {
+          "number": 72449,
+          "title": "BUG: cut with integer bins drops the minimum value for short datetime ranges",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "datetime",
+            "timedelta",
+            "cut",
+            "non-nano"
+          ]
+        },
+        {
+          "number": 72326,
+          "title": "BUG: DataFrame.diff(axis=1) raises TypeError for nullable boolean and for mixed frames with adjacent bool columns",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "closing candidate"
+          ]
+        },
+        {
+          "number": 52579,
+          "title": "BUG: Axial inconsistency of pandas.diff",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "algos"
+          ]
+        },
+        {
+          "number": 72444,
+          "title": "BUG: np.all / np.any fail on bool[pyarrow] arrays",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "compat",
+            "arrow"
+          ]
+        },
+        {
+          "number": 73067,
+          "title": "BUG: MultiIndex.sort_index() fails to lexsort when first level (str dtype) contains missing values",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "missing-data",
+            "duplicate report",
+            "multiindex"
+          ]
+        },
+        {
+          "number": 73063,
+          "title": "BUG: Selection using an index mask drops columns when working with empty dataframes.",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "duplicate report",
+            "apply"
+          ]
+        },
+        {
+          "number": 73062,
+          "title": "BUG: Applying functions to empty dataframes give different return types",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "duplicate report",
+            "apply"
+          ]
+        },
+        {
+          "number": 72964,
+          "title": "BUG: Comparisons between boolean and numeric `ArrowDtypes` silently return incorrect results",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "needs triage"
+          ]
+        },
+        {
+          "number": 21574,
+          "title": "Can set but not get item with tuple index",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "indexing",
+            "nested data"
+          ]
+        },
+        {
+          "number": 71918,
+          "title": "BUG: np.nan not masked in FloatingArray when Series initialized with dtype=\"Float64\" from list containing strings",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "missing-data",
+            "na - maskedarrays"
+          ]
+        },
+        {
+          "number": 56696,
+          "title": "DOC: Cheat Sheet of Pandas is not present on homepage of Pandas docs website.",
+          "category": "docs",
+          "maintainer_labels": [
+            "docs"
+          ]
+        },
+        {
+          "number": 72442,
+          "title": "BUG: NumpyExtensionArray incorrectly claims that it can hold NAs",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "missing-data",
+            "extensionarray"
+          ]
+        },
+        {
+          "number": 17931,
+          "title": "MultiIndex with NaNs reported as non sorted",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "missing-data",
+            "multiindex"
+          ]
+        }
+      ]
+    },
+    "question_surface": {
+      "repo": "pandas-dev/pandas",
+      "surface": "question_surface",
+      "n": 1,
+      "counts": {
+        "bug": 1
+      },
+      "rates": {
+        "bug": 1.0,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "wilson_lower": {
+        "bug": 0.2065,
+        "feature": 0.0,
+        "docs": 0.0,
+        "question": 0.0
+      },
+      "sampled_numbers": [
+        21574
+      ],
+      "scanned_closed_issues": 1000,
+      "excluded_prior_numbers": [],
+      "sampled": [
+        {
+          "number": 21574,
+          "title": "Can set but not get item with tuple index",
+          "category": "bug",
+          "maintainer_labels": [
+            "bug",
+            "indexing",
+            "nested data"
+          ]
+        }
+      ]
+    }
+  }
+}

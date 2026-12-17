@@ -28,6 +28,10 @@ FACTS = {
         "only on profile evidence: frozen 81.1 percent, feature "
         "recall 95.0 percent, fresh holdout 48.5 percent base and v4, "
         "question recall 20.0 and docs recall 40.0 percent weak. "
+        "V5 preregistered larger fresh holdout 75 issues: 53.3 percent, "
+        "docs recall 61.5 percent, question recall 9.5 percent, "
+        "latency mean 5.957s p95 15.71s, 17 errors counted wrong, "
+        "mixed negative, prior default stands. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (

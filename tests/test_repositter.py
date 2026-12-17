@@ -1313,3 +1313,53 @@ def test_benchmark_v4_proof_and_decision():
     recent=proof["recent25_profiles"]["vercel/next.js"]
     assert recent["n"]==25 and recent["feature_rate"]>=0.60
     assert recent["feature_wilson_lower"]>0.50
+
+def test_benchmark_v5_question_and_docs_intent_gate():
+    from repositter.benchmark import intent_gate, signal_scores, secondary_category
+    q={"title":"Is SSL certificate pinning supported?","body_excerpt":"How do I enable it, am I missing something?"}
+    assert signal_scores(q,"v5")["question"]>=3
+    assert intent_gate(q,"feature")=="question_intent"
+    assert secondary_category(q,"feature")=="question"
+    # explicit change request vetoes the question gate
+    change={"title":"Is there a way? Feature request: please add support","body_excerpt":"please add this capability"}
+    assert intent_gate(change,"feature") is None
+    d={"title":"Add localization files to your documentation","body_excerpt":"documentation example guide tutorial"}
+    assert intent_gate(d,"feature")=="docs_remedy"
+    assert secondary_category(d,"feature")=="docs"
+    # weak disagreement never adjudicates, latency bound
+    weak={"title":"Crash on save","body_excerpt":"traceback exception"}
+    assert intent_gate(weak,"bug") is None
+
+def test_benchmark_v5_surface_profiles_and_promotion():
+    from repositter.taxonomy import build_surface_profile, promote_v5
+    question=build_surface_profile("o/r","question_surface",
+        [{"number":i,"category":"question"} for i in range(30)])
+    assert question["n"]==30 and question["rates"]["question"]==1.0
+    primary,secondary,record=promote_v5({"title":"Is x supported?"},
+        "feature","question",{"question_surface":question},question_intent=True)
+    assert (primary,secondary)==("question","feature") and record["surface"]=="question_surface"
+    docs=build_surface_profile("o/r","docs_surface",
+        [{"number":i,"category":"docs"} for i in range(30)])
+    assert promote_v5({"title":"Documentation example"},"feature","docs",
+        {"docs_surface":docs})[:2]==("docs","feature")
+    weak=build_surface_profile("o/r","question_surface",
+        [{"number":i,"category":"question"} for i in range(10)])
+    assert promote_v5({"title":"Is x supported?"},"feature","question",
+        {"question_surface":weak},question_intent=True)[2] is None
+    assert promote_v5({"title":"Is x supported?"},"feature","question",{},
+        question_intent=True)[2] is None
+
+def test_benchmark_v5_proof_disjoint_and_decision():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v5.json").read_text())
+    holdout={(r["repo"],r["number"]) for r in proof["holdout"]["rows"]}
+    assert proof["holdout"]["n"]>=60
+    for repo,surfaces in proof["profiles"].items():
+        for profile in surfaces.values():
+            assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout
+    decision=proof["decision"]
+    assert decision["v5_default"]==all(v for k,v in decision.items() if k!="v5_default")
+    assert proof["holdout"]["v5"]["per_category"]["docs"]["support"]>10
+    assert proof["holdout"]["v5"]["per_category"]["question"]["support"]>10

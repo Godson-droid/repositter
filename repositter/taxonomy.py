@@ -55,3 +55,51 @@ def promote(item,primary,secondary,profile):
       f"{target}_rate":profile[f"{target}_rate"],
       f"{target}_wilson_lower":profile[f"{target}_wilson_lower"]}
     return target,primary,record
+
+# V5 surface profiles, preregistered in
+# docs/BENCHMARK_V5_PREREGISTRATION.md. Larger disjoint profiles:
+# docs surface and question surface, recent 50 labelled rows each.
+DOCS_SURFACE=re.compile(r"documentation|docs?\b|example|guide|tutorial|readme|clarif|document",re.I)
+QUESTION_SURFACE=re.compile(r"^\s*(how|why|what|when|where|is|are|can|could|does|do|should)\b|\?\s*$|how (do|to|can)|is it possible|can i|why (does|is|do)|supported|expected behaviou?r|am i missing|is this (intended|expected|normal)",re.I)
+
+def build_surface_profile(repo,surface,sampled):
+    counts={}
+    for r in sampled: counts[r["category"]]=counts.get(r["category"],0)+1
+    n=len(sampled)
+    return {"repo":repo,"surface":surface,"n":n,"counts":counts,
+      "rates":{c:round(counts.get(c,0)/n,4) if n else 0 for c in ("bug","feature","docs","question")},
+      "wilson_lower":{c:wilson_lower(counts.get(c,0),n) for c in ("bug","feature","docs","question")},
+      "sampled_numbers":[r["number"] for r in sampled]}
+
+def _surface_evidence(profile,category):
+    return bool(profile and profile["n"]>=MIN_N
+      and profile["rates"].get(category,0)>=MIN_RATE
+      and profile["wilson_lower"].get(category,0)>MIN_WILSON_LOWER)
+
+def promote_v5(item,primary,secondary,profiles,question_intent=False):
+    """Profile promotion for docs and question surfaces.
+
+    profiles: {docs_surface: profile, question_surface: profile}.
+    Same thresholds as v4. Recorded with evidence, never silent.
+    """
+    profiles=profiles or {}
+    docs_profile=profiles.get("docs_surface")
+    question_profile=profiles.get("question_surface")
+    target=None; profile=None; surface=None
+    if primary=="feature" and secondary=="docs" and _surface_evidence(docs_profile,"docs"):
+        target,profile,surface="docs",docs_profile,"docs_surface"
+    elif primary=="docs" and secondary=="feature" and _surface_evidence(docs_profile,"feature"):
+        target,profile,surface="feature",docs_profile,"docs_surface"
+    elif primary in ("bug","feature") and secondary=="question" and question_intent and _surface_evidence(question_profile,"question"):
+        target,profile,surface="question",question_profile,"question_surface"
+    elif primary=="question":
+        for cand in ("bug","feature"):
+            if _surface_evidence(question_profile,cand):
+                target,profile,surface=cand,question_profile,"question_surface"; break
+    if not target:
+        return primary,secondary,None
+    record={"from":primary,"to":target,"repo":profile["repo"],"surface":surface,
+      "profile_n":profile["n"],"profile_counts":profile["counts"],
+      f"{target}_rate":profile["rates"][target],
+      f"{target}_wilson_lower":profile["wilson_lower"][target]}
+    return target,primary,record

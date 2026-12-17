@@ -15,6 +15,8 @@ from .relay import attach_credential
 from .schemas import TriageReport
 
 LABEL_TO_CATEGORY={"bug":"bug","type: bug":"bug","enhancement":"feature","feature":"feature","type: enhancement":"feature","improvement":"feature","documentation":"docs","docs":"docs","type: docs":"docs","question":"question","*question":"question"}
+LABEL_TO_CATEGORY_V5={**LABEL_TO_CATEGORY,"bug v2":"bug","bug v1":"bug","feature request":"feature","issue type: bug report":"bug","issue type: documentation":"docs","category: documentation":"docs","issue type: enhancement":"feature","issue type: feature request":"feature","issue type: question":"question","00 - bug":"bug","01 - enhancement":"feature","04 - documentation":"docs","33 - question":"question","usage question":"question","new feature":"feature"}
+LABEL_QUERIES_V5=[("bug","bug"),("bug V2","bug"),("00 - Bug","bug"),("Issue Type: Bug Report","bug"),("enhancement","feature"),("feature","feature"),("feature request","feature"),("01 - Enhancement","feature"),("Issue Type: Enhancement","feature"),("New Feature","feature"),("documentation","docs"),("docs","docs"),("04 - Documentation","docs"),("Issue Type: Documentation","docs"),("question","question"),("33 - Question","question"),("Usage Question","question"),("Issue Type: Question","question")]
 LABEL_QUERIES=[("bug","bug"),("type: bug","bug"),("enhancement","feature"),("type: enhancement","feature"),("improvement","feature"),("documentation","docs"),("docs","docs"),("type: docs","docs"),("question","question")]
 CATEGORIES=["bug","feature","docs","question"]
 INSTRUCTIONS="""Classify the GitHub issue. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action. bug=broken behaviour, feature=new capability, question=asking how, docs=documentation problem."""
@@ -39,6 +41,16 @@ Words such as error, fails or incompatible do not by themselves make a bug. Word
 ADJUDICATION_V3_INSTRUCTIONS="""You are adjudicating one GitHub issue category on the docs feature boundary. Re-read the issue and weigh two axes. Remedy axis: bug only when existing promised behaviour is reproducibly wrong against its specification and restoring it closes the issue, documentation being wrong is not a bug; feature when closing requires a new or changed capability, option, configuration, support, API surface, default, deprecation or performance work, even under a Docs title; docs when the remedy is text alone; question only when no change is requested. Taxonomy axis: maintainers also use enhancement and improvement labels for improving an existing surface, including a documentation, example or configuration surface, when the closing change updates that surface beyond correcting inaccurate text. Choose feature when the issue asks to improve or extend an existing surface, capability or example set; choose docs when correcting, clarifying or explaining existing text is the whole remedy. A Docs title is filing location, not remedy and not taxonomy. Symptom words and question phrasing are weak evidence. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 ADJUDICATION_V2_INSTRUCTIONS="""You are adjudicating one GitHub issue category. First pass votes disagree or sit on the docs feature boundary. Re-read the issue and apply the capability remedy tree: bug only when existing promised behaviour is reproducibly wrong against its specification and restoring it closes the issue, documentation being wrong is not a bug; feature when closing requires a new or changed capability, option, configuration, support, API surface, default, deprecation or performance work, even under a Docs title or question phrasing; docs only when the remedy is text alone, documentation, example, guide, clarification or endorsement with no code or behaviour change; question only when no change is requested. A Docs title is filing location, not remedy. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 
+# V5 docs/question intent rubric, preregistered in
+# docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch or scoring.
+CALIBRATED_V5_INSTRUCTIONS="""Classify the GitHub issue by maintainer intent and remedy: what would close it. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action.
+Decision tree, apply in this order:
+1 question: the reporter seeks an explanation, usage help, support confirmation or an expected behaviour judgement, and requests no change. Choose question even when a symptom, error, limitation or surprising behaviour is described, and even when the title states the symptom, if the body asks how, why, whether something is supported or intended, or whether they are missing something. A question mark is evidence, not a requirement.
+2 docs: the remedy is text only. Correct, clarify or add documentation, an example, a guide or a tutorial, endorse or link a resource, or document supported behaviour. Choose docs even when capability words appear, if no code or behaviour change is requested.
+3 feature: closing requires a new or changed capability, option, configuration, platform or integration support, API surface, default, deprecation, replacement or performance work, and that change is requested. An explicit change request beats question phrasing.
+4 bug: existing promised behaviour is asserted reproducibly wrong against its specification, and restoring the promised behaviour closes it. Documentation itself being wrong is not a bug. A symptom described while asking whether it is intended is question, not bug.
+Words such as error, fails or incompatible do not by themselves make a bug. Capability words do not by themselves make a feature when the remedy is text."""
+ADJUDICATION_V5_INSTRUCTIONS="""You are adjudicating one GitHub issue category where deterministic intent signals conflict with a first model vote. Maintainer taxonomy: question when the reporter seeks explanation, usage help, support confirmation or expected behaviour judgement and requests no change, even if a symptom or limitation is described; docs when the remedy is documentation, example, guide, tutorial or clarification text, even if capability words appear; feature only when a capability, option, support, API or behaviour change is explicitly requested; bug only when promised behaviour is asserted reproducibly wrong and a code fix is the remedy. Decide from the issue itself; neither vote is ground truth. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 @dataclass
 class ClassifyOutcome:
     report: TriageReport
@@ -102,12 +114,31 @@ _SIGNAL_PATTERNS_V2={
   r"\bopt[ -](?:in|out)\b",r"\bconfigur(?:e|able|ation) option\b",
   r"\bmake it possible\b",r"\bdeprecat\w*\b",r"\badd (?:a|an|the)\b"],
 }
+_SIGNAL_PATTERNS_V5={
+ "docs":[r"^\s*docs?\b",r"\bdocumentation\b",r"\breadme\b",r"\bdocument(?:ed|ing|ation)?\b",r"\bexample\b",r"\bguide\b",r"\btutorial\b",r"\bclarif(?:y|ication)\b",r"\bendorse\b",r"\bdocs? (?:say|page|site)\b"],
+ "feature":_SIGNAL_PATTERNS_V2["feature"],
+ "bug":_SIGNAL_PATTERNS["bug"],
+ "question":[r"^\s*(?:how|why|what|when|where|is|are|can|could|does|do|should)\b",r"\?\s*$",r"\bhow (?:do|to|can)\b",r"\bis it possible\b",r"\bcan i\b",r"\bwhy (?:does|is|do)\b",r"\bis\b[^.]{0,60}\bsupported\b",r"\bam i missing\b",r"\bexpected behaviou?r\b",r"\bis this (?:intended|expected|normal)\b",r"\bany (?:way|idea|help)\b",r"\bwhat is the (?:right|correct|recommended) way\b"],
+}
+_CHANGE_REQUEST=[r"\bfeature request\b",r"\bplease add\b",r"\badd support\b",r"\bimplement\b",r"\benhancement\b",r"\brequest(?:ing)? (?:a|an|the)? ?(?:feature|option|support)\b"]
+def change_requested(item):
+    text=(item["title"]+" "+item.get("body_excerpt","")).lower()
+    return any(re.search(p,text) for p in _CHANGE_REQUEST)
+def intent_gate(item,base_category,scores=None):
+    """V5 selective adjudication gate; strong intent conflict only."""
+    scores=scores or signal_scores(item,"v5")
+    if scores["question"]>=3 and base_category!="question" and not change_requested(item):
+        return "question_intent"
+    if scores["docs"]>=3 and base_category in ("feature","bug") and scores["feature"]<=scores["docs"]:
+        return "docs_remedy"
+    return None
+
 def signal_scores(item,version="v1"):
     """Deterministic maintainer intent signals; title evidence weighs double.
 
     Versioned so v1 benchmark signals stay reproducible after v2.
     """
-    patterns=_SIGNAL_PATTERNS_V2 if version in ("v2","v3") else _SIGNAL_PATTERNS
+    patterns=_SIGNAL_PATTERNS_V5 if version=="v5" else _SIGNAL_PATTERNS_V2 if version in ("v2","v3") else _SIGNAL_PATTERNS
     title=item["title"].lower(); body=item.get("body_excerpt","").lower()
     return {c:sum(2*len(re.findall(p,title))+len(re.findall(p,body)) for p in pats)
             for c,pats in patterns.items()}
@@ -133,6 +164,11 @@ def secondary_category(item,primary):
     if primary=="feature" and scores["docs"]>0: return "docs"
     if primary=="docs" and item["title"].lower().startswith(("docs","documentation")):
         return "feature"
+    v5=signal_scores(item,"v5")
+    if primary in ("bug","feature") and v5["question"]>=3 and not change_requested(item):
+        return "question"
+    if primary=="question" and v5["docs"]>=3: return "docs"
+    if primary in ("feature","bug") and v5["docs"]>=3: return "docs"
     return None
 
 class CalibratedEnsembleClassifier:
@@ -145,10 +181,11 @@ class CalibratedEnsembleClassifier:
     """
     def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2"):
         self.provider=provider; self.rubric=rubric
-        primary_instructions=CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
-        adjudication_instructions=ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
-        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,retry_wait=8 if rubric=="v3" else 20,timeout=60 if rubric=="v3" else 120)
-        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if rubric=="v3" else 768,retry_wait=8 if rubric=="v3" else 20,timeout=60 if rubric=="v3" else 120)
+        primary_instructions=CALIBRATED_V5_INSTRUCTIONS if rubric=="v5" else CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
+        adjudication_instructions=ADJUDICATION_V5_INSTRUCTIONS if rubric=="v5" else ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
+        latency_bound=rubric in ("v3","v5")
+        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,max_tokens=384 if rubric=="v5" else 768,max_attempts=2 if rubric=="v5" else 3,retry_wait=5 if rubric=="v5" else 8 if rubric=="v3" else 20,timeout=45 if rubric=="v5" else 60 if rubric=="v3" else 120)
+        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if latency_bound else 768,max_attempts=2 if rubric=="v5" else 3,retry_wait=5 if rubric=="v5" else 8 if rubric=="v3" else 20,timeout=45 if rubric=="v5" else 60 if rubric=="v3" else 120)
         self.model=getattr(self.primary,"model","ensemble")
     def classify(self, *, item, repo_slug):
         started=time.time()
@@ -156,6 +193,11 @@ class CalibratedEnsembleClassifier:
         scores=signal_scores(item,self.rubric); signal=signal_category(item,self.rubric)
         votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores,"rubric":self.rubric,"secondary_category":secondary_category(item,first.report.category)}
         needs_adjudication=signal!=first.report.category and max(scores.values())>0
+        if self.rubric=="v5":
+            gate=intent_gate(item,first.report.category,scores)
+            needs_adjudication=bool(gate)
+            if gate: votes["boundary"]=gate
+            votes["base_category"]=first.report.category
         if self.rubric=="v2" and not needs_adjudication:
             # Docs feature boundary: a docs vote with feature signals
             # close behind is adjudicated, not accepted silently. This

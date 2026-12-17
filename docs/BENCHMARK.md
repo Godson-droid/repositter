@@ -236,3 +236,61 @@ rubric; v3 stays a published negative.
 Rerun v4:
 
     python scripts/benchmark_v4.py --holdout --per-class 5 --sleep 2
+
+## V5 docs and question intent, preregistered, mixed negative published
+
+V5 was preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before
+any v5 profile fetch, holdout fetch or scoring: question intent
+signals with explicit change request veto, docs remedy gate,
+selective adjudication only on strong intent conflict for latency,
+and larger disjoint surface taxonomy profiles (docs surface and
+question surface, recent 50 labelled rows each, scanned from up to
+1000 recent closed issues per repository, prior scored and profile
+numbers excluded, holdout excludes profile numbers). Fresh holdout:
+75 closed issues in six repositories never scored before
+(pydantic/pydantic, sqlalchemy/sqlalchemy, Textualize/rich,
+python/mypy, numpy/numpy, pandas-dev/pandas), support bug 17,
+feature 24, docs 13, question 21, labels stripped, Gemini
+gemini-3.5-flash-lite, errors counted wrong, checkpoint resume
+never reclassified completed rows. Proof:
+runs/benchmark/proof-v5.json, dataset and checkpoint beside it.
+
+| Set | Classifier | Accuracy | Keyword baseline |
+| --- | --- | --- | --- |
+| Fresh holdout 75, v5 base vote | v5 intent rubric | 53.3% (40 of 75) | 41.3% |
+| Fresh holdout 75, v5 gated and profile | selective adjudication plus surface profiles | 53.3% (40 of 75) | 41.3% |
+
+| Category | Support | Precision | Recall |
+| --- | --- | --- | --- |
+| bug | 17 | 0.542 | 0.765 |
+| feature | 24 | 0.850 | 0.708 |
+| docs | 13 | 0.800 | 0.615 |
+| question | 21 | 0.500 | 0.095 |
+
+Docs recall 61.5 percent is up from v4 holdout 40.0 percent and
+above frozen 56.7 percent. Question recall 9.5 percent is down
+from v4 holdout 20.0 percent: maintainers in these repositories
+label symptom stated issues question, and question intent signals
+rarely fired on them. Latency mean 5.957s, p50 5.878s, p95 15.71s,
+against v4 holdout mean 25.739s and p95 93.224s; selective
+adjudication fired on one row. Seventeen rows errored under free
+tier 429 and 503 limits across repeated checkpoint resumes and
+count wrong, so latency includes zero second error rows; completed
+rows alone mean 7.703s and p95 16.308s, still far below v4.
+Tokens 39,611 in, 10,302 out, modelled $0.1616 per 1000 at the
+same stated rates, free tier.
+
+Profile layer fired zero promotions, published plainly: question
+surface profiles were too small to meet thresholds (n 0 to 7 per
+repository in the recent scan) and docs surface profiles were bug
+dominated (for example pydantic 43 bug of 50, sqlalchemy 44 of
+50), because body level docs and example words appear in bug
+reports. Larger profiles therefore did not fix question taxonomy.
+Decision rule failed on question recall above 20.0 percent, while
+accuracy at base, docs recall and latency conditions passed. V5
+is therefore a mixed negative result and the prior default, v2
+rubric with v4 taxonomy promotion, stands.
+
+Rerun v5:
+
+    python scripts/benchmark_v5.py --per-class 4 --concurrency 3
