@@ -1195,3 +1195,68 @@ def test_benchmark_v2_proof_artifact_and_decision_rule():
             > v1["model"]["per_category"]["feature"]["recall"])
     assert v2["model"]["per_category"]["docs"]["recall"]>=0.5
     assert (root/"docs/BENCHMARK_V2_PREREGISTRATION.md").exists()
+
+def test_benchmark_v3_boundary_both_directions_and_latency_caps():
+    from repositter.benchmark import (CalibratedEnsembleClassifier,
+        ClassifyOutcome, GroqClassifier, ADJUDICATION_V3_INSTRUCTIONS)
+    from repositter.schemas import TriageReport
+    assert "enhancement" in ADJUDICATION_V3_INSTRUCTIONS
+    assert "vercel" not in ADJUDICATION_V3_INSTRUCTIONS.lower()
+    calls=[]
+    class Fake:
+        model="fake"
+        def __init__(self,category): self.category=category
+        def classify(self,*,item,repo_slug,context=""):
+            calls.append(context)
+            return ClassifyOutcome(report=TriageReport(
+                item_number=1,item_kind="issue",title=item["title"],
+                category=self.category,priority="low",summary="s",
+                suggested_labels=[],suggested_next_action="n"),seconds=0.1)
+    # feature primary with docs signal adjudicates under v3, and the
+    # reverse docs primary with feature signal adjudicates too
+    item={"number":1,"kind":"issue","title":"Docs: enable polling option",
+          "body_excerpt":"Please allow configuring the interval."}
+    out=CalibratedEnsembleClassifier(primary=Fake("feature"),
+        adjudicator=Fake("docs"),rubric="v3").classify(item=item,repo_slug="o/r")
+    assert out.report.category=="docs"
+    assert out.attempts[0]["votes"]["boundary"]=="docs_feature_v3"
+    out=CalibratedEnsembleClassifier(primary=Fake("docs"),
+        adjudicator=Fake("feature"),rubric="v3").classify(item=item,repo_slug="o/r")
+    assert out.report.category=="feature"
+    # bug agreement is not boundary adjudicated
+    calls.clear()
+    crash={"number":2,"kind":"issue","title":"Crash traceback regression",
+           "body_excerpt":"exception broken"}
+    out=CalibratedEnsembleClassifier(primary=Fake("bug"),
+        adjudicator=Fake("docs"),rubric="v3").classify(item=crash,repo_slug="o/r")
+    assert out.report.category=="bug" and len(calls)==1
+    # latency caps are wired on the real classifiers
+    ens=CalibratedEnsembleClassifier(provider="gemini",rubric="v3")
+    assert ens.adjudicator.max_tokens==384 and ens.primary.retry_wait==8
+    assert ens.primary.timeout==60
+    assert GroqClassifier(provider="gemini").max_tokens==768
+
+def test_quorum_deadline_bounds_slow_router_and_records_it():
+    import time
+    from repositter.quorum import quorum_classify
+    def fast(category):
+        def fn(item,slug): return _vote("gemini",category)
+        return fn
+    def slow(item,slug):
+        time.sleep(1.0); return _vote("portal-gemma","docs")
+    started=time.time()
+    r=quorum_classify({"number":1,"kind":"issue","title":"t"},
+        routers=[("gemini",fast("bug")),("groq",lambda i,s:_vote("groq","bug")),
+                 ("portal-gemma",slow)],deadline_seconds=0.2)
+    assert time.time()-started<0.8
+    assert r.consensus_category=="bug" and r.agreement=="unanimous"
+    late=[v for v in r.votes if v.router=="portal-gemma"][0]
+    assert late.ok is False and "deadline exceeded" in late.error
+
+def test_secondary_category_captures_docs_enhancement_boundary():
+    from repositter.benchmark import secondary_category
+    docs_title={"title":"Docs: Contradiction in caching","body_excerpt":"documentation issue"}
+    assert secondary_category(docs_title,"docs")=="feature"
+    capability={"title":"Docs: enable polling option","body_excerpt":"allow configuring"}
+    assert secondary_category(capability,"feature")=="docs"
+    assert secondary_category({"title":"Crash","body_excerpt":"traceback"},"bug") is None

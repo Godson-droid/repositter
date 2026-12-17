@@ -33,7 +33,7 @@ proven separately in the Portal proof.
 | Frozen 36, original | plain, Groq gpt-oss-120b | 63.9% (23 of 36) | 50.0% |
 | Frozen 36, control | plain, Gemini flash lite | 63.9% (23 of 36) | 50.0% |
 | Frozen 36, upgraded | calibrated ensemble, Gemini flash lite | 66.7% (24 of 36) | 50.0% |
-| Expanded 90, upgraded | calibrated ensemble, Gemini flash lite | 70.0% (62 of 90) | 52.2% |
+| Expanded 90, upgraded | calibrated ensemble, Gemini flash lite | 68.9% (62 of 90) | 52.2% |
 
 Expanded support: bug 40, feature 20, docs 30, question 0. Question had
 no unambiguous closed examples in these repositories, so no question
@@ -94,7 +94,7 @@ so this is not an untouched holdout claim.
 | docs | 30 | 0.630 | 0.567 |
 | question | 0 | 0.000 | None |
 
-The preregistered decision rule passed: accuracy did not fall (70.0 to
+The preregistered decision rule passed: accuracy did not fall (68.9 to
 70.0 percent), feature recall rose (40.0 to 45.0 percent, frozen 37.5
 to 50.0 percent), docs recall stayed above the 50 percent floor (60.0
 to 56.7 percent). V2 is therefore the default rubric; v1 stays
@@ -113,6 +113,56 @@ community-projects 25 newest 237, repositter 0.
 Rerun v2:
 
     python scripts/benchmark.py --dataset runs/benchmark/dataset-expanded90.json --frozen-manifest runs/benchmark/dataset-frozen36-manifest.json --classifier calibrated-ensemble --rubric v2 --provider gemini --model gemini-3.5-flash-lite --sleep 2 --checkpoint runs/benchmark/checkpoint-expanded90-v2.jsonl --out runs/benchmark/proof-expanded90-v2.json
+
+## V3 boundary adjudication, preregistered, negative result published
+
+V3 was preregistered in docs/BENCHMARK_V3_PREREGISTRATION.md before
+any v3 call: docs feature boundary adjudication in both directions,
+enhancement semantics in the adjudicator only, no repository specific
+rule, latency caps, one shot over the full frozen expanded 90, same
+provider and model, publish regardless. Audit behind it: all 10 docs
+predicted feature misses in v2 are Docs titled vercel/next.js issues
+labelled improvement whose bodies mostly ask for documentation text
+to be corrected, while docs truth elsewhere includes capability
+requests carrying a documentation label. Taxonomy differs by
+repository; remedy alone cannot see that axis.
+
+| Set | Classifier | Accuracy | Keyword baseline |
+| --- | --- | --- | --- |
+| Expanded 90, v3 | boundary adjudication ensemble, Gemini flash lite | 68.9% (62 of 90) | 52.2% |
+| Frozen 36, v3 | boundary adjudication ensemble, Gemini flash lite | 66.7% (24 of 36) | 50.0% |
+
+| Category | Support | Precision | Recall |
+| --- | --- | --- | --- |
+| bug | 40 | 0.818 | 0.900 |
+| feature | 20 | 0.474 | 0.450 |
+| docs | 30 | 0.630 | 0.567 |
+| question | 0 | None | None |
+
+Decision rule failed: accuracy fell below v2 70.0 percent and feature
+recall did not rise above 45.0 percent, although docs recall stayed
+above the 50 percent floor at 56.7 percent. V2 therefore stays the
+default rubric and v3 is published as a negative result, proof in
+runs/benchmark/proof-expanded90-v3.json beside v1 and v2, checkpoint
+in runs/benchmark/checkpoint-expanded90-v3.jsonl. Latency v3 mean
+12.450s, p50 7.579s, p95 37.655s, worse than v2 despite the caps,
+because extra boundary adjudication and retry waits dominate; that
+tradeoff is stated, not cleaned. Tokens 75,826 in, 20,034 out,
+modelled $0.2599 per 1000 at the same stated rates, free tier.
+
+Product fix that does not game the score: the ensemble now records a
+secondary category on the docs feature boundary, primary docs with
+secondary feature for Docs titled enhancement issues and the reverse
+for capability issues with documentation signals, so the held
+proposal can carry both taxonomy axes for maintainer approval.
+Secondary capture is not claimed as benchmark recall. Hidden weak
+spots audit: docs/HIDDEN_WEAK_SPOTS_AUDIT.md. Quorum deadline mode
+bounds Portal latency in chat classify, recorded as a deadline
+exceeded vote, never dropped silently.
+
+Rerun v3:
+
+    python scripts/benchmark.py --dataset runs/benchmark/dataset-expanded90.json --frozen-manifest runs/benchmark/dataset-frozen36-manifest.json --classifier calibrated-ensemble --rubric v3 --provider gemini --model gemini-3.5-flash-lite --sleep 2 --checkpoint runs/benchmark/checkpoint-expanded90-v3.jsonl --out runs/benchmark/proof-expanded90-v3.json
 
 ## Multi repo scan
 

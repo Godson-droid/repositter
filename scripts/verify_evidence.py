@@ -30,6 +30,7 @@ def checks():
       ("issue 1230 links and narrowing","openminion/issues/1230" in readme and "openminion/issues/1230" in judge and "narrowing" in readme and "narrowing" in judge),
       ("publish message current",f"{test_count} tests" in publish and "quorum chat" in publish and "benchmark 90" in publish and "62 tests" not in publish),
       ("benchmark v2 preregistered proof",load("runs/benchmark/proof-expanded90-v2.json")["rubric"]=="v2" and load("runs/benchmark/proof-expanded90-v2.json")["model"]["n"]==90 and load("runs/benchmark/proof-expanded90-v2.json")["model"]["accuracy"]>=load("runs/benchmark/proof-expanded90.json")["model"]["accuracy"] and (ROOT/"docs/BENCHMARK_V2_PREREGISTRATION.md").exists()),
+      ("benchmark v3 preregistered negative published",load("runs/benchmark/proof-expanded90-v3.json")["rubric"]=="v3" and load("runs/benchmark/proof-expanded90-v3.json")["model"]["n"]==90 and (ROOT/"docs/BENCHMARK_V3_PREREGISTRATION.md").exists() and "negative result" in (ROOT/"docs/BENCHMARK.md").read_text()),
       ("benchmark expanded90 ensemble",load("runs/benchmark/proof-expanded90.json")["model"]["n"]==90 and load("runs/benchmark/proof-expanded90.json")["model"]["accuracy"]>load("runs/benchmark/proof-expanded90.json")["keyword_baseline"]["accuracy"] and load("runs/benchmark/proof-expanded90.json")["frozen_subset"]["model"]["n"]==36),
     ]
 def main():

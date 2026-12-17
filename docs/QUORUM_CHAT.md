@@ -67,27 +67,10 @@ does not call a model from the browser and no key is exposed.
 
 ## Tests
 
-87 tests passing, including quorum majority with dissent preserved,
+90 tests passing, including quorum majority with dissent preserved,
 unanimous and single agreement, tie broken by precedence and stated,
 router failure tolerated, all routers failing raises, concurrent
 latency, chat grounded intents, chat explaining dissent, chat
 classify through the quorum, multi turn compare, summary, verdict
 references, correction and note memory, the Portal quorum proof
 refusal without a key, and the recorded proof shape.
-
-## Gap closure update (2026-12-17)
-
-- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature recall 45%); evidence verifier 18 checks.
-- Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
-- Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
-
-| Item | Portal label | Confidence | HTTP | Completion | Latency | Tokens |
-|---|---|---:|---:|---|---:|---:|
-| Crash on startup with traceback | bug | 0.98 | 200 | chatcmpl-572 | 47341 ms | 502 |
-| Docs: how to enable polling | docs | 0.98 | 200 | chatcmpl-500 | 64292 ms | 455 |
-| Add support for webhook retries | feature | 0.98 | 200 | chatcmpl-387 | 37674 ms | 423 |
-| Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
-
-With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
-- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/uADL-H1vrHY - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
-- Video: gap Voice3 cut is public at https://youtu.be/uADL-H1vrHY (3:04).

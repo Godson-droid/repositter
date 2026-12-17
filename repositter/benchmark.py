@@ -36,6 +36,7 @@ Decision tree, apply in this order:
 3 docs: the remedy is text only. Correct, clarify or add documentation, an example or a guide, endorse or link a resource, or explain supported behaviour. No code or behaviour change is requested.
 4 question: the reporter only seeks an explanation and requests no change of any kind.
 Words such as error, fails or incompatible do not by themselves make a bug. Words such as how, why or can I do not by themselves make a question."""
+ADJUDICATION_V3_INSTRUCTIONS="""You are adjudicating one GitHub issue category on the docs feature boundary. Re-read the issue and weigh two axes. Remedy axis: bug only when existing promised behaviour is reproducibly wrong against its specification and restoring it closes the issue, documentation being wrong is not a bug; feature when closing requires a new or changed capability, option, configuration, support, API surface, default, deprecation or performance work, even under a Docs title; docs when the remedy is text alone; question only when no change is requested. Taxonomy axis: maintainers also use enhancement and improvement labels for improving an existing surface, including a documentation, example or configuration surface, when the closing change updates that surface beyond correcting inaccurate text. Choose feature when the issue asks to improve or extend an existing surface, capability or example set; choose docs when correcting, clarifying or explaining existing text is the whole remedy. A Docs title is filing location, not remedy and not taxonomy. Symptom words and question phrasing are weak evidence. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 ADJUDICATION_V2_INSTRUCTIONS="""You are adjudicating one GitHub issue category. First pass votes disagree or sit on the docs feature boundary. Re-read the issue and apply the capability remedy tree: bug only when existing promised behaviour is reproducibly wrong against its specification and restoring it closes the issue, documentation being wrong is not a bug; feature when closing requires a new or changed capability, option, configuration, support, API surface, default, deprecation or performance work, even under a Docs title or question phrasing; docs only when the remedy is text alone, documentation, example, guide, clarification or endorsement with no code or behaviour change; question only when no change is requested. A Docs title is filing location, not remedy. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 
 @dataclass
@@ -59,27 +60,27 @@ class GroqClassifier:
     OpenRouter routes exist because free tier caps are a real benchmark
     constraint and the proof must name the route actually used.
     """
-    def __init__(self, model=None, opener=None, instructions=INSTRUCTIONS, provider="groq", max_attempts=3):
+    def __init__(self, model=None, opener=None, instructions=INSTRUCTIONS, provider="groq", max_attempts=3, max_tokens=768, retry_wait=20, timeout=120):
         route=_PROVIDER_ROUTES[provider]
         self.provider=provider; self.url,self.credential,self.hosts,self.env_key,default_model=route
-        self.model=model or default_model; self.opener=opener or urllib.request.urlopen; self.instructions=instructions; self.max_attempts=max_attempts
+        self.model=model or default_model; self.opener=opener or urllib.request.urlopen; self.instructions=instructions; self.max_attempts=max_attempts; self.max_tokens=max_tokens; self.retry_wait=retry_wait; self.timeout=timeout
     def classify(self, *, item, repo_slug, context=""):
         prompt=f"{self.instructions}\n{context}\nRepo {repo_slug}\nNumber {item['number']}\nTitle {item['title']}\nBody:\n{item.get('body_excerpt','')[:1200]}"
-        body=json.dumps({"model":self.model,"messages":[{"role":"user","content":prompt}],"max_tokens":768,"temperature":0,"response_format":{"type":"json_object"}}).encode()
+        body=json.dumps({"model":self.model,"messages":[{"role":"user","content":prompt}],"max_tokens":self.max_tokens,"temperature":0,"response_format":{"type":"json_object"}}).encode()
         started=time.time()
         for attempt in range(self.max_attempts):
             req=urllib.request.Request(self.url,data=body,method="POST",headers={"Content-Type":"application/json","User-Agent":"RepoSitter benchmark"})
             attach_credential(req,self.credential,self.hosts,self.env_key)
             try:
-                with self.opener(req,timeout=120) as resp:
+                with self.opener(req,timeout=self.timeout) as resp:
                     payload=json.loads(resp.read().decode())
                 break
             except urllib.error.HTTPError as exc:
                 if exc.code not in (429,500,502,503) or attempt==self.max_attempts-1: raise
-                time.sleep(20*(attempt+1))
+                time.sleep(self.retry_wait*(attempt+1))
             except (urllib.error.URLError,ConnectionError):
                 if attempt==self.max_attempts-1: raise
-                time.sleep(15*(attempt+1))
+                time.sleep(min(15,self.retry_wait)*(attempt+1))
         content=payload["choices"][0]["message"]["content"]
         parsed=_extract_json_object(content)
         if parsed is None: raise ValueError("no JSON in model reply")
@@ -106,7 +107,7 @@ def signal_scores(item,version="v1"):
 
     Versioned so v1 benchmark signals stay reproducible after v2.
     """
-    patterns=_SIGNAL_PATTERNS_V2 if version=="v2" else _SIGNAL_PATTERNS
+    patterns=_SIGNAL_PATTERNS_V2 if version in ("v2","v3") else _SIGNAL_PATTERNS
     title=item["title"].lower(); body=item.get("body_excerpt","").lower()
     return {c:sum(2*len(re.findall(p,title))+len(re.findall(p,body)) for p in pats)
             for c,pats in patterns.items()}
@@ -119,6 +120,21 @@ def heuristic_category(item):
     best=max(scores,key=scores.get)
     return best if scores[best] else "bug"
 
+def secondary_category(item,primary):
+    """Boundary second label for the held proposal, never a score claim.
+
+    Docs titled enhancement issues are primary docs by remedy and
+    secondary feature by maintainer taxonomy; capability issues with
+    documentation signals are the reverse. Recording both axes lets a
+    maintainer approve both labels instead of forcing one taxonomy.
+    """
+    scores=signal_scores(item,"v2")
+    if primary=="docs" and scores["feature"]>0: return "feature"
+    if primary=="feature" and scores["docs"]>0: return "docs"
+    if primary=="docs" and item["title"].lower().startswith(("docs","documentation")):
+        return "feature"
+    return None
+
 class CalibratedEnsembleClassifier:
     """Calibrated model vote plus deterministic signals.
 
@@ -129,16 +145,16 @@ class CalibratedEnsembleClassifier:
     """
     def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2"):
         self.provider=provider; self.rubric=rubric
-        primary_instructions=CALIBRATED_V2_INSTRUCTIONS if rubric=="v2" else CALIBRATED_INSTRUCTIONS
-        adjudication_instructions=ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
-        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model)
-        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model)
+        primary_instructions=CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
+        adjudication_instructions=ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
+        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,retry_wait=8 if rubric=="v3" else 20,timeout=60 if rubric=="v3" else 120)
+        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if rubric=="v3" else 768,retry_wait=8 if rubric=="v3" else 20,timeout=60 if rubric=="v3" else 120)
         self.model=getattr(self.primary,"model","ensemble")
     def classify(self, *, item, repo_slug):
         started=time.time()
         first=self.primary.classify(item=item,repo_slug=repo_slug)
         scores=signal_scores(item,self.rubric); signal=signal_category(item,self.rubric)
-        votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores,"rubric":self.rubric}
+        votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores,"rubric":self.rubric,"secondary_category":secondary_category(item,first.report.category)}
         needs_adjudication=signal!=first.report.category and max(scores.values())>0
         if self.rubric=="v2" and not needs_adjudication:
             # Docs feature boundary: a docs vote with feature signals
@@ -147,6 +163,15 @@ class CalibratedEnsembleClassifier:
             if (first.report.category=="docs" and scores["feature"]>0
                     and scores["feature"]>=scores["docs"]-2):
                 needs_adjudication=True; votes["boundary"]="docs_feature"
+        if self.rubric=="v3" and not needs_adjudication:
+            # V3 boundary both directions, fixed in the v3
+            # preregistration: a docs or feature primary vote with any
+            # signal for the other boundary category is adjudicated
+            # with enhancement semantics, never accepted silently.
+            pair={"docs":"feature","feature":"docs"}
+            if (first.report.category in pair
+                    and scores[pair[first.report.category]]>0):
+                needs_adjudication=True; votes["boundary"]="docs_feature_v3"
         if not needs_adjudication:
             first.seconds=round(time.time()-started,3)
             first.attempts=[{"stage":"ensemble","votes":votes,"adjudicated":False}]+first.attempts

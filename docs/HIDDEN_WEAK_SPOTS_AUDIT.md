@@ -1,0 +1,69 @@
+# Hidden weak spots audit, 17 December 2026
+
+Audit run beside the v3 preregistration. Every item states whether it
+is fixed in code, bounded, or external. Nothing here manufactures
+evidence.
+
+## Feature recall 45.0 percent
+
+All 10 docs predicted feature misses in v2 are Docs titled
+vercel/next.js issues labelled improvement. Their bodies mostly ask
+for documentation text to be corrected or completed, so the remedy
+rubric calls them docs while the maintainer taxonomy calls them
+improvement. V3 boundary adjudication with enhancement semantics tests
+this without a repository specific rule. Result and decision rule are
+in docs/BENCHMARK_V3_PREREGISTRATION.md and docs/BENCHMARK.md. If v3
+fails its rule, the weak spot stays open and stated.
+
+## Docs recall 56.7 percent
+
+The symmetric miss: 6 docs truth rows predicted feature, 6 predicted
+bug. Several carry a documentation label on capability or broken
+behaviour requests in other repositories. V3 adjudicates the boundary
+in both directions for this reason, and its decision rule fails if
+docs recall drops below 50 percent. Docs recall is not traded away
+silently for feature recall.
+
+## Benchmark latency p95 23.327 seconds
+
+Tail drivers are retry waits and serial adjudication. V3 caps retry
+waits shorter, bounds per call timeout, and gives the adjudicator a
+smaller output token cap. Latency is reported from the v3 proof as
+measured, including any tradeoff from extra boundary adjudication.
+
+## Portal Gemma latency 17 to 64 seconds
+
+Recorded Portal quorum votes took 17.050 to 64.292 seconds per item,
+against Gemini and Groq votes in low single digit seconds. Quorum wall
+clock is the slowest router, so chat classify inherits Portal latency.
+Fix in code: quorum_classify deadline mode. Routers still run
+concurrently, a vote past the deadline is recorded as a deadline
+exceeded failure with dissent preserved among answered votes, and
+agreement is stated from answered votes only. No deadline keeps the
+original wait for all behaviour, so recorded proof stays reproducible.
+Portal max_tokens stays floored at 512 from finding F21; lowering it
+returns empty reasoning, so token budget is not the latency lever.
+
+## Community pull request 224 review
+
+External. Open, mergeable, no reviews, code owner block, 162 open pull
+requests field wide when checked, no Hackathon 5 merge found. Route
+already fixed in docs/PR_REVIEW_ROUTE.md: preclose read on 18 December
+evening, one final comment, one organiser message only if Q and A is
+still unanswered, then stop. Repeating mentions earlier would read as
+spam. Submission stands complete without the merge because BUIDL 51339
+links the pull request, repo, dashboard, JUDGE and video.
+
+## Question category unmeasured
+
+Expanded 90 has zero question support, so no question accuracy is
+claimed anywhere. The quorum polling item split question against
+feature with dissent preserved, which is recorded behaviour, not a
+benchmark score.
+
+## Local surface lag
+
+Local DEMO, JUDGE and buidl files still carried the previous video
+link while the published surfaces carry the gap video. Bundle overlay
+must merge, not blind replace, and the verifier current video check
+must name the published gap video so a stale link fails loudly.

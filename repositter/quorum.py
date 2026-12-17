@@ -14,7 +14,7 @@ keys or the local credential surrogate, exactly like the benchmark.
 from __future__ import annotations
 
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
 from .benchmark import CALIBRATED_INSTRUCTIONS, GroqClassifier
@@ -163,13 +163,41 @@ def tally(votes: list[RouterVote]) -> QuorumResult:
         dissent=dissent, report=winner.report)
 
 
-def quorum_classify(item, repo_slug="unknown/unknown", routers=None) -> QuorumResult:
-    """Run every router concurrently and tally. Latency is wall clock."""
+def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
+                    deadline_seconds=None) -> QuorumResult:
+    """Run every router concurrently and tally. Latency is wall clock.
+
+    Optional deadline bounds wall clock when one router is slow, the
+    Portal leg recorded 17 to 64 seconds per item. Votes arriving
+    after the deadline are recorded as deadline exceeded failures,
+    never dropped silently, and agreement is stated from answered
+    votes only. No deadline keeps the original wait for all behaviour.
+    """
     routers = routers if routers is not None else default_routers()
     started = time.time()
-    with ThreadPoolExecutor(max_workers=len(routers)) as pool:
-        futures = [pool.submit(fn, item, repo_slug) for _name, fn in routers]
-        votes = [f.result() for f in futures]
+    pool = ThreadPoolExecutor(max_workers=len(routers))
+    try:
+        futures = {pool.submit(fn, item, repo_slug): name
+                   for name, fn in routers}
+        if deadline_seconds is None:
+            votes = [f.result() for f in futures]
+        else:
+            done, pending = wait(futures, timeout=deadline_seconds)
+            votes = []
+            for future, name in futures.items():
+                if future in done:
+                    votes.append(future.result())
+                else:
+                    votes.append(RouterVote(
+                        router=name, model="", ok=False,
+                        seconds=round(time.time() - started, 3),
+                        error=(f"deadline exceeded after "
+                               f"{deadline_seconds}s; vote not counted")))
+    finally:
+        # Do not block on a slow router past the deadline. Its thread
+        # finishes in the background and its result is discarded, which
+        # the recorded deadline failure states plainly.
+        pool.shutdown(wait=False, cancel_futures=False)
     result = tally(votes)
     result.seconds = round(time.time() - started, 3)
     return result

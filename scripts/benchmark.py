@@ -55,7 +55,7 @@ def main():
     p.add_argument("--dataset",help="frozen dataset JSON with bodies; skips live fetch")
     p.add_argument("--frozen-manifest",help="manifest JSON marking the frozen subset to score separately")
     p.add_argument("--classifier",choices=["plain","calibrated-ensemble"],default="plain"); p.add_argument("--provider",choices=["groq","gemini","openrouter"],default="groq"); p.add_argument("--model")
-    p.add_argument("--sleep",type=float,default=6); p.add_argument("--rubric",choices=["v1","v2"],default="v2"); p.add_argument("--checkpoint",help="JSONL checkpoint; completed rows resume, never reclassified")
+    p.add_argument("--sleep",type=float,default=6); p.add_argument("--rubric",choices=["v1","v2","v3"],default="v2"); p.add_argument("--checkpoint",help="JSONL checkpoint; completed rows resume, never reclassified")
     a=p.parse_args()
     dataset=json.loads((ROOT/a.dataset).read_text()) if a.dataset else [row for slug in a.labelled for row in fetch_labelled(slug,a.per_class)]
     clf=CalibratedEnsembleClassifier(provider=a.provider,model=a.model,rubric=a.rubric) if a.classifier=="calibrated-ensemble" else GroqClassifier(provider=a.provider,model=a.model); rows=[]; baseline=[]

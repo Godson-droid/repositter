@@ -2,20 +2,24 @@ import { useState } from 'react'
 import { Card, MicroLabel, SectionHeading } from './ui'
 
 const ITEMS = [
-  { title: 'Crash on startup with traceback after upgrade', consensus: 'bug', agreement: 'unanimous', votes: [['portal', 'bug 0.98', '47.341s'], ['gemini', 'bug', 'recorded'], ['groq', 'bug', '3.310s']] },
-  { title: 'Docs: how to enable polling', consensus: 'docs', agreement: 'unanimous', votes: [['portal', 'docs 0.98', '64.292s'], ['gemini', 'docs', '7.3s'], ['groq', 'docs', '2.207s']] },
-  { title: 'Add support for webhook retries', consensus: 'feature', agreement: 'unanimous', votes: [['portal', 'feature 0.98', '37.674s'], ['gemini', 'feature', '2.047s'], ['groq', 'feature', '2.527s']] },
-  { title: 'Polling is confusing and incompatible with our proxy', consensus: 'question', agreement: 'majority question, Groq dissent (feature)', votes: [['portal', 'question 0.90', '17.050s'], ['gemini', 'question', 'recorded'], ['groq', 'feature', 'recorded']] },
+  { title: 'Crash on startup with traceback after upgrade', consensus: 'bug', agreement: 'single, Gemini 503 absorbed',
+    votes: [['gemini', 'no answer, HTTP 503', '2.573s'], ['groq', 'bug', '3.310s']] },
+  { title: 'Docs: how to enable polling', consensus: 'docs', agreement: 'unanimous',
+    votes: [['gemini', 'docs', '7.313s'], ['groq', 'docs', '2.207s']] },
+  { title: 'Add support for webhook retries', consensus: 'feature', agreement: 'unanimous',
+    votes: [['gemini', 'feature', '2.047s'], ['groq', 'feature', '2.527s']] },
+  { title: 'Polling is confusing and incompatible with our proxy', consensus: 'docs', agreement: 'unanimous',
+    votes: [['gemini', 'docs', '2.180s'], ['groq', 'docs', '4.618s']] },
 ]
 
 const ANSWERS: [RegExp, string][] = [
-  [/compare|all verdicts/, 'Verdict 1 bug unanimous (Portal 0.98). Verdict 2 docs unanimous (Portal 0.98). Verdict 3 feature unanimous (Portal 0.98). Verdict 4 question majority: Gemini and Portal question (Portal 0.90), Groq feature dissent preserved.'],
+  [/compare|all verdicts/, 'Verdict 1 bug, single, Gemini 503 absorbed. Verdict 2 docs unanimous. Verdict 3 feature unanimous. Verdict 4 docs unanimous. No dissent in this recorded run; failures stay in the proof.'],
   [/actually|override|correction/, 'A maintainer correction is recorded in the conversation and held with the proposal at the approval gate. Chat never applies the label or executes a write.'],
   [/remember|note/, 'Notes and corrections live in conversation history and can be recalled later in the chat. Nothing is written to GitHub from chat.'],
-  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, v2 preregistered ensemble 70.0% accuracy (63 of 90) against a 52.2% keyword baseline, up from v1 68.9% (62/90). Feature recall rose 40.0% to 45.0% and remains the published weak spot.'],
+  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, v2 preregistered ensemble 70.0% accuracy (63 of 90) against a 52.2% keyword baseline, up from v1 68.9%. Feature recall rose 40.0% to 45.0% and remains the published weak spot. V3 boundary adjudication published as a negative result at 68.9%, v2 stays default.'],
   [/approve|apply|label|gate|write/, 'Every GitHub write is held at the approval gate. Chat cannot approve or execute a write; it explains what is held and what approval would do.'],
-  [/why|dissent|disagree|portal/, 'Portal Gemma voted live: crash bug 0.98, docs docs 0.98, webhook retries feature 0.98, polling question 0.90. On polling, Gemini joined Portal on question while Groq dissented with feature; the split is recorded and held for a human instead of being overwritten.'],
-  [/route|portal|gemma/, 'Portal Gemma voted live on all four quorum items (bug 0.98, docs 0.98, feature 0.98, question 0.90); the panel above shows every Portal, Gemini and Groq vote.'],
+  [/why|dissent|consensus/, 'Consensus is the majority router vote. Dissent and router failures are preserved per item, never averaged away. Item 1 kept its Gemini 503 in the proof.'],
+  [/route|portal|quorum|router/, 'Quorum votes Portal Gemma, Gemini and Groq independently and concurrently. Portal joins when CORTENSOR_API_KEY is set; in this recorded run no Portal key was present, stated plainly.'],
   [/finding|upstream/, '22 numbered findings. Upstream issue 805 fix merged as PR 815; issue 1230 replied with redacted evidence.'],
 ]
 
@@ -42,7 +46,7 @@ export function QuorumChat() {
       <SectionHeading
         eyebrow="Multi router quorum and maintainer chat"
         title="Routers vote, dissent stays, maintainers can ask"
-        lede="Recorded live run: Portal (Gemma), Gemini and Groq voted on four items: crash, docs and webhook unanimous; polling split question (Gemini + Portal) vs feature (Groq) absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
+        lede="Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
       />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <Card className="p-6 sm:p-8">

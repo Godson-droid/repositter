@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-87 tests passing (`tests/test_repositter.py`, no network, model or
+90 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -306,12 +306,12 @@ docs/upstream-issue-candidate.md and has not been filed yet.
 90 closed issues from four public repositories, maintainer label as ground
 truth, labels stripped before classification, frozen before the run and
 containing the original 36 as a scored subset. V1 calibrated rubric
-ensemble reached 70.0 percent against a 52.2 percent keyword baseline.
+ensemble reached 68.9 percent against a 52.2 percent keyword baseline.
 A preregistered v2 capability remedy rubric, fixed before its run in
 docs/BENCHMARK_V2_PREREGISTRATION.md, reached 70.0 percent (63 of 90)
 expanded and 69.4 percent on the frozen 36, same model, every row
 counted. Feature recall rose 40.0 to 45.0 percent and remains the weak
-spot; docs recall 56.7 percent. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
+spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 
@@ -329,7 +329,7 @@ beside POST /classify.
 
 ## Gap closure update (2026-12-17)
 
-- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature recall 45%); evidence verifier 18 checks.
+- 90 tests; benchmark 70.0% on the 90-issue benchmark (feature recall 45%); evidence verifier 19 checks.
 - Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
 - Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
 

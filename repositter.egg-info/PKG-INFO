@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: repositter
+Version: 0.1.0
+Summary: GitHub issue and PR triage agent on the OpenMinion SDK, Cortensor Hackathon #5
+Requires-Python: >=3.11
+Requires-Dist: openminion==0.1.27

@@ -20,6 +20,10 @@ FACTS = {
         "keyword baseline; v1 was 68.9 percent. Frozen 36 subset v2 "
         "69.4 percent. Feature recall rose 40.0 to 45.0 percent and "
         "remains the published weak spot; docs recall 56.7 percent. "
+        "V3 boundary adjudication was preregistered and published as "
+        "a negative result at 68.9 percent, feature recall unchanged, "
+        "so v2 stays default; secondary category capture records the "
+        "docs enhancement boundary for maintainer approval. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (

@@ -55,28 +55,11 @@ Findings: `FINDINGS.md`
 
 Dashboard interactive demo: recorded live items, Portal route replay,
 typed verdict and approval hold, with recorded replay stated plainly.
-Second upstream issue filed: [openminion issue 1230](https://github.com/openminion/openminion/issues/1230), with maintainer narrowing accepted on the issue and redacted relay evidence replied, no reconstruction, no paid rerun. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, v2 capability remedy ensemble, preregistered before its run, 70.0 percent accuracy (63 of 90) against 52.2 percent keyword baseline, up from v1 70.0 percent; frozen 36 subset 69.4 percent; feature recall 45.0 percent remains the weak spot.
+Second upstream issue filed: [openminion issue 1230](https://github.com/openminion/openminion/issues/1230), with maintainer narrowing accepted on the issue and redacted relay evidence replied, no reconstruction, no paid rerun. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, v2 capability remedy ensemble, preregistered before its run, 70.0 percent accuracy (63 of 90) against 52.2 percent keyword baseline, up from v1 68.9 percent; frozen 36 subset 69.4 percent; feature recall 45.0 percent remains the weak spot. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency.
 
 Quorum and chat: docs/QUORUM_CHAT.md. POST /quorum votes Portal
 Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 87 tests passing.
-
-## Gap closure update (2026-12-17)
-
-- 87 tests; benchmark 70.0% on the 90-issue benchmark (feature recall 45%); evidence verifier 18 checks.
-- Chat depth: compare view and correction notes added to the quorum chat flow (see `docs/QUORUM_CHAT.md`).
-- Portal quorum Route A (Cortensor Portal playground, model `gemma4`, `max_tokens` 512, key `RepoSitterQuorum` created for this run and revoked immediately after; secret never published):
-
-| Item | Portal label | Confidence | HTTP | Completion | Latency | Tokens |
-|---|---|---:|---:|---|---:|---:|
-| Crash on startup with traceback | bug | 0.98 | 200 | chatcmpl-572 | 47341 ms | 502 |
-| Docs: how to enable polling | docs | 0.98 | 200 | chatcmpl-500 | 64292 ms | 455 |
-| Add support for webhook retries | feature | 0.98 | 200 | chatcmpl-387 | 37674 ms | 423 |
-| Polling is confusing and incompatible | question | 0.90 | 200 | chatcmpl-291 | 17050 ms | 128 |
-
-With the Portal vote included, crash/docs/webhook are unanimous across Gemini, Groq and Portal. The ambiguous polling item splits question (Gemini + Portal) vs feature (Groq), so the quorum still misses the expected bug label there; that correction note is recorded honestly and such split items stay held for a human.
-- Dashboard: https://godson-droid.github.io/repositter/ - Demo video (current, public): https://youtu.be/uADL-H1vrHY - DoraHacks BUIDL: https://dorahacks.io/build/51339 - Community-projects PR: https://github.com/cortensor/community-projects/pull/224
-- Video: gap Voice3 cut is public at https://youtu.be/uADL-H1vrHY (3:04).
+plainly. 90 tests passing.
