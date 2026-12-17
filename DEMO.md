@@ -10,8 +10,12 @@ repo: SDK `openminion==0.1.27`, 80 tests passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write and zero real GitHub writes
 (`runs/run-0127-propose-resume-proof/`), offline evidence verifier with
-14 checks, and Portal/Gemma documented as F21 (signed in key created;
+17 checks, and Portal/Gemma documented as F21 (signed in key created;
 Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.)
+
+Multi router quorum and maintainer chat. Quorum classify votes Portal Gemma, Gemini and Groq independently and concurrently, preserves dissent and router failures, and reports per router latency; agreement is stated unanimous, majority, tie broken or single, with tie precedence Portal then Gemini then Groq. Maintainer chat answers grounded questions and can classify a pasted issue through the quorum; it can never approve or execute a GitHub write. Recorded run: four items, three unanimous, one Gemini HTTP 503 absorbed, no Portal key in that run stated plainly. See docs/QUORUM_CHAT.md and runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat beside POST /classify.
+
+Benchmark: 90 labelled closed issues frozen before the run, maintainer label as ground truth with labels stripped before classification, containing the original 36 as a scored subset. The calibrated rubric ensemble reached 68.9 percent accuracy (62 of 90) against a 52.2 percent keyword baseline expanded, and 66.7 percent on the frozen 36 against 63.9 percent for the plain control on the same model. Docs recall on the frozen set rose from 41.7 to 66.7 percent; feature recall remains the weak spot at 40.0 percent expanded. See docs/BENCHMARK.md.
 
 ## Before recording
 
@@ -138,3 +142,5 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
   OpenRouter wired as earlier routes): switch to the committed artifacts
   (`runs/run-00-shakedown/`, `runs/probe-scan/`, and the 0.1.27 proof
   runs under `runs/run-0127-*/`) and record segments against those.
+
+- Second upstream issue: [openminion/openminion#1230](https://github.com/openminion/openminion/issues/1230); maintainer J (wireindevice) accepted the narrowing to the internal/subagent tool-surface question.

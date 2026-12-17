@@ -25,6 +25,7 @@ Nothing in this update has been published by this edit.
   bundle.
 - Issue 805 filed upstream; fix PR 815 merged. Second upstream issue 1230 filed 2026-12-17.
 - Benchmark upgraded 2026-12-17: 90 labelled closed issues frozen before the run, calibrated rubric ensemble 68.9 percent accuracy (62 of 90) against 52.2 percent keyword baseline. Frozen 36 subset 66.7 percent against 63.9 percent plain control on the same model; docs recall on the frozen set rose 41.7 to 66.7 percent, feature recall 40.0 percent expanded remains the weak spot. See docs/BENCHMARK.md.
+- Quorum and chat: Multi router quorum and maintainer chat. Quorum classify votes Portal Gemma, Gemini and Groq independently and concurrently, preserves dissent and router failures, and reports per router latency; agreement is stated unanimous, majority, tie broken or single, with tie precedence Portal then Gemini then Groq. Maintainer chat answers grounded questions and can classify a pasted issue through the quorum; it can never approve or execute a GitHub write. Recorded run: four items, three unanimous, one Gemini HTTP 503 absorbed, no Portal key in that run stated plainly. See docs/QUORUM_CHAT.md and runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat beside POST /classify.
 - Deadline: 19 December 2026 08:59 WAT.
 
 ## Editor text
@@ -42,6 +43,10 @@ RepoSitter runs in four stages. First it scans and checks persistent memory for 
 
 Current state. Pinned to OpenMinion SDK 0.1.27, with 80 tests passing and 22 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21. That result is finding 21, the pipeline Portal route is finding 22, with the key kept out of the repo and proof.
 
+Multi router quorum and maintainer chat. Quorum classify votes Portal Gemma, Gemini and Groq independently and concurrently, preserves dissent and router failures, and reports per router latency; agreement is stated unanimous, majority, tie broken or single, with tie precedence Portal then Gemini then Groq. Maintainer chat answers grounded questions and can classify a pasted issue through the quorum; it can never approve or execute a GitHub write. Recorded run: four items, three unanimous, one Gemini HTTP 503 absorbed, no Portal key in that run stated plainly. See docs/QUORUM_CHAT.md and runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat beside POST /classify.
+
+Benchmark: 90 labelled closed issues frozen before the run, maintainer label as ground truth with labels stripped before classification, containing the original 36 as a scored subset. The calibrated rubric ensemble reached 68.9 percent accuracy (62 of 90) against a 52.2 percent keyword baseline expanded, and 66.7 percent on the frozen 36 against 63.9 percent for the plain control on the same model. Docs recall on the frozen set rose from 41.7 to 66.7 percent; feature recall remains the weak spot at 40.0 percent expanded. See docs/BENCHMARK.md.
+
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
@@ -49,6 +54,10 @@ Demo video: https://youtu.be/6Ao9e7vKWUw
 Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815
+Second upstream issue: https://github.com/openminion/openminion/issues/1230
+Judge path: https://github.com/Godson-droid/repositter/blob/main/JUDGE.md
+Benchmark: https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md
+Quorum and chat: https://github.com/Godson-droid/repositter/blob/main/docs/QUORUM_CHAT.md
 
 Building blocks I tested
 1. Agent execution with typed outputs, fresh sessions, run ids, and telemetry.
