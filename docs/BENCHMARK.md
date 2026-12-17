@@ -1,39 +1,76 @@
 # Labelled benchmark
 
-Closed issues from pytest-dev/pytest, pallets/flask, psf/requests, vercel/next.js, maintainer category
-label as ground truth, labels stripped before classification, only
-unambiguous single category labels kept. Model route is the Groq fallback
-classifier; Portal Gemma is the primary pipeline route and is proven
-separately in the Portal proof.
+Closed issues from pytest-dev/pytest, pallets/flask, psf/requests and
+vercel/next.js. Ground truth is a single unambiguous maintainer category
+label; labels are stripped before classification, so the classifier sees
+only title and body. Errors count as wrong. No rows are dropped and no
+result is cherry picked: the expanded set was frozen before the upgraded
+run, and it contains the exact original frozen 36 as a scored subset.
 
-| Metric | Model | Keyword baseline |
-| --- | --- | --- |
-| Issues | 36 | 36 |
-| Accuracy | 63.9% (23 of 36) | 50.0% |
-| Latency mean | 1.648s | local |
-| Latency p50 | 1.731s | local |
-| Latency p95 | 2.112s | local |
-| Tokens | 14573 in, 13833 out | 0 |
-| Modelled cost per 1000 issues | $0.2913 | $0 |
+## Upgraded classifier
 
-Cost is modelled from returned token usage at $0.15
-per million input and $0.6 per million output.
-The run itself used a free tier, so this is a paid equivalent, not an
-invoice. Errors count as wrong predictions; they are kept in the proof
-rows, not dropped.
+The upgrade is a maintainer intent rubric plus an ensemble. The rubric
+classifies by what change would close the issue: docs when documentation,
+examples, clarification or endorsement is the primary remedy, feature
+when a new or changed capability is requested, bug only when existing
+promised behaviour is reproducibly wrong, and question only when no
+change is requested. A calibrated model vote is checked against
+deterministic intent signals; disagreement goes to a second model
+adjudication with the rubric. Every vote is recorded in the proof rows.
+21 of 90 expanded rows were adjudicated.
+
+Route note, stated plainly: Groq free tier caps blocked both
+gpt-oss-120b and gpt-oss-20b during this run, so the upgraded run and
+its plain control both used Gemini gemini-3.5-flash-lite. The plain
+control on the same model and frozen set isolates the rubric and
+ensemble effect. Portal Gemma remains the primary pipeline route and is
+proven separately in the Portal proof.
+
+## Results
+
+| Set | Classifier | Accuracy | Keyword baseline |
+| --- | --- | --- | --- |
+| Frozen 36, original | plain, Groq gpt-oss-120b | 63.9% (23 of 36) | 50.0% |
+| Frozen 36, control | plain, Gemini flash lite | 63.9% (23 of 36) | 50.0% |
+| Frozen 36, upgraded | calibrated ensemble, Gemini flash lite | 66.7% (24 of 36) | 50.0% |
+| Expanded 90, upgraded | calibrated ensemble, Gemini flash lite | 68.9% (62 of 90) | 52.2% |
+
+Expanded support: bug 40, feature 20, docs 30, question 0. Question had
+no unambiguous closed examples in these repositories, so no question
+accuracy is claimed.
 
 | Category | Support | Precision | Recall |
 | --- | --- | --- | --- |
-| bug | 16 | 0.7619 | 1.0 |
-| feature | 8 | 0.4 | 0.25 |
-| docs | 12 | 0.8333 | 0.4167 |
-| question | 0 | 0.0 | None |
+| bug | 40 | 0.837 | 0.900 |
+| feature | 20 | 0.471 | 0.400 |
+| docs | 30 | 0.600 | 0.600 |
+| question | 0 | None | None |
 
-Question had no unambiguous closed examples in these repositories, so no
-question accuracy is claimed. Ground truth is maintainer judgement, so
-accuracy means agreement with maintainers.
+Frozen subset recall moved where the rubric aimed: docs recall rose from
+41.7% plain to 66.7% upgraded. Feature recall stayed 37.5% on the frozen
+set and is 40.0% expanded; that is the honest weak spot. Several
+expanded feature misses are Next.js issues titled as documentation but
+labelled enhancement by maintainers, which is ground truth noise a judge
+can inspect row by row in the proof. Bug recall is 90.0% expanded,
+down from the original frozen 100%, because the larger set is harder.
+
+Latency expanded: mean 7.617s, p50 5.510s, p95 26.765s. This includes
+ensemble adjudication and free tier retry waits, so it is slower than
+the original single call run and is reported as measured, not cleaned.
+Tokens expanded: 67,480 in, 18,754 out. Modelled cost $0.2375 per 1000
+issues at $0.15 per million input and $0.60 per million output, the
+same caller supplied rates as the original run. The run used a free
+tier, so this is a modelled paid equivalent, not an invoice.
+
+Proof files: runs/benchmark/proof-expanded90.json (upgraded, with frozen
+subset scored inside), runs/benchmark/proof-frozen36-plain-gemini.json
+(plain control), runs/benchmark/proof-frozen36-original.json (original),
+dataset manifests beside them. Checkpoint files record the resumed run;
+completed rows were never reclassified.
 
 ## Multi repo scan
+
+From the original benchmark run, unchanged:
 
 | Repo | Seconds | Fetched | Newest |
 | --- | --- | --- | --- |
@@ -41,9 +78,12 @@ accuracy means agreement with maintainers.
 | cortensor/community-projects | 2.85 | 25 | 234 |
 | Godson-droid/repositter | 1.802 | 0 | None |
 
+A repeat scan during the upgraded run hit GitHub API rate limits; that
+failure is recorded in the expanded proof instead of being hidden.
+
 ## Rerun
 
-    python scripts/benchmark.py --labelled pytest-dev/pytest pallets/flask psf/requests vercel/next.js --per-class 4
+    python scripts/benchmark.py --dataset runs/benchmark/dataset-expanded90.json --frozen-manifest runs/benchmark/dataset-frozen36-manifest.json --classifier calibrated-ensemble --provider gemini --model gemini-3.5-flash-lite --sleep 3 --checkpoint runs/benchmark/checkpoint-expanded90-gemini.jsonl --out runs/benchmark/proof-expanded90.json
 
 ## Live classify endpoint
 

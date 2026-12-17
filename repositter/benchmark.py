@@ -18,6 +18,14 @@ LABEL_TO_CATEGORY={"bug":"bug","type: bug":"bug","enhancement":"feature","featur
 LABEL_QUERIES=[("bug","bug"),("type: bug","bug"),("enhancement","feature"),("type: enhancement","feature"),("improvement","feature"),("documentation","docs"),("docs","docs"),("type: docs","docs"),("question","question")]
 CATEGORIES=["bug","feature","docs","question"]
 INSTRUCTIONS="""Classify the GitHub issue. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action. bug=broken behaviour, feature=new capability, question=asking how, docs=documentation problem."""
+CALIBRATED_INSTRUCTIONS="""Classify the GitHub issue by maintainer intent: what change would close it, not by symptom words alone. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action.
+Rubric, apply in this order:
+1 docs: the primary remedy is documentation, an example, a guide, clarification of supported behaviour, or endorsing or linking a resource. Choose docs even when the issue describes confusing, incompatible or surprising behaviour, if explaining or documenting it is the requested fix.
+2 feature: the issue requests a new or changed capability, support for a platform or integration, a performance optimisation, or a behaviour change. Choose feature even when phrased as a question or as a current limitation, unless existing promised behaviour is demonstrably broken.
+3 bug: existing promised behaviour is reproducibly wrong, crashes, regresses or violates its specification, and a code fix is the remedy.
+4 question: the reporter only seeks an explanation and requests no code, capability or documentation change.
+A title beginning Docs or Documentation is strong docs evidence. Words such as error, fails or incompatible do not by themselves make a bug. Words such as how, why or can I do not by themselves make a question."""
+ADJUDICATION_INSTRUCTIONS="""You are adjudicating one GitHub issue category. Two independent first pass votes disagree. Re-read the issue and apply this maintainer intent rubric: docs when documentation, examples, clarification or endorsement is the primary remedy, even for confusing or incompatible behaviour; feature when a new or changed capability, support, optimisation or behaviour change is requested, even if phrased as a question or limitation; bug only when existing promised behaviour is reproducibly wrong and code is the remedy; question only when no change is requested. Symptom words and question phrasing are weak evidence. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
 
 @dataclass
 class ClassifyOutcome:
@@ -28,26 +36,38 @@ class ClassifyOutcome:
     model: str=""
     attempts: list=field(default_factory=list)
 
+_PROVIDER_ROUTES={
+ "groq":("https://api.groq.com/openai/v1/chat/completions","custom.groq",["api.groq.com"],"GROQ_API_KEY","openai/gpt-oss-120b"),
+ "gemini":("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions","custom.gemini",["generativelanguage.googleapis.com"],"GEMINI_API_KEY","gemini-3.6-flash"),
+ "openrouter":("https://openrouter.ai/api/v1/chat/completions","custom.openrouter",["openrouter.ai"],"OPENROUTER_API_KEY","cohere/north-mini-code:free"),
+}
 class GroqClassifier:
-    """Direct Groq classify route; env key for judges, surrogate locally."""
-    def __init__(self, model="openai/gpt-oss-120b", opener=None):
-        self.model=model; self.opener=opener or urllib.request.urlopen
-    def classify(self, *, item, repo_slug):
-        prompt=f"{INSTRUCTIONS}\nRepo {repo_slug}\nNumber {item['number']}\nTitle {item['title']}\nBody:\n{item.get('body_excerpt','')[:1200]}"
+    """Direct OpenAI compatible classify route; env key for judges, surrogate locally.
+
+    Name kept for compatibility. Provider defaults to Groq; Gemini and
+    OpenRouter routes exist because free tier caps are a real benchmark
+    constraint and the proof must name the route actually used.
+    """
+    def __init__(self, model=None, opener=None, instructions=INSTRUCTIONS, provider="groq", max_attempts=3):
+        route=_PROVIDER_ROUTES[provider]
+        self.provider=provider; self.url,self.credential,self.hosts,self.env_key,default_model=route
+        self.model=model or default_model; self.opener=opener or urllib.request.urlopen; self.instructions=instructions; self.max_attempts=max_attempts
+    def classify(self, *, item, repo_slug, context=""):
+        prompt=f"{self.instructions}\n{context}\nRepo {repo_slug}\nNumber {item['number']}\nTitle {item['title']}\nBody:\n{item.get('body_excerpt','')[:1200]}"
         body=json.dumps({"model":self.model,"messages":[{"role":"user","content":prompt}],"max_tokens":768,"temperature":0,"response_format":{"type":"json_object"}}).encode()
         started=time.time()
-        for attempt in range(3):
-            req=urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",data=body,method="POST",headers={"Content-Type":"application/json","User-Agent":"RepoSitter benchmark"})
-            attach_credential(req,"custom.groq",["api.groq.com"],"GROQ_API_KEY")
+        for attempt in range(self.max_attempts):
+            req=urllib.request.Request(self.url,data=body,method="POST",headers={"Content-Type":"application/json","User-Agent":"RepoSitter benchmark"})
+            attach_credential(req,self.credential,self.hosts,self.env_key)
             try:
                 with self.opener(req,timeout=120) as resp:
                     payload=json.loads(resp.read().decode())
                 break
             except urllib.error.HTTPError as exc:
-                if exc.code not in (429,500,502,503) or attempt==2: raise
+                if exc.code not in (429,500,502,503) or attempt==self.max_attempts-1: raise
                 time.sleep(20*(attempt+1))
             except (urllib.error.URLError,ConnectionError):
-                if attempt==2: raise
+                if attempt==self.max_attempts-1: raise
                 time.sleep(15*(attempt+1))
         content=payload["choices"][0]["message"]["content"]
         parsed=_extract_json_object(content)
@@ -56,11 +76,61 @@ class GroqClassifier:
         return ClassifyOutcome(report=_validate_report(parsed,item),seconds=round(time.time()-started,3),prompt_tokens=int(usage.get("prompt_tokens") or 0),completion_tokens=int(usage.get("completion_tokens") or 0),model=self.model,attempts=[{"status":200,"completion_id":payload.get("id")}])
 
 _KEYWORDS={"bug":["crash","error","fails","broken","regression","exception","wrong","bug","not working"],"feature":["add support","feature request","please add","enhancement","would be nice","allow"],"docs":["documentation","readme","docs","example","typo","guide"],"question":["how do","how to","is it possible","question","why does","can i"]}
+_SIGNAL_PATTERNS={
+ "docs":[r"^\s*docs?\b",r"\bdocumentation\b",r"\breadme\b",r"\bdocument(?:ed|ing)?\b",r"\bexample\b",r"\bguide\b",r"\bclarif(?:y|ication)\b",r"\bendorse\b"],
+ "feature":[r"\bfeature request\b",r"\bplease add\b",r"\badd support\b",r"\bsupport for\b",r"\benhancement\b",r"\bwould be nice\b",r"\bperformance\b",r"\boptimi[sz]e\b",r"\bconsider adding\b",r"\bproposal\b"],
+ "bug":[r"\bcrash(?:es|ed)?\b",r"\bregression\b",r"\btraceback\b",r"\bexception\b",r"\bnot working\b",r"\bbroken\b"],
+ "question":[r"^\s*how (?:do|to|can)\b",r"\bis it possible\b",r"\bcan i\b",r"\bwhy does\b"],
+}
+def signal_scores(item):
+    """Deterministic maintainer intent signals; title evidence weighs double."""
+    title=item["title"].lower(); body=item.get("body_excerpt","").lower()
+    return {c:sum(2*len(re.findall(p,title))+len(re.findall(p,body)) for p in pats)
+            for c,pats in _SIGNAL_PATTERNS.items()}
+def signal_category(item):
+    scores=signal_scores(item); best=max(scores,key=scores.get)
+    return best if scores[best] else "bug"
 def heuristic_category(item):
     text=(item["title"]+" "+item.get("body_excerpt","")).lower()
     scores={c:sum(text.count(k) for k in words) for c,words in _KEYWORDS.items()}
     best=max(scores,key=scores.get)
     return best if scores[best] else "bug"
+
+class CalibratedEnsembleClassifier:
+    """Calibrated model vote plus deterministic signals.
+
+    Agreement is accepted. Any disagreement, and any low signal margin
+    feature or docs vote against a bug or question model vote, goes to a
+    second model adjudication with the rubric. Every vote is recorded in
+    attempts so the proof shows the ensemble path, not just the answer.
+    """
+    def __init__(self, primary=None, adjudicator=None, provider="groq", model=None):
+        self.provider=provider
+        self.primary=primary or GroqClassifier(instructions=CALIBRATED_INSTRUCTIONS,provider=provider,model=model)
+        self.adjudicator=adjudicator or GroqClassifier(instructions=ADJUDICATION_INSTRUCTIONS,provider=provider,model=model)
+        self.model=getattr(self.primary,"model","ensemble")
+    def classify(self, *, item, repo_slug):
+        started=time.time()
+        first=self.primary.classify(item=item,repo_slug=repo_slug)
+        scores=signal_scores(item); signal=signal_category(item)
+        votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores}
+        needs_adjudication=signal!=first.report.category and max(scores.values())>0
+        if not needs_adjudication:
+            first.seconds=round(time.time()-started,3)
+            first.attempts=[{"stage":"ensemble","votes":votes,"adjudicated":False}]+first.attempts
+            return first
+        context=(f"First pass votes disagree: calibrated model={first.report.category}, "
+                 f"deterministic signals={signal}, signal scores={scores}. "
+                 "Decide from the issue itself; neither vote is ground truth.")
+        second=self.adjudicator.classify(item=item,repo_slug=repo_slug,context=context)
+        return ClassifyOutcome(
+            report=second.report,seconds=round(time.time()-started,3),
+            prompt_tokens=first.prompt_tokens+second.prompt_tokens,
+            completion_tokens=first.completion_tokens+second.completion_tokens,
+            model=self.model,
+            attempts=[{"stage":"ensemble","votes":votes,"adjudicated":True,
+                       "adjudicator_category":second.report.category}]
+                     +first.attempts+second.attempts)
 
 def percentile(values,p):
     if not values: return 0.0

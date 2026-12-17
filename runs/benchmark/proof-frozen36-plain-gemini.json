@@ -1,0 +1,1071 @@
+{
+  "benchmark": "labelled-issues",
+  "classifier": "plain",
+  "provider": "gemini",
+  "model_name": "gemini-3.5-flash-lite",
+  "labelled_repo": [
+    "pytest-dev/pytest",
+    "pallets/flask",
+    "psf/requests"
+  ],
+  "labels_stripped_before_classify": true,
+  "dataset": {
+    "n": 36,
+    "source": "runs/benchmark/dataset-frozen36.json",
+    "frozen_subset_n": 0,
+    "selection": "closed issues, single unambiguous maintainer category label, labels stripped, errors counted wrong, no rows dropped"
+  },
+  "frozen_subset": null,
+  "ground_truth": "single unambiguous maintainer category label on a closed issue",
+  "model": {
+    "n": 36,
+    "accuracy": 0.6389,
+    "correct": 23,
+    "per_category": {
+      "bug": {
+        "support": 16,
+        "precision": 0.75,
+        "recall": 0.9375
+      },
+      "feature": {
+        "support": 8,
+        "precision": 0.4286,
+        "recall": 0.375
+      },
+      "docs": {
+        "support": 12,
+        "precision": 0.5556,
+        "recall": 0.4167
+      },
+      "question": {
+        "support": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "latency_seconds": {
+      "mean": 6.709,
+      "p50": 3.714,
+      "p95": 25.225,
+      "max": 69.532
+    },
+    "prompt_tokens": 15145,
+    "completion_tokens": 6211
+  },
+  "keyword_baseline": {
+    "n": 36,
+    "accuracy": 0.5,
+    "correct": 18,
+    "per_category": {
+      "bug": {
+        "support": 16,
+        "precision": 0.65,
+        "recall": 0.8125
+      },
+      "feature": {
+        "support": 8,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "docs": {
+        "support": 12,
+        "precision": 0.3846,
+        "recall": 0.4167
+      },
+      "question": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": null
+      }
+    },
+    "latency_seconds": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "cost": {
+    "input_usd_per_million": 0.15,
+    "output_usd_per_million": 0.6,
+    "total_usd": 0.005998,
+    "per_issue_usd": 0.000167,
+    "per_1000_issues_usd": 0.1666,
+    "note": "Modelled from returned token usage at caller supplied rates. Free tier runs are not invoiced at this amount."
+  },
+  "rows": [
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9582,
+      "url": "https://github.com/pytest-dev/pytest/issues/9582",
+      "title": "Assert statements in Enum subclass definitions case errors when assertion rewriting is enabled",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "topic: rewrite"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 22.958,
+      "prompt_tokens": 486,
+      "completion_tokens": 186,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Qo0ja8u_CNm6mtkP0s-50QQ"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9981,
+      "url": "https://github.com/pytest-dev/pytest/issues/9981",
+      "title": "TypeError: A Message class can only inherit from Message when using pytester and a per-test import google.api_core.exceptions",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "plugin: pytester"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.888,
+      "prompt_tokens": 419,
+      "completion_tokens": 193,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Ro0ja_KyMeLAxdIP_JO0yQc"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 14329,
+      "url": "https://github.com/pytest-dev/pytest/issues/14329",
+      "title": "get_closest_marker is working unexpectedly",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "topic: marks"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 3.586,
+      "prompt_tokens": 445,
+      "completion_tokens": 167,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "S40ja6jfLsi4jdoPh4CuqAw"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 8042,
+      "url": "https://github.com/pytest-dev/pytest/issues/8042",
+      "title": "--durations=0 reports each test twice",
+      "truth": "bug",
+      "maintainer_labels": [
+        "type: bug",
+        "status: help wanted",
+        "topic: reporting"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.426,
+      "prompt_tokens": 506,
+      "completion_tokens": 151,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Uo0ja9i2EZvbytMPpoCP8A0"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12582,
+      "url": "https://github.com/pytest-dev/pytest/issues/12582",
+      "title": "Warn on `pytest.mark.skip(\"sys.version_info < (3, 6)\")` (should use `skipif`)",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "topic: marks"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement",
+        "good first issue"
+      ],
+      "seconds": 1.588,
+      "prompt_tokens": 399,
+      "completion_tokens": 206,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "lI4ja5vhJvuRmtkPod2tYA"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 13431,
+      "url": "https://github.com/pytest-dev/pytest/issues/13431",
+      "title": "ParameterSet is private",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "topic: parametrize",
+        "topic: typing"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement",
+        "good first issue"
+      ],
+      "seconds": 3.947,
+      "prompt_tokens": 396,
+      "completion_tokens": 176,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "W40ja7eXEYrjytMPm_L4yAI"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 2391,
+      "url": "https://github.com/pytest-dev/pytest/issues/2391",
+      "title": "pluginmanager does not run consider_module on setuptools plugins",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "type: backward compatibility",
+        "type: feature-branch",
+        "type: infrastructure"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.135,
+      "prompt_tokens": 183,
+      "completion_tokens": 178,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Yo0ja8mhEY-C1sgPjqiSqAo"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 9436,
+      "url": "https://github.com/pytest-dev/pytest/issues/9436",
+      "title": "Performance: Don't compute traceback if it's not going to be printed",
+      "truth": "feature",
+      "maintainer_labels": [
+        "type: enhancement",
+        "status: help wanted",
+        "topic: tracebacks",
+        "type: performance"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 3.714,
+      "prompt_tokens": 290,
+      "completion_tokens": 170,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "aY0ja-CBDb6Bz7IPvaTu4QQ"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12235,
+      "url": "https://github.com/pytest-dev/pytest/issues/12235",
+      "title": "Let `OutcomeException` inherit from `Exception` instead of `BaseException`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.576,
+      "prompt_tokens": 266,
+      "completion_tokens": 155,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "cI0ja4z3AsTU39IPgIXosAs"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 12876,
+      "url": "https://github.com/pytest-dev/pytest/issues/12876",
+      "title": "\"The handle is invalid\" error when trying to use a std stream saved before teh call to `pytest.main`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs",
+        "plugin: capture"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.243,
+      "prompt_tokens": 473,
+      "completion_tokens": 191,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "dI0ja8zZKOm40PEP3La12Aw"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 13369,
+      "url": "https://github.com/pytest-dev/pytest/issues/13369",
+      "title": "Plugins modifying output can break pytester",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.058,
+      "prompt_tokens": 432,
+      "completion_tokens": 162,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "e40ja8upOuXG0PEPltnUyQ0"
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 14834,
+      "url": "https://github.com/pytest-dev/pytest/issues/14834",
+      "title": "endorse https://pypi.org/project/pytest-skip-slow/ for the slow marker",
+      "truth": "docs",
+      "maintainer_labels": [
+        "type: docs",
+        "good first issue"
+      ],
+      "predicted": "feature",
+      "priority": "low",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.696,
+      "prompt_tokens": 497,
+      "completion_tokens": 177,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "go0ja57_OurZm9cPqPqkiQI"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 2007,
+      "url": "https://github.com/pallets/flask/issues/2007",
+      "title": "Prevent setting `SERVER_NAME` and `SESSION_COOKIE_DOMAIN` to an IP address",
+      "truth": "bug",
+      "maintainer_labels": [
+        "discussion",
+        "bug"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 1.733,
+      "prompt_tokens": 159,
+      "completion_tokens": 168,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "h40ja6acLaXTjdoPw4zG8As"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4297,
+      "url": "https://github.com/pallets/flask/issues/4297",
+      "title": "Blueprint.errorhandler restricts type of result function which avoids chaining",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "typing"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.4,
+      "prompt_tokens": 436,
+      "completion_tokens": 161,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "jI0ja-q4D-meqtsP6paiyQs"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4295,
+      "url": "https://github.com/pallets/flask/issues/4295",
+      "title": "error handler type check fails",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 2.776,
+      "prompt_tokens": 448,
+      "completion_tokens": 151,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "kI0ja4uuMNvgjdoP496LwAc"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 4355,
+      "url": "https://github.com/pallets/flask/issues/4355",
+      "title": "Async/await\uff0c read file error: greenlet.error: cannot switch to a different thread",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 69.532,
+      "prompt_tokens": 563,
+      "completion_tokens": 175,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "2o0ja_rLH_bZjdoPvuef4A8"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 6165,
+      "url": "https://github.com/pallets/flask/issues/6165",
+      "title": "update docs for `MAX_CONTENT_LENGTH`",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "seconds": 1.745,
+      "prompt_tokens": 458,
+      "completion_tokens": 193,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "340ja9vRCqCyn88PycLmqQc"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5825,
+      "url": "https://github.com/pallets/flask/issues/5825",
+      "title": "Document 415 on the receiving json section",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "seconds": 1.522,
+      "prompt_tokens": 458,
+      "completion_tokens": 170,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "440ja63fNfzMjdoPst_a4Ac"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5881,
+      "url": "https://github.com/pallets/flask/issues/5881",
+      "title": "asgiref fails with gevent patching",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 8.242,
+      "prompt_tokens": 519,
+      "completion_tokens": 182,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "6I0ja4n5GtGv2OMP9b6P4QY"
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "number": 5817,
+      "url": "https://github.com/pallets/flask/issues/5817",
+      "title": "asyncio is not compatible with gevent",
+      "truth": "docs",
+      "maintainer_labels": [
+        "docs"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug",
+        "documentation"
+      ],
+      "seconds": 4.411,
+      "prompt_tokens": 462,
+      "completion_tokens": 183,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "840ja4eVJvSs1MkP28fUeA"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2925,
+      "url": "https://github.com/psf/requests/issues/2925",
+      "title": "Deadlock caused by local import in different thread.",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "planned"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.058,
+      "prompt_tokens": 491,
+      "completion_tokens": 169,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "-o0ja7npNt2xqtsP4sCliQQ"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2708,
+      "url": "https://github.com/psf/requests/issues/2708",
+      "title": "user-agent not sent in CONNECT makes the request fail (proxy is used)",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.811,
+      "prompt_tokens": 289,
+      "completion_tokens": 174,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Ao4ja4GXDuaam9cPiozvIA"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 4392,
+      "url": "https://github.com/psf/requests/issues/4392",
+      "title": "Streamed request with preset Host header sends two Host headers",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.184,
+      "prompt_tokens": 524,
+      "completion_tokens": 177,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Bo4ja9zPM9TiytMP3Yam6A4"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 4592,
+      "url": "https://github.com/psf/requests/issues/4592",
+      "title": "Malformed `Set-Cookie` containing CRLF does not cause an error",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.491,
+      "prompt_tokens": 599,
+      "completion_tokens": 157,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Do4ja-vtBfOlo_UPmcq70Ao"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5436,
+      "url": "https://github.com/psf/requests/issues/5436",
+      "title": "Add response.future_requests_uri, deprecate response.is_permanent_redirect",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation"
+      ],
+      "predicted": "feature",
+      "priority": "medium",
+      "suggested_labels": [
+        "enhancement"
+      ],
+      "seconds": 4.58,
+      "prompt_tokens": 205,
+      "completion_tokens": 171,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Eo4ja5PFJdHcm9cPv_zfMQ"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 2766,
+      "url": "https://github.com/psf/requests/issues/2766",
+      "title": "Document threading contract for Session class",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation"
+      ],
+      "predicted": "docs",
+      "priority": "medium",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 4.217,
+      "prompt_tokens": 387,
+      "completion_tokens": 168,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "Go4ja-eUBvnf0_gPj5Wd4Qo"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5101,
+      "url": "https://github.com/psf/requests/issues/5101",
+      "title": "clarification of some items related to contributing ",
+      "truth": "docs",
+      "maintainer_labels": [
+        "feature request",
+        "contributor friendly",
+        "documentation"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 4.489,
+      "prompt_tokens": 153,
+      "completion_tokens": 145,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "IY4ja-nyGKbL_PUPuYOKsQU"
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "number": 5558,
+      "url": "https://github.com/psf/requests/issues/5558",
+      "title": "[Doc] ALL_PROXY is undocumented ",
+      "truth": "docs",
+      "maintainer_labels": [
+        "documentation",
+        "pr(s) wanted"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation",
+        "help wanted"
+      ],
+      "seconds": 4.255,
+      "prompt_tokens": 275,
+      "completion_tokens": 137,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "KI4ja7iSNInfjrEPtZGR4Qg"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 31021,
+      "url": "https://github.com/vercel/next.js/issues/31021",
+      "title": "Next 12 Build Performance on Windows",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "output",
+        "not stale"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 3.505,
+      "prompt_tokens": 535,
+      "completion_tokens": 166,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "MI4ja9TfELzB_PUP6sGKkA0"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 21565,
+      "url": "https://github.com/vercel/next.js/issues/21565",
+      "title": "redirects don't work properly with i18n and basepath",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "internationalization (i18n)"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.545,
+      "prompt_tokens": 542,
+      "completion_tokens": 163,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "No4ja8WXJvrLm9cPg9bhyQ8"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 58094,
+      "url": "https://github.com/vercel/next.js/issues/58094",
+      "title": "[Next 14] Next.js with custom cache handler fails to serve pre-rendered pages",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "locked"
+      ],
+      "predicted": "bug",
+      "priority": "high",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 1.802,
+      "prompt_tokens": 559,
+      "completion_tokens": 185,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "O44ja7KlB4uyytMPn9ejqAU"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 73679,
+      "url": "https://github.com/vercel/next.js/issues/73679",
+      "title": "Next.js Cache not working with CircleCI",
+      "truth": "bug",
+      "maintainer_labels": [
+        "bug",
+        "webpack",
+        "performance"
+      ],
+      "predicted": "bug",
+      "priority": "medium",
+      "suggested_labels": [
+        "bug"
+      ],
+      "seconds": 4.442,
+      "prompt_tokens": 604,
+      "completion_tokens": 163,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "P44ja_aNNM2LqtsPw-Tf0AQ"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 80665,
+      "url": "https://github.com/vercel/next.js/issues/80665",
+      "title": "Docs: how to enable turbopack's polling feature for the file watcher?",
+      "truth": "feature",
+      "maintainer_labels": [
+        "turbopack",
+        "locked",
+        "improvement"
+      ],
+      "predicted": "docs",
+      "priority": "medium",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 1.96,
+      "prompt_tokens": 337,
+      "completion_tokens": 170,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "R44ja66uJPXR2OMP-53OgQs"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 61156,
+      "url": "https://github.com/vercel/next.js/issues/61156",
+      "title": "Docs: missing localization configuration for default language",
+      "truth": "feature",
+      "maintainer_labels": [
+        "locked",
+        "improvement"
+      ],
+      "predicted": "docs",
+      "priority": "medium",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 3.931,
+      "prompt_tokens": 500,
+      "completion_tokens": 207,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "TI4ja_D6FsPXm9cPjrGHwQ8"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 82387,
+      "url": "https://github.com/vercel/next.js/issues/82387",
+      "title": "Docs: Breaking changes in res.setHeader() timing behavior with handle(req, res) in custom servers (Next.js 13/14+)",
+      "truth": "feature",
+      "maintainer_labels": [
+        "locked",
+        "improvement"
+      ],
+      "predicted": "docs",
+      "priority": "low",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 25.225,
+      "prompt_tokens": 486,
+      "completion_tokens": 208,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "aI4ja7uQI_W7iLMPjPPqsAE"
+        }
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "number": 53734,
+      "url": "https://github.com/vercel/next.js/issues/53734",
+      "title": "Docs: dynamic segments pollute query params",
+      "truth": "feature",
+      "maintainer_labels": [
+        "locked",
+        "improvement"
+      ],
+      "predicted": "docs",
+      "priority": "medium",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "seconds": 23.851,
+      "prompt_tokens": 364,
+      "completion_tokens": 156,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "status": 200,
+          "completion_id": "hY4ja_eeLfzMm9cPi6nsyAQ"
+        }
+      ]
+    }
+  ],
+  "multi_repo_scan": [
+    {
+      "repo": "openminion/openminion",
+      "ok": true,
+      "seconds": 3.121,
+      "fetched": 25,
+      "kinds": {
+        "issue": 22,
+        "pull_request": 3
+      },
+      "newest": 1240
+    },
+    {
+      "repo": "cortensor/community-projects",
+      "ok": true,
+      "seconds": 2.722,
+      "fetched": 25,
+      "kinds": {
+        "pull_request": 25
+      },
+      "newest": 234
+    },
+    {
+      "repo": "Godson-droid/repositter",
+      "ok": true,
+      "seconds": 1.7,
+      "fetched": 0,
+      "kinds": {},
+      "newest": null
+    }
+  ],
+  "ok": true
+}

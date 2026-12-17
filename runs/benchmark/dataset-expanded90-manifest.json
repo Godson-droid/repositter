@@ -1,0 +1,977 @@
+[
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 9582,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: rewrite"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/9582",
+    "title": "Assert statements in Enum subclass definitions case errors when assertion rewriting is enabled"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 9981,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "plugin: pytester"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/9981",
+    "title": "TypeError: A Message class can only inherit from Message when using pytester and a per-test import google.api_core.exceptions"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 14329,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: marks"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/14329",
+    "title": "get_closest_marker is working unexpectedly"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 8042,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "status: help wanted",
+      "topic: reporting"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/8042",
+    "title": "--durations=0 reports each test twice"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 2353,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: rewrite"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/2353",
+    "title": "plugin registration for assert rewrite for pytest_plugins is done one at a time at import time"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 10434,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/10434",
+    "title": "`OSError: [Errno 9] Bad file descriptor` in terminalwritter"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 9236,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "status: help wanted",
+      "plugin: capture",
+      "plugin: logging"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/9236",
+    "title": "`LogCaptureHandler` can be garbage collected when `caplog` fixture is in use"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 13319,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: collection"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/13319",
+    "title": "Collection Incorrect When Specify Both Parent and Sub Folders"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 11783,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: rewrite"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/11783",
+    "title": "Assertion rewriting issue with editable-installed plugins"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12175,
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12175",
+    "title": "``ExceptionInfo.for_later()`` wont add assertion strip text"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12582,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: marks"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12582",
+    "title": "Warn on `pytest.mark.skip(\"sys.version_info < (3, 6)\")` (should use `skipif`)"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 13431,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: parametrize",
+      "topic: typing"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/13431",
+    "title": "ParameterSet is private"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 2391,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "type: backward compatibility",
+      "type: feature-branch",
+      "type: infrastructure"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/2391",
+    "title": "pluginmanager does not run consider_module on setuptools plugins"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 9436,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "status: help wanted",
+      "topic: tracebacks",
+      "type: performance"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/9436",
+    "title": "Performance: Don't compute traceback if it's not going to be printed"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 2781,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: marks"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/2781",
+    "title": "--strict does not complain when non-existent markers are specified as args to pytest"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12697,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "plugin: warnings"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12697",
+    "title": "Surprisingly, pytest doesn't collect warnings when importing the package for plugins"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 1552,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "status: help wanted",
+      "type: proposal",
+      "topic: parametrize",
+      "type: backward compatibility",
+      "type: feature-branch"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/1552",
+    "title": "Suggestion: add new 'parametrization' fixture scope"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 14675,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/14675",
+    "title": "`truncation_limit_lines` and `truncation_limit_chars` should accept integer values in .toml configs"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 2649,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "type: feature-branch"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/2649",
+    "title": "Consider escaping more characters when generating node ids"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 10332,
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: collection"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/10332",
+    "title": "NameError: name '__path__' is not defined with import-mode=importlib"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12235,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12235",
+    "title": "Let `OutcomeException` inherit from `Exception` instead of `BaseException`"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12876,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs",
+      "plugin: capture"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12876",
+    "title": "\"The handle is invalid\" error when trying to use a std stream saved before teh call to `pytest.main`"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 13369,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/13369",
+    "title": "Plugins modifying output can break pytester"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 14834,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs",
+      "good first issue"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/14834",
+    "title": "endorse https://pypi.org/project/pytest-skip-slow/ for the slow marker"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12857,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12857",
+    "title": "Documentation: Needs to be updated to reflect how --confcutdir works since 7.4.0"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 12979,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/12979",
+    "title": "Add Missing Docstrings and inline comments to pytest/src/_pytest/main.py (Lines 245-490)"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 7524,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs",
+      "plugin: warnings"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/7524",
+    "title": "[UX?] Facilitate weird DeprecationWarning implementations"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 8443,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/8443",
+    "title": "Documentation restructuring"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 8928,
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/8928",
+    "title": "difficult to catch `Failed(\"DID NOT RAISE ...)` in `@pytest.mark.xfail(..., raises=...)`"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "number": 3721,
+    "truth": "docs",
+    "maintainer_labels": [
+      "topic: reporting",
+      "type: docs"
+    ],
+    "url": "https://github.com/pytest-dev/pytest/issues/3721",
+    "title": "Please document the meaning of `-` and `+` in the output of failed string-equality assertions"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 2007,
+    "truth": "bug",
+    "maintainer_labels": [
+      "discussion",
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/2007",
+    "title": "Prevent setting `SERVER_NAME` and `SESSION_COOKIE_DOMAIN` to an IP address"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 4297,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "typing"
+    ],
+    "url": "https://github.com/pallets/flask/issues/4297",
+    "title": "Blueprint.errorhandler restricts type of result function which avoids chaining"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 4295,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/4295",
+    "title": "error handler type check fails"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 4355,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/4355",
+    "title": "Async/await\uff0c read file error: greenlet.error: cannot switch to a different thread"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 1348,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "session"
+    ],
+    "url": "https://github.com/pallets/flask/issues/1348",
+    "title": "sessions not saved when streaming"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 4037,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "blueprints"
+    ],
+    "url": "https://github.com/pallets/flask/issues/4037",
+    "title": "The Blueprint(url_prefix) parameter is not working when using nesting blueprint"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 3776,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/3776",
+    "title": "request.endpoint always None in SessionInterface.open_session"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 1167,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/1167",
+    "title": "Randomly Unresponsive After Strange Character Requests"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 1173,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/1173",
+    "title": "python3 -mpdb myflaskapp.py fon ubuntu 14.04"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 1330,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/pallets/flask/issues/1330",
+    "title": "Method is_json does not support capital letters in mimetype"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 6165,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/6165",
+    "title": "update docs for `MAX_CONTENT_LENGTH`"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5825,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5825",
+    "title": "Document 415 on the receiving json section"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5881,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5881",
+    "title": "asgiref fails with gevent patching"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5817,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5817",
+    "title": "asyncio is not compatible with gevent"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5718,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5718",
+    "title": "Recommend Warning and Safer Defaults for url_for(..., _external=True)"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5763,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5763",
+    "title": "document that `request.full_path` leaves query string percent encoded"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5688,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5688",
+    "title": "Error using sample code in favicon documentation"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5556,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5556",
+    "title": "Test failures in tutorial with python3.12"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5422,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5422",
+    "title": "Flask logging - Other libraries - FileHandler creates duplicate log entries"
+  },
+  {
+    "repo": "pallets/flask",
+    "number": 5342,
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "url": "https://github.com/pallets/flask/issues/5342",
+    "title": "The double quote is missing in the string"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 2925,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "planned"
+    ],
+    "url": "https://github.com/psf/requests/issues/2925",
+    "title": "Deadlock caused by local import in different thread."
+  },
+  {
+    "repo": "psf/requests",
+    "number": 2708,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/2708",
+    "title": "user-agent not sent in CONNECT makes the request fail (proxy is used)"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 4392,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/4392",
+    "title": "Streamed request with preset Host header sends two Host headers"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 4592,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/4592",
+    "title": "Malformed `Set-Cookie` containing CRLF does not cause an error"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 6544,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/6544",
+    "title": "Conflicting requirements for urllib3"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 6104,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "contributor friendly"
+    ],
+    "url": "https://github.com/psf/requests/issues/6104",
+    "title": "ValueError when calling requests.get on windows systems."
+  },
+  {
+    "repo": "psf/requests",
+    "number": 6027,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/6027",
+    "title": "Proxy authentication bug"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5891,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/5891",
+    "title": "Session requests are ~70% slower in version 2.26.0"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5855,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/5855",
+    "title": "proxy URLs without schemes break under Python 3.9"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 4362,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/psf/requests/issues/4362",
+    "title": "Redirect resolved even though allow_redirects is set to False causing exception for unsupported connection adapter"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5436,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/5436",
+    "title": "Add response.future_requests_uri, deprecate response.is_permanent_redirect"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 2766,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/2766",
+    "title": "Document threading contract for Session class"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5101,
+    "truth": "docs",
+    "maintainer_labels": [
+      "feature request",
+      "contributor friendly",
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/5101",
+    "title": "clarification of some items related to contributing "
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5558,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "pr(s) wanted"
+    ],
+    "url": "https://github.com/psf/requests/issues/5558",
+    "title": "[Doc] ALL_PROXY is undocumented "
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5773,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/5773",
+    "title": "Connection timeout (not Read, Wall or Total) is consistently taking twice as long"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 1880,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/1880",
+    "title": "Document how to test Requests without going over the wire"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 2573,
+    "truth": "docs",
+    "maintainer_labels": [
+      "planned",
+      "contributor friendly",
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/2573",
+    "title": "SSLV3_ALERT_HANDSHAKE_FAILURE in 2.6.2"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 5902,
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/5902",
+    "title": "DOC,BUG: 404: Spanish translation links require .html"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 1573,
+    "truth": "docs",
+    "maintainer_labels": [
+      "planned",
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/1573",
+    "title": "Specify password for SSL client side certificate"
+  },
+  {
+    "repo": "psf/requests",
+    "number": 2279,
+    "truth": "docs",
+    "maintainer_labels": [
+      "contributor friendly",
+      "documentation"
+    ],
+    "url": "https://github.com/psf/requests/issues/2279",
+    "title": "Gittip renamed to Gratipay, layout needs updating"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 31021,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "output",
+      "not stale"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/31021",
+    "title": "Next 12 Build Performance on Windows"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 21565,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "internationalization (i18n)"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/21565",
+    "title": "redirects don't work properly with i18n and basepath"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 58094,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "locked"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/58094",
+    "title": "[Next 14] Next.js with custom cache handler fails to serve pre-rendered pages"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 73679,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "webpack",
+      "performance"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/73679",
+    "title": "Next.js Cache not working with CircleCI"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 56025,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "image (next/image)"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/56025",
+    "title": "Image warning issue - If you use CSS to change the size of your image, also include the styles 'width: \"auto\" or 'height: \"auto\"' to maintain the aspect ratio"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 101501,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "metadata",
+      "locked",
+      "cache components"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/101501",
+    "title": "`--debug-prerender` intermittently classifies an `ImageResponse` metadata route as dynamic (\u0192/\u25cb flip on identical builds)"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 71889,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "locked",
+      "module resolution"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/71889",
+    "title": "Module '\"next\" has no exported member \"X\" (eg, 'Image', 'NextConfig')."
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 69043,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "locked",
+      "parallel & intercepting routes",
+      "cache components"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/69043",
+    "title": "New page is called when intercepting routes are terminated before the server action is completed"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 58137,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "locked"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/58137",
+    "title": "404 page is shown when using on-demand revalidation with `dynamicParams=false` and `generateStaticParams` in production"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 66016,
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "linking and navigating",
+      "locked"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/66016",
+    "title": "window.history.pushState does not work with transitions"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 80665,
+    "truth": "feature",
+    "maintainer_labels": [
+      "turbopack",
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/80665",
+    "title": "Docs: how to enable turbopack's polling feature for the file watcher?"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 61156,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/61156",
+    "title": "Docs: missing localization configuration for default language"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 82387,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/82387",
+    "title": "Docs: Breaking changes in res.setHeader() timing behavior with handle(req, res) in custom servers (Next.js 13/14+)"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 53734,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/53734",
+    "title": "Docs: dynamic segments pollute query params"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 77598,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/77598",
+    "title": "Docs: async rewrites examples are not async"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 83324,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/83324",
+    "title": "docs: Consequences of using a Custom Server"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 74012,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/74012",
+    "title": "Docs: Contradiction in caching"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 76998,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/76998",
+    "title": "Docs: Next 14 Installation Uses @Latest"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 77343,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/77343",
+    "title": "Docs: Incorrect headers() usage in the Content Security Policy example repository"
+  },
+  {
+    "repo": "vercel/next.js",
+    "number": 75709,
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "url": "https://github.com/vercel/next.js/issues/75709",
+    "title": "Docs: Authentication docs still refer to `useFormState`"
+  }
+]

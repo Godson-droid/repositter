@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-68 tests passing (`tests/test_repositter.py`, no network, model or
+70 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -289,21 +289,20 @@ Details and evidence are in FINDINGS.md.
 Interactive dashboard demo: pick any of seven recorded live items and replay
 the Portal Gemma classify route, typed verdict and approval hold. The page
 states plainly that it replays recorded verdicts and exposes no API key.
-A further genuine upstream issue candidate, skill admission invisibility
+A second genuine upstream issue candidate, skill admission invisibility
 from finding F2, is documented with reproduction in
-docs/upstream-issue-candidate.md and has not been filed yet. A second filed upstream issue covers the Groq tool-name leak described above: https://github.com/openminion/openminion/issues/1230.
+docs/upstream-issue-candidate.md and has not been filed yet.
 
 
 ## Labelled benchmark and live endpoint
 
-36 closed issues from four public repositories, maintainer label as ground
-truth, labels stripped before classification: 63.9 percent accuracy
-against a 50.0 percent keyword baseline, p50 latency 1.731 seconds, p95
-2.112 seconds, modelled cost $0.2913 per 1000 issues. Multi repo scan and
+90 closed issues from four public repositories, maintainer label as ground
+truth, labels stripped before classification, frozen before the run and
+containing the original 36 as a scored subset. The calibrated rubric
+ensemble reached 68.9 percent accuracy against a 52.2 percent keyword
+baseline expanded, and 66.7 percent on the frozen 36 against 63.9 percent
+for the plain control on the same model. Docs recall on the frozen set
+rose from 41.7 to 66.7 percent; feature recall remains the weak spot at
+40.0 percent expanded. Modelled cost $0.2375 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
-
-
-## Demo video
-
-https://youtu.be/A8kSJLWZbfE

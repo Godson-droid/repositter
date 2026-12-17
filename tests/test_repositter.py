@@ -681,7 +681,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/health",
             "status": 200,
             "request_id": None,
-            "at_utc": "2026-12-16T12:01:23+00:00",
+            "at_utc": "2026-12-16T11:47:23+00:00",
             "payload": {
                 "status": "ok",
                 "instance_id": "prod-example-1",
@@ -693,7 +693,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/v1/models",
             "status": 401,
             "request_id": "gw-models",
-            "at_utc": "2026-12-16T12:01:24+00:00",
+            "at_utc": "2026-12-16T11:47:24+00:00",
             "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
         },
         {
@@ -701,7 +701,7 @@ def test_portal_proof_records_attempt_ids_and_no_credential():
             "path": "/v1/chat/completions",
             "status": 401,
             "request_id": "gw-chat",
-            "at_utc": "2026-12-16T12:01:25+00:00",
+            "at_utc": "2026-12-16T11:47:25+00:00",
             "payload": {"error": {"code": "missing_api_key", "type": "authentication_error"}},
         },
     ]
@@ -976,9 +976,44 @@ def test_endpoint_classify_shape_with_fake_groq():
 
 def test_benchmark_proof_artifact():
     from pathlib import Path
-    proof=json.loads((Path(__file__).resolve().parents[1]/"runs/benchmark/proof.json").read_text())
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-expanded90.json").read_text())
     assert proof["labels_stripped_before_classify"] is True
-    assert proof["model"]["n"]>=20
+    assert proof["classifier"]=="calibrated-ensemble"
+    assert proof["model"]["n"]==90
     assert proof["model"]["accuracy"]>proof["keyword_baseline"]["accuracy"]
-    assert len(proof["multi_repo_scan"])>=3 and all(r["ok"] for r in proof["multi_repo_scan"])
+    assert proof["frozen_subset"]["model"]["n"]==36
     assert proof["cost"]["per_1000_issues_usd"]>0
+    assert all(r["predicted"]!="error" for r in proof["rows"])
+
+def test_calibrated_ensemble_adjudicates_signal_disagreement():
+    from repositter.benchmark import CalibratedEnsembleClassifier, ClassifyOutcome, signal_category
+    from repositter.schemas import TriageReport
+    def outcome(category):
+        return ClassifyOutcome(report=TriageReport(item_number=9,item_kind="issue",title="Docs: enable polling",category=category,priority="low",summary="s",suggested_labels=[],suggested_next_action="n"),seconds=0.1,prompt_tokens=10,completion_tokens=5,model="fake")
+    class Fake:
+        def __init__(self,category): self.category=category; self.model="fake"; self.contexts=[]
+        def classify(self,*,item,repo_slug,context=""):
+            self.contexts.append(context); return outcome(self.category)
+    item={"number":9,"kind":"issue","title":"Docs: how to enable polling feature","body_excerpt":"documentation example needed"}
+    assert signal_category(item)=="docs"
+    adjudicator=Fake("docs")
+    result=CalibratedEnsembleClassifier(primary=Fake("question"),adjudicator=adjudicator).classify(item=item,repo_slug="o/r")
+    assert result.report.category=="docs"
+    assert result.attempts[0]["adjudicated"] is True
+    assert result.attempts[0]["votes"]["signal"]=="docs"
+    assert result.prompt_tokens==20 and adjudicator.contexts
+
+def test_calibrated_ensemble_accepts_agreement_without_second_call():
+    from repositter.benchmark import CalibratedEnsembleClassifier, ClassifyOutcome
+    from repositter.schemas import TriageReport
+    class Fake:
+        model="fake"
+        def classify(self,*,item,repo_slug,context=""):
+            return ClassifyOutcome(report=TriageReport(item_number=1,item_kind="issue",title="Crash",category="bug",priority="high",summary="s",suggested_labels=["bug"],suggested_next_action="n"),seconds=0.1,prompt_tokens=10,completion_tokens=5,model="fake")
+    class Exploding:
+        model="fake"
+        def classify(self,**kwargs): raise AssertionError("must not adjudicate agreement")
+    item={"number":1,"kind":"issue","title":"Crash with traceback","body_excerpt":"regression exception"}
+    result=CalibratedEnsembleClassifier(primary=Fake(),adjudicator=Exploding()).classify(item=item,repo_slug="o/r")
+    assert result.report.category=="bug" and result.attempts[0]["adjudicated"] is False

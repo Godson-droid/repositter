@@ -49,10 +49,10 @@ proves the 503 fallback contract. Without a key the classify step is
 a labelled stub replay of the exact request shape; the proof at
 `runs/run-live-judge-demo/proof.json` says which happened.
 
-Demo: https://youtu.be/A8kSJLWZbfE
+Demo: https://youtu.be/KIV6jKdHowA
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 
 Dashboard interactive demo: recorded live items, Portal route replay,
 typed verdict and approval hold, with recorded replay stated plainly.
-Second upstream issue filed: openminion/openminion issue 1230. Benchmark: docs/BENCHMARK.md, 36 labelled closed issues, 63.9 percent accuracy against 50.0 percent keyword baseline.
+Second upstream issue filed: openminion/openminion issue 1230. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, calibrated ensemble 68.9 percent accuracy against 52.2 percent keyword baseline; frozen 36 subset 66.7 percent against 63.9 percent plain control on the same model.

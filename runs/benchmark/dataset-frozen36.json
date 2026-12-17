@@ -1,0 +1,683 @@
+[
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: rewrite"
+    ],
+    "item": {
+      "number": 9582,
+      "kind": "issue",
+      "title": "Assert statements in Enum subclass definitions case errors when assertion rewriting is enabled",
+      "body_excerpt": "While running `pytest` with the following code:\r\n```python\r\nfrom enum import Enum\r\n\r\nSTEP = 100\r\n\r\nclass SomeEnum(Enum):\r\n\r\n    FIRST = 100\r\n    SECOND = FIRST + STEP\r\n    THIRD = SECOND + STEP\r\n\r\n    assert THIRD == 300\r\n```\r\n...assertion rewriting causes an error because of an interaction with `Enum`:\r\n```\r\n================================ test session starts ================================\r\nplatform darwin -- Python 3.8.12, pytest-6.2.5, py-1.9.0, pluggy-0.13.1\r\nrootdir: /private/tmp/pytest-enum-assert-bug\r\nplugins: profiling-1.7.0, order-1.0.1, cov-3.0.0\r\ncollected 0 items / 1 error\r\n\r\n====================================== ERRORS =======================================\r\n______________________________ ERROR collecting bug.py ______________________________\r\nbug.py:5: in <module>\r\n    class SomeEnum(Enum):\r\nbug.py:11: in SomeEnum\r\n    assert THIRD == 300\r\n/Users/dsuffling/.pyenv/versions/3.8.12/lib/python3.8/enum.py:112: in __setitem__\r\n    raise TypeError('Attempted to reuse key: %r' % key)\r\nE   TypeError: Attempted to reuse key: '@py_assert1'\r\n============================== short test summary info ==============================\r\nERROR bug.py - TypeError: Attempted to reuse key",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-01-31T12:12:40Z",
+      "comments": 8
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/9582"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "plugin: pytester"
+    ],
+    "item": {
+      "number": 9981,
+      "kind": "issue",
+      "title": "TypeError: A Message class can only inherit from Message when using pytester and a per-test import google.api_core.exceptions",
+      "body_excerpt": "<!--\r\nThanks for submitting an issue!\r\n\r\nQuick check-list while reporting bugs:\r\n-->\r\n**Python:** 3.10.2 and 3.9.12\r\n**pytest:** 7.1.2\r\n**google-api-core:** 2.8.0\r\n\r\n**Brief description:** There seems to be some compatibility issue when using both pytester and google.api_core.exceptions in a case where google.api_core.exceptions is loaded after initially module import such as when loading by a factory creating an instance of an object requiring it.\r\n\r\n**Detailed Description:**\r\nIf you have a test using a factory that itself imports a module importing google.api_core.exceptions, subsequent tests using the same factory will fail without applying one of the two workarounds mentioned in details below. Offhand, there seems to be state maintained by _api_implementation.cp310-win_amd64.pyd about which Message base is allowed which becomes mismatched to the actual current Message base class utilized in calls to instantiate...  and this seems to only happen when using pytester (not that pytester is at fault). \r\n\r\nI do find some other search results out there for this exception... it seems rare and affects certain products using python and related imports that occur during their use, pytest ",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-05-20T11:53:44Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/9981"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "topic: marks"
+    ],
+    "item": {
+      "number": 14329,
+      "kind": "issue",
+      "title": "get_closest_marker is working unexpectedly",
+      "body_excerpt": "<!--\nThanks for submitting an issue!\n\nQuick check-list while reporting bugs:\n-->\n\n- [x] a detailed description of the bug or problem you are having\n- [ ] output of `pip list` from the virtual environment you are using\n- [x] pytest and operating system versions\n- [x] minimal example if possible\n\nDescription:\n`get_closest_marker` is working unexpectedly for me\nI redefine the mark on the class in which the test is defined, but I get the mark of the parent of the class, i.e. a deeper mark than expected.\n\nVersions:\n`pytest v9.0.2`, Windows 10\n\nMinimal Example:\n```python\nfrom typing import cast\n\nimport pytest\n\n\n@pytest.mark.some_mark(data=0)\nclass TestParent:\n    def test_case(self, request: pytest.FixtureRequest):\n        some_mark = self.get_mark(request)\n        assert some_mark.kwargs.get(\"data\") == 0\n\n    def get_mark(self, request: pytest.FixtureRequest):\n        some_mark = cast(pytest.Function, request.node).get_closest_marker(\"some_mark\")\n        assert some_mark\n        return some_mark\n\n\n@pytest.mark.some_mark(data=1)\nclass TestChild(TestParent):\n    def test_case(self, request: pytest.FixtureRequest):\n        some_mark = self.get_mark(request)\n        assert some_mark.kwargs.",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-03-27T15:40:42Z",
+      "comments": 7
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/14329"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "bug",
+    "maintainer_labels": [
+      "type: bug",
+      "status: help wanted",
+      "topic: reporting"
+    ],
+    "item": {
+      "number": 8042,
+      "kind": "issue",
+      "title": "--durations=0 reports each test twice",
+      "body_excerpt": "<!--\r\nThanks for submitting an issue!\r\n\r\nQuick check-list while reporting bugs:\r\n-->\r\n\r\n- [ ] a detailed description of the bug or problem you are having\r\nwith --durations=0 I get each test listed twice\r\n```\r\n======================================================================================================================================== slowest durations ======================================================================================================================================== \r\n150.30s call     tests/test_10_scim_delete.py::TestClass::test01_prereg_delete_users[test12]\r\n21.23s call     tests/test_03_scim_insert.py::TestClass::test01_prereg_users[test12]\r\n3.03s call     tests/test_01_services.py::TestClass::test01_services_up[test12]\r\n3.02s call     tests/test_01_services.py::TestClass::test01_services_up[test12]\r\n2.90s call     tests/test_11_dsfmock_delete.py::TestClass::test02_delete_dsfmock[test12]\r\n2.90s call     tests/test_11_dsfmock_delete.py::TestClass::test02_delete_dsfmock[test12]\r\n2.63s call     tests/test_02_dsfmock_insert.py::TestClass::test02_insert_dsfmock[test12]\r\n2.63s call     tests/test_02_dsfmock_insert.py::TestClass::test02_insert_dsfmock[test",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-11-17T10:31:52Z",
+      "comments": 13
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/8042"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: marks"
+    ],
+    "item": {
+      "number": 12582,
+      "kind": "issue",
+      "title": "Warn on `pytest.mark.skip(\"sys.version_info < (3, 6)\")` (should use `skipif`)",
+      "body_excerpt": "See https://github.com/pytest-dev/pytest/pull/12172#discussion_r1667357437 for some cases where this bit us; at time of writing there are at least three cases _in Pytest's own tests_ where this is biting us.  I think it's pretty unlikely that we're the only people ever to make this mistake, so let's add a warning that would have caught it.\r\n\r\nI propose that the warning should trigger if:\r\n- the mark is named e.g. `skip` _and_ a mark named e.g. `skipif` also exists - for any name, not just `skip`, and\r\n- the `reason` or first-positional-argument string is (1) a valid expression for `ast.parse`, _and_ (2) it's not just a trivial `name` expression (i.e. contains a comparison and/or a call)\r\n\r\nBased on some quick searches, this would not have any false alarms (and so I think there would be very few after shipping), and it _would_ catch things like `pytest.mark.skip(\"sys.platform.startswith('win')\")`.",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-07-06T16:56:20Z",
+      "comments": 15
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/12582"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "topic: parametrize",
+      "topic: typing"
+    ],
+    "item": {
+      "number": 13431,
+      "kind": "issue",
+      "title": "ParameterSet is private",
+      "body_excerpt": "When using `pytest.param` to create parameters for a test from a function, that function will return a list of `ParameterSet` but currently that is only available from `_pytest.mark.structures` which is private so importing it results in a private import warning.\n\nIt would be ideal if this structure was publicly available so developers don't need to disable warnings for uses of `pytest.param` when using fully hinted code.\n\nThe current situation looks like this, which requires a `pyright` ignore directive to be warning free.\n\nThis is simplified example, which could be defined inline but for more complex where the test cases were built by code using a function is more necessary.\n```python\nfrom _pytest.mark.structures import ParameterSet  # pyright: ignore[reportPrivateImportUsage]\nimport pytest\n\ndef params() -> list[ParameterSet]:\n    return [\n        pytest.param(\"basic\", 10, True, id=\"basic\")\n        pytest.param(\"advanced\", 5, False, id=\"advanced\")}\n    ]\n\n\n@pytest.mark.parametrize((\"val1\", \"val2\", \"expected\"), params())\nasync def test_ratelimiter(val1: str, val2: int, expected: bool) -> None:\n       \"\"\"Test code goes here...\"\"\"\n```\n\nIdeally this would be public to avoid this, for",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-05-18T13:25:53Z",
+      "comments": 2
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/13431"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "type: backward compatibility",
+      "type: feature-branch",
+      "type: infrastructure"
+    ],
+    "item": {
+      "number": 2391,
+      "kind": "issue",
+      "title": "pluginmanager does not run consider_module on setuptools plugins",
+      "body_excerpt": "while turning a local set of modules into a entry-point based pytest plugin i discovered that for based setuptools plugins we dont run consider_module\r\n\r\ni'd like to clarify if we want/dont want to do that and how to warn users about that\r\n\r\n@hpk42 @nicoddemus  ping",
+      "labels": [],
+      "author": "",
+      "created_at": "2017-05-04T13:29:58Z",
+      "comments": 12
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/2391"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "feature",
+    "maintainer_labels": [
+      "type: enhancement",
+      "status: help wanted",
+      "topic: tracebacks",
+      "type: performance"
+    ],
+    "item": {
+      "number": 9436,
+      "kind": "issue",
+      "title": "Performance: Don't compute traceback if it's not going to be printed",
+      "body_excerpt": "My use case (potentially there are others): Have a lot of xfail tests. Substantial amount of time is spent in `repr_failure` for those tests even if their traceback is never printed.\r\n\r\nMinimal example:\r\n\r\n```py\r\n# test_minimal.py\r\nimport pytest\r\n\r\n@pytest.mark.xfail(reason=\"blah\")\r\n@pytest.mark.parametrize(\"_\", range(1000))\r\ndef test_foo(_):\r\n    assert 0\r\n```\r\n\r\n```\r\ntime pytest test_minimal.py\r\n# 1.5 secs\r\n# This has the exact same output but is faster\r\ntime pytest --tb=no test_minimal.py\r\n# 1.3 secs\r\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-12-24T12:46:59Z",
+      "comments": 6
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/9436"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "item": {
+      "number": 12235,
+      "kind": "issue",
+      "title": "Let `OutcomeException` inherit from `Exception` instead of `BaseException`",
+      "body_excerpt": "#### What's the problem this feature will solve?\r\nThis allows for the usual handling and follows the [Python documentation](https://docs.python.org/3/library/exceptions.html#Exception).\r\n\r\n#### Describe the solution you'd like\r\nReplace inheritance of `OutcomeException` from `BaseException` with `Exception` \r\n\r\n#### Alternative Solutions\r\nI can rewrite the code to expect a `BaseException`, but it does not follow Pythons recommend practice of inheriting user defined exceptions from `Exception`\r\n\r\n#### Additional context\r\nI'm curious to learn what the motivation is for inheriting from `BaseException` instead of `Exception`. \r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-04-22T09:23:37Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/12235"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs",
+      "plugin: capture"
+    ],
+    "item": {
+      "number": 12876,
+      "kind": "issue",
+      "title": "\"The handle is invalid\" error when trying to use a std stream saved before teh call to `pytest.main`",
+      "body_excerpt": "<!--\r\nThanks for submitting an issue!\r\n\r\nQuick check-list while reporting bugs:\r\n-->\r\nHi, \r\n\r\nit seems there's an issue when trying to use a standard system output stream that was saved before calling pytest.main on  MS-Windows\r\n```\r\nE   OSError: [WinError 6] The handle is invalid\r\n```\r\n\r\nTo reproduce on MS-Windows 11:\r\n1.Create a script that calls `pytest.main` but saves `sys.stdout` in another module before doing so. A test file will then attempt to write to this saved `stdout` stream\r\n\r\n**save.py**\r\n```python\r\nSTDOUT = None\r\n```\r\n\r\n**issue_test.py**\r\n```python\r\nimport save\r\nimport sys\r\n\r\nsave.STDOUT.write(\":save.STDOUT\\n\")\r\n\r\ndef test_addition():\r\n    assert 1 + 1 == 2\r\n```\r\n\r\n**ptissue.py**\r\n```python\r\nimport pytest\r\nimport save\r\nimport sys\r\n\r\nif __name__ == \"__main__\":\r\n    save.STDOUT = sys.stdout\r\n    pytest.main(sys.argv[1:])\r\n```\r\n3. Run the script, you will encounter the error\r\n```powershell\r\n>  python .\\ptissue.py\r\n=============================================================================================================== test session starts ================================================================================================================\r\nplatform win32",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-10-10T19:35:35Z",
+      "comments": 5
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/12876"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs"
+    ],
+    "item": {
+      "number": 13369,
+      "kind": "issue",
+      "title": "Plugins modifying output can break pytester",
+      "body_excerpt": "When executing `pytester.runpytest` in an environment containing a `pytest` plugin that modifies the output, the result is that vanilla `pytester` tries and fails to parse the modified output, yielding failed `assert_outcomes`.\n\nFor example, the following test suite, in an environment with `pytest-pretty` installed:\n```python\nimport pytest\n\n@pytest.mark.parametrize('params', [[], ['-p pretty'], ['-p no:pretty']])\ndef test_rec(testdir, params):\n    testdir.makepyfile(\n    \"\"\"\n    import pytest\n    def test_noop():\n        assert True is True\n    \"\"\"\n    )\n    result = testdir.runpytest(*params)\n    result.assert_outcomes(passed=1)\n\nif __name__ == '__main__':\n    print('default')\n    pytest.main(plugins=['pytester'])\n    print('-p pretty')\n    pytest.main(plugins=['pytester', 'pretty'])\n    print('-p no:pretty')\n    pytest.main(['-p', 'no:pretty'], plugins=['pytester'])\n```\nsucceeds only when the internal testsuite is passed `-p no:pretty`, regardless of the flags with which `pytest.main` is invoked\n\nThis is an issue in certain contexts, eg https://github.com/kiwicom/pytest-recording/pull/169 In that case, packaging guidelines for Arch Linux mandate [running the builders without venv",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-10T16:10:19Z",
+      "comments": 5
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/13369"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "truth": "docs",
+    "maintainer_labels": [
+      "type: docs",
+      "good first issue"
+    ],
+    "item": {
+      "number": 14834,
+      "kind": "issue",
+      "title": "endorse https://pypi.org/project/pytest-skip-slow/ for the slow marker",
+      "body_excerpt": "<!--\nThanks for suggesting a feature!\n\nQuick check-list while suggesting features:\n-->\n\n#### What's the problem this feature will solve?\n<!-- What are you trying to do, that you are unable to achieve with pytest as it currently stands? -->\n\nI have seen the `slow` marker implemented as part of several different pytest-plugins such as [`pytest-skip-slow`](https://github.com/okken/pytest-skip-slow), [`ci-watson`](https://github.com/spacetelescope/ci_watson/blob/85b01a546fff9177908533349c33c5e0e5a4e407/ci_watson/plugin.py#L19-L23), and [`pytest-astropy`](https://github.com/astropy/pytest-astropy/blob/b318b2d3ccbff52411916e66da397a712902a9f0/pytest_astropy/plugin.py#L10-L15).\n\nIt would be nice to have a common implementation of a `slow` marker, one which only runs tests with the `--slow` or `--run-slow` argument to `pytest`.\n\n#### Describe the solution you'd like\n<!-- A clear and concise description of what you want to happen. -->\n\nSee above.\n\n<!-- Provide examples of real-world use cases that this would enable and how it solves the problem described above. -->\n\nWhile not ideal, it is often the case that we end up with useful tests that are \"slow\" and/or expensive to run. In a perfect w",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-04T18:56:14Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pytest-dev/pytest/issues/14834"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "bug",
+    "maintainer_labels": [
+      "discussion",
+      "bug"
+    ],
+    "item": {
+      "number": 2007,
+      "kind": "issue",
+      "title": "Prevent setting `SERVER_NAME` and `SESSION_COOKIE_DOMAIN` to an IP address",
+      "body_excerpt": "See #1946 and #1906. I think we should prevent setting those things to IP addresses in the first place and only allow `None` and domain names != `localhost`.\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-09-06T12:39:36Z",
+      "comments": 13
+    },
+    "url": "https://github.com/pallets/flask/issues/2007"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "typing"
+    ],
+    "item": {
+      "number": 4297,
+      "kind": "issue",
+      "title": "Blueprint.errorhandler restricts type of result function which avoids chaining",
+      "body_excerpt": "In flask 2.0.1 it was possible to chain multiple uses of `Blueprint.errorhandler` as a decorator. In 2.0.2 the type of `Blueprint.errorhandler` is too strict to allow this. Let's assume you start out with a plain handler function of type `ErrorHandlerCallable[Exception]` or similar, applying `some_blueprint.errorhandler(SomeExceptionA)` to it, changes the type of the handler to `ErrorHandlerCallable[SomeExceptionA]`. Applying `some_blueprint.errorHandler(SomeExceptionB)` is now no longer possible, because it expects a `ErrorHandlerCallable[SomeExceptionB]` which the existing error handler cannot fullfill.\r\n\r\nConsider this example program:\r\n\r\n```Python\r\nfrom flask import Blueprint\r\n\r\nblueprint = Blueprint('example', __name__)\r\n\r\nclass ExceptionA(Exception):\r\n    pass\r\n\r\nclass ExceptionB(Exception):\r\n    pass\r\n\r\n@blueprint.errorhandler(ExceptionB)\r\n@blueprint.errorhandler(ExceptionA)\r\ndef error(e):\r\n    return \"example\"\r\n```\r\n\r\nwith flask 2.0.1 this typechecked, with flask 2.0.2 I get the following error:\r\n\r\n```\r\n$ mypy test.py\r\ntest.py:11: error: Argument 1 has incompatible type \"ErrorHandlerCallable[ExceptionA]\"; expected \"ErrorHandlerCallable[ExceptionB]\"\r\nFound 1 error in 1 file ",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-10-07T12:03:29Z",
+      "comments": 6
+    },
+    "url": "https://github.com/pallets/flask/issues/4297"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 4295,
+      "kind": "issue",
+      "title": "error handler type check fails",
+      "body_excerpt": "In my project, I had the same situation as described in #4095 and my workaround was the same (casting exception to appropriate type). Reading release notes for Flask 2.0.2 I wanted to try to remove the `cast`, however, `mypy` is complaining about incompatible types. \r\n\r\nThe example I am using is:\r\n```python\r\n    # other stuff omitted for brevity, e.g. log initialization, import jsonify, etc\r\n    from flask.typing import ResponseReturnValue\r\n\r\n    @app.errorhandler(Exception)\r\n    def handle_any_exception(e: Exception) -> ResponseReturnValue:\r\n        \"\"\"\r\n        Base exception handler, just log an exception and return 500\r\n        \"\"\"\r\n        log.exception(\"unexpected error\")\r\n        return jsonify({\r\n            \"message\": str(e)\r\n        }), 500\r\n```\r\n\r\nError `mypy` is reporting:\r\n```\r\nxxx/__init__.py: note: In function \"register_error_handlers\":\r\nxxx/__init__.py:115: error: Argument 1 has incompatible type\r\n\"Callable[[Exception], Union[Union[Response, Any, Dict[str, Any], Generator[Any, None, None]], Tuple[Union[Response, Any, Dict[str, Any], Generator[Any, None, None]], Union[Headers, Dict[str, Union[str, List[str], Tuple[str, ...]]], List[Tuple[str, Union[str, List[str], Tu",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-10-06T21:01:05Z",
+      "comments": 6
+    },
+    "url": "https://github.com/pallets/flask/issues/4295"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 4355,
+      "kind": "issue",
+      "title": "Async/await\uff0c read file error: greenlet.error: cannot switch to a different thread",
+      "body_excerpt": "\r\nWhen i try to read file on windows 10, it is work,\r\nbut i try to read file on linux, it is error:\r\n\r\nTraceback (most recent call last):\r\n  File \"***.py\", line 75, in decorated\r\n    return await func(*args, **kwargs)\r\n  File \"***.py\", line 42, in design\r\n    file = request.files.get('file').read().decode(encoding='UTF-8')\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/werkzeug/utils.py\", line 97, in __get__\r\n    value = self.fget(obj)  # type: ignore\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/werkzeug/wrappers/request.py\", line 499, in files\r\n    self._load_form_data()\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/flask/wrappers.py\", line 113, in _load_form_data\r\n    RequestBase._load_form_data(self)\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/werkzeug/wrappers/request.py\", line 285, in _load_form_data\r\n    data = parser.parse(\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/werkzeug/formparser.py\", line 265, in parse\r\n    return parse_func(self, stream, mimetype, content_length, options)\r\n  File \"/data/Python/python396/lib/python3.9/site-packages/werkzeug/formparser.py\", line 150, in wrapper\r\n    chunk = stre",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-11-26T08:54:57Z",
+      "comments": 4
+    },
+    "url": "https://github.com/pallets/flask/issues/4355"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 6165,
+      "kind": "issue",
+      "title": "update docs for `MAX_CONTENT_LENGTH`",
+      "body_excerpt": "Clarify [MAX_CONTENT_LENGTH](https://flask.palletsprojects.com/en/stable/config/#MAX_CONTENT_LENGTH) should be avoided in the docs in favor of setting the limit on the server just like [its written in the Werkzeug docs](https://werkzeug.palletsprojects.com/en/stable/request_data/#limiting-request-data).\n\nI have this Flask app with Waitress as the production server and MAX_CONTENT_LENGTH set to 10 bytes\n```python\nfrom flask import Flask,request\nfrom waitress import serve\n\napp=Flask(__name__)\napp.config[\"MAX_CONTENT_LENGTH\"]=10\n\n@app.post(\"/\")\ndef index():\n    print(request.get_data())\n    return \"OK\"\n\nserve(app,listen=\"localhost:8000\")\n```\nand this client to send data to it until the connection is closed\n```python\nfrom urllib.request import urlopen\nfrom random import randbytes\n\nbytes_sent=0\nchunk_size=10_000_000\ndef stream():\n    global bytes_sent\n\n    while True:\n        yield randbytes(chunk_size)\n        bytes_sent+=chunk_size\n\ntry:\n    urlopen(\"http://localhost:8000/\",stream())\nexcept Exception as e:\n    print(e)\nprint(f\"sent around {bytes_sent} bytes\")\n```\nand the app kept receiving and writing the request to disk way over 10 bytes until it hit Waitress's max_request_body_size ",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-09-24T22:41:33Z",
+      "comments": 3
+    },
+    "url": "https://github.com/pallets/flask/issues/6165"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 5825,
+      "kind": "issue",
+      "title": "Document 415 on the receiving json section",
+      "body_excerpt": "Documentation on \"json\" request throwing a 415 as well as 400.  \n\nThe problem text is on https://flask.palletsprojects.com/en/stable/patterns/javascript/#receiving-json-in-views\n\n> Receiving JSON in Views\n> \n> Use the [json](https://flask.palletsprojects.com/en/stable/api/#flask.Request.json) property of the [request](https://flask.palletsprojects.com/en/stable/api/#flask.request) object to decode the request\u2019s body as JSON. If the body is not valid JSON, or the Content-Type header is not set to application/json, a 400 Bad Request error will be raised\n\nI believe you want to indicate that it's a 415 instead of 400 when the Content-Type header doesn't match as it's done on https://flask.palletsprojects.com/en/stable/api/#flask.Request.json\n\n400 is still valid for when the body isn't json (even though the content-type is json).\n\nSo maybe something like this ? \n\n> Receiving JSON in Views\n>\n> Use the [json](https://flask.palletsprojects.com/en/stable/api/#flask.Request.json) property of the [request](https://flask.palletsprojects.com/en/stable/api/#flask.request) object to decode the request\u2019s body as JSON. If the body is not valid JSON, a 400 Bad Request error will be raised.  If the C",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-07T15:41:58Z",
+      "comments": 4
+    },
+    "url": "https://github.com/pallets/flask/issues/5825"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 5881,
+      "kind": "issue",
+      "title": "asgiref fails with gevent patching",
+      "body_excerpt": "When `gevent.monkey.patch_all()` is used, `async def` functions fail when multiple concurrent requests are sent. asgiref gives the error `RuntimeError: You cannot use AsyncToSync in the same thread as an async event loop - just await the async function directly.`. This suggests that somehow, gevent is causing a running loop to be visible across threads.\n\n`example.py`:\n\n```python\n# /// script\n# requires-python = \"~=3.14.0\"\n# dependencies = [\n#     \"flask[async]\",\n#     \"gevent\",\n# ]\n#\n# [tool.uv]\n# exclude-newer = \"2026-01-05T00:00:00Z\"\n#\n# [tool.uv.sources]\n# flask = { path = \".\", editable = true }\n# ///\n\nimport gevent.monkey\ngevent.monkey.patch_all()\n\nimport asyncio\n\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.get(\"/\")\nasync def hello_world():\n    await asyncio.sleep(0.5)\n    return f\"Hello, World!\"\n```\n\n```\nuv run --with-requirements example.py flask -A example.py run\n```\n\n`load.py`:\n\n```python\n# /// script\n# requires-python = \"~=3.14.0\"\n# dependencies = [\n#     \"httpx\",\n# ]\n#\n# [tool.uv]\n# exclude-newer = \"2026-01-05\"\n# ///\n\nimport asyncio\nimport httpx\n\nasync def get(i, client: httpx.AsyncClient):\n    r = await client.get(\"http://127.0.0.1:5000\")\n    print(i, await r.ar",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-01-05T18:52:04Z",
+      "comments": 16
+    },
+    "url": "https://github.com/pallets/flask/issues/5881"
+  },
+  {
+    "repo": "pallets/flask",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 5817,
+      "kind": "issue",
+      "title": "asyncio is not compatible with gevent",
+      "body_excerpt": "See #5256\n\nasync-await: <https://flask.palletsprojects.com/en/stable/async-await/>\n\n> Using async with greenlet\n> When using gevent or eventlet to serve an application or patch the runtime, greenlet>=1.0 is required. When using PyPy, PyPy>=7.3.7 is required.\n\nFlask uses asgiref, which is not compatible with gevent: <https://github.com/django/asgiref/issues/443>\n\n\nBTW:\nASGI: <https://flask.palletsprojects.com/en/stable/deploying/asgi/>\n\n> The asgiref [WsgiToAsgi](https://github.com/django/asgiref#wsgi-to-asgi-adapter) adapter is recommended as it integrates with the event loop used for Flask\u2019s [Using async and await](https://flask.palletsprojects.com/en/stable/async-await/#async-await) support.\n\nThis makes it seem like the event loop integration means a single worker could process multiple requests concurently, which it can't, the worker will block on `await`.\n\n---\n\nI'm not the only one that found this the hard way: [Flask, Gunicorn, Gevent and Asyncio Don't Mix](https://github.com/moogah/flask-gunicorn-gevent-asyncio/blob/29be08051cd663fa68d982f27232d2a5215a399c/README.md)\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-16T12:28:32Z",
+      "comments": 8
+    },
+    "url": "https://github.com/pallets/flask/issues/5817"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "planned"
+    ],
+    "item": {
+      "number": 2925,
+      "kind": "issue",
+      "title": "Deadlock caused by local import in different thread.",
+      "body_excerpt": "requests version 2.8.1, installed from pip.\n\nCode to reproduce:\n\n``` bash\n#!/bin/bash\ncat > test_module.py <<EOF\nimport threading\nimport requests\ndef make_request():\n    print('before requests.get')\n    requests.get('https://github.com/kennethreitz/requests')    # <-- program will get stuck here\n    print('after requests.get')\nthread = threading.Thread(target=make_request)\nthread.start()\nthread.join()\nEOF\npython -c 'import test_module'\n```\n\ntraceback from stuck point (I modified requests code to print stack):\n\n```\n  File \"/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/threading.py\", line 783, in __bootstrap\n    self.__bootstrap_inner()\n  File \"/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/threading.py\", line 810, in __bootstrap_inner\n    self.run()\n  File \"/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/threading.py\", line 763, in run\n    self.__target(*self.__args, **self.__kwargs)\n  File \"test_module.py\", line 7, in make_request\n    requests.get('https://github.com/kennethreitz/requests')\n  File \"/private/tmp/requests/v/lib/python2.7/site-packages/requests/api.py\", line 69, in get\n    return request('get', url, params=params, **k",
+      "labels": [],
+      "author": "",
+      "created_at": "2015-12-11T18:35:38Z",
+      "comments": 16
+    },
+    "url": "https://github.com/psf/requests/issues/2925"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 2708,
+      "kind": "issue",
+      "title": "user-agent not sent in CONNECT makes the request fail (proxy is used)",
+      "body_excerpt": "Hi,\n\nI am trying a simple get request to a https-url which goes through a proxy (http proxy).\nNow the issue is that this proxy blocks connection attempts which have no user-agent set, and for whatever reason requests does not set one in the CONNECT request and I cannot seem to force it to do so.\n\nGoing through the same proxy using e.g. curl or wget works as expected as they do set one (same for browsers).\n\nI couldn't find this having been reported before but couldn't find a solution to it either.\n\npython: 2.7.9\nrequests: 2.4.3\npython-ndg-httpsclient: 0.3.2\npython-openssl: 0.14\npython-pyasn1: 0.1.7\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2015-08-05T09:29:13Z",
+      "comments": 15
+    },
+    "url": "https://github.com/psf/requests/issues/2708"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 4392,
+      "kind": "issue",
+      "title": "Streamed request with preset Host header sends two Host headers",
+      "body_excerpt": "The following code sends **two** host headers:\r\n\r\n```python\r\nimport requests\r\n\r\ndef gen(): yield b'binary data'\r\n\r\nrequests.post(\r\n    'http://localhost:3000/', \r\n    data=gen(),\r\n    headers={'Host': 'example.com'}\r\n)\r\n```\r\n\r\n(I tested with `nc -vvl 3000` on OS X).\r\n\r\nHeaders received:\r\n\r\n```\r\nPOST / HTTP/1.1\r\nHost: localhost:3000\r\nUser-Agent: python-requests/2.18.1\r\nAccept-Encoding: gzip, deflate\r\nAccept: */*\r\nConnection: keep-alive\r\nHost: example.com\r\nTransfer-Encoding: chunked\r\n```\r\n\r\nThis is because when chunking a request, we don't tell the `httplib` / `http.client` library to skip the host header if one is already set. From the [`adapters.HTTPAdapter.send()` implementation](https://github.com/requests/requests/blob/9a8a826f226e6973d72914b4a4fc806e0b5036f4/requests/adapters.py#L456-L458):\r\n\r\n```python\r\n                    low_conn.putrequest(request.method,\r\n                                        url,\r\n                                        skip_accept_encoding=True)\r\n```\r\n\r\nwhich leaves the [`skip_host` parameter](https://docs.python.org/3/library/http.client.html#http.client.HTTPConnection.putrequest) set to `False`. It probably should use `skip_host='host' in request.hea",
+      "labels": [],
+      "author": "",
+      "created_at": "2017-11-20T19:04:03Z",
+      "comments": 8
+    },
+    "url": "https://github.com/psf/requests/issues/4392"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 4592,
+      "kind": "issue",
+      "title": "Malformed `Set-Cookie` containing CRLF does not cause an error",
+      "body_excerpt": "After receiving a malformed `Set-Cookie` header containing a CRLF, a malformed `Cookie` header is generated (still containing that CRLF).\r\n\r\n## Expected Result\r\n\r\nPer https://github.com/requests/requests/issues/3521, expect an exception to be raised, rather than generating invalid HTTP.\r\n\r\n## Actual Result\r\n\r\nAn invalid Cookie header was generated containing a CRLF character.\r\n\r\n## Reproduction Steps\r\n\r\n... Can't quite figure out a concise repro. Here's the bogus cookie (extracted from the raw HTTP text):\r\n\r\n```\r\n...\r\nSet-Cookie: ___utmvbtouVBFmB=gZg\r\n    XbNOjalT: Lte; path=/; Max-Age=900\r\n...\r\n```\r\n\r\nGives: \r\n\r\n```\r\nCookie: ___utmvbtouVBFmB=gZg\\r\\n    XbNOjalT: Lte; <other-cookies>\r\n```\r\n\r\n## System Information\r\n\r\n    $ python -m requests.help\r\n\r\n```\r\n{\r\n  \"chardet\": {\r\n    \"version\": \"3.0.4\"\r\n  },\r\n  \"cryptography\": {\r\n    \"version\": \"1.7.1\"\r\n  },\r\n  \"idna\": {\r\n    \"version\": \"2.6\"\r\n  },\r\n  \"implementation\": {\r\n    \"name\": \"CPython\",\r\n    \"version\": \"3.5.4\"\r\n  },\r\n  \"platform\": {\r\n    \"release\": \"15.6.0\",\r\n    \"system\": \"Darwin\"\r\n  },\r\n  \"pyOpenSSL\": {\r\n    \"openssl_version\": \"100020af\",\r\n    \"version\": \"16.2.0\"\r\n  },\r\n  \"requests\": {\r\n    \"version\": \"2.18.4\"\r\n  },\r\n  \"system_ss",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-04-17T02:42:53Z",
+      "comments": 7
+    },
+    "url": "https://github.com/psf/requests/issues/4592"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 5436,
+      "kind": "issue",
+      "title": "Add response.future_requests_uri, deprecate response.is_permanent_redirect",
+      "body_excerpt": "`response.is_permanent_redirect` is unreliable/useless/dangerous for chains of redirects, just give the user the correct URI instead.\r\n\r\nexample use-case: `foo` redirects temporarily to `bar`, which in turn redirects permanently to `baz`. future requests should still be made to `foo`, but using `is_permanent_redirect` would lead to them being made to `baz` instead.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-04-24T17:50:35Z",
+      "comments": 8
+    },
+    "url": "https://github.com/psf/requests/issues/5436"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 2766,
+      "kind": "issue",
+      "title": "Document threading contract for Session class",
+      "body_excerpt": "Right now, it's quite difficult to figure out if the Session class is threadsafe or not. The docs don't say, apart from a \"thread-safe\" bullet on the home page. Google led me to http://stackoverflow.com/questions/18188044/is-the-session-object-from-pythons-requests-library-thread-safe, whose first answer boils down to \"be very careful\".\n\nInspired by that SO author, I've been auditing the code myself, and have come to the conclusion that Session is probably not threadsafe. (The use of `self.redirect_cache` set off red flags for me.) Reading through other requests bug reports, I see maintainers recommending one Session per thread, which implies that it's not threadsafe.\n\nThe documentation should clarify this and recommend how to use Session in multithreaded programs. Possible text:\n\n```\nSession is not threadsafe. If you are using requests with an explicit Session\nobject in a multithreaded program, you should create one Session per thread.\n```\n\nIf that's accurate, let me know and I'll submit a PR.\n\nAlso, I think the \"thread-safe\" bullet should be removed from the home page, or maybe replaced by \"thread-safe in certain circumstances\".\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2015-09-10T13:44:25Z",
+      "comments": 13
+    },
+    "url": "https://github.com/psf/requests/issues/2766"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "docs",
+    "maintainer_labels": [
+      "feature request",
+      "contributor friendly",
+      "documentation"
+    ],
+    "item": {
+      "number": 5101,
+      "kind": "issue",
+      "title": "clarification of some items related to contributing ",
+      "body_excerpt": "It could help potential new contributors if the \"How to Contribute\" section included the content or a link to the \"Good Bug Reports\" section of the contributing.md and a link to some simple example tests in step 4 ",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-05-21T17:23:52Z",
+      "comments": 5
+    },
+    "url": "https://github.com/psf/requests/issues/5101"
+  },
+  {
+    "repo": "psf/requests",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "pr(s) wanted"
+    ],
+    "item": {
+      "number": 5558,
+      "kind": "issue",
+      "title": "[Doc] ALL_PROXY is undocumented ",
+      "body_excerpt": "## Expected Result\r\n\r\nThe doc for [Proxies](https://2.python-requests.org/en/master/user/advanced/#proxies) should include `ALL_PROXY` introduced by https://github.com/psf/requests/pull/3185 and its precedence compared to `HTTP_PROXY` and `HTTPS_PROXY`.\r\n\r\n## Actual Result\r\n\r\nThe document [Proxies](https://2.python-requests.org/en/master/user/advanced/#proxies) lacks the description for `ALL_PROXY`, and the only appearance of `ALL_PROXY` is in the [Release History](https://2.python-requests.org/en/master/community/updates/#id37).\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-08-17T04:48:33Z",
+      "comments": 1
+    },
+    "url": "https://github.com/psf/requests/issues/5558"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "output",
+      "not stale"
+    ],
+    "item": {
+      "number": 31021,
+      "kind": "issue",
+      "title": "Next 12 Build Performance on Windows",
+      "body_excerpt": "### What version of Next.js are you using?\r\n\r\n12.0.2 and 12.0.3-canary.9\r\n\r\n### What version of Node.js are you using?\r\n\r\nv14.15.4\r\n\r\n### What browser are you using?\r\n\r\nAny\r\n\r\n### What operating system are you using?\r\n\r\nWindows\r\n\r\n### How are you deploying your application?\r\n\r\nN/A\r\n\r\n### Describe the Bug\r\n\r\nDespite the announcement (https://nextjs.org/blog/next-12#faster-builds-and-fast-refresh-with-rust-compiler) the build time of Next12 app on Windows was not improved:\r\n\r\n- empty application created with `create-next-app@latest` - the build is the same comparing to `create-next-app@11` (approx. 7.8 seconds)\r\n- small-size application (5 pages, 2 API endpoints) - the build is ~50% slower after updating with `npm i next@latest` by 50% (22.4s vs 32.0)\r\n\r\nUpgrading to `next@canary` makes no difference.\r\n\r\nOthers have reported similar or even worse results: https://www.tpjnorton.com/blog/posts/next-js-12-performance-test-builds-appear-to-be-slower-not-faster\r\n\r\n### Expected Behavior\r\n\r\nFaster build with next12 comparing to next11.\r\n\r\n### To Reproduce\r\n\r\nIn Windows Powershell run:\r\n\r\n```\r\nnpx create-next-app@latest\r\ncd app-name\r\nMeasure-Command  {npm run build}\r\nMeasure-Command  {npm ru",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-11-05T10:56:30Z",
+      "comments": 29
+    },
+    "url": "https://github.com/vercel/next.js/issues/31021"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "internationalization (i18n)"
+    ],
+    "item": {
+      "number": 21565,
+      "kind": "issue",
+      "title": "redirects don't work properly with i18n and basepath",
+      "body_excerpt": "**What version of Next.js are you using?**\r\n\r\n10.0.5\r\n\r\n**What version of Node.js are you using?**\r\n\r\n12.16.1\r\n\r\n**What browser are you using?**\r\n\r\nChrome\r\n\r\n**What operating system are you using?**\r\n\r\nWindows\r\n\r\n**How are you deploying your application?**\r\n\r\ndocker / k8s\r\n\r\n**Describe the Bug**\r\n\r\nI'm developing a `nextjs` app that should be deployed at `/my-base-path`.  I wanted to redirect `/` to `/my-base-path`, and I setup `next.config.js` accordingly:\r\n\r\n```js\r\nconst basePath = '/my-base-path';\r\n\r\nconst nextConfig = {\r\n    basePath,\r\n    env: {\r\n        BASE_PATH: basePath,\r\n    },\r\n    redirects: async () => ([\r\n        {\r\n            source: '/',\r\n            destination: basePath,\r\n            permanent: false,\r\n            basePath: false,\r\n        },\r\n    ])\r\n};\r\nmodule.exports = nextConfig;\r\n```\r\n\r\nEverything works as expected: `/` redirects to `/my-base-path`.\r\n\r\nOnce I add an `i18n` config to `nextConfig`, redirects don't function as I expect:\r\n\r\n```js\r\nconst basePath = '/my-base-path';\r\n\r\nconst nextConfig = {\r\n    basePath,\r\n    env: {\r\n        BASE_PATH: basePath,\r\n    },\r\n    i18n: {\r\n        defaultLocale: 'en',\r\n        locales: ['en', 'es'],\r\n    },\r\n    redirec",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-01-26T22:17:56Z",
+      "comments": 16
+    },
+    "url": "https://github.com/vercel/next.js/issues/21565"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "locked"
+    ],
+    "item": {
+      "number": 58094,
+      "kind": "issue",
+      "title": "[Next 14] Next.js with custom cache handler fails to serve pre-rendered pages",
+      "body_excerpt": "### Link to the code that reproduces this issue\n\nhttps://github.com/better-salmon/custom-cache-404-for-ssg-pages\n\n### To Reproduce\n\n1. Build and start the app with `npm run build && npm run start`.\r\n2. Open http://localhost:3000/should-work in the browser.\n\n### Current vs. Expected behavior\n\n**Expected behavior:**\r\n\r\nThe page is loaded with content and status code 200.\r\n\r\n**Actual behavior:**\r\n\r\n404 page is shown.\n\n### Verify canary release\n\n- [X] I verified that the issue exists in the latest Next.js canary release\n\n### Provide environment information\n\n```bash\nOperating System:\r\n  Platform: darwin\r\n  Arch: arm64\r\n  Version: Darwin Kernel Version 23.1.0: Mon Oct  9 21:28:31 PDT 2023; root:xnu-10002.41.9~6/RELEASE_ARM64_T8112\r\nBinaries:\r\n  Node: 20.9.0\r\n  npm: 10.1.0\r\n  Yarn: N/A\r\n  pnpm: 8.10.0\r\nRelevant Packages:\r\n  next: 14.0.2-canary.13\r\n  eslint-config-next: N/A\r\n  react: 18.2.0\r\n  react-dom: 18.2.0\r\n  typescript: 5.1.3\r\nNext.js Config:\r\n  output: N/A\n```\n\n\n### Which area(s) are affected? (Select all that apply)\n\nNot sure\n\n### Additional context\n\nIn the examples, there is a lack of reading static HTML from the disk, and the cache is empty; the app fails to serve such pages and ",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-11-06T16:40:44Z",
+      "comments": 19
+    },
+    "url": "https://github.com/vercel/next.js/issues/58094"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "webpack",
+      "performance"
+    ],
+    "item": {
+      "number": 73679,
+      "kind": "issue",
+      "title": "Next.js Cache not working with CircleCI",
+      "body_excerpt": "### Link to the code that reproduces this issue\r\n\r\nhttps://github.com/DoctrineLegal/nextjs-cache-issue/blob/master/README.md\r\n\r\n### To Reproduce\r\n\r\n1. Trigger a build on CircleCI\r\n2. Cache it's .next directory\r\n3. Re-trigger a build on CircleCI with a hot cache\r\n4. See that next.js is not using the cache\r\n\r\n### Current vs. Expected behavior\r\n\r\n### Current behavior: https://app.circleci.com/pipelines/github/DoctrineLegal/nextjs-cache-issue/1/workflows/745158ac-1c40-448e-9083-391e90cb0938/jobs/1\r\n\r\nCircleCI is not using the cache. And consistently taking the same time to build.\r\n![CleanShot 2024-12-09 at 07 27 03@2x](https://github.com/user-attachments/assets/fb433d38-5475-4d9e-af70-30640b702ae0)\r\n\r\n\r\n### Expected Behavior: https://app.circleci.com/pipelines/github/DoctrineLegal/nextjs-cache-issue/1/workflows/745158ac-1c40-448e-9083-391e90cb0938/jobs/1\r\nCircleCI should use the cache as specified here : https://nextjs.org/docs/pages/building-your-application/deploying/ci-build-caching#circleci\r\n\r\n\r\nWhen forcing the cache dir it actually works.\r\n![CleanShot 2024-12-09 at 07 25 11@2x](https://github.com/user-attachments/assets/e35a80e2-bd69-41eb-aef0-0da300b062d1)\r\n\r\n\r\n### Provide envir",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-09T06:29:56Z",
+      "comments": 4
+    },
+    "url": "https://github.com/vercel/next.js/issues/73679"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "feature",
+    "maintainer_labels": [
+      "turbopack",
+      "locked",
+      "improvement"
+    ],
+    "item": {
+      "number": 80665,
+      "kind": "issue",
+      "title": "Docs: how to enable turbopack's polling feature for the file watcher?",
+      "body_excerpt": "### What is the documentation issue?\n\nBased on #69684 / #68255, I believe that the Turbopack incremental builder should be able to detect file changes in Docker containers + WSL2.\n\nHowever, I couldn't find [any doc explaining how to actually use it.](https://nextjs.org/docs/app/api-reference/turbopack#module-resolution) :-(\n\nIs it ready for public use?\n\n### Is there any context that might help us understand?\n\nI'm using next.js in Docker + WSL2 and tried to use `next dev --turbopack` but noticed that it won't detect source file changes unless I remove the `--turbopack` option.\nSee issue #68255 for more context about this particular issue when watching files in this scenario.\n\n### Does the docs page already exist? Please link to it.\n\nhttps://nextjs.org/docs/app/api-reference/turbopack#module-resolution",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-06-18T19:19:06Z",
+      "comments": 19
+    },
+    "url": "https://github.com/vercel/next.js/issues/80665"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "item": {
+      "number": 61156,
+      "kind": "issue",
+      "title": "Docs: missing localization configuration for default language",
+      "body_excerpt": "### What is the improvement or update you wish to see?\n\nHi there,  \r\n\r\nSo I noticed while adopting internationalization that some docs are not yet completly written out yet. So on the pages router there is been said (about routes): \r\n<img width=\"1035\" alt=\"image\" src=\"https://github.com/vercel/next.js/assets/4742816/d5a3340e-9cb9-497a-b287-0064dc1b41a1\">\r\n\r\nNow I am working on the App Router and I notice that there is not actually a clear solution mentioned for the same support:\r\n<img width=\"979\" alt=\"image\" src=\"https://github.com/vercel/next.js/assets/4742816/b8c498ce-b9bf-48dc-bcff-6cb9749eef72\">\r\n\r\nI'm looking for the right configuration so that the following routes are resolved:\r\n\r\n**/contact \r\n/en/contact\r\n/nl/contact\r\n/blog/...slug\r\n/en/blog/...slug\r\n/nl/blog/...slug**\r\n\r\nThe solutions mentioned on the page just redirect everyone if there is not a valid language key..\r\n\r\nFor now i just followed the instructions on the app router over here: \r\nhttps://nextjs.org/docs/app/building-your-application/routing/internationalization\r\n\r\nBut I can't get this to ship because I dont want to risk google search impact. If i need to redirect everyone to a new page, that could harm the search",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-01-25T15:45:42Z",
+      "comments": 2
+    },
+    "url": "https://github.com/vercel/next.js/issues/61156"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "item": {
+      "number": 82387,
+      "kind": "issue",
+      "title": "Docs: Breaking changes in res.setHeader() timing behavior with handle(req, res) in custom servers (Next.js 13/14+)",
+      "body_excerpt": "### What is the documentation issue?\n\nHi team! \ud83d\udc4b \nFirst off, thank you for the amazing work on Next.js! it\u2019s been a joy to use and continually improves with each release.\n\nWhile upgrading from Next.js 12 to 14 in a project that uses a custom Fastify server, I noticed a subtle behavior change that wasn\u2019t obvious from the migration guide or release notes:\n\n### \u274c No longer works in Next.js 14 \n```ts\n// works in Next.js 12\nserve.all('/*', async (req, reply) => {\n  await handle(req.raw, reply.raw)\n\n  reply.raw.setHeader('Set-Cookie', 'sessionId=abc123; Max-Age=2592000')\n\n  reply.hijack()\n})\n```\n\n### \u2705 Works in Next.js 14\n```ts\nserve.all('/*', async (req, reply) => {\n  reply.raw.setHeader('Set-Cookie', 'sessionId=abc123; Max-Age=2592000')\n\n  await handle(req.raw, reply.raw)\n\n  reply.hijack()\n})\n```\n\nAfter some digging, I realized that handle() now likely begins streaming the response immediately, which means the headers must be set beforehand. This makes sense from an implementation perspective, but it might catch developers like us off guard, especially if they\u2019re migrating custom server setups from v12.\n\nWould it be possible to add a note about this to the [Next.js 14 release notes](ht",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-06T00:47:11Z",
+      "comments": 2
+    },
+    "url": "https://github.com/vercel/next.js/issues/82387"
+  },
+  {
+    "repo": "vercel/next.js",
+    "truth": "feature",
+    "maintainer_labels": [
+      "locked",
+      "improvement"
+    ],
+    "item": {
+      "number": 53734,
+      "kind": "issue",
+      "title": "Docs: dynamic segments pollute query params",
+      "body_excerpt": "### What is the improvement or update you wish to see?\n\n`/my-path/[param].tsx` blocks Next.js users from using `param` as a query parameter. \r\n\r\nWhen visiting `/my-path/test?param=123` you would expect `useRouter().query.param` to be `123`.\r\nInstead the dynamic segment has precedence and `useRouter().query.param` returns `test`.\r\n\r\nThis caveat should be documented somewhere here:\r\nhttps://nextjs.org/docs/pages/building-your-application/routing/dynamic-routes\r\nhttps://nextjs.org/docs/pages/api-reference/functions/use-router\r\n\r\nIdeally segment params and query params would be separated (as is the case in getServerSideProps, `params` vs `query`, + `query` should not contain the segment params).\r\n\r\n\r\n\r\n\r\n\n\n### Is there any context that might help us understand?\n\n-\n\n### Does the docs page already exist? Please link to it.\n\nhttps://nextjs.org/docs/pages/building-your-application/routing/dynamic-routes",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-08-08T13:39:46Z",
+      "comments": 3
+    },
+    "url": "https://github.com/vercel/next.js/issues/53734"
+  }
+]

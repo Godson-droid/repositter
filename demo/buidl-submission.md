@@ -8,11 +8,11 @@ Nothing in this update has been published by this edit.
 - BUIDL 51339: https://dorahacks.io/build/51339
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
-- Current demo video: https://youtu.be/A8kSJLWZbfE (2 minutes
+- Current demo video: https://youtu.be/KIV6jKdHowA (2 minutes
   1 second, captioned, published 2026-12-17)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
-- SDK pinned `openminion==0.1.27`; 68 tests passing; 22 numbered
+- SDK pinned `openminion==0.1.27`; 70 tests passing; 22 numbered
   findings, F1 to F22.
 - Proof on SDK 0.1.27: live deterministic scan fetched 25 open items;
   live classify returned a typed TriageReport for PR #1202; record
@@ -24,7 +24,7 @@ Nothing in this update has been published by this edit.
   issued key. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21. No key is stored in the repo, proof, or
   bundle.
 - Issue 805 filed upstream; fix PR 815 merged. Second upstream issue 1230 filed 2026-12-17.
-- Benchmark 2026-12-17: 36 labelled closed issues, 63.9 percent accuracy (23 of 36) against 50.0 percent keyword baseline, 100 percent bug recall, 1.648s mean latency. See docs/BENCHMARK.md.
+- Benchmark upgraded 2026-12-17: 90 labelled closed issues frozen before the run, calibrated rubric ensemble 68.9 percent accuracy (62 of 90) against 52.2 percent keyword baseline. Frozen 36 subset 66.7 percent against 63.9 percent plain control on the same model; docs recall on the frozen set rose 41.7 to 66.7 percent, feature recall 40.0 percent expanded remains the weak spot. See docs/BENCHMARK.md.
 - Deadline: 19 December 2026 08:59 WAT.
 
 ## Editor text
@@ -40,12 +40,12 @@ I built RepoSitter because maintainers drown in untriaged issues. It watches a G
 
 RepoSitter runs in four stages. First it scans and checks persistent memory for anything already triaged. Then a bounded classifier subagent returns a typed report with category, priority, a short summary, suggested labels, and a suggested next action. Then it records each verdict in memory and reads the store back, because a run can report success while doing nothing. Finally it proposes one label write through a dangerous tool, so the policy engine pauses the run until a human approves on the same thread. No approval, no write.
 
-Current state. Pinned to OpenMinion SDK 0.1.27, with 68 tests passing and 22 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21. That result is finding 21, the pipeline Portal route is finding 22, with the key kept out of the repo and proof.
+Current state. Pinned to OpenMinion SDK 0.1.27, with 70 tests passing and 22 numbered findings. On SDK 0.1.27 the live scan fetched 25 open items, classify returned a typed report for pull request 1202, record landed after a caught silent refusal and retry, propose held at the confirmation gate with zero writes, and approved resume executed exactly one mock write with zero real GitHub writes. I also signed in to Cortensor Portal, created a Portal issued key, and tested Gemma. Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21. That result is finding 21, the pipeline Portal route is finding 22, with the key kept out of the repo and proof.
 
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
-Demo video: https://youtu.be/A8kSJLWZbfE
+Demo video: https://youtu.be/KIV6jKdHowA
 Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815

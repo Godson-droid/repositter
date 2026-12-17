@@ -1,26 +1,29 @@
-# Benchmark video script, Voice 3, about 75 seconds
+# Benchmark video script, Voice 3, about 80 seconds
 
-Scene 1, dashboard interactive demo on screen. Narration: RepoSitter now
-proves its triage quality instead of asserting it.
+Scene 1, dashboard interactive demo. Narration: RepoSitter proves its
+triage quality instead of asserting it, and the benchmark just got
+harder to pass.
 
-Scene 2, terminal running scripts/benchmark.py, rows landing live.
-Narration: Forty five closed issues from four public repositories, labels
-stripped before classification, ground truth is the maintainer label.
+Scene 2, terminal, dataset manifest on screen. Narration: Ninety closed
+issues from four public repositories, frozen before the run, labels
+stripped, maintainer label as ground truth. The original thirty six are
+inside as a scored subset, so nothing was cherry picked.
 
-Scene 3, proof summary. Narration: Accuracy, latency and cost per issue,
-with a keyword baseline beside the model so the lift is measured, not
-assumed. Fill the three numbers from runs/benchmark/proof.json at record
-time, never from memory.
+Scene 3, rubric and ensemble diagram. Narration: The upgrade classifies
+by maintainer intent. Documentation remedy first, then requested
+capability, then broken promised behaviour. A calibrated model vote is
+checked against deterministic signals, and disagreement goes to a second
+adjudication. Twenty one of ninety rows were adjudicated.
 
-Scene 4, multi repo scan output. Narration: The same scan runs across
-three repositories in one pass, newest item and queue shape per repo.
+Scene 4, proof summary. Narration: Sixty eight point nine percent
+accuracy against a fifty two point two percent keyword baseline. On the
+frozen thirty six, sixty six point seven against sixty three point nine
+for the plain control on the same model. Docs recall rose from forty one
+point seven to sixty six point seven. Feature recall, forty percent, is
+still the weak spot, and it stays on screen.
 
-Scene 5, endpoint. Start scripts/classify_server.py, curl POST /classify
-with a fresh issue, typed report returns with route and latency.
-Narration: One endpoint, Portal Gemma first, fallback behind it, no key
-ever echoed.
-
-Scene 6, approval hold replay. Narration: And the write still waits for a
-human. Zero writes at hold, exactly one after approval.
+Scene 5, endpoint and approval hold. Narration: One endpoint, Portal
+Gemma first, fallback behind it, no key echoed. And the write still
+waits for a human. Zero writes at hold, exactly one after approval.
 
 Close on dashboard. Narration: RepoSitter, triage a maintainer can audit.
