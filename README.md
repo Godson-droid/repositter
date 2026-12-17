@@ -1,6 +1,6 @@
 # RepoSitter
 
-A GitHub issue and pull request triage agent built on the OpenMinion 0.1
+A GitHub issue and pull request triage agent built on the OpenMinion 0.1.27
 Python SDK, written for Cortensor Hackathon #5.
 
 RepoSitter watches a configured GitHub repository. On each run it fetches
@@ -179,11 +179,11 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
   https://godson-droid.github.io/repositter/ (both verified by public
   read back; see FINDINGS.md).
 
-## Current state (2026-12-16, SDK 0.1.27)
+## Current state (2026-12-17, SDK 0.1.27)
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-102 tests passing (`tests/test_repositter.py`, no network, model or
+102 tests passing and the evidence verifier passing 23/23 checks (`scripts/verify_evidence.py`; tests in `tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -211,7 +211,7 @@ possible. Attempt one held at `policy_confirmation_prompt` for the
 gate. Approval resumed the same held thread and executed exactly
 one mock write, `add_labels` for PR #1202 with `documentation`,
 verified by mock read back. Raw GitHub request calls stayed zero,
-6 relay requests, 206.0 seconds. Twenty two numbered findings, F1 to F22, are in
+6 relay requests, 206.0 seconds. 22 numbered findings, F1 to F22, are in
 FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
 Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
@@ -230,8 +230,8 @@ The key is not stored in this repo, the proof, or the update bundle.
 
 ## Building blocks exercised
 
-Agent execution with typed outputs, a real hosted model (Groq free
-tier as the primary route since 2026-11-17, Gemini free tier before
+Agent execution with typed outputs, a real hosted model (Cortensor Portal Gemma as the primary classify route, with the delegated subagent as fallback; quorum classify votes Portal Gemma, Gemini and Groq; Groq free
+tier as the earlier primary agent route since 2026-11-17, Gemini free tier before
 that, OpenRouter free tier before that and kept as the fallback),
 custom `@tool` functions, the built-in skill tools with an
 ingested and admitted skill, persistent memory (`memory.search` /
@@ -255,7 +255,7 @@ Details and evidence are in FINDINGS.md.
   calls (runtime-internal helper calls). On OpenRouter's
   50-requests/day free tier that made RepoSitter a batch tool you run
   a few times a day, not a daemon, which is why the primary route
-  moved off OpenRouter, first to Gemini and then to Groq; each free
+  moved off OpenRouter, first to Gemini and then to Groq, and classify now goes through Portal Gemma first with the delegated subagent as fallback; each free
   tier limits differently (daily count, per-key rate, tokens per
   minute), and the SDK's burst pattern is what has to fit
   (FINDINGS.md F8, F15 and F17).
@@ -269,15 +269,22 @@ Details and evidence are in FINDINGS.md.
   `propose_github_write`).
 - `repositter/github_api.py` — small GitHub REST client.
 - `repositter/relay.py` — loopback provider relay (credential seam;
-  Groq primary; Gemini and OpenRouter also wired).
+  Groq, Gemini and OpenRouter wired for the subagent and quorum routes; Portal Gemma is the primary classify route).
 - `repositter/portal.py` — Cortensor Portal Gemma classify route
   (environment key only, max_tokens floor 512, subagent fallback).
+- `repositter/taxonomy.py` — repo taxonomy profiles and label semantics.
+- `repositter/quorum.py` — multi-router quorum classify voting (Portal Gemma, Gemini and Groq).
+- `repositter/chat.py` — maintainer chat with grounded answers and correction learning.
+- `repositter/endpoint.py` — classify server endpoint module (`POST /classify`, `/quorum` and `/chat`).
 - `scripts/live_judge_demo.py` — live fetch, live Portal health,
   Portal classify and fallback contract in one command.
 - `repositter/schemas.py` — `TriageReport` / `ScanReport` models.
 - `JUDGE.md` — three minute offline evidence and own key run path.
 - `scripts/judge_setup.py` — one command config, skill admission, doctor.
-- `scripts/verify_evidence.py` — offline headline claim verifier.
+- `scripts/verify_evidence.py` — offline headline claim verifier (23/23).
+- `scripts/classify_server.py` — classify server entry point.
+- `scripts/quorum_chat_proof.py` — quorum and maintainer chat proof run.
+- `scripts/portal_quorum_proof.py` — Portal quorum proof run.
 - `scripts/portal_probe.py` — unauthenticated Cortensor Portal and
   gemma4 capacity probe plus the sanitized authenticated follow up
   record (F21); the script itself never sends or stores a credential.
@@ -311,7 +318,7 @@ A preregistered v2 capability remedy rubric, fixed before its run in
 docs/BENCHMARK_V2_PREREGISTRATION.md, reached 70.0 percent (63 of 90)
 expanded and 69.4 percent on the frozen 36, same model, every row
 counted. Feature recall rose 40.0 to 45.0 percent and remains the weak
-spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 symptom stated maintainer question, preregistered before any v6 fetch, learned larger disjoint symptom taxonomy profiles from 2000 recent closed issues per repository and ran a fresh holdout of 56 issues in new repositories. Profiles showed symptom stated history is bug dominated, one promotion fired and hurt, and free tier caps across Gemini, Groq and OpenRouter blocked completion at 16 of 56 rows with 40 errors counted wrong, question recall 8.3 percent on that blocked proof. V6 is an infrastructure blocked negative result, question recall 9.5 percent from v5 is not fixed, docs 61.5 percent and latency improvement from v5 stand, prior default stands, rerun resumes error rows only. V7 repo label semantics preregistered: fresh holdout 54, question recall 43.3 percent, secondary question recall 73.3 percent, docs guard exploratory accuracy 50.0 percent, maintainer correction learning on approval. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
+spot; docs recall 56.7 percent. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 symptom stated maintainer question, preregistered before any v6 fetch, learned larger disjoint symptom taxonomy profiles from 2000 recent closed issues per repository and ran a fresh holdout of 56 issues in new repositories. Profiles showed symptom stated history is bug dominated, one promotion fired and hurt, and free tier caps across Gemini, Groq and OpenRouter initially blocked completion at 16 of 56 rows with 40 errors counted wrong; a later completion reached 33 of 56 rows with 23 errors remaining, question recall 8.3 percent on that proof. V6 remains a negative result (infrastructure-blocked at first, later completed to 33 of 56 with 23 errors remaining), question recall 9.5 percent from v5 is not fixed, docs 61.5 percent and latency improvement from v5 stand, prior default stands, with 23 error rows remaining. V7 repo label semantics preregistered: fresh holdout 54, question recall 43.3 percent (13 of 30), secondary question recall 73.3 percent (22 of 30), exploratory guard accuracy 50.0 percent (27 of 54), guard docs recall 66.7 percent (8 of 12), fresh guard confirmation required, maintainer correction learning on approval. Modelled cost $0.2588 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 
