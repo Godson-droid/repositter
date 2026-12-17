@@ -4,9 +4,9 @@ Goal: one continuous screen recording that shows the problem, the agent
 running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
-Current published demo (16 December 2026): https://youtu.be/KIV6jKdHowA
+Current published demo (16 December 2026): https://youtu.be/A8kSJLWZbfE
 (2 minutes 1 second, captioned). Current proof state shown by the
-repo: SDK `openminion==0.1.27`, 70 tests passing, 22 numbered findings
+repo: SDK `openminion==0.1.27`, 80 tests passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write and zero real GitHub writes
 (`runs/run-0127-propose-resume-proof/`), offline evidence verifier with

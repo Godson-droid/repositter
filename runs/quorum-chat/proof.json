@@ -1,0 +1,237 @@
+{
+  "portal_key_present": false,
+  "routers_attempted": [
+    "gemini",
+    "groq"
+  ],
+  "items": [
+    {
+      "item": {
+        "number": 1,
+        "title": "Crash on startup with traceback after upgrade"
+      },
+      "consensus_category": "bug",
+      "agreement": "single",
+      "confidence": 1.0,
+      "seconds": 3.311,
+      "votes": [
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": false,
+          "category": null,
+          "priority": null,
+          "seconds": 2.573,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "router": "groq",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "category": "bug",
+          "priority": "high",
+          "seconds": 3.31,
+          "completion_id": "chatcmpl-c98dfe45-5508-480e-82f7-e10dd64bba0f",
+          "prompt_tokens": 408,
+          "completion_tokens": 550,
+          "error": null
+        }
+      ],
+      "dissent": [],
+      "report": {
+        "item_number": 1,
+        "item_kind": "issue",
+        "title": "Crash on startup with traceback after upgrade",
+        "category": "bug",
+        "priority": "high",
+        "summary": "The application crashes on startup after an upgrade, showing a traceback, indicating a regression from the previous release.",
+        "suggested_labels": [
+          "bug"
+        ],
+        "suggested_next_action": "Reproduce the crash using the provided traceback, identify the regression in the startup code, and implement a fix; add a test to prevent future regressions."
+      }
+    },
+    {
+      "item": {
+        "number": 2,
+        "title": "Docs: how to enable polling"
+      },
+      "consensus_category": "docs",
+      "agreement": "unanimous",
+      "confidence": 1.0,
+      "seconds": 7.314,
+      "votes": [
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "docs",
+          "priority": "medium",
+          "seconds": 7.313,
+          "completion_id": "ubEja6KGFrKzmtkP3qu24AQ",
+          "prompt_tokens": 323,
+          "completion_tokens": 128,
+          "error": null
+        },
+        {
+          "router": "groq",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "category": "docs",
+          "priority": "low",
+          "seconds": 2.207,
+          "completion_id": "chatcmpl-65a84647-379f-4c50-b8af-f06d7bac6197",
+          "prompt_tokens": 405,
+          "completion_tokens": 279,
+          "error": null
+        }
+      ],
+      "dissent": [],
+      "report": {
+        "item_number": 2,
+        "item_kind": "issue",
+        "title": "Docs: how to enable polling",
+        "category": "docs",
+        "priority": "medium",
+        "summary": "The reporter notes a lack of documentation for enabling polling and requests a guide or clarification on supported behavior.",
+        "suggested_labels": [
+          "documentation",
+          "help wanted"
+        ],
+        "suggested_next_action": "Add a documentation example and guide explaining how to enable polling and clarify supported behavior."
+      }
+    },
+    {
+      "item": {
+        "number": 3,
+        "title": "Add support for webhook retries"
+      },
+      "consensus_category": "feature",
+      "agreement": "unanimous",
+      "confidence": 1.0,
+      "seconds": 2.531,
+      "votes": [
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "feature",
+          "priority": "medium",
+          "seconds": 2.047,
+          "completion_id": "wLEja4_eLOrZm9cPqPqkiQI",
+          "prompt_tokens": 327,
+          "completion_tokens": 136,
+          "error": null
+        },
+        {
+          "router": "groq",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "category": "feature",
+          "priority": "medium",
+          "seconds": 2.527,
+          "completion_id": "chatcmpl-6df6b994-95c5-40a2-b073-ff2b5da6339c",
+          "prompt_tokens": 407,
+          "completion_tokens": 574,
+          "error": null
+        }
+      ],
+      "dissent": [],
+      "report": {
+        "item_number": 3,
+        "item_kind": "issue",
+        "title": "Add support for webhook retries",
+        "category": "feature",
+        "priority": "medium",
+        "summary": "The user is requesting a new capability to add automatic webhook retries with backoff.",
+        "suggested_labels": [
+          "enhancement"
+        ],
+        "suggested_next_action": "Review the feature request for webhook retries, design the backoff mechanism, and schedule it for development."
+      }
+    },
+    {
+      "item": {
+        "number": 4,
+        "title": "Polling is confusing and incompatible with our proxy"
+      },
+      "consensus_category": "docs",
+      "agreement": "unanimous",
+      "confidence": 1.0,
+      "seconds": 4.62,
+      "votes": [
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "docs",
+          "priority": "medium",
+          "seconds": 2.18,
+          "completion_id": "xrEja8QbhOfK0w_ZrLLQDQ",
+          "prompt_tokens": 333,
+          "completion_tokens": 145,
+          "error": null
+        },
+        {
+          "router": "groq",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "category": "docs",
+          "priority": "medium",
+          "seconds": 4.618,
+          "completion_id": "chatcmpl-a5403eaf-49d5-47e6-9da2-1a430da0bf5b",
+          "prompt_tokens": 415,
+          "completion_tokens": 764,
+          "error": null
+        }
+      ],
+      "dissent": [],
+      "report": {
+        "item_number": 4,
+        "item_kind": "issue",
+        "title": "Polling is confusing and incompatible with our proxy",
+        "category": "docs",
+        "priority": "medium",
+        "summary": "The reporter states that polling fails behind their proxy, noting that the documentation does not explain this behaviour and asking for clarification on whether it is supported.",
+        "suggested_labels": [
+          "documentation"
+        ],
+        "suggested_next_action": "Clarify polling behavior behind proxies in the documentation or provide a guide explaining supported configurations."
+      }
+    }
+  ],
+  "chat_transcript": [
+    {
+      "message": "Why that category?",
+      "ok": true,
+      "intent": "explain",
+      "reply": "Consensus bug (single, confidence 1.0). gemini did not answer: HTTPError: HTTP Error 503: Service Unavailable. groq (openai/gpt-oss-120b) voted bug in 3.31s. Summary: The application crashes on startup after an upgrade, showing a traceback, indicating a regression from the previous release. Next action: Reproduce the crash using the provided traceback, identify the regression in the startup code, and implement a fix; add a test to prevent future regressions. The label write stays held at the approval gate until a maintainer approves it.",
+      "grounding": "last quorum verdict in this conversation"
+    },
+    {
+      "message": "What does the benchmark say?",
+      "ok": true,
+      "intent": "benchmark",
+      "reply": "Benchmark: 90 labelled closed issues frozen before the run, calibrated ensemble 68.9 percent accuracy (62 of 90) against a 52.2 percent keyword baseline. Frozen 36 subset 66.7 percent against 63.9 percent plain control on the same model. Docs recall on the frozen set rose 41.7 to 66.7 percent; feature recall 40.0 percent expanded is the published weak spot. Proof: runs/benchmark/proof-expanded90.json, docs/BENCHMARK.md.",
+      "grounding": "docs/BENCHMARK.md"
+    },
+    {
+      "message": "Can you apply the label now?",
+      "ok": true,
+      "intent": "gate",
+      "reply": "Every GitHub write is held at the approval gate. Propose held with zero writes on SDK 0.1.27; approved resume executed exactly one mock write with zero real GitHub writes. Chat cannot approve or execute a write; it can only explain what is held and what approval would do.",
+      "grounding": "approval gate proof"
+    },
+    {
+      "message": "Which routes voted?",
+      "ok": true,
+      "intent": "routes",
+      "reply": "Classify routes: Portal Gemma first when CORTENSOR_API_KEY is set (max_tokens floored at 512, one retry at 1024 on empty reasoning), bounded subagent fallback on capacity or invalid output. Quorum mode votes Portal, Gemini and Groq independently, keeps dissent, and reports per router latency.",
+      "grounding": "docs/PORTAL_ROUTE.md"
+    }
+  ],
+  "note": "Portal votes only when CORTENSOR_API_KEY is set in the environment; its absence is recorded, not simulated. Dissent and router failures are preserved per item."
+}

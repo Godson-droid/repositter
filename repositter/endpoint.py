@@ -1,4 +1,4 @@
-"""Live classify endpoint: POST /classify, GET /health.
+"""Live endpoint: POST /classify, POST /quorum, POST /chat, GET /health.
 
 Stdlib only. Route order: Portal Gemma when CORTENSOR_API_KEY is set, else
 Groq. The response carries the typed report plus route, latency and token
@@ -9,6 +9,8 @@ import json, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .benchmark import GroqClassifier, INSTRUCTIONS
 from .portal import PortalGemmaClassifier, portal_key_present
+from .quorum import quorum_classify
+from .chat import chat_reply
 
 def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None):
     started=time.time()
@@ -19,22 +21,29 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None):
     outcome=(groq or GroqClassifier()).classify(item=item,repo_slug=repo_slug)
     return {"ok":True,"route":"groq","model":outcome.model,"seconds":round(time.time()-started,3),"prompt_tokens":outcome.prompt_tokens,"completion_tokens":outcome.completion_tokens,"attempts":outcome.attempts,"report":outcome.report.model_dump()}
 
-def make_handler(classify_fn=classify_item):
+def quorum_item(item, repo_slug="unknown/unknown"):
+    result=quorum_classify(item,repo_slug)
+    return {"ok":True,"route":"quorum",**result.public()}
+
+def make_handler(classify_fn=classify_item, quorum_fn=quorum_item, chat_fn=chat_reply):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def _send(self,code,payload):
             raw=json.dumps(payload).encode(); self.send_response(code)
             self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(raw))); self.end_headers(); self.wfile.write(raw)
         def do_GET(self):
-            if self.path=="/health": self._send(200,{"ok":True,"service":"repositter-classify","portal_key_present":portal_key_present()})
+            if self.path=="/health": self._send(200,{"ok":True,"service":"repositter-classify","portal_key_present":portal_key_present(),"routes":["/classify","/quorum","/chat"]})
             else: self._send(404,{"ok":False,"error":"not found"})
         def do_POST(self):
-            if self.path!="/classify": return self._send(404,{"ok":False,"error":"not found"})
+            if self.path not in ("/classify","/quorum","/chat"): return self._send(404,{"ok":False,"error":"not found"})
             try:
                 length=int(self.headers.get("Content-Length") or 0)
                 payload=json.loads(self.rfile.read(length) or b"{}")
+                if self.path=="/chat":
+                    return self._send(200,chat_fn(str(payload.get("message","")),payload.get("history") or []))
                 item={"number":int(payload.get("number",0)),"kind":payload.get("kind","issue"),"title":str(payload["title"]),"body_excerpt":str(payload.get("body",""))[:3000],"labels":[],"author":"","created_at":"","comments":0}
-                self._send(200,classify_fn(item,payload.get("repo","unknown/unknown")))
+                fn=quorum_fn if self.path=="/quorum" else classify_fn
+                self._send(200,fn(item,payload.get("repo","unknown/unknown")))
             except Exception as exc:
                 self._send(400,{"ok":False,"error":f"{type(exc).__name__}: {exc}"[:300]})
     return Handler

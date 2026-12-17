@@ -1,0 +1,91 @@
+import { useState } from 'react'
+import { Card, MicroLabel, SectionHeading } from './ui'
+
+const ITEMS = [
+  { title: 'Crash on startup with traceback after upgrade', consensus: 'bug', agreement: 'single, Gemini 503 absorbed',
+    votes: [['gemini', 'no answer, HTTP 503', '2.573s'], ['groq', 'bug', '3.310s']] },
+  { title: 'Docs: how to enable polling', consensus: 'docs', agreement: 'unanimous',
+    votes: [['gemini', 'docs', '7.313s'], ['groq', 'docs', '2.207s']] },
+  { title: 'Add support for webhook retries', consensus: 'feature', agreement: 'unanimous',
+    votes: [['gemini', 'feature', '2.047s'], ['groq', 'feature', '2.527s']] },
+  { title: 'Polling is confusing and incompatible with our proxy', consensus: 'docs', agreement: 'unanimous',
+    votes: [['gemini', 'docs', '2.180s'], ['groq', 'docs', '4.618s']] },
+]
+
+const ANSWERS: [RegExp, string][] = [
+  [/benchmark|accuracy/, 'Benchmark: 90 labelled closed issues frozen before the run, 68.9% accuracy (62 of 90) against a 52.2% keyword baseline. Feature recall 40.0% is the published weak spot.'],
+  [/approve|apply|label|gate|write/, 'Every GitHub write is held at the approval gate. Chat cannot approve or execute a write; it explains what is held and what approval would do.'],
+  [/why|dissent|consensus/, 'Consensus is the majority router vote. Dissent and router failures are preserved per item, never averaged away. Item 1 kept its Gemini 503 in the proof.'],
+  [/route|portal|quorum|router/, 'Quorum votes Portal Gemma, Gemini and Groq independently and concurrently. Portal joins when CORTENSOR_API_KEY is set; in this recorded run no Portal key was present, stated plainly.'],
+  [/finding|upstream/, '22 numbered findings. Upstream issue 805 fix merged as PR 815; issue 1230 replied with redacted evidence.'],
+]
+
+export function QuorumChat() {
+  const [selected, setSelected] = useState(0)
+  const [messages, setMessages] = useState<{ role: string; text: string }[]>([
+    { role: 'assistant', text: 'Ask about the benchmark, the approval gate, the routes, or why a verdict won. Recorded proof, no key in your browser.' },
+  ])
+  const [draft, setDraft] = useState('')
+  const item = ITEMS[selected]
+
+  function send() {
+    const text = draft.trim()
+    if (!text) return
+    const hit = ANSWERS.find(([pattern]) => pattern.test(text.toLowerCase()))
+    setMessages((m) => [...m,
+      { role: 'maintainer', text },
+      { role: 'assistant', text: hit ? hit[1] : 'Ask about the benchmark, approval gate, routes, findings, or why a verdict won.' }])
+    setDraft('')
+  }
+
+  return (
+    <section id="quorum" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Multi router quorum and maintainer chat"
+        title="Routers vote, dissent stays, maintainers can ask"
+        lede="Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
+      />
+      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <Card className="p-6 sm:p-8">
+          <MicroLabel>Recorded quorum items</MicroLabel>
+          <div className="mt-4 space-y-3">
+            {ITEMS.map((r, i) => (
+              <button key={r.title} onClick={() => setSelected(i)}
+                className={`w-full rounded-panel border p-4 text-left transition ${i === selected ? 'border-teal-300 bg-night-800' : 'border-line bg-night-900 hover:bg-night-800'}`}>
+                <span className="block text-dense font-medium text-moon-100">{r.title}</span>
+                <span className="mt-1 block font-mono text-[12px] text-moon-400">consensus {r.consensus} · {r.agreement}</span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-6 space-y-3">
+            {item.votes.map(([router, vote, seconds]) => (
+              <div key={router} className="flex items-center justify-between rounded-panel border border-line bg-night-900 p-4">
+                <span className="font-mono text-[13px] text-moon-100">{router}</span>
+                <span className="text-dense text-moon-300">{vote}</span>
+                <span className="font-mono text-[12px] text-teal-300">{seconds}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card className="p-6 sm:p-8">
+          <MicroLabel>Maintainer chat demo</MicroLabel>
+          <div className="mt-4 max-h-80 space-y-3 overflow-y-auto">
+            {messages.map((m, i) => (
+              <div key={i} className={`rounded-panel border p-4 ${m.role === 'maintainer' ? 'border-teal-300 bg-night-800' : 'border-line bg-night-900'}`}>
+                <span className="font-mono text-[11px] uppercase text-moon-400">{m.role}</span>
+                <p className="mt-1 text-dense text-moon-100">{m.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex gap-3">
+            <input value={draft} onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') send() }}
+              placeholder="Why did docs win? Benchmark?"
+              className="w-full rounded-full border border-line bg-night-900 px-5 py-3 text-dense text-moon-100" />
+            <button onClick={send} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950">Ask</button>
+          </div>
+        </Card>
+      </div>
+    </section>
+  )
+}

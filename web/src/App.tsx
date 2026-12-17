@@ -4,6 +4,7 @@ import { Headlines } from './components/Headlines'
 import { Stats } from './components/Stats'
 import { Triage } from './components/Triage'
 import { InteractiveClassify } from './components/InteractiveClassify'
+import { QuorumChat } from './components/QuorumChat'
 import { Runs } from './components/Runs'
 import { Gate } from './components/Gate'
 import { Memory } from './components/Memory'
@@ -21,6 +22,7 @@ export default function App() {
         <Stats />
         <Triage />
         <InteractiveClassify />
+        <QuorumChat />
         <Runs />
         <Gate />
         <Memory />

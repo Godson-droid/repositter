@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-70 tests passing (`tests/test_repositter.py`, no network, model or
+80 tests passing (`tests/test_repositter.py`, no network, model or
 GitHub write), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -306,3 +306,14 @@ rose from 41.7 to 66.7 percent; feature recall remains the weak spot at
 40.0 percent expanded. Modelled cost $0.2375 per 1000 issues. Multi repo scan and
 the live classify endpoint are documented in docs/BENCHMARK.md, with the
 maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
+
+## Multi router quorum and maintainer chat
+
+Quorum classify votes Portal Gemma, Gemini and Groq independently and
+concurrently, preserves dissent and router failures, and reports per
+router latency. Maintainer chat answers grounded questions and can
+classify a pasted issue through the quorum; it can never execute a
+GitHub write. Recorded run: four items, three unanimous, one Gemini
+HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
+runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
+beside POST /classify.

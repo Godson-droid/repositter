@@ -1,0 +1,175 @@
+"""Multi router classify voting: Portal Gemma, Groq and Gemini.
+
+Quorum style proof for RepoSitter: the same item is classified
+independently by up to three routers concurrently. Every vote is kept,
+including dissent and router failures, with per router latency. The
+consensus category is the majority vote; a tie is broken by router
+precedence Portal, then Gemini, then Groq, and the tie is stated in the
+result rather than hidden. A failed router never fails the quorum while
+at least one router answered, which is the capacity lesson of finding
+F21 applied across providers. No key is ever echoed: Portal needs
+CORTENSOR_API_KEY in the environment, Groq and Gemini use their env
+keys or the local credential surrogate, exactly like the benchmark.
+"""
+from __future__ import annotations
+
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+
+from .benchmark import CALIBRATED_INSTRUCTIONS, GroqClassifier
+from .portal import PortalGemmaClassifier, portal_key_present
+
+ROUTER_PRECEDENCE = ["portal-gemma", "gemini", "groq"]
+
+
+@dataclass
+class RouterVote:
+    router: str
+    model: str
+    ok: bool
+    category: str | None = None
+    priority: str | None = None
+    seconds: float = 0.0
+    completion_id: str | None = None
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    error: str | None = None
+    report: dict | None = None
+
+    def public(self) -> dict:
+        return {
+            "router": self.router, "model": self.model, "ok": self.ok,
+            "category": self.category, "priority": self.priority,
+            "seconds": self.seconds, "completion_id": self.completion_id,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "error": self.error,
+        }
+
+
+@dataclass
+class QuorumResult:
+    consensus_category: str
+    agreement: str  # unanimous | majority | tie-broken | single
+    confidence: float
+    votes: list[RouterVote] = field(default_factory=list)
+    dissent: list[dict] = field(default_factory=list)
+    report: dict | None = None
+    seconds: float = 0.0
+
+    def public(self) -> dict:
+        return {
+            "consensus_category": self.consensus_category,
+            "agreement": self.agreement,
+            "confidence": self.confidence,
+            "seconds": self.seconds,
+            "votes": [v.public() for v in self.votes],
+            "dissent": self.dissent,
+            "report": self.report,
+        }
+
+
+def _portal_vote(item, repo_slug, classifier=None) -> RouterVote:
+    started = time.time()
+    clf = classifier or PortalGemmaClassifier()
+    try:
+        result = clf.classify(
+            instructions=CALIBRATED_INSTRUCTIONS, item=item, repo_slug=repo_slug)
+        return RouterVote(
+            router="portal-gemma", model=result.model, ok=True,
+            category=result.report.category, priority=result.report.priority,
+            seconds=round(time.time() - started, 3),
+            completion_id=result.completion_id,
+            report=result.report.model_dump())
+    except Exception as exc:
+        return RouterVote(
+            router="portal-gemma", model="gemma4", ok=False,
+            seconds=round(time.time() - started, 3),
+            error=f"{type(exc).__name__}: {exc}"[:200])
+
+
+def _provider_vote(router, provider, model, item, repo_slug, classifier=None) -> RouterVote:
+    started = time.time()
+    clf = classifier or GroqClassifier(
+        instructions=CALIBRATED_INSTRUCTIONS, provider=provider,
+        model=model, max_attempts=1)
+    try:
+        outcome = clf.classify(item=item, repo_slug=repo_slug)
+        completion_id = None
+        for attempt in outcome.attempts:
+            if isinstance(attempt, dict) and attempt.get("completion_id"):
+                completion_id = attempt["completion_id"]
+        return RouterVote(
+            router=router, model=outcome.model or model, ok=True,
+            category=outcome.report.category, priority=outcome.report.priority,
+            seconds=round(time.time() - started, 3),
+            completion_id=completion_id,
+            prompt_tokens=outcome.prompt_tokens,
+            completion_tokens=outcome.completion_tokens,
+            report=outcome.report.model_dump())
+    except Exception as exc:
+        return RouterVote(
+            router=router, model=model, ok=False,
+            seconds=round(time.time() - started, 3),
+            error=f"{type(exc).__name__}: {exc}"[:200])
+
+
+def default_routers(include_portal: bool | None = None) -> list:
+    """Router callables in precedence order. Portal joins only with a key."""
+    routers = []
+    if portal_key_present() if include_portal is None else include_portal:
+        routers.append(("portal-gemma", _portal_vote))
+    routers.append(("gemini", lambda item, slug: _provider_vote(
+        "gemini", "gemini", "gemini-3.5-flash-lite", item, slug)))
+    routers.append(("groq", lambda item, slug: _provider_vote(
+        "groq", "groq", "openai/gpt-oss-120b", item, slug)))
+    return routers
+
+
+def tally(votes: list[RouterVote]) -> QuorumResult:
+    """Pure consensus tally, separated so tests need no network."""
+    answered = [v for v in votes if v.ok and v.category]
+    if not answered:
+        raise RuntimeError("no router answered: " + "; ".join(
+            f"{v.router}: {v.error}" for v in votes))
+    counts: dict[str, int] = {}
+    for vote in answered:
+        counts[vote.category] = counts.get(vote.category, 0) + 1
+    top = max(counts.values())
+    leaders = [c for c, n in counts.items() if n == top]
+    if len(leaders) == 1:
+        consensus = leaders[0]
+        agreement = ("unanimous" if top == len(answered) and len(answered) > 1
+                     else "single" if len(answered) == 1 else "majority")
+    else:
+        # Tie: highest precedence router among the tied categories wins,
+        # and the result says tie-broken instead of pretending consensus.
+        consensus = leaders[0]
+        for router in ROUTER_PRECEDENCE:
+            match = next((v for v in answered
+                          if v.router == router and v.category in leaders), None)
+            if match:
+                consensus = match.category
+                break
+        agreement = "tie-broken"
+    dissent = [v.public() for v in answered if v.category != consensus]
+    winner = next((v for v in answered if v.category == consensus
+                   and v.router == ROUTER_PRECEDENCE[0]), None) or next(
+        v for v in answered if v.category == consensus)
+    return QuorumResult(
+        consensus_category=consensus, agreement=agreement,
+        confidence=round(top / len(answered), 3), votes=votes,
+        dissent=dissent, report=winner.report)
+
+
+def quorum_classify(item, repo_slug="unknown/unknown", routers=None) -> QuorumResult:
+    """Run every router concurrently and tally. Latency is wall clock."""
+    routers = routers if routers is not None else default_routers()
+    started = time.time()
+    with ThreadPoolExecutor(max_workers=len(routers)) as pool:
+        futures = [pool.submit(fn, item, repo_slug) for _name, fn in routers]
+        votes = [f.result() for f in futures]
+    result = tally(votes)
+    result.seconds = round(time.time() - started, 3)
+    return result

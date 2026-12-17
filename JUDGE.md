@@ -49,10 +49,17 @@ proves the 503 fallback contract. Without a key the classify step is
 a labelled stub replay of the exact request shape; the proof at
 `runs/run-live-judge-demo/proof.json` says which happened.
 
-Demo: https://youtu.be/KIV6jKdHowA
+Demo: https://youtu.be/A8kSJLWZbfE
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 
 Dashboard interactive demo: recorded live items, Portal route replay,
 typed verdict and approval hold, with recorded replay stated plainly.
 Second upstream issue filed: openminion/openminion issue 1230. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, calibrated ensemble 68.9 percent accuracy against 52.2 percent keyword baseline; frozen 36 subset 66.7 percent against 63.9 percent plain control on the same model.
+
+Quorum and chat: docs/QUORUM_CHAT.md. POST /quorum votes Portal
+Gemma, Gemini and Groq concurrently with dissent and latency kept;
+POST /chat answers grounded maintainer questions and never executes a
+write. Recorded proof runs/quorum-chat/proof.json: four items, three
+unanimous, one Gemini 503 absorbed, no Portal key in that run stated
+plainly. 80 tests passing.
