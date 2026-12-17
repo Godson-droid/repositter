@@ -1,0 +1,87 @@
+name: extract-v3-weak-spots
+on:
+  push:
+    paths: [".github/workflows/extract-v3-weak-spots.yml"]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract overlay and merge-preserve
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/preserve
+          cp README.md /tmp/preserve/README.md
+          cp DEMO.md /tmp/preserve/DEMO.md || true
+          cp JUDGE.md /tmp/preserve/JUDGE.md || true
+          cp web/index.html /tmp/preserve/web-index.html || true
+          unzip -l repositter-v3-weak-spots-bundle.zip
+          unzip -o repositter-v3-weak-spots-bundle.zip
+          rm repositter-v3-weak-spots-bundle.zip .github/workflows/extract-v3-weak-spots.yml
+          python3 - <<'PY'
+          import pathlib, re
+          def read(p):
+              q = pathlib.Path(p)
+              return q.read_text(errors="ignore") if q.exists() else ""
+          old = read("/tmp/preserve/README.md")
+          new = read("README.md")
+          markers = ["chatcmpl-572", "47341", "uADL-H1vrHY", "godson-droid.github.io/repositter", "51339", "community-projects", "224"]
+          missing = [m for m in markers if m not in new]
+          print("README preserve missing:", missing)
+          if missing:
+              if "chatcmpl-572" not in new and "## Gap closure update" in old:
+                  section = old[old.index("## Gap closure update"):]
+                  section = section.replace("87 tests", "90 tests").replace("verifier 18", "verifier 19").replace("18 checks", "19 checks")
+                  new = new.rstrip() + "\n\n" + section
+              else:
+                  new = new.rstrip() + "\n\n### Preserved links\n\n- Live dashboard: https://godson-droid.github.io/repositter/\n- Gap demo video: https://youtu.be/uADL-H1vrHY\n- DoraHacks BUIDL: https://dorahacks.io/build/51339\n- OpenMinion community-projects PR #224: https://github.com/OpenMinion/community-projects/pull/224\n"
+              pathlib.Path("README.md").write_text(new)
+          for name in ["DEMO.md", "JUDGE.md"]:
+              cur = read(name)
+              if cur and "uADL-H1vrHY" not in cur:
+                  pathlib.Path(name).write_text(cur.rstrip() + "\n\nPreserved gap demo video: https://youtu.be/uADL-H1vrHY - Live dashboard: https://godson-droid.github.io/repositter/ - DoraHacks BUIDL 51339: https://dorahacks.io/build/51339\n")
+                  print(name, "preserved links appended")
+          idx = pathlib.Path("web/index.html")
+          if idx.exists():
+              html = idx.read_text(errors="ignore")
+              if "51339" not in html and "dorahacks.io" in html:
+                  html = re.sub(r"https://dorahacks\.io/[^\"' ]*", "https://dorahacks.io/build/51339", html)
+                  idx.write_text(html)
+                  print("web/index.html Dora href preserved")
+          PY
+          git status --short
+          git diff --stat
+      - name: Verify preservation and headline claims
+        run: |
+          set -euo pipefail
+          for m in chatcmpl-572 47341 uADL-H1vrHY godson-droid.github.io/repositter 51339 community-projects 224; do grep -q "$m" README.md || { echo "MISSING in README: $m"; exit 1; }; done
+          grep -R -E "90 tests" README.md DEMO.md JUDGE.md docs
+          grep -R -E "verifier 19|19 checks|19-check" README.md DEMO.md JUDGE.md docs scripts
+          grep -R "68.9" README.md DEMO.md JUDGE.md docs
+          grep -R -i "secondary" repositter tests docs README.md | head -20
+          grep -R -i "deadline" repositter tests docs README.md | head -20
+          echo PRESERVE_AND_HEADLINE_OK
+      - name: Install and test
+        run: |
+          set -euo pipefail
+          pip install -q -e . pytest pyyaml
+          python -m pytest -q 2>&1 | tee /tmp/pytest.log
+          grep -q "90 passed" /tmp/pytest.log
+          python scripts/verify_evidence.py 2>&1 | tee /tmp/verifier.log
+          python scripts/audit_claims.py
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "feat: v3 weak-spots bundle (90 tests, verifier 19, secondary category, Portal deadline)" -m "Benchmark v2 70.0% retained; v3 preregistered run 68.9% (negative result, feature recall 45%). Secondary docs+feature taxonomy; Portal deadline bounds late votes. Preserved Portal quorum table and stats, uADL video, dashboard, DoraHacks BUIDL 51339 and community-projects PR #224."
+          git push
