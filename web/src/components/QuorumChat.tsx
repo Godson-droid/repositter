@@ -42,7 +42,7 @@ export function QuorumChat() {
       <SectionHeading
         eyebrow="Multi router quorum and maintainer chat"
         title="Routers vote, dissent stays, maintainers can ask"
-        lede="Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
+        lede="Recorded live run: Portal (Gemma), Gemini and Groq voted on four items: crash, docs and webhook unanimous; polling split question (Gemini + Portal) vs feature (Groq) absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
       />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <Card className="p-6 sm:p-8">
