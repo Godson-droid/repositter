@@ -9,6 +9,7 @@ Nothing in this update has been published by this edit.
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
 - Current demo video: https://youtu.be/XEXhUsdk2YQ (about 1 minute
+Upstream issue already filed: https://github.com/openminion/openminion/issues/1230 (Groq tool names leaking into submit_output-only internal calls).
   27 seconds, captioned, published 2026-12-16)
 - Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)

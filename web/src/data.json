@@ -14,7 +14,7 @@
     "itemsScanned": 25,
     "itemsTriaged": 7,
     "memoryRecords": 1,
-    "relayRequests": 619,
+    "relayRequests": 397,
     "dailyCap": 50,
     "findingsCount": 22,
     "blocksTested": 12
@@ -690,14 +690,14 @@
   "scheduledRuns": [],
   "memory": {
     "store": ".openminion/memory/memory.db",
-    "queried": "2026-12-16",
+    "queried": "2026-11-15",
     "records": [
       {
-        "id": "5b0c1a65d4e644f4b9cddbc16b78938e",
+        "id": "8223f42d669b4842ac1fd51207093a01",
         "scope": "agent:openminion",
         "type": "fact",
-        "key": "fact:triaged_openminion_openminion_1202",
-        "content": "Triaged openminion/openminion pull_request #1202 'docs(sdk): clarify run_stream progress events': category=docs priority=low labels=documentation on 2026-12-16"
+        "key": "fact:triaged_openminion_openminion_759",
+        "content": "Triaged issue #759 'llm: add a provider cooldown registry and honour Retry-After instead of a constant retry backoff': category=feature priority=high labels=feature,rate-limit,retry,provider,performance on 2026-11-15"
       }
     ]
   },
@@ -733,8 +733,8 @@
     ]
   },
   "relay": {
-    "totalEntries": 620,
-    "chatCompletions": 619,
+    "totalEntries": 398,
+    "chatCompletions": 397,
     "other": [
       {
         "method": "GET",
@@ -748,7 +748,7 @@
       "gemini-3.6-flash",
       "openai/gpt-oss-120b"
     ],
-    "avgSeconds": 17.44,
+    "avgSeconds": 12.52,
     "minSeconds": 0.34,
     "maxSeconds": 260.2
   },

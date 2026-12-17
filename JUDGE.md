@@ -50,6 +50,7 @@ a labelled stub replay of the exact request shape; the proof at
 `runs/run-live-judge-demo/proof.json` says which happened.
 
 Demo: https://youtu.be/XEXhUsdk2YQ
+Upstream issue already filed: https://github.com/openminion/openminion/issues/1230 (Groq tool names leaking into submit_output-only internal calls).
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 

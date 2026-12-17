@@ -292,3 +292,5 @@ states plainly that it replays recorded verdicts and exposes no API key.
 A second genuine upstream issue candidate, skill admission invisibility
 from finding F2, is documented with reproduction in
 docs/upstream-issue-candidate.md and has not been filed yet.
+
+Upstream issue already filed: https://github.com/openminion/openminion/issues/1230 (Groq tool names leaking into submit_output-only internal calls).
