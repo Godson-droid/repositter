@@ -1,0 +1,47 @@
+name: linkfix2
+on:
+  push:
+    paths: ['.github/workflows/linkfix2.yml']
+permissions:
+  contents: write
+jobs:
+  linkfix2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add dashboard demo and upstream links
+        run: |
+          set -eux
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('web/src/components/Nav.tsx')
+          t = p.read_text()
+          print(t)
+          if 'XEXhUsdk2YQ' not in t:
+              anchor = 'DoraHacks'
+              idx = t.find(anchor)
+              end = t.find('</ExtLink>', idx)
+              assert idx >= 0 and end >= 0, 'anchor not found'
+              ins = '\n        <ExtLink href="https://youtu.be/XEXhUsdk2YQ" className="hidden sm:inline-flex items-center gap-1.5 text-moon-300 hover:text-moon-100 transition-colors">Demo</ExtLink>\n        <ExtLink href="https://github.com/openminion/openminion/issues/1230" className="hidden lg:inline-flex items-center gap-1.5 text-moon-300 hover:text-moon-100 transition-colors">Upstream #1230</ExtLink>'
+              t = t[:end+len('</ExtLink>')] + ins + t[end+len('</ExtLink>'):]
+              p.write_text(t)
+          for name in ['DEMO.md','demo/buidl-submission.md','JUDGE.md','README.md']:
+              p = pathlib.Path(name); t = p.read_text()
+              lines = []
+              for line in t.splitlines(True):
+                  if 'XEXhUsdk2YQ' in line or 'Demo video' in line or 'demo:' in line.lower():
+                      line = line.replace('16 Dec 2026','17 Dec 2026').replace('2026-12-16','2026-12-17')
+                      line = line.replace('1:35','1:47').replace('1:27','1:47')
+                      line = line.replace('1 minute 27 seconds','1 minute 47 seconds').replace('1 minute 35 seconds','1 minute 47 seconds')
+                  lines.append(line)
+              p.write_text(''.join(lines))
+          PY
+          grep -RIn 'XEXhUsdk2YQ\|issues/1230' web/src DEMO.md demo/buidl-submission.md
+          cd web && (npm ci || npm install) && npm run build && cd ..
+          rm -f .github/workflows/linkfix2.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add DEMO.md JUDGE.md README.md demo/buidl-submission.md web/src web/dist .github/workflows/linkfix2.yml
+          git status --short
+          git commit -m 'Add dashboard demo and upstream issue links' || echo 'nothing to commit'
+          git push
