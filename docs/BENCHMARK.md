@@ -294,3 +294,63 @@ rubric with v4 taxonomy promotion, stands.
 Rerun v5:
 
     python scripts/benchmark_v5.py --per-class 4 --concurrency 3
+
+## V6 symptom stated maintainer question, preregistered, infrastructure blocked negative published
+
+V6 was preregistered in docs/BENCHMARK_V6_PREREGISTRATION.md before
+any v6 profile fetch, holdout fetch or scoring, with amendments
+recorded in that file before the affected steps: GitHub pagination
+caps a single sort scan at 1000 results, so larger history is 1000
+recently updated plus 1000 recently created closed issues per
+repository deduplicated; the aiohttp slug was corrected to
+aio-libs/aiohttp after a 404; provider amendments followed free
+tier caps, below. Symptom surface and symptom uncertainty surface
+profiles, recent 100 labelled rows each, disjoint from every prior
+scored and profile number and from the holdout, chronological scan
+order, never label query sampling. Fresh holdout: 56 closed issues
+in repositories never scored before (sympy/sympy 9, celery/celery
+12, aio-libs/aiohttp 12, redis/redis-py 8,
+scikit-learn/scikit-learn 12, matplotlib/matplotlib 3;
+urllib3/urllib3 and django/django yielded zero rows under the v6
+label map, an enumeration limit stated, not filled by loosening
+the map), support bug 15, feature 17, docs 12, question 12, labels
+stripped. Proof: runs/benchmark/proof-v6.json, dataset, checkpoint
+and profiles beside it.
+
+Profiles learned the label semantic plainly: symptom stated
+maintainer history is bug dominated, not question. Celery symptom
+uncertainty surface n 51 with 49 bug, scikit-learn n 13 all bug,
+aiohttp n 3 all bug, redis n 3 with 1 question; sympy, urllib3
+and django profiles n 0 under the label map. One promotion fired
+and hurt: celery question 4070 promoted question to bug on that
+bug dominated profile evidence. Symptom gate adjudication fired
+once in completed rows. The symptom patterns also missed several
+question titles in this holdout, for example TypeError titles and
+not honored wording; that is recorded here after the run and was
+not tuned on the holdout, because tuning the gate on scored
+titles would be gaming.
+
+Infrastructure blocked completion: Gemini, Groq gpt-oss-120b,
+Groq gpt-oss-20b and OpenRouter free routes all hit HTTP 429 or
+empty content under free tier caps. Sixteen of 56 rows completed
+(1 Gemini, 13 Groq 120b, 2 Groq 20b, provider per row in the
+proof), 40 rows finalized as error and counted wrong. Base vote
+21.4 percent (12 of 56), gated 21.4 percent, v6 19.6 percent
+(11 of 56) after the hurting promotion, keyword baseline 46.4
+percent. Question recall 8.3 percent (1 of 12) against base 16.7
+percent, docs recall 58.3 percent, bug recall 6.7 percent, all
+dominated by the 40 counted errors and not comparable with v5
+Gemini numbers. Latency mean 1.785s and p95 7.952s include zero
+second error rows, so they are not a latency claim. Decision
+rule failed on accuracy, question recall and bug recall. V6 is
+therefore an infrastructure blocked negative result, question
+recall 9.5 percent from v5 is not fixed, docs 61.5 percent and
+latency improvement from v5 stand as the last completed holdout,
+and the prior default, v2 rubric with v4 taxonomy promotion,
+stands. Rerunning scripts/benchmark_v6.py when caps reset resumes
+error rows only, completed rows never reclassified, and
+supersedes this proof.
+
+Rerun v6:
+
+    python scripts/benchmark_v6.py --per-class 3 --concurrency 1 --sleep 4

@@ -17,6 +17,8 @@ from .schemas import TriageReport
 LABEL_TO_CATEGORY={"bug":"bug","type: bug":"bug","enhancement":"feature","feature":"feature","type: enhancement":"feature","improvement":"feature","documentation":"docs","docs":"docs","type: docs":"docs","question":"question","*question":"question"}
 LABEL_TO_CATEGORY_V5={**LABEL_TO_CATEGORY,"bug v2":"bug","bug v1":"bug","feature request":"feature","issue type: bug report":"bug","issue type: documentation":"docs","category: documentation":"docs","issue type: enhancement":"feature","issue type: feature request":"feature","issue type: question":"question","00 - bug":"bug","01 - enhancement":"feature","04 - documentation":"docs","33 - question":"question","usage question":"question","new feature":"feature"}
 LABEL_QUERIES_V5=[("bug","bug"),("bug V2","bug"),("00 - Bug","bug"),("Issue Type: Bug Report","bug"),("enhancement","feature"),("feature","feature"),("feature request","feature"),("01 - Enhancement","feature"),("Issue Type: Enhancement","feature"),("New Feature","feature"),("documentation","docs"),("docs","docs"),("04 - Documentation","docs"),("Issue Type: Documentation","docs"),("question","question"),("33 - Question","question"),("Usage Question","question"),("Issue Type: Question","question")]
+LABEL_TO_CATEGORY_V6={**LABEL_TO_CATEGORY_V5,"type: question":"question","kind/question":"question","triage/question":"question","area/question":"question","support question":"question","type: support":"question","type: bug report":"bug","type: feature request":"feature","kind/enhancement":"feature","type: documentation request":"docs","kind/documentation":"docs"}
+LABEL_QUERIES_V6=[("bug","bug"),("bug V2","bug"),("00 - Bug","bug"),("Issue Type: Bug Report","bug"),("Type: Bug Report","bug"),("type: bug","bug"),("enhancement","feature"),("feature","feature"),("feature request","feature"),("01 - Enhancement","feature"),("Issue Type: Enhancement","feature"),("Type: Feature Request","feature"),("New Feature","feature"),("documentation","docs"),("docs","docs"),("04 - Documentation","docs"),("Issue Type: Documentation","docs"),("type: documentation","docs"),("question","question"),("33 - Question","question"),("Usage Question","question"),("Issue Type: Question","question"),("Type: Question","question"),("type: question","question")]
 LABEL_QUERIES=[("bug","bug"),("type: bug","bug"),("enhancement","feature"),("type: enhancement","feature"),("improvement","feature"),("documentation","docs"),("docs","docs"),("type: docs","docs"),("question","question")]
 CATEGORIES=["bug","feature","docs","question"]
 INSTRUCTIONS="""Classify the GitHub issue. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action. bug=broken behaviour, feature=new capability, question=asking how, docs=documentation problem."""
@@ -51,6 +53,24 @@ Decision tree, apply in this order:
 4 bug: existing promised behaviour is asserted reproducibly wrong against its specification, and restoring the promised behaviour closes it. Documentation itself being wrong is not a bug. A symptom described while asking whether it is intended is question, not bug.
 Words such as error, fails or incompatible do not by themselves make a bug. Capability words do not by themselves make a feature when the remedy is text."""
 ADJUDICATION_V5_INSTRUCTIONS="""You are adjudicating one GitHub issue category where deterministic intent signals conflict with a first model vote. Maintainer taxonomy: question when the reporter seeks explanation, usage help, support confirmation or expected behaviour judgement and requests no change, even if a symptom or limitation is described; docs when the remedy is documentation, example, guide, tutorial or clarification text, even if capability words appear; feature only when a capability, option, support, API or behaviour change is explicitly requested; bug only when promised behaviour is asserted reproducibly wrong and a code fix is the remedy. Decide from the issue itself; neither vote is ground truth. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
+# V6 symptom stated maintainer question, preregistered in
+# docs/BENCHMARK_V6_PREREGISTRATION.md before any v6 fetch or scoring.
+ADJUDICATION_V6_INSTRUCTIONS="""You are adjudicating one GitHub issue category where a symptom is stated but maintainer question semantics may apply. Maintainers label an issue question when a symptom is stated but no promised behaviour violation is asserted against a specification, no decisive reproduction settles it, or the reporter seeks a judgement on intended behaviour, compatibility, installation, support or usage, even if the title reads like a bug report and even if a limitation is described. Bug only when promised behaviour is asserted reproducibly wrong and a code fix is the remedy. Feature only when a capability, option, support, API or behaviour change is explicitly requested; a does not support symptom alone is not a request. Docs only when the remedy is documentation, example, guide or clarification text. Decide from the issue itself; neither vote is ground truth. Reply with one JSON object only, keys: item_number, item_kind, title, category (bug|feature|question|docs|other), priority (critical|high|medium|low), summary, suggested_labels, suggested_next_action."""
+_SYMPTOM_TITLE=[r"\bfail(?:s|ed|ing|ure)?\b",r"\berror\b",r"\bdoes not\b",r"\bdoesn't\b",r"\bnot working\b",r"\bincompatible\b",r"\bwrong\b",r"\bunexpected\b",r"\bcrash(?:es|ed)?\b",r"^\s*\[?bug\]?\b",r"\bcan(?:not|'t)\b",r"\bunable\b",r"\bmissing\b",r"\bignored\b",r"\bno effect\b",r"\bthrows?\b",r"\bbroken\b",r"\bregression\b",r"\bnot applied\b",r"\bnot support(?:ed)?\b",r"\bdoes not support\b"]
+_UNCERTAINTY=[r"\bexpected\b",r"\bintended\b",r"\bshould\b",r"\bwhy\b",r"\bhow\b",r"\bis this\b",r"\bnot sure\b",r"\bmaybe\b",r"\bseems?\b",r"\bappears?\b",r"\bhelp\b",r"\bworkaround\b",r"\bam i\b",r"\?",r"\binstall(?:ing|ation)?\b",r"\bcompatib(?:le|ility)\b",r"\bsupported\b",r"\bany (?:way|idea)\b"]
+def symptom_stated(item):
+    title=item["title"].lower()
+    if re.match(r"^\s*(how|why|what|when|where|is|are|can|could|does|do|should)\b",title) or title.rstrip().endswith("?"):
+        return False
+    return any(re.search(p,title) for p in _SYMPTOM_TITLE) and not change_requested(item)
+def uncertainty_score(item):
+    title=item["title"].lower(); body=item.get("body_excerpt","").lower()
+    return sum(2*len(re.findall(p,title))+len(re.findall(p,body)) for p in _UNCERTAINTY)
+def symptom_gate(item,base_category):
+    """V6 selective adjudication gate, preregistered."""
+    if base_category in ("bug","feature","docs") and symptom_stated(item) and uncertainty_score(item)>=2:
+        return "symptom_question"
+    return intent_gate(item,base_category)
 @dataclass
 class ClassifyOutcome:
     report: TriageReport
@@ -181,20 +201,20 @@ class CalibratedEnsembleClassifier:
     """
     def __init__(self, primary=None, adjudicator=None, provider="groq", model=None, rubric="v2"):
         self.provider=provider; self.rubric=rubric
-        primary_instructions=CALIBRATED_V5_INSTRUCTIONS if rubric=="v5" else CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
-        adjudication_instructions=ADJUDICATION_V5_INSTRUCTIONS if rubric=="v5" else ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
-        latency_bound=rubric in ("v3","v5")
-        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,max_tokens=384 if rubric=="v5" else 768,max_attempts=2 if rubric=="v5" else 3,retry_wait=5 if rubric=="v5" else 8 if rubric=="v3" else 20,timeout=45 if rubric=="v5" else 60 if rubric=="v3" else 120)
-        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if latency_bound else 768,max_attempts=2 if rubric=="v5" else 3,retry_wait=5 if rubric=="v5" else 8 if rubric=="v3" else 20,timeout=45 if rubric=="v5" else 60 if rubric=="v3" else 120)
+        primary_instructions=CALIBRATED_V5_INSTRUCTIONS if rubric in ("v5","v6") else CALIBRATED_V2_INSTRUCTIONS if rubric in ("v2","v3") else CALIBRATED_INSTRUCTIONS
+        adjudication_instructions=ADJUDICATION_V6_INSTRUCTIONS if rubric=="v6" else ADJUDICATION_V5_INSTRUCTIONS if rubric=="v5" else ADJUDICATION_V3_INSTRUCTIONS if rubric=="v3" else ADJUDICATION_V2_INSTRUCTIONS if rubric=="v2" else ADJUDICATION_INSTRUCTIONS
+        latency_bound=rubric in ("v3","v5","v6")
+        self.primary=primary or GroqClassifier(instructions=primary_instructions,provider=provider,model=model,max_tokens=384 if rubric in ("v5","v6") else 768,max_attempts=2 if rubric in ("v5","v6") else 3,retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120)
+        self.adjudicator=adjudicator or GroqClassifier(instructions=adjudication_instructions,provider=provider,model=model,max_tokens=384 if latency_bound else 768,max_attempts=2 if rubric in ("v5","v6") else 3,retry_wait=5 if rubric in ("v5","v6") else 8 if rubric=="v3" else 20,timeout=45 if rubric in ("v5","v6") else 60 if rubric=="v3" else 120)
         self.model=getattr(self.primary,"model","ensemble")
     def classify(self, *, item, repo_slug):
         started=time.time()
         first=self.primary.classify(item=item,repo_slug=repo_slug)
-        scores=signal_scores(item,self.rubric); signal=signal_category(item,self.rubric)
+        scores=signal_scores(item,"v5" if self.rubric=="v6" else self.rubric); signal=signal_category(item,"v5" if self.rubric=="v6" else self.rubric)
         votes={"calibrated_model":first.report.category,"signal":signal,"signal_scores":scores,"rubric":self.rubric,"secondary_category":secondary_category(item,first.report.category)}
         needs_adjudication=signal!=first.report.category and max(scores.values())>0
-        if self.rubric=="v5":
-            gate=intent_gate(item,first.report.category,scores)
+        if self.rubric in ("v5","v6"):
+            gate=symptom_gate(item,first.report.category) if self.rubric=="v6" else intent_gate(item,first.report.category,scores)
             needs_adjudication=bool(gate)
             if gate: votes["boundary"]=gate
             votes["base_category"]=first.report.category
