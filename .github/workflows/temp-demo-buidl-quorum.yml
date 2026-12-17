@@ -134,6 +134,16 @@ jobs:
           for f in README.md DEMO.md JUDGE.md demo/buidl-submission.md; do
             if [ -f "$f" ]; then sed -i 's/KIV6jKdHowA/6Ao9e7vKWUw/g; s/A8kSJLWZbfE/6Ao9e7vKWUw/g; s/XEX4QYqP6fU/6Ao9e7vKWUw/g' "$f"; fi
           done
+          python3 - <<'PY'
+          import os
+          link = '- Second upstream issue: [openminion/openminion#1230](https://github.com/openminion/openminion/issues/1230)'
+          for path in ['DEMO.md', 'JUDGE.md', 'demo/buidl-submission.md']:
+              if os.path.exists(path):
+                  text = open(path).read()
+                  if 'openminion/openminion/issues/1230' not in text:
+                      open(path, 'a').write(chr(10) + link + chr(10)); print('Restored upstream 1230 link in', path)
+          PY
+          echo "1230 evidence:"; grep -rn '1230' DEMO.md JUDGE.md demo/buidl-submission.md scripts/verify_evidence.py || true
           echo "Doc evidence:"; grep -nE '6Ao9e7vKWUw|quorum|benchmark|checks' DEMO.md JUDGE.md demo/buidl-submission.md | head -80 || true
           python3 scripts/verify_evidence.py
           rm -f "$ZIP" .github/workflows/temp-demo-buidl-quorum.yml
