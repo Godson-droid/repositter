@@ -49,6 +49,8 @@ export function Nav() {
           <ExtLink href={meta.eventUrl} className="hidden text-moon-300 sm:inline-flex">
             DoraHacks
           </ExtLink>
+        <ExtLink href="https://youtu.be/XEXhUsdk2YQ" className="hidden sm:inline-flex items-center gap-1.5 text-moon-300 hover:text-moon-100 transition-colors">Demo</ExtLink>
+        <ExtLink href="https://github.com/openminion/openminion/issues/1230" className="hidden lg:inline-flex items-center gap-1.5 text-moon-300 hover:text-moon-100 transition-colors">Upstream #1230</ExtLink>
         </nav>
 
         <span className="ml-1 hidden items-center gap-2 whitespace-nowrap rounded-full border border-line bg-night-850 py-1.5 pl-3 pr-3.5 min-[1400px]:inline-flex">
