@@ -1,0 +1,55 @@
+name: temp-quorum-chat
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/temp-quorum-chat.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply quorum chat bundle and clean temp files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/bundle
+          mkdir -p /tmp/bundle
+          unzip -q repositter-quorum-chat-bundle.zip -d /tmp/bundle
+          find /tmp/bundle -maxdepth 3 -print | sort
+          grep -rlI 'KIV6jKdHowA' /tmp/bundle | xargs -r sed -i 's/KIV6jKdHowA/6Ao9e7vKWUw/g'
+          rm -rf /tmp/bundle/community-pr
+          cp -a /tmp/bundle/. .
+          grep -rlI --exclude-dir=.git 'KIV6jKdHowA' . | xargs -r sed -i 's/KIV6jKdHowA/6Ao9e7vKWUw/g'
+          rm -f repositter-quorum-chat-bundle.zip .github/workflows/temp-quorum-chat.yml
+          if grep -rIn --exclude-dir=.git 'KIV6jKdHowA' .; then echo 'Old video id still present'; exit 1; fi
+          grep -rIn --exclude-dir=.git '6Ao9e7vKWUw' README.md JUDGE.md DEMO.md web/dist 2>/dev/null | head -20 || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'feat: quorum chat 80 tests benchmark90 demo'
+          git push origin HEAD:main
+      - name: Deploy dashboard to gh-pages
+        run: |
+          set -euo pipefail
+          test -f web/dist/index.html
+          rm -rf /tmp/gh-pages
+          git worktree add /tmp/gh-pages gh-pages || git worktree add -b gh-pages /tmp/gh-pages origin/gh-pages
+          find /tmp/gh-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a web/dist/. /tmp/gh-pages/
+          touch /tmp/gh-pages/.nojekyll
+          cd /tmp/gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'Dashboard unchanged'; exit 0; fi
+          git commit -m 'deploy: quorum chat dashboard 80 tests benchmark90'
+          git push origin HEAD:gh-pages
