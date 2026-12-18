@@ -304,7 +304,7 @@ bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved
 where Gemini carried the verdict. Proof state: 617 collected tests,
-offline evidence verifier 28/28, live probes 108/108, CI 133 green
+offline evidence verifier 28/28, live probes 108/108, CI green
 on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
 Another upstream issue was filed:

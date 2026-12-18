@@ -18,7 +18,7 @@ attempt was recorded hedged out, not as Portal success or dissent.
 200 live in hosted smoke, with fallback attribution preserved where
 Gemini carried the verdict. Portal inference success is not claimed
 from that smoke. Proof state: 617 collected tests, evidence verifier
-28/28, live probes 108/108, CI 133 green. Local
+28/28, live probes 108/108, CI green. Local
 proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
 ## What the service does
