@@ -17,14 +17,14 @@
     },
     "evidence_verifier_x3": {
       "ok": true,
-      "seconds": 0.66,
+      "seconds": 2.04,
       "runs": 3,
       "identical": true,
-      "last_line": "23/23 evidence checks passed"
+      "last_line": "28/28 evidence checks passed"
     },
     "scenario_matrix": {
       "ok": true,
-      "seconds": 0.18,
+      "seconds": 0.46,
       "command": "scripts/scenario_matrix.py",
       "tail": [
         "PASS schema_invalid_fallback -> fallback",
@@ -34,7 +34,7 @@
     },
     "approval_hashes": {
       "ok": true,
-      "seconds": 0.04,
+      "seconds": 0.07,
       "command": "scripts/approval_hashes.py --check",
       "tail": [
         "PASS runs/run-09-scratch/approval_held.json d3d99a00afe38a6a",
@@ -44,15 +44,15 @@
     },
     "pytest": {
       "ok": true,
-      "seconds": 4.99,
+      "seconds": 24.81,
       "command": "-m pytest -q",
       "tail": [
-        "........................................................................ [ 70%]",
-        "..............................                                           [100%]",
-        "102 passed in 3.52s"
+        "........................................................................ [ 94%]",
+        ".................................                                        [100%]",
+        "609 passed in 22.90s"
       ]
     }
   },
   "ok": true,
-  "total_seconds": 5.88
+  "total_seconds": 27.37
 }

@@ -1,0 +1,50 @@
+{
+  "run_name": "run-0127-retest8",
+  "target": "openminion/openminion",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "started_at": "2026-12-16T10:07:49Z",
+  "stages": {
+    "scan": {
+      "ok": true,
+      "mode": "deterministic",
+      "relay_requests": 0
+    },
+    "classify": [
+      {
+        "number": 1202,
+        "ok": true,
+        "run_id": "693adacfa9034fb1904799ef500929d6"
+      }
+    ],
+    "classify_relay_requests": 12,
+    "record": {
+      "ok": true,
+      "run_id": "4001c0b09d2f473a921decd298535719",
+      "relay_requests": 12
+    }
+  },
+  "relay_requests_before": 0,
+  "fetched_count": 25,
+  "new_item_numbers": [
+    1202
+  ],
+  "already_triaged_numbers": [],
+  "reports": [
+    {
+      "item_number": 1202,
+      "item_kind": "pull_request",
+      "title": "docs(sdk): clarify run_stream progress events",
+      "category": "docs",
+      "priority": "low",
+      "summary": "The PR updates the docstring for run_stream to focus on its own contract and adds references to detailed documentation about TurnChunk and the submitted-turn path. It also updates related markdown files to clarify these details. No code changes, API changes, or behavior alterations are introduced.",
+      "suggested_labels": [
+        "documentation"
+      ],
+      "suggested_next_action": "Review the documentation changes for clarity and merge the PR."
+    }
+  ],
+  "relay_requests_after": 24,
+  "relay_requests_delta": 24,
+  "seconds": 585.5
+}

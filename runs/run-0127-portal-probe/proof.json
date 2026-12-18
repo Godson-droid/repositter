@@ -11,7 +11,7 @@
       "path": "/health",
       "status": 200,
       "request_id": null,
-      "at_utc": "2026-12-16T12:01:23.141195+00:00",
+      "at_utc": "2026-12-16T11:47:23.141195+00:00",
       "health": {
         "status": "ok",
         "service": "cortensor-api-gateway",
@@ -42,7 +42,7 @@
       "path": "/v1/models",
       "status": 401,
       "request_id": "gw-2f7f15c8-9132-42c5-9910-1da4e8dc62de",
-      "at_utc": "2026-12-16T12:01:23.967435+00:00",
+      "at_utc": "2026-12-16T11:47:23.967435+00:00",
       "error": {
         "code": "missing_api_key",
         "type": "authentication_error",
@@ -54,7 +54,7 @@
       "path": "/v1/chat/completions",
       "status": 401,
       "request_id": "gw-c116d955-0410-4918-9a85-d1c5fb740c2c",
-      "at_utc": "2026-12-16T12:01:24.703351+00:00",
+      "at_utc": "2026-12-16T11:47:24.703351+00:00",
       "error": {
         "code": "missing_api_key",
         "type": "authentication_error",

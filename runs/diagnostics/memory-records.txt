@@ -1,3 +1,4 @@
-Memory store: .openminion/memory/memory.db (queried 2026-11-15)
+Memory store: .openminion/memory/memory.db (queried 2026-12-16)
+Alive triaged records only. November records were soft deleted by confidence decay.
 
-8223f42d669b4842ac1fd51207093a01|agent:openminion|fact|fact:triaged_openminion_openminion_759|"Triaged issue #759 'llm: add a provider cooldown registry and honour Retry-After instead of a constant retry backoff': category=feature priority=high labels=feature,rate-limit,retry,provider,performance on 2026-11-15"
+5b0c1a65d4e644f4b9cddbc16b78938e|agent:openminion|fact|fact:triaged_openminion_openminion_1202|"Triaged openminion/openminion pull_request #1202 'docs(sdk): clarify run_stream progress events': category=docs priority=low labels=documentation on 2026-12-16"
