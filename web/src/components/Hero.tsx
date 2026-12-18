@@ -128,7 +128,7 @@ export function Hero() {
               Frozen expanded 90 labelled closed issues from four repositories, frozen before the run: v2
               ensemble <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
               <span className="font-mono text-moon-100">52.2%</span> keyword baseline; preregistered v3 negative at
-              68.9% with feature recall unchanged at 45.0% (frozen 36 subset <span className="font-mono text-moon-100">69.4%)</span>
+              68.9% with feature recall unchanged at 45.0% (frozen 36 subset <span className="font-mono text-moon-100">69.4%)</span>{' '}
               then v4 repo taxonomy profile learned from disjoint
               maintainer history: <span className="font-mono text-moon-100">81.1%</span> frozen
               accuracy, feature recall <span className="font-mono text-moon-100">95.0% (19/20)</span>,
