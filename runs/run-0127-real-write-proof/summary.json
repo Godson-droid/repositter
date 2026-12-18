@@ -1,0 +1,52 @@
+{
+  "sdk_version": "0.1.27",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "target": "Godson-droid/repositter-scratch#1",
+  "issue_url": "https://github.com/Godson-droid/repositter-scratch/issues/1",
+  "label": "bug",
+  "labels_before": [],
+  "propose": {
+    "ok": true,
+    "held": true,
+    "item": 1,
+    "label": "bug",
+    "respond_kind": "policy_confirmation_prompt",
+    "thread_id": "repositter-real-write-proof-0127-propose:09e839e2e3614fd682bd8b0ef30377b1",
+    "attempts": [
+      {
+        "attempt": 1,
+        "run_id": "a7eee514d56946eb8f807d4456178f80",
+        "respond_kind": "policy_confirmation_prompt",
+        "thread_id": "repositter-real-write-proof-0127-propose:09e839e2e3614fd682bd8b0ef30377b1"
+      }
+    ],
+    "approved": true,
+    "on_held": {
+      "write_calls_at_hold": 0,
+      "respond_kind": "policy_confirmation_prompt"
+    },
+    "resumed_run_id": "24bdf2f0ebe1419dabae9feb1b1ca1e0",
+    "resumed_text": "openminion: Policy confirmation required.\npropose_github_write\nRisk: destructive\nSide effects: local\nReversibility: irreversible\nReason: HIGH_RISK\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "resumed_tool_calls_count": "1",
+    "labels_after": [],
+    "label_landed": false
+  },
+  "write_calls": [
+    {
+      "owner": "Godson-droid",
+      "repo": "repositter-scratch",
+      "number": 1,
+      "labels": [
+        "bug"
+      ]
+    }
+  ],
+  "blocked_calls": [],
+  "labels_after": [],
+  "label_landed": false,
+  "relay_requests": 5,
+  "seconds": 425.7,
+  "rollback": "ROLLBACK Godson-droid/repositter-scratch#1 label bug",
+  "ok": false
+}

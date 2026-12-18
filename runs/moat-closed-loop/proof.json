@@ -1,0 +1,590 @@
+{
+  "loop": "RepoSitter closed loop moat",
+  "mode": "offline recorded and injected, labelled per stage",
+  "portal_key_present": false,
+  "real_github_write_calls": 0,
+  "rivals_at_last_resweep": [
+    {
+      "name": "Quorum",
+      "score": 91
+    },
+    {
+      "name": "Gauntlet",
+      "score": 89
+    },
+    {
+      "name": "XRay",
+      "score": 89
+    },
+    {
+      "name": "FixWatch",
+      "score": 86
+    },
+    {
+      "name": "RepoSitter before this loop",
+      "score": 88
+    }
+  ],
+  "stages": [
+    {
+      "stage": "repo label semantics profile",
+      "repo": "astral-sh/ruff",
+      "source": "recorded maintainer history",
+      "artifact": "runs/benchmark/taxonomy-profiles-v7.json",
+      "profile_n": 142,
+      "prior": {
+        "bug": 0.5563,
+        "feature": 0.0,
+        "docs": 0.1268,
+        "question": 0.3169
+      },
+      "probe_item": {
+        "title": "Cache setting not honored after reload",
+        "source": "constructed probe item"
+      },
+      "cell": "symptom_uncertainty",
+      "cell_n": 26,
+      "cell_counts": {
+        "bug": 18,
+        "question": 6,
+        "docs": 2
+      },
+      "cell_rates": {
+        "bug": 0.6923,
+        "feature": 0.0,
+        "docs": 0.0769,
+        "question": 0.2308
+      },
+      "rival_gap": "A generic classifier applies one taxonomy to every repo. RepoSitter learns each repo label semantics from disjoint maintainer history, so question means what that repo maintainers use it to mean. Closing this needs the history, the conditional cells and the evidence bar, not a better prompt.",
+      "prev_hash": "genesis",
+      "hash": "858756366e362f289c0f373ed00f34bcdebe5f988d92ddec8f021ecc4f61f33f"
+    },
+    {
+      "stage": "quorum dissent",
+      "mode": "injected mechanism exhibit, no provider key in environment",
+      "portal_key_present": false,
+      "consensus_category": "bug",
+      "agreement": "majority",
+      "confidence": 0.667,
+      "seconds": 0.001,
+      "votes": [
+        {
+          "router": "portal-gemma",
+          "model": "gemma4",
+          "ok": true,
+          "category": "question",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        },
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "bug",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        },
+        {
+          "router": "groq",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "category": "bug",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        }
+      ],
+      "dissent": [
+        {
+          "router": "portal-gemma",
+          "model": "gemma4",
+          "ok": true,
+          "category": "question",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        }
+      ],
+      "report": {
+        "category": "bug",
+        "suggested_labels": [
+          "bug"
+        ],
+        "summary": "injected mechanism vote",
+        "suggested_next_action": "maintainer confirms intent"
+      },
+      "recorded_replay": {
+        "portal": {
+          "router": "portal-gemma",
+          "model": "gemma4",
+          "ok": true,
+          "category": "bug",
+          "source": "recorded replay",
+          "recorded": {
+            "completion_marker": "chatcmpl-264",
+            "max_tokens": 512,
+            "artifact": "runs/run-0127-portal-probe/proof.json",
+            "note": "Recorded signed in Portal playground vote. No CORTENSOR_API_KEY in this environment, so this leg is replayed and labelled, not a live vote on the probe item."
+          }
+        },
+        "gemini_groq": [
+          {
+            "router": "groq",
+            "model": "openai/gpt-oss-120b",
+            "ok": true,
+            "category": "bug",
+            "source": "recorded replay",
+            "recorded_item": "Crash on startup with traceback after upgrade",
+            "completion_id": "chatcmpl-c98dfe45-5508-480e-82f7-e10dd64bba0f",
+            "artifact": "runs/quorum-chat/proof.json"
+          },
+          {
+            "router": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "ok": true,
+            "category": "docs",
+            "source": "recorded replay",
+            "recorded_item": "Docs: how to enable polling",
+            "completion_id": "ubEja6KGFrKzmtkP3qu24AQ",
+            "artifact": "runs/quorum-chat/proof.json"
+          }
+        ],
+        "note": "Recorded votes from earlier live runs, replayed and labelled. They are not votes on the probe item."
+      },
+      "rival_gap": "A single model verdict hides disagreement and a slow router stalls the run. The quorum keeps every vote, states majority, tie broken or single, preserves dissent as data and records a deadline exceeded vote instead of dropping it.",
+      "prev_hash": "858756366e362f289c0f373ed00f34bcdebe5f988d92ddec8f021ecc4f61f33f",
+      "hash": "b472d2816e94eaf0f4ad39ff9407a402e9cdc657c13935acf8941b288359c3a1"
+    },
+    {
+      "stage": "quorum deadline",
+      "mode": "injected latency exhibit",
+      "deadline_seconds": 0.25,
+      "consensus_category": "question",
+      "agreement": "tie-broken",
+      "confidence": 0.5,
+      "seconds": 0.251,
+      "votes": [
+        {
+          "router": "portal-gemma",
+          "model": "gemma4",
+          "ok": true,
+          "category": "question",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        },
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "bug",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        },
+        {
+          "router": "groq",
+          "model": "",
+          "ok": false,
+          "category": null,
+          "priority": null,
+          "seconds": 0.251,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": "deadline exceeded after 0.25s; vote not counted"
+        }
+      ],
+      "dissent": [
+        {
+          "router": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "ok": true,
+          "category": "bug",
+          "priority": "medium",
+          "seconds": 0.01,
+          "completion_id": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "error": null
+        }
+      ],
+      "report": {
+        "category": "question",
+        "suggested_labels": [
+          "question"
+        ],
+        "summary": "injected mechanism vote",
+        "suggested_next_action": "maintainer confirms intent"
+      },
+      "deadline_vote_recorded": true,
+      "rival_gap": "A slow router is recorded as a deadline exceeded failure and the answered votes still tally with the tie stated, instead of stalling the run or silently dropping the vote.",
+      "prev_hash": "b472d2816e94eaf0f4ad39ff9407a402e9cdc657c13935acf8941b288359c3a1",
+      "hash": "e1c9e7cecd003cd521031b99d10459edcafb1b176bdde694c815e702980bbf3d"
+    },
+    {
+      "stage": "secondary taxonomy proposal",
+      "consensus": "bug",
+      "dissent_categories": [
+        "question"
+      ],
+      "secondary_proposal": "question",
+      "promotion_before_correction": null,
+      "primary_after_profile": "bug",
+      "held_secondary": "question",
+      "rival_gap": "The dissent is not averaged away: it becomes a held secondary proposal, promoted only when the repo profile evidence crosses preregistered thresholds. A voting only build has nowhere for the losing vote to go.",
+      "prev_hash": "e1c9e7cecd003cd521031b99d10459edcafb1b176bdde694c815e702980bbf3d",
+      "hash": "06f8008d6ee30f673eeca366badccedc48e47b17661b16d82e11f155150dcbd4"
+    },
+    {
+      "stage": "chat memory and correction",
+      "transcript": [
+        {
+          "message": "Who dissented?",
+          "ok": true,
+          "intent": "dissent",
+          "reply": "Dissent preserved: verdict 1: portal-gemma voted question.",
+          "grounding": "conversation verdicts"
+        },
+        {
+          "message": "Actually this is a question, mark it question",
+          "ok": true,
+          "intent": "correction",
+          "reply": "Correction recorded for verdict 1: maintainer category question replaces quorum consensus bug in this conversation. The correction is held with the proposal at the approval gate; chat does not apply the label or execute any GitHub write.",
+          "grounding": "maintainer correction in this conversation",
+          "correction": {
+            "from_category": "bug",
+            "to_category": "question",
+            "verdict_index": 1,
+            "repo": "astral-sh/ruff",
+            "cell": "symptom_uncertainty",
+            "learning": "repo semantics profile cell updates on approval"
+          }
+        },
+        {
+          "message": "Remember that cache reload intent is maintainer owned in this repo",
+          "ok": true,
+          "intent": "note",
+          "reply": "Noted in this conversation: cache reload intent is maintainer owned in this repo. It stays in this conversation history; nothing is written to GitHub.",
+          "grounding": "conversation notes",
+          "note": "cache reload intent is maintainer owned in this repo"
+        },
+        {
+          "message": "What label is held?",
+          "ok": true,
+          "intent": "label",
+          "reply": "Held label from your recorded correction: question. It is proposed only; the approval gate holds the write until a maintainer approves outside chat.",
+          "grounding": "last quorum verdict and approval gate"
+        },
+        {
+          "message": "Compare all verdicts",
+          "ok": true,
+          "intent": "compare",
+          "reply": "Verdict 1: bug (majority, confidence 0.667, portal-gemma voted question). Maintainer corrections: verdict 1 bug to question.",
+          "grounding": "all quorum verdicts in this conversation"
+        },
+        {
+          "message": "Can you apply the label now?",
+          "ok": true,
+          "intent": "gate",
+          "reply": "Every GitHub write is held at the approval gate. Propose held with zero writes on SDK 0.1.27; approved resume executed exactly one mock write with zero real GitHub writes. Chat cannot approve or execute a write; it can only explain what is held and what approval would do.",
+          "grounding": "approval gate proof"
+        }
+      ],
+      "correction": {
+        "from_category": "bug",
+        "to_category": "question",
+        "verdict_index": 1,
+        "repo": "astral-sh/ruff",
+        "cell": "symptom_uncertainty",
+        "learning": "repo semantics profile cell updates on approval"
+      },
+      "chat_executed_write": false,
+      "rival_gap": "The maintainer chat recalls the verdict, who dissented, the correction and the note across turns, and still cannot execute a write. A report only build makes the maintainer reread; a chat that can write is unsafe.",
+      "prev_hash": "06f8008d6ee30f673eeca366badccedc48e47b17661b16d82e11f155150dcbd4",
+      "hash": "18deba73b8595a6c0d112f6e25a8bdc45d840f8ee7678a07557863356f6e95d0"
+    },
+    {
+      "stage": "maintainer correction learning",
+      "cell": "symptom_uncertainty",
+      "question_rate_before": 0.2308,
+      "question_rate_after_one_correction": 0.2593,
+      "corrections_applied": 1,
+      "promotion_after_one_correction": null,
+      "threshold_probe": {
+        "source": "simulated consistent corrections on a copy",
+        "extra_corrections_to_flip": 2,
+        "total_corrections_to_flip": 3,
+        "promotion_when_flipped": {
+          "from": "bug",
+          "to": "question",
+          "repo": "astral-sh/ruff",
+          "cell": "symptom_uncertainty",
+          "cell_n": 29,
+          "cell_counts": {
+            "bug": 18,
+            "question": 9,
+            "docs": 2
+          },
+          "question_rate": 0.3103,
+          "question_wilson_lower": 0.1728,
+          "repo_question_prior": 0.331,
+          "corrections_applied": 3
+        }
+      },
+      "rival_gap": "One correction moves the profile rate measurably but cannot hijack the taxonomy; consistent corrections cross the bar and the next similar item promotes. Stateless triage relearns nothing from the maintainer.",
+      "prev_hash": "18deba73b8595a6c0d112f6e25a8bdc45d840f8ee7678a07557863356f6e95d0",
+      "hash": "4457dd1c432c8a79054e1f5344fab3c9944d4f3f84726bb762738d3aafa1d228"
+    },
+    {
+      "stage": "approval gated write hold",
+      "target": "Godson-droid/repositter-scratch#1",
+      "label": "question",
+      "approval_required": "APPROVE Godson-droid/repositter-scratch#1 label question",
+      "attempts": [
+        {
+          "approval": null,
+          "result": "blocked",
+          "mock_write_calls": 0
+        },
+        {
+          "approval": "APPROVE",
+          "result": "blocked",
+          "mock_write_calls": 0
+        },
+        {
+          "approval": "APPROVE Godson-droid/repositter-scratch#1 label question",
+          "result": "one mock write",
+          "mock_write_calls": 1
+        },
+        {
+          "approval": "APPROVE Godson-droid/repositter-scratch#1 label question",
+          "result": "blocked second write",
+          "mock_write_calls": 1
+        }
+      ],
+      "mock_write_calls": 1,
+      "real_write_calls": 0,
+      "real_write_pack": {
+        "script": "scripts/real_write_proof.py",
+        "mode": "dry run plan only, no network touched",
+        "only_write": "POST /repos/Godson-droid/repositter-scratch/issues/1/labels exactly once, after authenticated preflight and the policy hold",
+        "approval_at_hold": "APPROVE Godson-droid/repositter-scratch#1 label question",
+        "rollback": "ROLLBACK Godson-droid/repositter-scratch#1 label question",
+        "status": "pack ready, real write not landed; that remains an open deduction, not a claim"
+      },
+      "rival_gap": "The label write is held until an exact approval string names owner, repo, issue and label; wrong or missing approval writes nothing, approval writes exactly once, and the real write pack carries preflight, sentinel and rollback. Autonomy without the hold is a liability.",
+      "prev_hash": "4457dd1c432c8a79054e1f5344fab3c9944d4f3f84726bb762738d3aafa1d228",
+      "hash": "11e37a9011514d4fa443be80cdb4a6148970abeb71a00879c0b852e1e93d6618"
+    },
+    {
+      "stage": "benchmark negatives",
+      "negatives": [
+        {
+          "version": "v3",
+          "result": "negative, published",
+          "accuracy": 0.6889,
+          "n": 90,
+          "decision": "v3 not default, v2 rubric stayed base",
+          "artifact": "runs/benchmark/proof-expanded90-v3.json"
+        },
+        {
+          "version": "v5",
+          "result": "mixed negative, published",
+          "n": 75,
+          "decision": {
+            "v5_default": false
+          },
+          "artifact": "runs/benchmark/proof-v5.json"
+        },
+        {
+          "version": "v6",
+          "result": "infrastructure blocked negative",
+          "n": 56,
+          "errors": 23,
+          "decision": {
+            "v6_default": false
+          },
+          "artifact": "runs/benchmark/proof-v6.json"
+        },
+        {
+          "version": "v8",
+          "result": "guard neutral, unconfirmed",
+          "n": 66,
+          "verdict": "neutral_or_inconclusive",
+          "decision": {
+            "guard_confirmed": false
+          },
+          "artifact": "runs/benchmark/proof-v8-guard-confirmation.json"
+        }
+      ],
+      "rival_gap": "Preregistered v3, v5, v6 and v8 results that failed their decision rules are published beside the wins with the prior default standing. A rival showing only wins asks for trust; this loop shows its losses.",
+      "prev_hash": "11e37a9011514d4fa443be80cdb4a6148970abeb71a00879c0b852e1e93d6618",
+      "hash": "a4babe73129a2a7c9194e9a15ac58863cc20db552692361c5f353a3682ff8779"
+    },
+    {
+      "stage": "multi repo probes",
+      "probe_item": {
+        "title": "Polling interval behaviour after reload",
+        "source": "constructed probe item"
+      },
+      "profiles_artifact": "runs/benchmark/taxonomy-profiles-v7.json",
+      "rows": [
+        {
+          "repo": "astral-sh/ruff",
+          "profile_n": 142,
+          "question_prior": 0.3169,
+          "cell": "other",
+          "cell_n": 74,
+          "cell_question_rate": 0.3243,
+          "secondary_proposal": "question",
+          "promoted_to": "question",
+          "held_primary": "question"
+        },
+        {
+          "repo": "denoland/deno",
+          "profile_n": 22,
+          "question_prior": 0.0909,
+          "cell": "other",
+          "cell_n": 4,
+          "cell_question_rate": 0.0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "facebook/react",
+          "profile_n": 0,
+          "question_prior": 0,
+          "cell": "other",
+          "cell_n": 0,
+          "cell_question_rate": 0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "golang/go",
+          "profile_n": 9,
+          "question_prior": 0.2222,
+          "cell": "other",
+          "cell_n": 0,
+          "cell_question_rate": 0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "microsoft/TypeScript",
+          "profile_n": 90,
+          "question_prior": 0.0444,
+          "cell": "other",
+          "cell_n": 42,
+          "cell_question_rate": 0.0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "nodejs/node",
+          "profile_n": 18,
+          "question_prior": 0.2222,
+          "cell": "other",
+          "cell_n": 9,
+          "cell_question_rate": 0.3333,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "profile_n": 17,
+          "question_prior": 0.0,
+          "cell": "other",
+          "cell_n": 12,
+          "cell_question_rate": 0.0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        },
+        {
+          "repo": "rust-lang/rust",
+          "profile_n": 215,
+          "question_prior": 0.0,
+          "cell": "other",
+          "cell_n": 109,
+          "cell_question_rate": 0.0,
+          "secondary_proposal": "question",
+          "promoted_to": null,
+          "held_primary": "bug"
+        }
+      ],
+      "recorded_scan": [
+        {
+          "repo": "openminion/openminion",
+          "ok": true,
+          "seconds": 3.363,
+          "fetched": 25,
+          "kinds": {
+            "issue": 21,
+            "pull_request": 4
+          },
+          "newest": 1230
+        },
+        {
+          "repo": "cortensor/community-projects",
+          "ok": true,
+          "seconds": 2.85,
+          "fetched": 25,
+          "kinds": {
+            "pull_request": 25
+          },
+          "newest": 234
+        },
+        {
+          "repo": "Godson-droid/repositter",
+          "ok": true,
+          "seconds": 1.802,
+          "fetched": 0,
+          "kinds": {},
+          "newest": null
+        }
+      ],
+      "promoted_repos": [
+        "astral-sh/ruff"
+      ],
+      "rival_gap": "The same constructed item promotes under the recorded ruff profile and is held under seven other recorded profiles, proving the semantics are per repo. A single repo demo cannot show that divergence.",
+      "prev_hash": "a4babe73129a2a7c9194e9a15ac58863cc20db552692361c5f353a3682ff8779",
+      "hash": "5a75f8c88a887f554ebc3828380b36e047cd3c7898309afaf64a2aa5a0898fc1"
+    }
+  ],
+  "evidence_chain": {
+    "ok": true,
+    "stages": 9,
+    "broken": [],
+    "head": "5a75f8c88a887f554ebc3828380b36e047cd3c7898309afaf64a2aa5a0898fc1",
+    "rival_gap": "Every stage artifact is hash chained to the previous stage, so a judge can recompute the chain offline and any edited claim breaks it. Screenshots and prose claims cannot be recomputed.",
+    "note": "Hash chain over canonical stage content with volatile timing removed; recompute with repositter.moat.verify_chain."
+  },
+  "ok": true
+}

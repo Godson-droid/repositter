@@ -1,0 +1,67 @@
+{
+  "proof": "hosted-live-judge-path",
+  "base": "loopback ephemeral",
+  "expect_live": false,
+  "health": {
+    "ok": true,
+    "mode": "demo",
+    "demo": true,
+    "live": false,
+    "primary_route": null,
+    "classify_fallback_order": [],
+    "quorum_routers": [],
+    "limits": {
+      "classify_deadline_seconds": 90.0,
+      "quorum_deadline_seconds": 75.0,
+      "chat_deadline_seconds": 75.0,
+      "rate_limit_per_minute": 20,
+      "chat_rate_limit_per_minute": 60,
+      "max_concurrent": 4,
+      "max_body_bytes": 65536
+    }
+  },
+  "classify": {
+    "mode": "demo",
+    "live": false,
+    "demo": true,
+    "route": "demo-heuristic",
+    "model": "demo-heuristic (no model call)",
+    "fallback_used": true
+  },
+  "quorum": {
+    "mode": "demo",
+    "consensus_category": "docs",
+    "agreement": "single",
+    "confidence": 1.0
+  },
+  "closed_loop": {
+    "consensus_category": "docs",
+    "secondary_category": "feature",
+    "surface_cell": "docs_surface",
+    "hashes": {
+      "closed_loop_core_sha256": "009cb149a155f48c0c71735259180659b5b6158ff2d359eb94f4ac464229d585",
+      "canonicalisation": "json sort_keys, separators , and :",
+      "approval_manifest_sha256": "ca8f3141fe7f3e35a172c8f95fc599532f0d38db085f83398c0075cba8636d34",
+      "approval_manifest_present": true
+    }
+  },
+  "checks": {
+    "health_ok": true,
+    "health_routes": true,
+    "keys_in_browser_false": true,
+    "demo_labelled": true,
+    "classify_typed_report": true,
+    "classify_mode_stated": true,
+    "quorum_votes_kept": true,
+    "quorum_dissent_field": true,
+    "chat_classify_grounded": true,
+    "closed_loop_steps": true,
+    "closed_loop_gate_held_zero_writes": true,
+    "closed_loop_hash": true,
+    "rival_gaps_stated": true,
+    "cors_dashboard_origin": true,
+    "cors_evil_origin_refused": true
+  },
+  "ok": true,
+  "proof_sha256": "1975edfb86ab6e140894a4b76da444778d3e61c92af521c3aa94087c5a42a0bf"
+}

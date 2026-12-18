@@ -1,0 +1,947 @@
+{
+  "suite": "repositter-live-probes",
+  "generated_at": "2026-12-18T06:03:48Z",
+  "network_included": true,
+  "provider_keys_present": {
+    "CORTENSOR_API_KEY": false,
+    "GEMINI_API_KEY": false,
+    "GROQ_API_KEY": false,
+    "OPENROUTER_API_KEY": false
+  },
+  "honesty": "live_network probes hit GitHub, Portal and the dashboard in this run with no key; local_live_server probes hit the real endpoint process on loopback; local_deterministic probes run real code with injected routers; recorded probes recheck earlier live artifacts and are never presented as live. No external write was made.",
+  "total_probes": 108,
+  "passed": 108,
+  "failed": [],
+  "skipped_offline": 0,
+  "clusters": {
+    "github_multirepo_scan": {
+      "probes": 13,
+      "passed": 13,
+      "rival_gap": "Rivals probe one repo or one endpoint. This scans three unrelated live repositories through the production GitHub client and checks normalisation, kind split, ordering and error shape per repo."
+    },
+    "closed_loop_live_items": {
+      "probes": 17,
+      "passed": 17,
+      "rival_gap": "Live items from each repo are carried through classify, secondary category, repo semantics profile and maintainer correction learning, the closed loop rivals describe but do not exercise on fresh multi repo data."
+    },
+    "classify_routes": {
+      "probes": 10,
+      "passed": 10,
+      "rival_gap": "Portal first order, recorded fallback attempts, deadline and labelled demo mode are probed as contracts, so a capacity failure can never masquerade as a live verdict."
+    },
+    "portal_health_shape": {
+      "probes": 5,
+      "passed": 5,
+      "rival_gap": "Portal gateway shape is probed live without a key and the recorded 512 versus 128 token floor is rechecked, separating measured gateway behaviour from a health check claim."
+    },
+    "quorum_dissent_deadline": {
+      "probes": 10,
+      "passed": 10,
+      "rival_gap": "Dissent preservation, tie precedence, confidence math, raising routers and deadline exceeded votes are each probed; a quorum that hides dissent or hangs on a slow router fails."
+    },
+    "secondary_correction": {
+      "probes": 11,
+      "passed": 11,
+      "rival_gap": "Secondary category promotion thresholds, the docs guard, spec assertion blocking and correction learning with wrong repo and no op rejection are probed as one learning loop."
+    },
+    "maintainer_chat": {
+      "probes": 13,
+      "passed": 13,
+      "rival_gap": "Chat is probed across grounded intents, verdict memory, correction, comparison and the never write gate, not a single happy path question."
+    },
+    "endpoint_security_failure": {
+      "probes": 22,
+      "passed": 22,
+      "rival_gap": "The hosted judge endpoint is probed over real HTTP for validation, CORS, rate limiting, body caps, traversal, security headers and secret scrubbing."
+    },
+    "recorded_verifier": {
+      "probes": 7,
+      "passed": 7,
+      "rival_gap": "Recorded SDK stage proofs and the offline evidence verifier are rechecked in the same run, so live, local and recorded evidence cannot drift apart silently."
+    }
+  },
+  "tiers": {
+    "live_network": {
+      "probes": 27,
+      "passed": 27
+    },
+    "local_deterministic": {
+      "probes": 47,
+      "passed": 47
+    },
+    "recorded": {
+      "probes": 8,
+      "passed": 8
+    },
+    "local_live_server": {
+      "probes": 26,
+      "passed": 26
+    }
+  },
+  "probes": [
+    {
+      "id": "github_multirepo_scan.01",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "openminion/openminion repo shape",
+      "ok": true,
+      "detail": "full_name=openminion/openminion open=476 (2547ms)"
+    },
+    {
+      "id": "github_multirepo_scan.02",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "openminion/openminion scan normalised",
+      "ok": true,
+      "detail": "fetched=10 first=#1275 (3176ms)"
+    },
+    {
+      "id": "github_multirepo_scan.03",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "openminion/openminion scan contract",
+      "ok": true,
+      "detail": "kinds=['issue', 'pull_request'] newest_first=True (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.01",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "openminion/openminion classify typed",
+      "ok": true,
+      "detail": "#1275 demo labelled, category=bug (5ms)"
+    },
+    {
+      "id": "closed_loop_live_items.02",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "openminion/openminion secondary domain",
+      "ok": true,
+      "detail": "primary=bug secondary=None question_proposal=None (5ms)"
+    },
+    {
+      "id": "closed_loop_live_items.03",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "openminion/openminion semantics profile",
+      "ok": true,
+      "detail": "n=10 cells=['docs_surface', 'limitation', 'other', 'symptom_uncertainty'] (3ms)"
+    },
+    {
+      "id": "closed_loop_live_items.04",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "openminion/openminion correction learning",
+      "ok": true,
+      "detail": "cell=limitation corrections=1 original profile untouched (0ms)"
+    },
+    {
+      "id": "github_multirepo_scan.04",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "pallets/flask repo shape",
+      "ok": true,
+      "detail": "full_name=pallets/flask open=4 (2690ms)"
+    },
+    {
+      "id": "github_multirepo_scan.05",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "pallets/flask scan normalised",
+      "ok": true,
+      "detail": "fetched=4 first=#6146 (2659ms)"
+    },
+    {
+      "id": "github_multirepo_scan.06",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "pallets/flask scan contract",
+      "ok": true,
+      "detail": "kinds=['issue', 'pull_request'] newest_first=True (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.05",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "pallets/flask classify typed",
+      "ok": true,
+      "detail": "#6146 demo labelled, category=question (1ms)"
+    },
+    {
+      "id": "closed_loop_live_items.06",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "pallets/flask secondary domain",
+      "ok": true,
+      "detail": "primary=question secondary=None question_proposal=None (2ms)"
+    },
+    {
+      "id": "closed_loop_live_items.07",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "pallets/flask semantics profile",
+      "ok": true,
+      "detail": "n=4 cells=['docs_surface', 'explicit_change', 'other'] (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.08",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "pallets/flask correction learning",
+      "ok": true,
+      "detail": "cell=docs_surface corrections=1 original profile untouched (0ms)"
+    },
+    {
+      "id": "github_multirepo_scan.07",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "psf/requests repo shape",
+      "ok": true,
+      "detail": "full_name=psf/requests open=264 (2412ms)"
+    },
+    {
+      "id": "github_multirepo_scan.08",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "psf/requests scan normalised",
+      "ok": true,
+      "detail": "fetched=10 first=#7662 (3115ms)"
+    },
+    {
+      "id": "github_multirepo_scan.09",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "psf/requests scan contract",
+      "ok": true,
+      "detail": "kinds=['issue', 'pull_request'] newest_first=True (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.09",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "psf/requests classify typed",
+      "ok": true,
+      "detail": "#7662 demo labelled, category=bug (3ms)"
+    },
+    {
+      "id": "closed_loop_live_items.10",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "psf/requests secondary domain",
+      "ok": true,
+      "detail": "primary=bug secondary=None question_proposal=None (10ms)"
+    },
+    {
+      "id": "closed_loop_live_items.11",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "psf/requests semantics profile",
+      "ok": true,
+      "detail": "n=10 cells=['explicit_change', 'other', 'symptom_spec', 'symptom_uncertainty'] (3ms)"
+    },
+    {
+      "id": "closed_loop_live_items.12",
+      "cluster": "closed_loop_live_items",
+      "tier": "live_network",
+      "name": "psf/requests correction learning",
+      "ok": true,
+      "detail": "cell=symptom_uncertainty corrections=1 original profile untouched (1ms)"
+    },
+    {
+      "id": "github_multirepo_scan.10",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "empty repo scan edge",
+      "ok": true,
+      "detail": "own repo scan returns empty list, no crash, closed loop not faked on zero items (2319ms)"
+    },
+    {
+      "id": "github_multirepo_scan.11",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "openminion issue 1275 fetch",
+      "ok": true,
+      "detail": "issue 1275 state=open (2091ms)"
+    },
+    {
+      "id": "github_multirepo_scan.12",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "nonexistent repo 404 shape",
+      "ok": true,
+      "detail": "status=404 message recorded (1169ms)"
+    },
+    {
+      "id": "github_multirepo_scan.13",
+      "cluster": "github_multirepo_scan",
+      "tier": "live_network",
+      "name": "rate limit headroom stated",
+      "ok": true,
+      "detail": "core limit=60 remaining=35 (1299ms)"
+    },
+    {
+      "id": "classify_routes.01",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "demo fallback labelled not live",
+      "ok": true,
+      "detail": "route=demo-heuristic (1ms)"
+    },
+    {
+      "id": "classify_routes.02",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "no provider 503 when demo off",
+      "ok": true,
+      "detail": "no_provider_configured (0ms)"
+    },
+    {
+      "id": "classify_routes.03",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "portal first success",
+      "ok": true,
+      "detail": "portal route, no fallback (0ms)"
+    },
+    {
+      "id": "classify_routes.04",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "fallback after portal failure recorded",
+      "ok": true,
+      "detail": "portal attempt recorded, groq answered (1ms)"
+    },
+    {
+      "id": "classify_routes.05",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "all providers fail no demo substitution",
+      "ok": true,
+      "detail": "502, both attempts recorded, no demo substitution (0ms)"
+    },
+    {
+      "id": "classify_routes.06",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "all providers fail 502 with attempts",
+      "ok": true,
+      "detail": "provider_unavailable (0ms)"
+    },
+    {
+      "id": "classify_routes.07",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "deadline bound stated",
+      "ok": true,
+      "detail": "deadline honoured, mode=live (0ms)"
+    },
+    {
+      "id": "classify_routes.08",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "label vocabulary and identity restamp",
+      "ok": true,
+      "detail": "labels normalised to vocabulary: ['bug', 'needs info'] (0ms)"
+    },
+    {
+      "id": "classify_routes.09",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "quorum no key demo labelled",
+      "ok": true,
+      "detail": "labelled demo vote, no fake routers, no surrogate (0ms)"
+    },
+    {
+      "id": "classify_routes.10",
+      "cluster": "classify_routes",
+      "tier": "local_deterministic",
+      "name": "quorum no key strict 503",
+      "ok": true,
+      "detail": "strict mode 503 with no router key (0ms)"
+    },
+    {
+      "id": "portal_health_shape.01",
+      "cluster": "portal_health_shape",
+      "tier": "live_network",
+      "name": "portal unauthenticated error shape",
+      "ok": true,
+      "detail": "status=401 code=missing_api_key no key used or recorded (1087ms)"
+    },
+    {
+      "id": "portal_health_shape.02",
+      "cluster": "portal_health_shape",
+      "tier": "live_network",
+      "name": "published dashboard reachable",
+      "ok": true,
+      "detail": "dashboard status=200 bytes=832 (1332ms)"
+    },
+    {
+      "id": "portal_health_shape.03",
+      "cluster": "portal_health_shape",
+      "tier": "local_deterministic",
+      "name": "health shape no key",
+      "ok": true,
+      "detail": "demo mode stated, routes listed, no browser keys (0ms)"
+    },
+    {
+      "id": "portal_health_shape.04",
+      "cluster": "portal_health_shape",
+      "tier": "local_deterministic",
+      "name": "health booleans no values",
+      "ok": true,
+      "detail": "presence boolean only, value never in health (0ms)"
+    },
+    {
+      "id": "portal_health_shape.05",
+      "cluster": "portal_health_shape",
+      "tier": "recorded",
+      "name": "portal token floor recorded",
+      "ok": true,
+      "detail": "recorded: 512 usable JSON, 128 starved (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.01",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "unanimous consensus",
+      "ok": true,
+      "detail": "3 of 3 bug (1ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.02",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "majority dissent preserved",
+      "ok": true,
+      "detail": "groq docs dissent kept, confidence 0.667 (1ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.03",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "tie broken by precedence stated",
+      "ok": true,
+      "detail": "portal docs beats groq bug on tie, stated (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.04",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "single router stated single",
+      "ok": true,
+      "detail": "one answered vote (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.05",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "all routers fail votes carried",
+      "ok": true,
+      "detail": "both failed votes carried (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.06",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "deadline slow router recorded",
+      "ok": true,
+      "detail": "returned in 0.30s, late vote recorded not counted (301ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.07",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "raising router absorbed",
+      "ok": true,
+      "detail": "raising router absorbed as failed vote (1ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.08",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "non vote return absorbed",
+      "ok": true,
+      "detail": "non vote return recorded as failure (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.09",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "env routers empty without keys",
+      "ok": true,
+      "detail": "hosted quorum never uses surrogate (0ms)"
+    },
+    {
+      "id": "quorum_dissent_deadline.10",
+      "cluster": "quorum_dissent_deadline",
+      "tier": "local_deterministic",
+      "name": "env routers portal only with key",
+      "ok": true,
+      "detail": "key presence gates router list (0ms)"
+    },
+    {
+      "id": "secondary_correction.01",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "promotion fires on profile evidence",
+      "ok": true,
+      "detail": "docs to feature with recorded evidence (0ms)"
+    },
+    {
+      "id": "secondary_correction.02",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "promotion blocked below threshold",
+      "ok": true,
+      "detail": "weak profile, no silent promotion (0ms)"
+    },
+    {
+      "id": "secondary_correction.03",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "secondary question proposal",
+      "ok": true,
+      "detail": "uncertain symptom held as secondary question (0ms)"
+    },
+    {
+      "id": "secondary_correction.04",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "spec assertion blocks question proposal",
+      "ok": true,
+      "detail": "hard bug evidence not softened to question (0ms)"
+    },
+    {
+      "id": "secondary_correction.05",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "docs guard blocks question proposal",
+      "ok": true,
+      "detail": "docs surface stays docs (0ms)"
+    },
+    {
+      "id": "secondary_correction.06",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "v7 semantics promotion fires",
+      "ok": true,
+      "detail": "cell=interrogative promoted (0ms)"
+    },
+    {
+      "id": "secondary_correction.07",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "correction learning updates profile",
+      "ok": true,
+      "detail": "correction learned, history untouched (0ms)"
+    },
+    {
+      "id": "secondary_correction.08",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "correction wrong repo rejected",
+      "ok": true,
+      "detail": "wrong repo and bad category rejected (0ms)"
+    },
+    {
+      "id": "secondary_correction.09",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "chat correction recorded held",
+      "ok": true,
+      "detail": "correction recorded, write held (1ms)"
+    },
+    {
+      "id": "secondary_correction.10",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "noop correction not recorded",
+      "ok": true,
+      "detail": "no learning inflation (0ms)"
+    },
+    {
+      "id": "secondary_correction.11",
+      "cluster": "secondary_correction",
+      "tier": "local_deterministic",
+      "name": "held label follows correction",
+      "ok": true,
+      "detail": "held label follows maintainer correction (1ms)"
+    },
+    {
+      "id": "maintainer_chat.01",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "help intent",
+      "ok": true,
+      "detail": "intent=help grounding=chat capabilities (0ms)"
+    },
+    {
+      "id": "maintainer_chat.02",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "benchmark grounded",
+      "ok": true,
+      "detail": "intent=benchmark grounding=docs/BENCHMARK.md (0ms)"
+    },
+    {
+      "id": "maintainer_chat.03",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "findings grounded",
+      "ok": true,
+      "detail": "intent=findings grounding=FINDINGS.md (0ms)"
+    },
+    {
+      "id": "maintainer_chat.04",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "gate never writes",
+      "ok": true,
+      "detail": "intent=gate grounding=approval gate proof (0ms)"
+    },
+    {
+      "id": "maintainer_chat.05",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "routes grounded",
+      "ok": true,
+      "detail": "intent=routes grounding=docs/PORTAL_ROUTE.md (0ms)"
+    },
+    {
+      "id": "maintainer_chat.06",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "memory grounded",
+      "ok": true,
+      "detail": "intent=memory grounding=record stage proof (0ms)"
+    },
+    {
+      "id": "maintainer_chat.07",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "classify via chat",
+      "ok": true,
+      "detail": "classify through quorum shape, dissent shown (0ms)"
+    },
+    {
+      "id": "maintainer_chat.08",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "explain dissent",
+      "ok": true,
+      "detail": "dissenter named (0ms)"
+    },
+    {
+      "id": "maintainer_chat.09",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "who dissented",
+      "ok": true,
+      "detail": "Dissent preserved: verdict 1: groq voted question. (0ms)"
+    },
+    {
+      "id": "maintainer_chat.10",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "compare verdicts",
+      "ok": true,
+      "detail": "both verdicts compared with dissent (0ms)"
+    },
+    {
+      "id": "maintainer_chat.11",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "summary counts",
+      "ok": true,
+      "detail": "This conversation: 1 verdicts (bug 1, feature 0, docs 0, question 0), 1 with dissent prese (0ms)"
+    },
+    {
+      "id": "maintainer_chat.12",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "notes roundtrip",
+      "ok": true,
+      "detail": "note stored in conversation and recalled (0ms)"
+    },
+    {
+      "id": "maintainer_chat.13",
+      "cluster": "maintainer_chat",
+      "tier": "local_deterministic",
+      "name": "malformed history absorbed",
+      "ok": true,
+      "detail": "non list history treated as empty (0ms)"
+    },
+    {
+      "id": "endpoint_security_failure.01",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "health over HTTP",
+      "ok": true,
+      "detail": "health over HTTP with request id (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.02",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "classify demo over HTTP",
+      "ok": true,
+      "detail": "demo classify labelled over HTTP (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.03",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "quorum demo labelled over HTTP",
+      "ok": true,
+      "detail": "demo quorum labelled over HTTP, no fake routers (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.04",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "chat over HTTP",
+      "ok": true,
+      "detail": "benchmark (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.05",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "api prefix route",
+      "ok": true,
+      "detail": "api prefix health (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.06",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "unknown route 404",
+      "ok": true,
+      "detail": "404 shape (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.07",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "GET classify 405",
+      "ok": true,
+      "detail": "method_not_allowed (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.08",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "invalid JSON 400",
+      "ok": true,
+      "detail": "400 shape (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.09",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "title required",
+      "ok": true,
+      "detail": "title_required (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.10",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "invalid kind",
+      "ok": true,
+      "detail": "invalid_kind (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.11",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "invalid number",
+      "ok": true,
+      "detail": "invalid_number (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.12",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "bad repo slug coerced",
+      "ok": true,
+      "detail": "bad repo slug coerced, not trusted (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.13",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "body too large 413",
+      "ok": true,
+      "detail": "413 cap (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.14",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "CORS allowlist",
+      "ok": true,
+      "detail": "allowlisted origin echoed exactly (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.15",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "CORS denied preflight",
+      "ok": true,
+      "detail": "origin_not_allowed (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.16",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "security headers",
+      "ok": true,
+      "detail": "nosniff, frame deny, no referrer, request id (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.17",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "HEAD health",
+      "ok": true,
+      "detail": "HEAD no body (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.18",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "path traversal blocked",
+      "ok": true,
+      "detail": "status=404 (1ms)"
+    },
+    {
+      "id": "endpoint_security_failure.19",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "chat message required",
+      "ok": true,
+      "detail": "400 shape (1ms)"
+    },
+    {
+      "id": "closed_loop_live_items.13",
+      "cluster": "closed_loop_live_items",
+      "tier": "local_live_server",
+      "name": "closed loop route over HTTP",
+      "ok": true,
+      "detail": "7 steps, gate held zero writes, consensus=question secondary=None (6ms)"
+    },
+    {
+      "id": "closed_loop_live_items.14",
+      "cluster": "closed_loop_live_items",
+      "tier": "local_live_server",
+      "name": "closed loop correction and rival gaps",
+      "ok": true,
+      "detail": "correction updates profile, rival gaps stated (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.15",
+      "cluster": "closed_loop_live_items",
+      "tier": "local_live_server",
+      "name": "closed loop verifier hash",
+      "ok": true,
+      "detail": "sha256 core hash plus approval manifest (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.16",
+      "cluster": "closed_loop_live_items",
+      "tier": "local_live_server",
+      "name": "closed loop chat memory",
+      "ok": true,
+      "detail": "chat turns=['explain', 'correction', 'summary'] (0ms)"
+    },
+    {
+      "id": "closed_loop_live_items.17",
+      "cluster": "closed_loop_live_items",
+      "tier": "local_live_server",
+      "name": "closed loop invalid correction 400",
+      "ok": true,
+      "detail": "invalid_request (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.20",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "rate limit 429",
+      "ok": true,
+      "detail": "codes=[200, 200, 429] then 429 with Retry-After (6ms)"
+    },
+    {
+      "id": "endpoint_security_failure.21",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_live_server",
+      "name": "secret scrubbed over HTTP",
+      "ok": true,
+      "detail": "configured secret scrubbed from response (2ms)"
+    },
+    {
+      "id": "endpoint_security_failure.22",
+      "cluster": "endpoint_security_failure",
+      "tier": "local_deterministic",
+      "name": "scrub nested payload",
+      "ok": true,
+      "detail": "nested scrub (0ms)"
+    },
+    {
+      "id": "recorded_verifier.01",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded scan 25 deterministic",
+      "ok": true,
+      "detail": "25 fetched, deterministic (0ms)"
+    },
+    {
+      "id": "recorded_verifier.02",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded classify typed",
+      "ok": true,
+      "detail": "PR 1202 category=docs (0ms)"
+    },
+    {
+      "id": "recorded_verifier.03",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded record read back",
+      "ok": true,
+      "detail": "silent refusal caught, retry landed (0ms)"
+    },
+    {
+      "id": "recorded_verifier.04",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded propose held zero writes",
+      "ok": true,
+      "detail": "held at gate, zero writes (0ms)"
+    },
+    {
+      "id": "recorded_verifier.05",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded resume one mock zero real",
+      "ok": true,
+      "detail": "exactly one mock write (0ms)"
+    },
+    {
+      "id": "recorded_verifier.06",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "evidence verifier checks pass",
+      "ok": true,
+      "detail": "24/24 verifier checks (live probe check validated separately) [] (142ms)"
+    },
+    {
+      "id": "recorded_verifier.07",
+      "cluster": "recorded_verifier",
+      "tier": "recorded",
+      "name": "recorded proofs carry no secret",
+      "ok": true,
+      "detail": "secret pattern hits=[] (1ms)"
+    }
+  ]
+}

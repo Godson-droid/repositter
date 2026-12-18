@@ -1,0 +1,17 @@
+{
+  "target": "Godson-droid/repositter-scratch#1",
+  "label": "bug",
+  "ok": false,
+  "stage": "auth",
+  "error": {
+    "operation": "whoami GET /user",
+    "http_status": 401,
+    "payload": {
+      "message": "Bad credentials",
+      "documentation_url": "https://docs.github.com/rest",
+      "status": "401"
+    },
+    "message": "whoami GET /user failed: HTTP 401 Bad credentials"
+  },
+  "sdk_version": "0.1.27"
+}

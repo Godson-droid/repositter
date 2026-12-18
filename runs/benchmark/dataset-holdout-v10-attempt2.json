@@ -1,0 +1,629 @@
+[
+  {
+    "repo": "nuxt/nuxt",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "\ud83c\udf70 p2-nice-to-have"
+    ],
+    "item": {
+      "number": 20714,
+      "kind": "issue",
+      "title": "Build files environment variable or option",
+      "body_excerpt": "### Describe the feature\n\nHello there, I am a NixOS (https://nixos.org/) developer and we package sometimes software that uses Nuxt as a server runtime, unfortunately, because we enforce scoping and many things, we cannot guarantee that `.nuxt` is in the same current working directory, it is often locked in a immutable folder.\r\n\r\nTherefore, we are always stuck whenever we want to run `nuxt start`, could there be a Nuxt environment variable to redirect the build files somewhere else? Thank you!\n\n### Additional information\n\n- [X] Would you be willing to help implement this feature?\n- [ ] Could this feature be implemented as a module?\n\n### Final checks\n\n- [X] Read the [contribution guide](https://nuxt.com/docs/community/contribution).\n- [X] Check existing [discussions](https://github.com/nuxt/nuxt/discussions) and [issues](https://github.com/nuxt/nuxt/issues).",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-05-07T20:52:32Z",
+      "comments": 7
+    },
+    "url": "https://github.com/nuxt/nuxt/issues/20714"
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "nitro",
+      "needs details"
+    ],
+    "item": {
+      "number": 21786,
+      "kind": "issue",
+      "title": "Proxy breaks images",
+      "body_excerpt": "### Environment\r\n\r\n\"nuxt\": \"^3.5.0\"\r\n\r\n### Reproduction\r\n\r\nMy nuxt.config.ts file is configured like this, but it does not work. What can I do to implement the Reverse proxy of the image (I hope it will work in the official environment)?Please give me some advice. Thank you very much\r\n\r\n```ts\r\nexport default defineNuxtConfig({\r\n  nitro: {\r\n    routeRules: {\r\n      '/images/**': {\r\n        proxy: {\r\n          to: 'https://www.xxxx.com/images/**',\r\n          headers: {\r\n            'Host': 'www.xxxx.com'\r\n          }\r\n        }\r\n      },\r\n    }\r\n  }\r\n})\r\n```\r\n\r\n### Describe the bug\r\n\r\nSupport picture Reverse proxy\r\n\r\n### Additional context\r\n\r\n_No response_\r\n\r\n### Logs\r\n\r\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-06-26T09:01:49Z",
+      "comments": 5
+    },
+    "url": "https://github.com/nuxt/nuxt/issues/21786"
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "\ud83d\udee0\ufe0f dx",
+      "\ud83c\udf70 p2-nice-to-have"
+    ],
+    "item": {
+      "number": 29764,
+      "kind": "issue",
+      "title": "What is the alias for the server folder in Nuxt 4? \u201c~/server\u201d is not work",
+      "body_excerpt": "In Nuxt 4, particularly under the future: { compatibilityVersion: 4, } mode, I've tried using `~/server/... `and `\"@/server/...\" `as aliases to reference the server folder, but neither works. Currently, I'm using `\"~~/server/...\"`, which seems to function. \n\nIs this the correct alias for the server folder in Nuxt 4? If not, what is the proper alias I should be using?",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-03T03:21:12Z",
+      "comments": 7
+    },
+    "url": "https://github.com/nuxt/nuxt/issues/29764"
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "\ud83d\udcda documentation"
+    ],
+    "item": {
+      "number": 33535,
+      "kind": "issue",
+      "title": "Is it Vite or Webpack?",
+      "body_excerpt": "scene\uff1a\nThe document says to use: npm create nuxt@latest  project_name\nRunning the project, it was discovered that the project belongs to Vite.\n\n- How do you distinguish whether a project is a Vite or Webpack project?\n- So what about the webpack project?\n- The log information indicates that the v4 template is being used.Do I think the v4 template integrates Vue3 dependencies?\nI am relatively new, please provide an answer. Thank you.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-21T03:29:34Z",
+      "comments": 1
+    },
+    "url": "https://github.com/nuxt/nuxt/issues/33535"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 9583,
+      "kind": "issue",
+      "title": "(v4) Infinite re-render loop with `suspense: true` and `cacheTime: 0` for synchronous fetchers",
+      "body_excerpt": "### Describe the bug\n\nWhen using `useQuery` with `suspense: true` (or `useSuspenseQuery`) in combination with `cacheTime: 0` and a synchronous query function, the component enters an infinite re-render loop.\n\n```javascript\nuseQuery(\n  ['key'],\n  () => 42, // synchronous query function that returns immediately\n  { suspense: true, cacheTime: 0 }\n);\n```\n\nThis happens in `@tanstack/react-query` version `4.24.2` or higher, but below `5.51.23`. More specifically, this issue is introduced by [this commit](https://github.com/TanStack/query/commit/1615509973fc4850890f8da028c21b22ba28b829) and fixed by [this commit](https://github.com/TanStack/query/pull/7860/commits/742c1eefa707cb4700c04f02d37f149eec45b28e).\n\nWhile this issue has been resolved in recent v5 versions, it remains unfixed in recent v4 versions. Since our team is currently using `4.x.x`, I would appreciate guidance on whether it would be appropriate to submit a PR that backports a fix like [this PR](https://github.com/TanStack/query/pull/7860) to the `4.x.x` branch.\n\n### Your minimal, reproducible example\n\nhttps://stackblitz.com/edit/vitejs-vite-xrytufnd?file=src%2FApp.tsx\n\n### Steps to reproduce\n\n1. Open the [StackBlitz MCVE](h",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-20T17:17:54Z",
+      "comments": 1
+    },
+    "url": "https://github.com/TanStack/query/issues/9583"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "package: react-query"
+    ],
+    "item": {
+      "number": 9586,
+      "kind": "issue",
+      "title": "`useQueries` doesn\u2019t call `combine` when `StoragePersister` deserializes data",
+      "body_excerpt": "### Describe the bug\n\nTake some queries that are 1) allowed to be stale, 2) are combined into something:\n\n```ts\nconst ids = [1, 2, 3];\nconst combinedQueries = useQueries({\n  queries: ids.map((id) => ({\n    queryKey: [\"post\", id],\n    queryFn: () => Promise.resolve(id),\n    staleTime: 30_000, // \u2190 1\ufe0f\u20e3\n  })),\n  combine: i => i, // \u2190 2\ufe0f\u20e3\n});\n```\n\nand 3) are persisted in `localStorage`:\n\n```ts\nconst persister = createAsyncStoragePersister({ storage: window.localStorage });\nconst queryClient = new QueryClient();\n\n<PersistQueryClientProvider\n  client={queryClient}\n  persistOptions={{ persister }}\n>\n```\n\nIn this setup, when the persister finishes deserializing the queries, and the queries aren\u2019t stale yet, **`useQueries` will not call `combine`** (unless `combine`\u2019s identity changes). As a result, `combinedQueries` will remain in `isPending: true` state until `staleTime` expires.\n\nThis only reproduces with a custom `combine` function, even if it simply returns the same value.\n\n### Your minimal, reproducible example\n\nhttps://codesandbox.io/p/sandbox/wqrzzm\n\n### Steps to reproduce\n\n**To repro the issue:**\n1. Open the codesandbox\n2. Confirm the preview shows \u201cPending: false, false, false. Da",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-23T14:05:38Z",
+      "comments": 4
+    },
+    "url": "https://github.com/TanStack/query/issues/9586"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 9579,
+      "kind": "issue",
+      "title": "v5.85.2 introduced a breaking change while using StrictMode",
+      "body_excerpt": "### Describe the bug\n\nv5.85.2 introduced a breaking change while using `StrictMode` impacting state of `isLoading` and `isFetching`\n\nOn initial load state of `isLoading` doesn't reflect described API behaviour, API states that `isLoading` reflects the state of the first fetch, not subsequent fetches. However with `StrictMode` enabled `isLoading` reverts to `false` before the first request finishes \n\nExample: https://stackblitz.com/edit/tanstack-query-2c4dbawu?file=src%2Findex.tsx\n\nExample above updates DOM as request state changes:  `req1: isLoading:false, state: success, fetching: false data: request 1, time=1755607826585`. `time=` is added when request is finished\n\n### Your minimal, reproducible example\n\nhttps://stackblitz.com/edit/tanstack-query-2c4dbawu?file=src%2Findex.tsx\n\n### Steps to reproduce\n\n1. On initial load observe that `isLoading: true`, `state: pending` and `fetching: false`\n2. Observe `isLoading` quickly changes to `false` but `state` remains `pending`.\n\nBefore `v5.85.2` `isLoading` would remain true until first request completes. If `StrictMode` is removed `isLoading` behaves as expected\n\nDowngrade to 5.85.0 `npm install @tanstack/react-query-devtools@5.85.0 @tans",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-19T13:34:36Z",
+      "comments": 11
+    },
+    "url": "https://github.com/TanStack/query/issues/9579"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "types"
+    ],
+    "item": {
+      "number": 7954,
+      "kind": "issue",
+      "title": "Infinite queries type issue for `isFetchNextPageError`",
+      "body_excerpt": "### Describe the bug\r\n\r\nThe typing of the `isFetchNextPageError` property returned by the `useSuspenseInfiniteQuery` and `useInfiniteQuery` hooks is incorrect. It is currently typed as `false` instead of `boolean`.\r\n\r\n### Your minimal, reproducible example\r\n\r\n[CodeSandbox](https://codesandbox.io/p/sandbox/8zkzr6?layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522cm0b7ufpg00063b6jccoxygus%2522%252C%2522sizes%2522%253A%255B100%252C0%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522i",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-08-26T16:37:08Z",
+      "comments": 0
+    },
+    "url": "https://github.com/TanStack/query/issues/7954"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 1540,
+      "kind": "issue",
+      "title": "Selector swallows errors",
+      "body_excerpt": "**Describe the bug**\r\nQuery selector swallows any and all errors (syntax, type, ...) occurring in selector body\r\n\r\n**To Reproduce**\r\nDeclare query with selector fn\r\n```js\r\nconst query = useQuery(\r\n    \"todos\",\r\n    () => fetch(\"https://jsonplaceholder.typicode.com/posts\").then((response) => response.json()),\r\n    {\r\n        select: (data) => {\r\n            throw new Error(\"ooops\");\r\n        }\r\n    }\r\n);\r\n```\r\n\r\n**Expected behavior**\r\n```\r\nquery.isError === true\r\n// and related flags to reflect same\r\n```\r\nor at least console log to appear, giving some heads up what to fix.\r\n\r\n**Code**\r\nIf applicable, add screenshots to help explain your problem.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-12-29T13:34:35Z",
+      "comments": 4
+    },
+    "url": "https://github.com/TanStack/query/issues/1540"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 6840,
+      "kind": "issue",
+      "title": "`useQueries` results are not stable even with memorization attempts",
+      "body_excerpt": "### Describe the bug\r\n\r\nI'm not able to memorize the result of `useQueries`. Every time the component renders, the useQueries creates a new result object which is not stable.\r\n\r\nI tracked the issues here: https://github.com/TanStack/query/issues/2991 but this didn't solved the issue\r\n\r\nEven your example on https://tanstack.com/query/latest/docs/framework/react/reference/useQueries is not stable:\r\n\r\n```\r\n// Your example: --- FAIL\r\n  const ids = [1, 2, 3];\r\n  const results = useQueries({\r\n    queries: ids.map((id) => ({\r\n      queryKey: [\"post\", id],\r\n      queryFn: () => fetchPost(id),\r\n      staleTime: Infinity,\r\n    })),\r\n  });\r\n\r\n  // Try to memorize --- FAIL\r\n  const queries = useMemo(() => {\r\n    return [4, 5, 6].map((id) => ({\r\n      queryKey: [\"post\", id],\r\n      queryFn: () => fetchPost(id),\r\n      staleTime: Infinity,\r\n    }));\r\n  }, []);\r\n\r\n  const results2 = useQueries({\r\n    queries: queries,\r\n  });\r\n\r\n  // Another try to memorize --- FAIL\r\n  const queriesComplete = useMemo(() => {\r\n    return {\r\n      queries: [7, 8, 9].map((id) => ({\r\n        queryKey: [\"post\", id],\r\n        queryFn: () => fetchPost(id),\r\n        staleTime: Infinity,\r\n      })),\r\n    };\r\n  }, []);\r\n\r\nc",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-02-05T14:12:45Z",
+      "comments": 13
+    },
+    "url": "https://github.com/TanStack/query/issues/6840"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "v5"
+    ],
+    "item": {
+      "number": 5137,
+      "kind": "issue",
+      "title": "useQueries hook causing infinite re-renders when using result as a dependency in useEffect",
+      "body_excerpt": "Other Similar Issues: #2991\r\n\r\nInfinite re-renders happen when trying to update local state with other than reference type of queries response  in useEffect where we added queries result in dependencies array. \r\n\r\nAnd also when any query response is not consistent(Meaning for first call of \"posts\" search gives [posts] and when no posts, return response as {message: \"No data found.\"}), You will infinite re-renders. \r\n\r\nHere are some examples to get better idea:\r\n\r\n```js\r\nfunction App() {\r\n  const [fetchedReferenceTypeData, setFetchedReferenceTypeData] = useState([]);\r\n  const [localReferenceTypeState, setLocalReferenceTypeState] = useState([]);\r\n  const [primitiveState, setPrimitiveState] = useState(1);\r\n  const queries=useQueries([\r\n    {\r\n      queryKey: 'posts',\r\n      queryFn: ()=>fetchPosts()\r\n    },\r\n    {\r\n      queryKey: 'bookmarks',\r\n      queryFn: ()=>fetchBookmarks()\r\n    },\r\n  ])\r\n\r\n  // \u2705 - No Issues\r\n  useEffect(() => {\r\n    setPrimitiveState(2);\r\n  }, []);\r\n\r\n  // \u2705\r\n  useEffect(() => {\r\n    setPrimitiveState(3);\r\n  }, [queries]);\r\n\r\n  // \u2705\r\n  useEffect(() => {\r\n    setLocalReferenceTypeState([\"1\"]);\r\n  }, [primitiveState]);\r\n\r\n  // \ud83d\udd34 - Cause Infinite re-renders since",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-03-15T12:41:15Z",
+      "comments": 9
+    },
+    "url": "https://github.com/TanStack/query/issues/5137"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "merge pending"
+    ],
+    "item": {
+      "number": 434,
+      "kind": "issue",
+      "title": "bi-directional useInfiniteQuery",
+      "body_excerpt": "Say you have a UI with an infinite scrolling table and you want to deep link to a particular row in that table that is not on the first \"page\". The server could return the \"page\" that starts with that row as well as both forward and reverse cursors.\r\n\r\nIt'd be great if there was a version of `useInfiniteQuery` that allowed for something like `fetchMoreReverse`. I'm guessing it wouldn't be too hard for us to implement based on the existing `useInfiniteQuery` hook, but I was curious if it was anything you'd want in react-query and/or if there's a way to do this out of the box.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-05-02T06:47:38Z",
+      "comments": 8
+    },
+    "url": "https://github.com/TanStack/query/issues/434"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 6186,
+      "kind": "issue",
+      "title": "hashQueryKey is not exported from tanstack/react-query",
+      "body_excerpt": "### Describe the bug\r\n\r\nI was following a video to use nextj.js 13 app router, trcp, react-query and all was good until i try to call my query from the client and sudenly all crash. I try to find a solution on google but isn't reported yet. Then I check and find that react-query have released just days before this post to 5.0.0. I did a downgrade to 4.36.1 and now all work properly.\r\n\r\nPD: I will add more info later\r\n\r\n[Ref to video](https://www.youtube.com/watch?v=qCLV0Iaq9zU) follow all steps until min 7:30\r\n\r\ntrace of the error \r\n```\r\n./node_modules/.pnpm/@trpc+react-query@10.40.0_@tanstack+react-query@5.0.0_@trpc+client@10.40.0_@trpc+server@10.40_j5b6dh2qmadaikfcthvzn2bani/node_modules/@trpc/react-query/dist/createHooksInternal-f1d4019d.mjs\r\nAttempted import error: 'hashQueryKey' is not exported from '@tanstack/react-query' (imported as 'hashQueryKey').\r\n\r\nImport trace for requested module:\r\n./node_modules/.pnpm/@trpc+react-query@10.40.0_@tanstack+react-query@5.0.0_@trpc+client@10.40.0_@trpc+server@10.40_j5b6dh2qmadaikfcthvzn2bani/node_modules/@trpc/react-query/dist/createHooksInternal-f1d4019d.mjs\r\n./node_modules/.pnpm/@trpc+react-query@10.40.0_@tanstack+react-query@5.0.0_@trp",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-10-19T01:10:51Z",
+      "comments": 14
+    },
+    "url": "https://github.com/TanStack/query/issues/6186"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 432,
+      "kind": "issue",
+      "title": "Improve docs to avoid 'act' warning when using react-query in tests",
+      "body_excerpt": "This is sort of related to #270. Filing in case we can improve the docs to help others avoid this issue.\r\n\r\nWhen running tests, I ran into this error:\r\n\r\n```\r\nconsole.error node_modules/react-dom/cjs/react-dom.development.js:88\r\n    Warning: An update to _default inside a test was not wrapped in act(...).\r\n```\r\n\r\nHere's the test:\r\n```tsx\r\ntest('renders the component', async () => {\r\n  await act(async () => {\r\n    const { getByText } = render(<Component />);\r\n    const linkElement = getByText(/Hello/i);\r\n    expect(linkElement).toBeInTheDocument();\r\n  });\r\n});\r\n```\r\n\r\nAnd here's the component (simplified):\r\n```tsx\r\nconst getPing = async () => {\r\n  const { data } = await axios.get<{ content: string }>(\r\n    getRoutePrefix() + 'ping'\r\n  );\r\n  return data;\r\n};\r\n\r\nexport default function () {\r\n  const { status, data, error, isFetching } = useQuery('ping', getPing);\r\n\r\n  return (\r\n    <>\r\n      <div>Hello!</div>\r\n\r\n      <div>{JSON.stringify(status)}</div>\r\n      <div data-testid=\"testdata\">{JSON.stringify(data)}</div>\r\n      <div>Err: {JSON.stringify(error)}</div>\r\n      <div>{JSON.stringify(isFetching)}</div>\r\n    </>\r\n  );\r\n}\r\n```\r\n\r\nIn #271 there was some cleanup logic added, however",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-05-01T16:21:04Z",
+      "comments": 39
+    },
+    "url": "https://github.com/TanStack/query/issues/432"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "package: query-core"
+    ],
+    "item": {
+      "number": 7599,
+      "kind": "issue",
+      "title": "docs: make the incompatibility of `skipToken` and `refetch` more detailed",
+      "body_excerpt": "### Describe the bug\n\nFirst of all, thanks for `skipToken` Janeek and TkDodo \ud83d\udc9c. This made `useQuery()`a lot more enjoyable to use with TS, without a bunch of non-null assertions (which we would always inevitably get wrong by missing some).\r\n\r\nWhile in the process of migrating all our calls to it from `enabled`, had some tedious time spotting the root cause of this `Missing queryFn` error:\r\n\r\nhttps://github.com/TanStack/query/blob/bda8a54ae091b7981dbf7b9222b0e105946478d0/packages/query-core/src/utils.ts#L393-L396\r\n\r\nEventually figured it out, and it was a legacy `refetch()` call which was still present after the migration. While this *was* specified in docs, I believe there could be more details as far as what \"doesn't work\" means, either in terms of docs of error messaging:\r\n\r\nhttps://github.com/TanStack/query/blob/bda8a54ae091b7981dbf7b9222b0e105946478d0/docs/framework/react/guides/disabling-queries.md?plain=1#L15\r\n\r\nNot sure to which extent we would like to document the docs (i.e whether or not we would like to go into full details that `refetch()` will mount an observer and that there can't be an observer without an actual `queryFn()`), but as a developer using `skipToken`, I be",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-06-20T22:28:48Z",
+      "comments": 2
+    },
+    "url": "https://github.com/TanStack/query/issues/7599"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "help wanted"
+    ],
+    "item": {
+      "number": 9654,
+      "kind": "issue",
+      "title": "Solid Query docs: Code examples with `useSuspenseQuery` that don't exist",
+      "body_excerpt": "### Describe the bug\n\nOn some pages such as https://tanstack.com/query/latest/docs/framework/solid/guides/request-waterfalls, there are code examples showing `useSuspenseQuery` which does not appear to be a function exposed by the Solid Query library.\n\nI also am not sure about the technical accuracy of some claims:\n\n> Another example of serial queries is when you use Solid Query with Suspense:\n> \n> ```javascript\n> function App () {\n>   // The following queries will execute in serial, causing separate roundtrips to the server:\n>   const usersQuery = useSuspenseQuery({ queryKey: ['users'], queryFn: fetchUsers })\n>   const teamsQuery = useSuspenseQuery({ queryKey: ['teams'], queryFn: fetchTeams })\n>   const projectsQuery = useSuspenseQuery({ queryKey: ['projects'], queryFn: fetchProjects })\n> \n>   // Note that since the queries above suspend rendering, no data\n>   // gets rendered until all of the queries finished\n>   ...\n> }\n> ```\n\nThis appears to be a React-specific consideration; on the other hand I'm not sure that this would perform serial execution in Solid (but I am a newbie and I am not sure, this is just from what I have gleamed)\n\n### Your minimal, reproducible example\n\nhttps:",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-14T14:25:24Z",
+      "comments": 5
+    },
+    "url": "https://github.com/TanStack/query/issues/9654"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "v5"
+    ],
+    "item": {
+      "number": 4678,
+      "kind": "issue",
+      "title": "rename cacheTime",
+      "body_excerpt": "### context\r\n\r\nAlmost everyone gets `cacheTime` wrong ([exhibit A](https://twitter.com/TkDodo/status/1575893647392145408)). It sounds like \"the amount of time that data is cached for\", but that is not correct.\r\n\r\n`cacheTime` does nothing as long as a query is still in used. It only kicks in as soon as the query becomes unused. After the time has passed, data will be \"garbage collected\" to avoid the cache from growing (see also [this explanation](https://twitter.com/TkDodo/status/1576078947887915013)).\r\n\r\nRTK Query has the same feature - their prop is called [keepUnusedDataFor](https://redux-toolkit.js.org/rtk-query/api/createApi#keepunuseddatafor). I think this is quite descriptive but also a bit long.\r\n\r\n### proposal\r\n\r\n- rename `cacheTime` to `gcTime`\r\n\r\n`gc` is referring to \"garbage collect\" time. It's a bit more technical, but also a quite [well known abbreviation](<https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)>) in computer science.\r\n\r\nAlso, it is not something that most people will have to customize. The default of 5 minutes is usually fine. A rename will reduce the chance that this property is mixed up with `staleTime`.\r\n\r\nLastly, if someone doesn't imm",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-12-23T07:19:28Z",
+      "comments": 7
+    },
+    "url": "https://github.com/TanStack/query/issues/4678"
+  },
+  {
+    "repo": "TanStack/query",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "v5"
+    ],
+    "item": {
+      "number": 4693,
+      "kind": "issue",
+      "title": "Investigation: fine-grained async control over caching behaviour",
+      "body_excerpt": "Related:\r\n- https://github.com/TanStack/query/discussions/2649\r\n\r\nOne approach would be to have another async function that runs _before_ the `queryFn` (and maybe one that runs _after_ it ?) that would skip calling the `queryFn` if something other than `undefined` was returned. Here, people could read from an async storage (and potentially write to it in the \"after\" hook). The query could also stay in `fetchStatus: 'idle'` because we haven't triggered the `queryFn` yet.\r\n\r\nCombined with the possibility to customize the in-memory cache (see #4687), people would be free to keep the size of the in-memory cache small. ",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-12-23T07:52:28Z",
+      "comments": 7
+    },
+    "url": "https://github.com/TanStack/query/issues/4693"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "ts"
+    ],
+    "item": {
+      "number": 12857,
+      "kind": "issue",
+      "title": "issue: missing formControl in UseFormReturn",
+      "body_excerpt": "### Version Number\n\n7.56.4\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/rddx84\n\n### Steps to reproduce\n\nuseForm() returns `formControl`, even though it isn't listed as an existing prop for UseFormReturn. \n\n### Expected behaviour\n\nI'm not entirely sure if the type should be updated or the formControl prop removed, but happy to contribute with the desired fix if needed.\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-05-30T16:16:03Z",
+      "comments": 2
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12857"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 12761,
+      "kind": "issue",
+      "title": "issue: `watch()` usage resets `isReady` back to `false`",
+      "body_excerpt": "### Version Number\n\n7.56.0\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/devbox/eloquent-cerf-wp3drg?workspaceId=ws_Xiveoo82cHE265B4dA9r9C\n\n### Steps to reproduce\n\n1. Create a basic form with `useForm`\n2. Log the value of `isReady`\n3. Subscribe to any field value with `watch`\n4. Observed that `isReady` is reset back to `false` after the watched value is changed\n\n### Expected behaviour\n\n`isReady` should remain `true` regardless of subscribed value changes\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-20T15:54:51Z",
+      "comments": 2
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12761"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 12572,
+      "kind": "issue",
+      "title": "issue: disabled field value is not omitted from the submission data when passing resolver to useForm",
+      "body_excerpt": "### Version Number\n\n7.54.2\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/qjjcln\n\n### Steps to reproduce\n\n1. Go to 'Codesandbox'\n2. check the \"Is input disabled\" checkbox\n3. click \"submit\" button\n4. The disabled field value is not omitted from the submission data.\n\n\n### Expected behaviour\n\nDisabled field values should be omitted from the submission data.\n\n### What browsers are you seeing the problem on?\n\nChrome\n\n\n### More Info\n\nWhen using a resolver in `useForm`, the `disabled` prop of `Controller` and `register(..., {disabled})` is not functioning as expected. \n\nI read the source code and found that in `createFormControl.ts` `handleSubmit` function, \n`fieldValues` is created from `_formValues`, and then disabled values are removed. \nHowever, if a resolver exists, it uses `_formValues` instead of the processed `fieldValues`, causing the disabled values to reappear in the submission data.\n\n### Possible Fix\nRefer to [commit](https://github.com/meouwu-dev/react-hook-form/commit/fe14337048de6836dbcf9514261d40f582183cf0). \nThe solution involves passing `fieldValues` to `_runSchema(name)` instead of using `_formValues`.\n\nI am happy to create a pull request. Thank you for t",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-31T14:08:40Z",
+      "comments": 0
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12572"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 12415,
+      "kind": "issue",
+      "title": "issue: isObjectType(obj[key]) returns true on null, tries to recurse on null values",
+      "body_excerpt": "### Version Number\r\n\r\n7.53.2\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://codesandbox.io/p/sandbox/condescending-mcclintock-ndy5wx\r\n\r\n### Steps to reproduce\r\n\r\nThe flatten code from this commit: https://github.com/react-hook-form/react-hook-form/commit/087433d0045af612a2b45fe52b85bf66f4a369d6\r\ncrashes if you have a null value in defaultValues, or presumably in form values at the time of submission.\r\n\r\nIt throws because typeof null === \"object\" is true. To reproduce, you can submit on the codesandbox. If you remove the null defaultValue & reset the form it works fine.  I feel like explicitly checking if it's isObjectType && !== null would be good here.\r\n\r\n### Expected behaviour\r\n\r\nIt should not attempt to flatten nulls.\r\n\r\n### What browsers are you seeing the problem on?\r\n\r\n_No response_\r\n\r\n### Relevant log output\r\n\r\n_No response_\r\n\r\n### Code of Conduct\r\n\r\n- [X] I agree to follow this project's Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-15T03:44:13Z",
+      "comments": 0
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12415"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 12198,
+      "kind": "issue",
+      "title": "issue: Controller is re-rendering fields unnecessarily ",
+      "body_excerpt": "### Version Number\r\n\r\nlatest\r\n\r\n### Codesandbox/Expo snack\r\n\r\n[LINK](https://codesandbox.io/p/sandbox/react-hook-form-v7-form-context-forked-j6ykqp?layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522cm01ckz6z00063b6ij6zrgwol%2522%252C%2522sizes%2522%253A%255B100%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522id%2522%253A%2522cm01ckz6z00023b6ilam68ofr%2522%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522dire",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-08-19T20:24:47Z",
+      "comments": 3
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12198"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 11910,
+      "kind": "issue",
+      "title": "issue: Watch don't work with React Compiler (React 19)",
+      "body_excerpt": "### Version Number\r\n\r\n7.51.4\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://github.com/Maxou44/issue-react-compiler-react-hook-form\r\n\r\n### Steps to reproduce\r\n\r\n1. Clone `https://github.com/Maxou44/issue-react-compiler-react-hook-form`\r\n2. Run `npm i --force && npm run start`\r\n3. Open a web browser on `http://localhost:5173/`\r\n4. Type something in the input field, the watched value is not displayed on the page\r\n\r\nTo disable the React compiler and confirm it works without the compiler, comment the line `plugins: [[\"babel-plugin-react-compiler\", ReactCompilerConfig]],` in vite.config.mjs, relaunch `npm start` and type something in the input field\r\n\r\n\r\n### Expected behaviour\r\n\r\nThe use of React Compiler don't allow the use of the watch() function, it should work.\r\n\r\n### What browsers are you seeing the problem on?\r\n\r\nFirefox, Chrome, Safari, Edge\r\n\r\n### Relevant log output\r\n\r\n_No response_\r\n\r\n### Code of Conduct\r\n\r\n- [X] I agree to follow this project's Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-05-20T14:36:09Z",
+      "comments": 24
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/11910"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 12036,
+      "kind": "issue",
+      "title": "issue: Async defaultValues function overwrites values in React.StrictMode",
+      "body_excerpt": "### Version Number\r\n\r\n7.51.5\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://codesandbox.io/p/github/xemle/react-hook-form-async-defaultValues/main\r\n\r\n### Steps to reproduce\r\n\r\nFor the Codesandbox:\r\n\r\n1. The form field `isFirst` will have 3 different values\r\n1. `undefined` on the initial load\r\n2. `false` after one second by the faster second call of async `defaultValues` function\r\n3. `true` at second 2 by the first call of async `defaultValues` function\r\n\r\n#### Background\r\n\r\nWhen using a async `defaultValues` function in `React.StrictMode` the `defaultValues` function is executed twice and the later resolve overwrites the form values. This can lead to invalid form values when values are updated between the calls.\r\n\r\nWhile the controller is initiated only once by `useRef` in `useForm.ts`, the `_resetDefaultValues()` function is called twice and executes the `defaultValues` function. The `defaultValues` function returns just the a plain object the previous values are overwritten. Also the dirty, touch states are overwritten if not specified in the `resetOptions`\r\n\r\n#### Workaround\r\n\r\n`_resetDefaultValues()` calls `reset()` on resolve. By undocumented functionality of `reset(values)`, `value",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-06-20T12:01:46Z",
+      "comments": 6
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12036"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 12097,
+      "kind": "issue",
+      "title": "issue: reset() and keepDirtyValues on dirty fields containing an array always resets the value",
+      "body_excerpt": "### Version Number\r\n\r\n7.52.1\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://codesandbox.io/s/react-keepdirtyvalues-forked-l2h95t?file=/src/App.js\r\n\r\n### Steps to reproduce\r\n\r\n1. Go to https://codesandbox.io/s/react-keepdirtyvalues-forked-l2h95t?file=/src/App.js\r\n2. Click on \"Add row\"\r\n3. Click on \"Start fetch\"\r\n4. Observe that after 3s the \"users\" field is reset to its default value (i.e. an empty array), despite being dirty (i.e. it contains one row) and have `keepDirtyValues` set.\r\n\r\n### Expected behaviour\r\n\r\nFields containing array values should work with `keepDirtyValues`.\r\n\r\nNote that this is a simplified example and I can't use `useFieldArray` in my real code as the field name is dynamic. (I'm building a form builder so all field names are dynamic and only known at runtime).\r\n\r\n### What browsers are you seeing the problem on?\r\n\r\nChrome\r\n\r\n### Relevant log output\r\n\r\n_No response_\r\n\r\n### Code of Conduct\r\n\r\n- [X] I agree to follow this project's Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-07-10T13:34:12Z",
+      "comments": 1
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/12097"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 13045,
+      "kind": "issue",
+      "title": "setFocus not work in React Native",
+      "body_excerpt": "I have a problem with the latest version of React Native: setFocus doesn't work, and I don't know why, and it doesn't throw an error either.\n\n\n```\n\"react\": \"19.1.0\"\n\"react-native\": \"0.81.1\"\n\"react-hook-form\": \"7.62.0\"\n```\n\n ```javascript\nprev input\n\nenterKeyHint='next'\nsubmitBehavior='submit'\nonSubmitEditing={() => setFocus('password')}\n\npassword input\n<Controller\n  control={control}\n   rules={rules}\n   disabled={disabled}\n   render={({ field: { onChange, onBlur, value, ref } }) => (\n     <TextInput\n       ref={ref}\n       onBlur={onBlur}\n       onChangeText={onChange}\n       value={value}\n       enterKeyHint='go'\n       submitBehavior='submit'\n     />\n   )}\n   name='password'\n/>\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-03T15:53:42Z",
+      "comments": 3
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/13045"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 11924,
+      "kind": "issue",
+      "title": "issue: Form validation behavior changes when the isValid form state is subscribed",
+      "body_excerpt": "### Version Number\n\n7.51.5\n\n### Codesandbox/Expo snack\n\nhttps://github.com/react-hook-form/react-hook-form/pull/11923\n\n### Steps to reproduce\n\nHello,\r\n\r\nkind of specific edge case but we found the issue in our production app. I created a PR with a cypress test to showcase the issue. It appears that async field validation is not working as expected (or at least the behavior is not the same) if the `isValid` form state is subscribed. If a field is blured before the debounced validation ever happens the field will never be validated. Also as far as I looked into it, this only happens in combination with mode `onChange` and a debounced validation function.\r\n\r\nI am not quite sure if the debouncing approach is the problem but in my opinion it is a somewhat flaky implementation if we end up with different behavior depending on if `isValid` is subscribed or not. \r\n\r\nI also tried to...\r\n\r\n1. keep the validation function stable as i suspected this might be the issue but apparently it is not.\r\n2. subscribe to `isValid` with `useFormState` which lead to the same result.\r\n\r\nThis issue was not introduced with the current version. We found it in `7.50.1`.\n\n### Expected behaviour\n\nThe validation b",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-05-22T11:00:32Z",
+      "comments": 4
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/11924"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 11963,
+      "kind": "issue",
+      "title": "issue: setError used with shouldFocus doesn't set the focus properly",
+      "body_excerpt": "### Version Number\r\n\r\n7.51.5\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://github.com/Pierre-Do/set-error-focus\r\n\r\nhttps://github.com/Pierre-Do/set-error-focus/blob/main/app/SetFocusOnError.tsx\r\n\r\n### Steps to reproduce\r\n\r\nLet's consider the following code:\r\n\r\n```typescript\r\nconst { handleSubmit, setError, control, formState } = useForm<FormData>({\r\n    defaultValues: {\r\n      password: \"\",\r\n    },\r\n  });\r\n  \r\n  async function submit() {\r\n    try {\r\n      await asyncCall();\r\n    } catch (e) {\r\n      // Something goes wrong, we set the error manually on the field\r\n      setError(\r\n        \"password\",\r\n        { message: \"An error occurred\" },\r\n        { shouldFocus: true },\r\n      );\r\n    }\r\n  }\r\n\r\n  return (\r\n    <form onSubmit={handleSubmit(submit)} className=\"flex gap-2 flex-col\">\r\n      <Controller\r\n        name=\"password\"\r\n        control={control}\r\n        disabled={formState.isSubmitting} // <-- The field is disabled whilst the form is being submitted\r\n        render={({ field }) => <input {...field} />}\r\n      />\r\n      {formState.errors.password ? (\r\n        <div className=\"text-red-500\">{formState.errors.password.message}</div>\r\n      ) : null}\r\n      <button type=\"submit\" disa",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-06-03T09:22:48Z",
+      "comments": 2
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/11963"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 11765,
+      "kind": "issue",
+      "title": "issue: when use formState.isValid, fieldArray replace will make resolver call many times",
+      "body_excerpt": "### Version Number\n\n7.51.2\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/resolverchu-fa-liao-hen-duo-ci-pwnxtn?layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522clucecf1200063b6iuzy7ottg%2522%252C%2522sizes%2522%253A%255B100%252C0%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522id%2522%253A%2522clucecf1100023b6ieajskssy%2522%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522direction%2522%253A",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-04-07T02:47:42Z",
+      "comments": 1
+    },
+    "url": "https://github.com/react-hook-form/react-hook-form/issues/11765"
+  },
+  {
+    "repo": "vercel/vercel",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 3849,
+      "kind": "issue",
+      "title": "Debugging with `now dev` inside IntelliJ IDEA",
+      "body_excerpt": "Is this supported? I can't get to attach the debugger",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-02-27T18:00:08Z",
+      "comments": 6
+    },
+    "url": "https://github.com/vercel/vercel/issues/3849"
+  },
+  {
+    "repo": "vercel/vercel",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 3672,
+      "kind": "issue",
+      "title": "[github] not support use organization",
+      "body_excerpt": "can't use exists project in organization\r\nhttps://zeit.co/docs/v2/git-integrations",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-01-27T02:32:12Z",
+      "comments": 7
+    },
+    "url": "https://github.com/vercel/vercel/issues/3672"
+  },
+  {
+    "repo": "vercel/vercel",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 3728,
+      "kind": "issue",
+      "title": "Private github package installation",
+      "body_excerpt": "Hi, I haven't find a way to install a private github repo/package with ssh. I'm getting this build error on *now*: \r\n\r\n```\r\nerror Command failed.\r\n--\r\n02:06:53 PM | Exit code: 128\r\n02:06:53 PM | Command: git\r\n02:06:53 PM | Arguments: ls-remote --tags --heads ssh://git@github.com/samuelcastro/my-private-package.git\r\n02:06:53 PM | Directory: /zeit/6903c4f2\r\n02:06:53 PM | Output:\r\n02:06:53 PM | Host key verification failed.\r\n02:06:53 PM | fatal: Could not read from remote repository.\r\n02:06:53 PM | Please make sure you have the correct access rights\r\n02:06:53 PM | and the repository exists.\r\n02:06:53 PM | info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.\r\n02:07:10 PM | Error: Exited with 128\r\n02:07:10 PM | at ChildProcess.<anonymous> (/zeit/8fa4fb30d2598703/.build-utils/.builder/node_modules/@now/next/dist/index.js:47050:24)\r\n02:07:10 PM | at ChildProcess.emit (events.js:210:5)\r\n02:07:10 PM | at ChildProcess.EventEmitter.emit (domain.js:475:20)\r\n02:07:10 PM | at maybeClose (internal/child_process.js:1021:16)\r\n02:07:10 PM | at Process.ChildProcess._handle.onexit (internal/child_process.js:283:5)\r\n```\r\n\r\nThanks.\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-02-03T22:22:55Z",
+      "comments": 25
+    },
+    "url": "https://github.com/vercel/vercel/issues/3728"
+  },
+  {
+    "repo": "vercel/vercel",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 3012,
+      "kind": "issue",
+      "title": "How get get real user IP address?",
+      "body_excerpt": "My real IP address is  73.136.1xx.xx, but I got 3.80.179.110 from the node request header. I use nextjs api routes and now v2.\r\n\r\nLog from zeit\r\n```\r\n2019-09-13T05:54:04.266Z\teb8b0f71-dd4f-4bf8-ac2f-322b5fa46576\tINFO\t{ \r\n  'content-type': 'application/json',\r\n  'x-real-ip': '3.80.179.110',\r\n  'x-forwarded-port': '443',\r\n  'connect-time': '1',\r\n  'x-request-start': '1568354042852',\r\n  'x-request-id': '40b598e0-cde3-4d52-8469-ead468e98d9a',\r\n  'x-forwarded-for': '3.80.179.110',\r\n  'x-now-trace': 'iad1',\r\n  'x-now-id': 'hxprr-1568354043150-08138a9585f0',\r\n  'x-zeit-co-forwarded-for': '\r\n  'x-forwarded-proto': 'https',\r\n  'content-length': '205',\r\n  'accept-encoding': 'gzip',\r\n  via: '1.1 vegur',\r\n  'total-route-time': '0',\r\n  connection: 'close' }\r\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-09-13T06:08:07Z",
+      "comments": 6
+    },
+    "url": "https://github.com/vercel/vercel/issues/3012"
+  }
+]

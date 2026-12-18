@@ -1,0 +1,977 @@
+{
+  "withastro/astro": {
+    "repo": "withastro/astro",
+    "n": 0,
+    "counts": {},
+    "prior": {
+      "bug": 0,
+      "feature": 0,
+      "docs": 0,
+      "question": 0
+    },
+    "cells": {},
+    "sampled_numbers": [],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": []
+  },
+  "nuxt/nuxt": {
+    "repo": "nuxt/nuxt",
+    "n": 0,
+    "counts": {},
+    "prior": {
+      "bug": 0,
+      "feature": 0,
+      "docs": 0,
+      "question": 0
+    },
+    "cells": {},
+    "sampled_numbers": [],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": []
+  },
+  "remix-run/remix": {
+    "repo": "remix-run/remix",
+    "n": 0,
+    "counts": {},
+    "prior": {
+      "bug": 0,
+      "feature": 0,
+      "docs": 0,
+      "question": 0
+    },
+    "cells": {},
+    "sampled_numbers": [],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": []
+  },
+  "trpc/trpc": {
+    "repo": "trpc/trpc",
+    "n": 0,
+    "counts": {},
+    "prior": {
+      "bug": 0,
+      "feature": 0,
+      "docs": 0,
+      "question": 0
+    },
+    "cells": {},
+    "sampled_numbers": [],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": []
+  },
+  "TanStack/query": {
+    "repo": "TanStack/query",
+    "n": 6,
+    "counts": {
+      "bug": 5,
+      "feature": 1
+    },
+    "prior": {
+      "bug": 0.8333,
+      "feature": 0.1667,
+      "docs": 0.0,
+      "question": 0.0
+    },
+    "cells": {
+      "explicit_change": {
+        "n": 1,
+        "counts": {
+          "bug": 1
+        },
+        "sampled_numbers": [
+          8704
+        ],
+        "rates": {
+          "bug": 1.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.2065,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      },
+      "symptom_uncertainty": {
+        "n": 3,
+        "counts": {
+          "bug": 2,
+          "feature": 1
+        },
+        "sampled_numbers": [
+          2712,
+          8951,
+          10311
+        ],
+        "rates": {
+          "bug": 0.6667,
+          "feature": 0.3333,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.2077,
+          "feature": 0.0615,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      },
+      "other": {
+        "n": 1,
+        "counts": {
+          "bug": 1
+        },
+        "sampled_numbers": [
+          10924
+        ],
+        "rates": {
+          "bug": 1.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.2065,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      },
+      "symptom_spec": {
+        "n": 1,
+        "counts": {
+          "bug": 1
+        },
+        "sampled_numbers": [
+          8825
+        ],
+        "rates": {
+          "bug": 1.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.2065,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      }
+    },
+    "sampled_numbers": [
+      8704,
+      2712,
+      10924,
+      8951,
+      8825,
+      10311
+    ],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": [
+      {
+        "number": 8704,
+        "title": "Angular: fix `injectQueries`",
+        "body_excerpt": "`injectQueries` has always been non-functional. It needs to be fixed in implementation, API and typing.\n\nPR: https://github.com/TanStack/query/pull/8690",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug",
+          "package: angular-query",
+          "package: angular-query-experimental"
+        ]
+      },
+      {
+        "number": 2712,
+        "title": "Errored queries caught by ErrorBoundary are not retried on mount",
+        "body_excerpt": "**Describe the bug**\r\nI'm using Suspense and ErrorBoundaries and I'm seeing unexpected behavior when queries are erroring. If a query errors I'm displaying an ErrorBoundary for that part of the UI. Now if I navigate to another page using react-router-dom and navigate back to the page, the ErrorBoundary is still there and the query is not retried. I know that normally you would have to reset the error boundary while you are on the same page to trigger a re-run of the failed queries, but in this case I would've assumed that the queries are retried when I visit the page again, i.e. the components are mounted again. \r\n\r\n**To Reproduce**\r\n1. Visit the [Code Sandbox](https://codesandbox.io/s/compassionate-beaver-fs9t4?file=/src/App.tsx)\r\n2. Open the console\r\n3. Wait until the error occurs and the fallback of the ErrorBoundary is shown: \"An error occured!\" (You need to click off of react-error-overlay to see it)\r\n4. Press the \"Hide\" button to unmount the ErrorBoundary\r\n5. Press the \"Show\" button to render it again\r\n6. Query is not re-executed and the error is immediately shown again\r\n\r\n**Expected behavior**\r\nThe query is re-executed after the component mounts, i.e. honoring the `retryOnMo",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug",
+          "package: react-query"
+        ]
+      },
+      {
+        "number": 10924,
+        "title": "Suspended query continues to suspend until queryFn promise is fullfiled even when the query data is updated",
+        "body_excerpt": "### Describe the bug\n\nSuspense query keeps suspending when data exists. Originally, I noticed the problem in `streamedQuery` in combination with `useSuspenseQuery`. The issue reflects in such way that suspense query keeps suspending even after the first stream chunk is received. \n\nI'd like to note that the aforementioned behaviour could be useful in some cases, but that's a separate issue I guess.\n\n### Your minimal, reproducible example\n\nhttps://codesandbox.io/p/sandbox/cranky-benz-xvt2n2\n\n### Steps to reproduce\n\n1. Go to https://codesandbox.io/p/sandbox/cranky-benz-xvt2n2?file=%2Fsrc%2FApp.js\n2. Click the button\n3. Loading text remains even though the query client has the data for the key\n\n### Expected behavior\n\nI'd expect data to show.\n\n### How often does this bug happen?\n\nEvery time\n\n### Screenshots or Videos\n\n_No response_\n\n### Platform\n\n- Every platform\n\n### Tanstack Query adapter\n\nNone\n\n### TanStack Query version\n\n5.101.0\n\n### TypeScript version\n\n_No response_\n\n### Additional context\n\nAn idea about solution. Maybe wrapping suspense queryFn result with additional promise could provide more control?\n\nNot sure what is the right way to handle the ongoing promise when the data is ",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug",
+          "suspense",
+          "package: react-query"
+        ]
+      },
+      {
+        "number": 8951,
+        "title": "[lint]: no-rest-destructuring does not report on custom hooks",
+        "body_excerpt": "### Describe the bug\n\nWhen using custom hooks for a query function, the `no-rest-destructuring` does not report.\n\n### Steps to reproduce\n\n```tsx\n// Custom hook for query\nconst useTodos = () => {\n  return useQuery({\n    queryKey: ['todos'],\n    queryFn: () => fetch('example.com/todos'),\n  });\n  // NB results the same with const result = useQuery(/* */); return result;\n};\n\nfunction TodoList() {\n  // \u2705 Normal usage - issue reported\n  const { dataA, ...restA } = useQuery({\n    queryKey: ['todos'],\n    queryFn: () => fetch('example.com/todos'),\n  });\n\n  // \u274c Custom hook - no issue reported\n  const { dataB, ...restB } = useTodos();\n\n  return <></>;\n}\n```\n\n\n\n### Expected behavior\n\nShould report destructuring error when using `const { ...rest }  = useCustomQueryHook()`\n\n### TanStack Query version\n\nReact query v5.50.1, eslint-plugin-query v5.71.5\n\n### TypeScript version\n\n5.8.2",
+        "category": "feature",
+        "maintainer_labels": [
+          "enhancement",
+          "package: eslint-plugin-query"
+        ]
+      },
+      {
+        "number": 8825,
+        "title": "Next.js: exception encountered in prefetchInfiniteQuery causes useSuspenseInfiniteQuery to fail",
+        "body_excerpt": "### Describe the bug\n\nI believe there is some weird behaviour when a `prefetchInfiniteQuery` fails in a server component and `useSuspenseInfiniteQuery` retries to fetch the data on the client. The exception thrown is: `Uncaught TypeError: Cannot read properties of undefined (reading 'length')`. I have spent some time debugging into this, it feels like after the failure on the server, the client retries to fetch the data and upon a successful response, it doesn't modify the response to be in the expected `{pages: [], pageParams:[]}` format, but treats it like a normal query response.\n\nI have also noticed that query options passed are ignored (such as retry: 0).\n\n### Your minimal, reproducible example\n\nhttps://codesandbox.io/p/devbox/9lyl7g\n\n### Steps to reproduce\n\nThe sandbox has an API endpoint that is setup to fail randomly. Verify that the hardcoded endpoint path is correct in `pokemon.ts`.\n\n1. Restart sandbox browser until prefetch has failed\n2. Observe an exception being thrown when a retry to /api request succeeds\n\n### Expected behavior\n\nI expect it to work fine.\n\n### How often does this bug happen?\n\nAlways\n\n### Screenshots or Videos\n\n<img width=\"2215\" alt=\"Image\" src=\"https:/",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 10311,
+        "title": "Build is broken 5.94.4",
+        "body_excerpt": "### Describe the bug\n\nBuild is broken the build folder is not included in the npm package\n\nhttps://www.npmjs.com/package/@tanstack/query-core/v/5.91.2?activeTab=code\n\nhttps://www.npmjs.com/package/@tanstack/query-core/v/5.94.4?activeTab=code\n\nThank you so much \ud83d\udc8c \n\n\n### Your minimal, reproducible example\n\n5.94.4\n\n### Steps to reproduce\n\nOld working build : https://www.npmjs.com/package/@tanstack/query-core/v/5.91.2?activeTab=code\n\nNew release broken: https://www.npmjs.com/package/@tanstack/query-core/v/5.94.4?activeTab=code\n\n\n### Expected behavior\n\nIt should be included in the package \n\n### How often does this bug happen?\n\nNone\n\n### Screenshots or Videos\n\n_No response_\n\n### Platform\n\nNPM\n\n### Tanstack Query adapter\n\nNone\n\n### TanStack Query version\n\n5.94.4\n\n### TypeScript version\n\n_No response_\n\n### Additional context\n\n_No response_",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      }
+    ]
+  },
+  "chakra-ui/chakra-ui": {
+    "repo": "chakra-ui/chakra-ui",
+    "n": 0,
+    "counts": {},
+    "prior": {
+      "bug": 0,
+      "feature": 0,
+      "docs": 0,
+      "question": 0
+    },
+    "cells": {},
+    "sampled_numbers": [],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": []
+  },
+  "react-hook-form/react-hook-form": {
+    "repo": "react-hook-form/react-hook-form",
+    "n": 48,
+    "counts": {
+      "feature": 34,
+      "bug": 10,
+      "question": 4
+    },
+    "prior": {
+      "bug": 0.2083,
+      "feature": 0.7083,
+      "docs": 0.0,
+      "question": 0.0833
+    },
+    "cells": {
+      "explicit_change": {
+        "n": 25,
+        "counts": {
+          "feature": 25
+        },
+        "sampled_numbers": [
+          14122,
+          13653,
+          13622,
+          12838,
+          12909,
+          12984,
+          13372,
+          13426,
+          13340,
+          13327,
+          13247,
+          13342,
+          13353,
+          13304,
+          13269,
+          13266,
+          13243,
+          13208,
+          13182,
+          13164,
+          13153,
+          13128,
+          13118,
+          13112,
+          13096
+        ],
+        "rates": {
+          "bug": 0.0,
+          "feature": 1.0,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.0,
+          "feature": 0.8668,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      },
+      "symptom_uncertainty": {
+        "n": 8,
+        "counts": {
+          "bug": 4,
+          "feature": 2,
+          "question": 2
+        },
+        "sampled_numbers": [
+          14111,
+          13774,
+          13621,
+          13592,
+          12992,
+          12458,
+          13403,
+          11909
+        ],
+        "rates": {
+          "bug": 0.5,
+          "feature": 0.25,
+          "docs": 0.0,
+          "question": 0.25
+        },
+        "wilson_lower": {
+          "bug": 0.2152,
+          "feature": 0.0715,
+          "docs": 0.0,
+          "question": 0.0715
+        }
+      },
+      "other": {
+        "n": 13,
+        "counts": {
+          "bug": 4,
+          "feature": 7,
+          "question": 2
+        },
+        "sampled_numbers": [
+          14109,
+          14090,
+          13801,
+          13009,
+          12176,
+          13506,
+          13430,
+          12490,
+          13017,
+          13413,
+          13339,
+          13207,
+          13092
+        ],
+        "rates": {
+          "bug": 0.3077,
+          "feature": 0.5385,
+          "docs": 0.0,
+          "question": 0.1538
+        },
+        "wilson_lower": {
+          "bug": 0.1268,
+          "feature": 0.2914,
+          "docs": 0.0,
+          "question": 0.0433
+        }
+      },
+      "symptom_spec": {
+        "n": 2,
+        "counts": {
+          "bug": 2
+        },
+        "sampled_numbers": [
+          13608,
+          13429
+        ],
+        "rates": {
+          "bug": 1.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        },
+        "wilson_lower": {
+          "bug": 0.3424,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.0
+        }
+      }
+    },
+    "sampled_numbers": [
+      14122,
+      14111,
+      14109,
+      14090,
+      13801,
+      13774,
+      13653,
+      13622,
+      13621,
+      13608,
+      13592,
+      12992,
+      13009,
+      12176,
+      13506,
+      12838,
+      12909,
+      12984,
+      12458,
+      13372,
+      13426,
+      13429,
+      13430,
+      12490,
+      13340,
+      13017,
+      13327,
+      13247,
+      13342,
+      13353,
+      13413,
+      13403,
+      11909,
+      13339,
+      13304,
+      13269,
+      13266,
+      13243,
+      13208,
+      13207,
+      13182,
+      13164,
+      13153,
+      13128,
+      13118,
+      13112,
+      13096,
+      13092
+    ],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": [
+      {
+        "number": 14122,
+        "title": "Expose `eventType` in `ResolverOptions` for consistency with form-level `validate`",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\n`options.names` tells a resolver which fields to validate. How can the resolver tell why RHF called it?\n\nFor example, I can call `trigger()` to check the whole form, then submit it without changing any values. Both calls can pass identical `values`, `context`, and `options` to the resolver, even though only the second call came from `handleSubmit`.\n\n**Describe the solution you'd like**\n\nWould you be open to exposing `options.eventType` to resolvers? Form-level `validate` already receives `eventType` (#13195).\n\nConsider a signup form with two schemas. The first checks only the username format. The second also makes an asynchronous API request to check whether the username is taken.\n\nWith `eventType`, the resolver can use the first schema as the user types and the second only on submit.\n\n```ts\nconst checkFormat = zodResolver(schema);\nconst checkOnSubmit = zodResolver(schemaWithAvailabilityCheck);\n\nuseForm<{ username: string }>({\n  mode: 'onChange',\n  resolver: (values, context, options) => {\n    const resolve =\n      options.eventType === 'submit' ? checkOnSubmit : checkFormat;\n\n    return resolve(values, context, op",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 14111,
+        "title": "useFieldArray: append shows resolver errors on a new untouched row (onChange, all, and after a failed submit)",
+        "body_excerpt": "### Version Number\n\n7.92.0 (also 7.93.0)\n\n### Codesandbox/Expo snack\n\nInline repro below. It needs only `react-hook-form`, `zod`, and `@hookform/resolvers`.\n\n### Steps to reproduce\n\n```tsx\nimport { useForm, useFieldArray } from 'react-hook-form'\nimport { zodResolver } from '@hookform/resolvers/zod'\nimport { z } from 'zod'\n\nconst schema = z.object({\n  rows: z.array(z.object({ name: z.string().min(1, 'Name is required') })),\n})\n\nexport function Form() {\n  const { control, register, handleSubmit, formState } = useForm({\n    resolver: zodResolver(schema),\n    mode: 'onChange',\n    defaultValues: { rows: [{ name: 'a' }] },\n  })\n  const { fields, append } = useFieldArray({ control, name: 'rows' })\n  return (\n    <form onSubmit={handleSubmit(() => {})}>\n      {fields.map((field, index) => (\n        <div key={field.id}>\n          <input {...register(`rows.${index}.name`)} />\n          <span>{formState.errors.rows?.[index]?.name?.message}</span>\n        </div>\n      ))}\n      <button type=\"button\" onClick={() => append({ name: '' })}>\n        Add\n      </button>\n    </form>\n  )\n}\n```\n\n1. Render the form.\n2. Click \"Add\".\n\nThe same occurs in any mode after a failed submit, because `isSubmitte",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 14109,
+        "title": "reset with keepDirtyValues submits an empty object when shouldUnregister is true",
+        "body_excerpt": "Hey! With `shouldUnregister: true`, refreshing the form with `reset(serverData, { keepDirtyValues: true })` empties the form values. The inputs still show the typed value and the refreshed ones, but the next submit gives `onValid` an empty `{}` (and `getValues()` is `{}` too). Without `shouldUnregister` the same call works.\n\n```tsx\nconst { register, reset, handleSubmit } = useForm({\n  defaultValues: { name: 'Ada', email: 'ada@example.com' },\n  shouldUnregister: true,\n});\n\n// user types \"Ada Lovelace\" into name, then the app refreshes:\nreset({ name: 'Ada (server)', email: 'ada@server.example' }, { keepDirtyValues: true });\n\n// inputs show: name \"Ada Lovelace\", email \"ada@server.example\"\n// handleSubmit(onValid) -> onValid({})\n```\n\nSeen on 7.93.0 (master cb9704d) in Chrome. In the `shouldUnregister` branch of `_reset`, `_formValues` is reset to `{}` and only refilled from the reset values when `keepFieldsRef` is set, so the `values` prop works but an explicit `reset(..., { keepDirtyValues: true })` does not.\n\nI have a fix with a test ready (refill for `keepDirtyValues` too, one condition): https://github.com/react-hook-form/react-hook-form/compare/master...soroush5:react-hook-form:fi",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 14090,
+        "title": "Support reValidateMode after step-scoped trigger() in multi-step wizards",
+        "body_excerpt": "## Problem\n\nWe use a single `useForm` instance with `mode: \"onSubmit\"` and Zod for multi-step create/edit wizards.\n\nOn each **Next** action, we validate only the current step's fields:\n\n```ts\nawait trigger(stepFieldNames, { shouldFocus: true });\n```\n\nThis follows the [[React Hook Form multi-step form documentation](https://react-hook-form.com/advanced-usage/multi-step-forms)](https://react-hook-form.com/advanced-usage/multi-step-forms), which recommends using `trigger()` to validate the current step before advancing.\n\nHowever, after `trigger()` fails, editing a field does not clear or update its validation error while typing, even with `reValidateMode: \"onChange\"`. Errors remain until `trigger()` runs again or the form is submitted using `handleSubmit()`.\n\n## Why we use `trigger()` instead of `handleSubmit()` on Next\n- **Why `mode: \"onSubmit\"`:** We intentionally use `mode: \"onSubmit\"` instead of `\"onTouched\"` or `\"onChange\"` because we don't want validation to run on every keystroke or field interaction. Validation should happen only when the user clicks Next or submits the form. We use manual `trigger(stepFields)` to achieve step-scoped validation while keeping this behavior cons",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13801,
+        "title": "issue:  react-hook-form populates one field with another field's value",
+        "body_excerpt": "### Version Number\n\n7.89.0\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/react-hook-form-test-l66ck9\n\n### Steps to reproduce\n\nopen  the codeSandbox link\n\n1.  in the form, select  NSW  in the drop down, and fill registration number with 111, then click continue button\n2.  on the second page, click go back\n3.  on first page,  form data is successfully restored\n4.  change dropdown to QLD\n\nissue: \nregistration date is now `111` , however that's the field value for `number` field. \n\nEssentially, `react-hook-form` is populating the `date` field using previously saved`number` field's value\n \n\n### Expected behaviour\n\nthe default value of `date` field should  be  `_default_date` not saved `number` field's value\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+        "category": "question",
+        "maintainer_labels": [
+          "question"
+        ]
+      },
+      {
+        "number": 13774,
+        "title": "cancel pending delayError timers for nested paths",
+        "body_excerpt": "### Description\nWith `delayError` set, `setError(name)` cancels only the timer registered at\nthat exact path. `clearErrors`, `unregister` and `resetField` all cancel the\nwhole subtree (`cancelDelayedErrorTree`), so `setError` is the only one that\nlets a pending timer for a nested field survive.\n\n### Steps to reproduce\n1. `useForm({ mode: 'onChange', delayError: 500 })`\n2. Register `parent.child` with `maxLength: { value: 3, message: 'too long' }`\n3. Type `toolong` into the input. This schedules a delayed error for `parent.child`.\n4. Before 500 ms pass, call\n   `setError('parent', { type: 'server', message: 'server error' })`\n5. Wait 500 ms\n\n### Expected\nNo `errors.parent.child` appears, consistent with `clearErrors('parent')`\nand `resetField('parent')`.\n\n### Actual\nThe `parent.child` timer still fires and merges a `maxLength` error into the\nobject `setError` just wrote, so `errors.parent` ends up as:\n\n```js\n{\n  type: 'server',\n  message: 'server error',\n  child: { type: 'maxLength', message: 'too long' }\n}\n```\n\n### Notes\n- The child input still holds the long value, so one could argue the child\n  error is accurate. I'm raising it because `clearErrors`, `unregister` and\n  `resetFiel",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13653,
+        "title": "add `namePrefix` supports",
+        "body_excerpt": "## Is your feature request related to a problem? Please describe.\n\nThis allows the subform to focus on the objects to be processed.\n\nAnd without needing to worry about the access **prefix for the name**, especially for objects with many fields like address forms.\n\n## Describe the solution you'd like\n\nThis is an example of a REUSED address form.\n\n```tsx\ninterface Inputs {\n  shipping: AddressObjectInputs\n  billing: AddressObjectInputs\n}\n\ninterface AddressObjectInputs {\n  // ...\n  address_level_1: string\n  address_level_2: string\n  address_level_3: string\n  // ...\n}\n\nfunction Checkout() {\n  const methods = useForm<Inputs>()\n  // ...\n  return (\n    <FormProvider {...methods}>\n      {/* Other fields */}\n      <FormProvider namePrefix=\"shipping\" {...methods}>\n        <AddressForm />\n      </FormProvider>\n      <FormProvider namePrefix=\"billing\" {...methods}>\n        <AddressForm />\n      </FormProvider>\n      {/* Other fields */}\n    </FormProvider>\n  )\n}\n\nfunction AddressForm() {\n  useFormContext<AddressObjectInputs>()\n}\n```\n\n**Describe alternatives you've considered**\n\n1. `withFormPrefix(namePrefix, methods)`\n2. `withFormControl(namePrefix, control)`\n3. `useFormContext<SubFormInputs>({",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13622,
+        "title": "Utility for flattening errors in formState",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nI need to be able to render a full list of errors in a form. I have been just iterating over `Object.keys(errors)`, but this does not work when using field arrays or nested objects.\n\n**Describe the solution you'd like**\n\nGiven a normal errors object, for example:\n\n```js\nconst {\n    formState: { errors },\n} = useFormContext<FormValues>();\n```\n\nI'd like to be able to do something like this:\n\n```js\nimport { flattenErrors } from 'react-hook-form';\n\n...\n\nconst allErrorsInTree = flattenErrors(errors);\n```\n\nI would like to be able to iterate over the keys in this object something like this:\n\n```jsx\n\n<ul>\n  {Object.keys(allErrorsInTree).map((k) => (\n    <li key={k}>{allErrorsInTree[k]}</li>\n  )}\n</ul>\n```\n\n**Describe alternatives you've considered**\n\nI have tried writing my own function for this, but the `FieldErrors` type is very complex.\n\n**Additional context**\n\nA lot of this is copy-pasted from previous issue #9234. That issue was closed as completed on the same day, but no PR was linked and I cannot find any documentation or evidence of this utility function having been added. If it already exists, can you point me to ",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13621,
+        "title": "issue: `form.setValues` does not resize field arrays",
+        "body_excerpt": "### Version Number\n\n7.62.0\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/rhf-usefieldarray-bug-fhffjm\n\n### Steps to reproduce\n\n1. Go to [the Codesandbox](https://codesandbox.io/p/sandbox/rhf-usefieldarray-bug-fhffjm).\n2. Click \"Add\" to add more fields and remove to pop off fields.\n3. Clicking \"Reset\" resets the form back to its original state (expected).\n4. Clicking \"Set User Details\" resizes the array to contain two elements: \"Hello World\" and \"Hello Mars\" (expected).\n5. Click \"Reset\".\n6. Clicking \"Set Form\" does _not_ resize the array and instead only populates the fields already present.\n\n### Expected behaviour\n\n# Explanation\n\nIn the function `setUserDetails`, I use `setValue` to set the value of the `userDetails` array. Clicking the button \"Set User Details\" resizes the array to contain exactly what I set it to: two elements \"Hello World\" and \"Hello Mars\".\n\nIn the function \"setForm`, I use `setValue` on a parent attribute of `userDetails` (i.e., `myForm`) and set it an array of two elements: \"Foo Far\" and \"Boo Bar\". However, instead of resizing the array, like `setUserDetails` does, it instead keeps the same array size and only populates the fields that are curr",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 13608,
+        "title": "[7.76.0 regression] setValue rebuilds the entire dirtyFields object every call, breaking referential stability (incl. proposed fix)",
+        "body_excerpt": "### Version Number\n\n7.76.0 \u2013 7.81.0 (regression introduced in 7.76.0; still present on `main`)\n\n### Codesandbox/Expo snack\n\nRunnable with no UI \u2014 the regression is in `createFormControl`'s dirty-tracking. Node snippet below (also reproducible in any sandbox).\n\nChange the version between 7.81.0 and 7.75.0 to see the differences:\nhttps://codesandbox.io/p/devbox/suspicious-joliot-flkj2p \n\n### Steps to reproduce\n\n`setValue(field, value, { shouldDirty: true })` on an already-dirty field, repeatedly, and observe the **object identity** of `formState.dirtyFields`:\n\n```js\nconst { createFormControl } = require(\"react-hook-form\");\n\nconst api = createFormControl({ defaultValues: { a: \"\", b: \"\" } });\n// subscribe so _formState.isDirty is tracked (as a real form does)\napi.subscribe({ formState: { isDirty: true, dirtyFields: true }, callback: () => {} });\n\nconst refs = [];\nfor (let i = 0; i < 4; i++) {\n  api.setValue(\"a\", \"x\" + i, { shouldDirty: true }); // 'a' is dirty the whole time\n  refs.push(api.control._formState.dirtyFields);\n}\nconsole.log(\"dirty keys:\", Object.keys(api.control._formState.dirtyFields)); // [\"a\"] throughout\nconsole.log(\"identity changed per setValue:\", refs.slice(1).map((o",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 13592,
+        "title": "issue: setValue with shouldDirty:true does not mark field/form dirty when form is disabled",
+        "body_excerpt": "### Version Number\n\n7.81.0 (still reproduces on latest `master`, af84a5d0)\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/97ykx8 (sandbox from the original report #13100)\n\n### Steps to reproduce\n\nFollow-up to #13100, filed fresh as requested by @bluebill1049 in #13103.\n\n1. Create a form with `useForm({ defaultValues: { foo: 'a' }, disabled: true })`\n2. Register the field: `register('foo')`\n3. Programmatically update: `setValue('foo', 'b', { shouldDirty: true })`\n4. Read `getFieldState('foo').isDirty` and `formState.isDirty`\n\nMinimal failing test against `master`:\n\n```tsx\nconst { result } = renderHook(() =>\n  useForm({ defaultValues: { foo: 'a' }, disabled: true }),\n);\n\nact(() => {\n  result.current.register('foo');\n  result.current.setValue('foo', 'b', { shouldDirty: true });\n});\n\nexpect(result.current.getFieldState('foo').isDirty).toBe(true); // \u274c false\nexpect(result.current.formState.isDirty).toBe(true); // \u274c false\n```\n\nRoot cause: both `updateTouchAndDirty` and `_getDirty` short-circuit when `_options.disabled` is true, so even explicit programmatic `shouldDirty: true` updates can never affect dirty state.\n\n### Expected behaviour\n\n`disabled` should block *user* inp",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 12992,
+        "title": "issue: setValue (with shouldValidate) does not respect delayError config",
+        "body_excerpt": "### Version Number\n\n7.4.1\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/devbox/angry-flower-327r54?workspaceId=ws_QZyYD4EqPz2KFfGfPhqA1h\n\n### Steps to reproduce\n\n1. Go to codesandbox link.\n2. Click on button with \"set to 123\" label\n3. Error message appears right away.\n\n\n\n### Expected behaviour\n\nWhen you click on the button with \"set to 123\" label, the error message should appear after 2 seconds.\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+        "category": "feature",
+        "maintainer_labels": [
+          "feature request"
+        ]
+      },
+      {
+        "number": 13009,
+        "title": "Compatibility with Lenses",
+        "body_excerpt": "Hello \ud83d\udc4b\n\nWhile working on the [**Lenses** project](https://github.com/react-hook-form/lenses), I\u2019ve encountered several challenges that would benefit from improvements in the core `react-hook-form` library. \n---\n\n### 1. **Allow [Control](https://github.com/react-hook-form/react-hook-form/blob/master/src/types/form.ts#L814) to Accept Generic Value Types**\n\nCurrently, the [`Control`](https://github.com/react-hook-form/react-hook-form/blob/master/src/types/form.ts#L814) type requires both a value type and a path. This presents a problem when we don't have a specific path, which is often the case when working with generic or path-agnostic components.\n\n#### Problem\n\nWe\u2019d like to support simple usage like:\n\n```ts\nconst { register } = useForm<string>();\nreturn <input {...register()} />;\n```\n\nBut `Control<T, Path>` requires a valid path type\u2014so passing `string` or `array` causes type errors. To work around this, we created a shim:\n\n```ts\nControl<\n  HookFormControlShim<{ formValues: { etc: {} } }>,\n  '__DO_NOT_USE_HOOK_FORM_CONTROL_SHIM__'\n>\n```\n\n#### How the Shim Works\n\n* `HookFormControlShim` is a helper type that wraps the actual type you want to work with in a known structure.\n* `__DO_N",
+        "category": "feature",
+        "maintainer_labels": [
+          "feature request"
+        ]
+      },
+      {
+        "number": 12176,
+        "title": "issue: When calling `getValues`, nested array values in the returned object appear to be returned by reference",
+        "body_excerpt": "### Version Number\n\n7.52.2\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/funny-fog-5tc9s8\n\n### Steps to reproduce\n\nWhen retrieving the values for a form using `getValues` the object appears to be a shallow clone.\r\n\r\nThe outer object is a copy, but nested arrays are references.  If the nested array inside is manipulated it also changes the form state.\n\n### Expected behaviour\n\nWhen the nested array in an object retrieved from `getValues` is manipulated those changes should not reflect in form state.\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n### Relevant log output\n\n_No response_\n\n### Code of Conduct\n\n- [X] I agree to follow this project's Code of Conduct",
+        "category": "feature",
+        "maintainer_labels": [
+          "enhancement",
+          "design limitation"
+        ]
+      },
+      {
+        "number": 13506,
+        "title": "`isDirty` not emitted to `useFormState` subscribers when `field.onChange()` called twice in same tick",
+        "body_excerpt": "### Describe the bug\n\nCalling `field.onChange()` twice with different values in the same tick updates the field value correctly, but `isDirty` is never propagated to `useFormState` subscribers in a separate component. A single `field.onChange()` call works fine.\n\nRequires `mode: \"onChange\"` (async validation active).\n\n### Reproduction\n\n**[StackBlitz](https://stackblitz.com/github/rishitells/rhf-isdirty-race-repro?file=src%2FApp.tsx)**\n\n1. Click **\"Two field.onChange() calls (BUG)\"** - field updates but `isDirty` stays `false`\n2. Refresh, click **\"Single field.onChange() call (OK)\"** - `isDirty` correctly becomes `true`\n\n### Why it happens\n\nThe `onChange` handler is async (awaits resolver). When called twice in one tick, the first call's validation resolves after the second call has already overwritten `_formValues`. The staleness guard (`isFieldValueUpdated` from PR #10082) sees a mismatch and skips the entire notification, including `isDirty`.\n\n### Expected behavior\n\n`isDirty` should reach `useFormState` subscribers regardless of how many `field.onChange()` calls happen in the same tick.\n\n### Environment\n\n- react-hook-form 7.71.1, react 18.3.1, zod 3.25.0, @hookform/resolvers 3.10",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 12838,
+        "title": "Feature: return defaultValue from getFieldState in order to have opportunity reset dependent field correctly",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nI have a business requirement to make dependent selects. E.g., 2 selects - second is disabled while value is not chosen in the 1st one. When value of 1st has chosen, the 2nd select enables and fetches options for it (for example). Also I have requirement to reset value in the 2nd select after I has resetted value in the 1st one.\n\nThis is pretty simple example, but there are 8-10 dependent selects in my production code.\n\nIt will be very nice and convenient to make opportunity to get default value of field in order to reset dependent field to its default value correctly.\n\nNow I pass 2 custom props for solving business req: `deps` with `resetOptionsForDeps`. These are arrays. In custom component during `onChange` fn call I iterates through `deps` and then find reset config in `resetOptionsForDeps` by current index. The disadvantage of the solution is that we need to provide `defaultValue` for each dependent field in `resetOptionsForDeps` within `deps` prop always. This causes appearing many duplications of code, need to give unique name for `resetOptionsForDeps`, write typescript typing for it (we move away them from r",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 12909,
+        "title": "resetField: add new option for `resetField` to not update defaultValue",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nDuring building ui-kit I wrote form wrappers around inputs. One of my tasks is make `deps` prop which is responsible for resetting dependent fields from concrete main field. I wrote some logic inside onChange fn and call `resetField` api to reset fields to its default values. But there is one problem: after call `resetField` api `defaultValues` are updated with new provided defaultValue for each dependent field which I defined in options of `resetField`. This behaviour is described at [docs](https://react-hook-form.com/docs/useform/resetfield). \n[sanbox](https://codesandbox.io/p/sandbox/usefieldarray-values-not-set-rhf-7-56-4-forked-hqdlc5)\n\n**Describe the solution you'd like**\nI'd like to manage the behaviour via new option for `resetField`. It will be called like `keepUnchanged` or `keepUnmodified`\n\n**Describe alternatives you've considered**\n-\n\n**Additional context**\n-\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "feature request"
+        ]
+      },
+      {
+        "number": 12984,
+        "title": ".setValue does not exists on controller or lens",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n.setValue does not exists on controller or lens, it is difficult to work wirh nested from components\n\n**Describe the solution you'd like**\nI'd like lens.setValue() or useController().setValue()\n\n**Describe alternatives you've considered**\nFor now my cumbersome and untyped workaround is:\n```typescript\nfunction MyNestedFormComponent({formLens}:{formLens: Lens<{name: string}>}){\n  const nameController = useController(formLens.focus(\"name\").interop());\n  const nameOnChange = nameController.field.onChange;\n  useEffect(() => {\n    nameOnChange({target: {value: \"John Doe\"}})\n  }, [nameOnChange])\n}\n```\nI am not prop drilling `const setMyField = (value) => form.setValue(\"myField\", value)` since it would defeat the purpose to have reausable form components operating with lenses\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 12458,
+        "title": "issue: FieldArrayWithId type does not resolve the id field type",
+        "body_excerpt": "### Version Number\r\n\r\n7.53.0\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://codesandbox.io/p/sandbox/react-hook-form-field-array-kz743v\r\n\r\n### Steps to reproduce\r\n\r\n`FieldArrayWithId` type does not resolve the **id** field type.\r\n\r\nConsider the following schema:\r\n\r\n```tsx\r\ntype Website = {\r\n  id: number;\r\n  url: string;\r\n  title: string;\r\n};\r\n\r\ntype FormData = {\r\n  websites: Website[];\r\n};\r\n\r\n  const { control } = useForm<FormData>();\r\n  const websitesFieldArray = useFieldArray({ control, name: \"websites\" });\r\n```\r\n\r\nthen the `id` field property type is `never`:\r\n```tsx\r\n  websitesFieldArray.fields.reduce((acc, { id, url }) => {   // id: never\r\n```\r\n\r\nIf the array item `id` field type in the schema is `string`, it is resolved properly:\r\n```tsx\r\ntype Website = {\r\n  id: string;\r\n\r\n  ...\r\n\r\n  websitesFieldArray.fields.reduce((acc, { id, url }) => {   // id: string\r\n```\r\n\r\n**Describe the solution you'd like**\r\nA fix in the `FieldArrayWithId` [**type**](https://github.com/react-hook-form/react-hook-form/blob/9bbd2896bbd413ba04354804ec8fd6245b652be7/src/types/fieldArray.ts#L37) can be applied to resolve the target model ID field type properly.\r\n\r\n**Additional context**\r\n\r\n* Here is the [codesa",
+        "category": "question",
+        "maintainer_labels": [
+          "question"
+        ]
+      },
+      {
+        "number": 13372,
+        "title": "Allow calling setValue from subscribe",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nThe `watch` callback API will be removed in RHF version 8. There is a new `subscribe` API that is an alternative, but it has some limitations. Namely, that it users cannot call `setValue` from within it. The docs say:\n\n>This function is intended for subscribing to changes only; dispatching state updates or triggering re-renders is not allowed. eg setValue or reset\n\n**Describe the solution you'd like**\nThe `subscribe` API should be a full replacement for the `watch` callback API, including allowing fields to be set from within a subscription notification.\n\n**Describe alternatives you've considered**\nOnce the `watch` callback is removed, there aren't any great alternatives. The best is probably the following, which isn't ideal because it triggers unnecessary re-renders and abuses `useEffect`.\n\n```ts\nconst formValues = useWatch({ control }); // Watch entire form, which triggers are re-render on every change\n\nuseEffect(() => {\n    // Call setValue from within, with careful checks to avoid infinite loops\n    // This method also doesn't allow you to determine what field(s) were changed without storing a previous state and",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13426,
+        "title": "Expose a method to set the default value of a form",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nI have a form that is used to update an entity and it disables submission if there are no changes to save (i.e `!isDirty`). Thus, when I submit the form, I need to reset the form asynchronously to ensure the form is diffing from the last successful submission without discarding any changes made by the user while the submission was in progress. See the following sample code:\n\n```ts\nconst handleSubmit = form.handleSubmit((formOutput) => {\n  const currentValues = form.getValues();\n  mutation.execute(formOutput, {\n    onSuccess: () => {\n      swapFormDefaultValues(form, currentValues);\n    },\n  });\n});\n\nfunction swapFormDefaultValues<T extends FieldValues, TContext, TTransformedValues extends FieldValues>(\n  form: UseFormReturn<T, TContext, TTransformedValues>,\n  defaultData: T,\n) {\n  // Hack: Reset twice to update dirty fields without changing values https://github.com/react-hook-form/react-hook-form/issues/11922\n  form.reset(defaultData, { keepValues: true });\n  form.reset((v) => v, {\n    keepDefaultValues: true,\n    keepValues: true,\n  });\n}\n```\n\n**Describe the solution you'd like**\nI'd like to be able to update the",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13429,
+        "title": "issue: useFieldArray: append({ obj: null }) is silently replaced by defaultValues after remove() (regression in 7.74)",
+        "body_excerpt": "### Version Number\n\n7.75.0 (also reproducible with 7.74.0)\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/devbox/new-tree-rqkwlg\n\n```tsx\nimport {\n  FormProvider,\n  useFieldArray,\n  useForm,\n  useFormContext,\n  useWatch,\n} from \"react-hook-form\";\nimport Headers from \"./Header\";\nimport \"./styles.css\";\n\ntype Form = {\n  items: { obj: { value: string } | null }[];\n};\n\nconst OPTIONS = [\"A\", \"B\", \"C\"];\n\nexport default function App() {\n  const methods = useForm<Form>({\n    defaultValues: { items: [{ obj: { value: \"A\" } }] },\n  });\n  const { control } = methods;\n  const { fields, append, remove } = useFieldArray({\n    control,\n    name: \"items\",\n  });\n  const watchedItems = useWatch({ control, name: \"items\" });\n\n  return (\n    <FormProvider {...methods}>\n      <div>\n        <Headers />\n\n        <div style={{ padding: 16, fontFamily: \"system-ui\" }}>\n          <h2>\n            useFieldArray: append({\"{ obj: null }\"}) overridden by defaultValues\n          </h2>\n          <p>\n            <strong>Expected:</strong> after click, row-0 = <code>(empty)</code>\n            , <code>items[0].obj === null</code>\n            <br />\n            <strong>Actual (rhf \u2265 7.74):</strong> row-0 ={\" \"}\n   ",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug",
+          "regression"
+        ]
+      },
+      {
+        "number": 13430,
+        "title": "issue: setValues bug. setValues seems that the controller has not been notified to update the fields.",
+        "body_excerpt": "### Version Number\n\n7.75.0\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/gallant-tu-7ggh8s?file=%2Fsrc%2FApp.tsx%3A18%2C8\n\n```tsx\nimport { useForm } from \"react-hook-form\";\nimport Headers from \"./Header\";\nimport \"./styles.css\";\n\nimport { useState } from \"react\";\n\nexport default function App() {\n  const [data, setData] = useState();\n  const { register, handleSubmit, setValues, getValues } = useForm({\n    defaultValues: {\n      firstName: \"\",\n    },\n  });\n\n  const onSet = () => {\n    setValues({\n      firstName: \"111\",\n    });\n  };\n\n  const onGet = () => {\n    setData(getValues());\n  };\n\n  return (\n    <div>\n      <Headers />\n\n      <form onSubmit={handleSubmit((data) => console.log(data))}>\n        <input {...register(\"firstName\")} placeholder=\"First Name\" />\n        <input type=\"submit\" />\n      </form>\n\n      <button onClick={onSet}>set</button>\n      <button onClick={onGet}>get</button>\n      <div>{JSON.stringify(data)}</div>\n    </div>\n  );\n}\n```\n\n### Steps to reproduce\n\nIn fact,both console.log and devtool indicate that the form state has been updated.\n\n### Expected behaviour\n\nSame as setValue\n\n### What browsers are you seeing the problem on?\n\n_No response_\n\n###",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 12490,
+        "title": "issue: There is a problem retrieving data using the `shouldUnregister` configuration ",
+        "body_excerpt": "### Version Number\r\n\r\n7.54.1\r\n\r\n### Codesandbox/Expo snack\r\n\r\nhttps://codesandbox.io/p/sandbox/inspiring-johnson-j4zrpx?file=%2Fsrc%2FApp.js%3A25%2C14&workspaceId=ws_DUpBMQkanMVMH4sxTkz7fG\r\n\r\n### Steps to reproduce\r\n`useForm` with`shouldUnregister` can handle automatic clearing of data under linked logic, but it results in a poor user experience.\r\n\r\nFor example, I have four radio buttons A, B, C, and D that can toggle types, each associated with different fields.\r\n\r\nWhen `shouldUnregister = true`, if the user fills in the fields under type A and then switches to type B, returning to type A results in the previously filled data being completely cleared, which is very unfriendly to the user.\r\n\r\nWhen `shouldUnregister = false`, this problem can be resolved, but if users fill in data for both types A and B, when submitting the form, while using form.getValues(), the data will include dirty data from type B since type A is the final submission, requiring developers to manually clear this. This is also unfriendly for developers since the UI logic needs to reprocess the data upon submission, which is prone to errors.\r\n\r\n```\r\nimport React, { useEffect } from \"react\";\r\nimport { useForm } fr",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13340,
+        "title": "Field-specific validation mode (and RHF-Plus features)",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nRight now, `mode` is passed to `useForm` and so every input must use the same `mode` option. There are instances where it would be useful to set the `mode` individually for some fields. For example, a form might default to `onSubmit` but the email input could be validated `onBlur` to alert the user that they've entered an invalid email.\n\n**Describe the solution you'd like**\nThe `mode` option should be configurable at the field level with `register` and `useController`.\n\n**Describe alternatives you've considered**\nThe only alternative is to keep the status quo, but that is very rigid and doesn't work for all forms.\n\n**Additional context**\nSee [this previous issue](https://github.com/react-hook-form/react-hook-form/issues/13085). This feature has been implemented in the [RHF-Plus library](https://github.com/bombillazo/rhf-plus). See https://github.com/bombillazo/rhf-plus/pull/77.\n\nWould you accept an identical PR for the main RHF codebase? This is a very useful feature and it would be great to not need a third-party package to use it.\n\nAs mentioned in their [docs](https://bombillazo.github.io/rhf-plus/), RHF Plus also",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13017,
+        "title": "issue: isDirty form state is not updated without subscription",
+        "body_excerpt": "### Version Number\n\n7.61.1\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/vigilant-faraday-lhxw7f\n\n### Steps to reproduce\n\n1. Enter anything in the input textbox, like 'abc'\n2. Click \"Show page 1\" button to show page 1\n3. `isDirty` is `false` in `Page1` component\n4. Click \"rerender page 1\" button, page 1 is rerendered while we already subscribed to `isDIrty`, but `isDirty` remains `false`\n5. type anything in the textbox again, `isDirty` become `true`\n6. Now try to subscribe to `isDirty` before typing in the textbox, by updating the code to deconstruct `formState: {isDirty}` in `App.tsx`\n7. Reload the UI, repeat the above steps and `isDirty` is `true` upon first render of page 1\n\n### Expected behaviour\n\nPage 1 has `isDirty` `true` without needing to subscribe to it in `App.tsx`, since we're not even using `isDirty` there.\n\nI understand there is a sentence in the [form state](https://react-hook-form.com/docs/useform/formstate) doc. \"Therefore make sure you invoke or read it before a render in order to enable the state update.\", but it's kind of unintuitive to read the value in a component while we're not using it there. Reading a value and never use it, will also be ma",
+        "category": "question",
+        "maintainer_labels": [
+          "question",
+          "work as designed"
+        ]
+      },
+      {
+        "number": 13327,
+        "title": "Bug / Feature Request: setValue with delayError shows incorrect validation errors",
+        "body_excerpt": "This may be a bug or a missing feature depending on how `setValue` is intended to interact with `delayError` \u2014 either way the current behavior is incorrect and there is no clean workaround. (other than not use setValue)\n\n## Summary\n\nAdd a `control` option to `setValue` so that programmatic value updates can participate in the full registered-field lifecycle, including interaction-layer features like `delayError`.\n\n## Current behavior\n\n`setValue` is an imperative escape hatch that operates only at the value/validation layer. Even when all flags are passed:\n\n```js\nsetValue('amount', value, {\n  shouldValidate: true,\n  shouldDirty: true,\n  shouldTouch: true,\n})\n```\n\n...features like `delayError` still don't work correctly, because `delayError` is tied to interaction events (blur, change) that flow through the `Controller` lifecycle. `setValue` never triggers those, so the delay timer either doesn't start, fires at the wrong time, or gates error display based on interaction state it never received.\n\nThe result is a subtle but serious inconsistency: validation runs, the error exists in `formState.errors`, but the user never sees it \u2014 or sees it at an unpredictable moment when an unrelate",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13247,
+        "title": "Add mode: 'onTrigger' to enable programmatic validation activation",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nWhen using React Hook Form, I need to revalidate specific fields programmatically after certain user interactions or events (e.g., after a custom file upload, after a dependent field changes via imperative code, or after an async operation completes). Currently, the mode option only supports onChange, onBlur, onSubmit, onTouched, and all, but none of these cover programmatic/manual revalidation scenarios.\n\nFor example:\n\n```tsx\nconst { trigger } = useForm({ mode: 'onChange' });\n\n// After a custom event (file upload, async action, etc.)\nawait trigger('fieldName'); // Works, but field won't auto-revalidate on future changes\n```\n\nThe issue is that calling trigger() manually doesn't establish an ongoing validation subscription for that field. I need a way to tell the form: \"start validating this field now and continue validating it according to the specified mode.\"\n\n**Describe the solution you'd like**\nAdd a new mode option called 'onTrigger' (or 'manual' / 'programmatic') that validates fields only when trigger() is explicitly called, but then continues to revalidate those fields on subsequent changes/blurs based on the",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13342,
+        "title": "Top-level control of useFieldArray focusOptions",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nAs mentioned in the `useFieldArray` [docs](https://react-hook-form.com/docs/usefieldarray), various methods take a `focusOptions` object that controls whether the input is focused after the new item is appended/prepended/etc.\n\nCurrently, for instances where the default behavior isn't wanted, it's cumbersome to change this on every `append` call. It would be better to allow it to be set at the top level and then allow it to be overridden if needed.\n\n**Describe the solution you'd like**\nAdd a new `focusOptions` option to `useForm` and/or `useFieldArray` that would set the default focus options for that form/array. If it is not provided, the current defaults would still be in place. A `focusOptions` object on a `useForm` would be overridden if the user provides it for `useFieldArray` and that would be overridden if the object is provided directly in `append`.\n\n**Describe alternatives you've considered**\nKeep the status-quo and require it to be provided for every single `append` call. This works, but it leads to extra duplication and is easy to forget.",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13353,
+        "title": "RFC: Watch renders watched value by default",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nWhen using the `Watch` component, it would be convenient to use it like this.\n\n```tsx\n<h1>Hello, your name is <Watch control={control} name=\"name\" /></h1>\n```\n\n**Describe the solution you'd like**\nThe `Watch` component can make the `render` property optional and render the watched value directly.\n\n**Describe alternatives you've considered**\nPass a `render` method that just passes through the value.\n\n```tsx\n<h1>\n  Hello, your name is\n  <Watch control={control} name=\"name\" render={(value) => value} />\n</h1>\n```",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13413,
+        "title": "issue: defaultValues becomes undefined when using useFieldArray + watch",
+        "body_excerpt": "### Version Number\n\n7.75.0\n\n### Codesandbox/Expo snack\n\nhttps://github.com/l0gicgate/react-hook-form-issue-20260505\n\n### Steps to reproduce\n\n1. Clone the repo\n2. `bun run dev`\n3. Open the console\n\n<img width=\"1205\" height=\"341\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/2e190307-628b-4f8a-b83e-12cf6ea66c61\" />\n\n\n### Downgrading to 7.74.0 fixes the issue:\n\n<img width=\"1327\" height=\"409\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e6511615-a664-46bd-8a23-0369165d2e29\" />\n\n### Expected behaviour\n\n`defaultValues` should never become `undefined`\n\n### What browsers are you seeing the problem on?\n\nChrome\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 13403,
+        "title": "issue: TypeError: setValues is not a function",
+        "body_excerpt": "### Version Number\n\n7.74.0\n\n### Codesandbox/Expo snack\n\nhttps://codesandbox.io/p/sandbox/magical-rosalind-mdrtkq\n\n### Steps to reproduce\n\nMy apologies but Codesandbox was not working for me correctly so I can't confirm if it works or not. What is happening is that setValues return from useForm works as expected but the one returned from useFormContext throws TypeError: setValues is not a function\n\n### Expected behaviour\n\nsetValues from useFormContext to not throw TypeError: setValues is not a function\n\n### What browsers are you seeing the problem on?\n\nChrome\n\n### Relevant log output\n\n```shell\n\n```\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct",
+        "category": "bug",
+        "maintainer_labels": [
+          "bug"
+        ]
+      },
+      {
+        "number": 11909,
+        "title": "issue: useWatch / watch has wrong values when using form array with dnd kit",
+        "body_excerpt": "### Version Number\r\n\r\n7.43.9\r\n\r\n### Codesandbox/Expo snack\r\n\r\n[Codesandbox reproduction](https://codesandbox.io/p/devbox/nz79q4?file=%2Fsrc%2FApp.tsx%3A188%2C22&layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522clwet8kzs00063b6l7ks6d7li%2522%252C%2522sizes%2522%253A%255B70%252C30%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522id%2522%253A%2522clwet8kzr00023b6lvi520cpy%2522%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522SHELLS",
+        "category": "question",
+        "maintainer_labels": [
+          "question"
+        ]
+      },
+      {
+        "number": 13339,
+        "title": "Unsubscribe watched fields",
+        "body_excerpt": "## Summary\nSome times our PRJ have a giant form , more then 500 fields in a scroll list .  Currently we watched all of fields , the performance is not good . So we want to unsubscribe watched fields, if they were scrolled out of the visible screen \n\n## Expect feature\nProvide a method to unsubscribe watched fields. \n\n\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13304,
+        "title": "Add unit tests for isDateObject utility",
+        "body_excerpt": "### Is your feature request related to a problem? Please describe.\n\nI noticed that `src/utils/isDateObject.ts` does not have unit test coverage, while many other utility functions in the repository include dedicated tests.\n\nThis utility checks whether a given value is a Date object, and adding tests would help ensure consistent behavior and improve overall test coverage.\n\n### Describe the solution you'd like\n\nAdd a new test file:\n\nsrc/__tests__/utils/isDateObject.test.ts\n\nThe tests will verify:\n\n- Returns `true` for Date objects\n- Returns `false` for non-Date values such as:\n  - string\n  - number\n  - object\n  - null\n  - undefined\n  - array\n  - function\n\nExample:\n\n```ts\nimport isDateObject from '../../utils/isDateObject';\n\ndescribe('isDateObject', () => {\n  it('should return true for Date objects', () => {\n    expect(isDateObject(new Date())).toBe(true);\n  });\n\n  it('should return false for non-Date values', () => {\n    expect(isDateObject('2021-01-01')).toBe(false);\n  });\n});",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13269,
+        "title": "Use DeepPartialSkipArrayKey for the value parameter of WatchObserver",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nThe type for `WatchObserver` unnecessarily introduces extra `undefined`s if a field's value might be an array, like if the input is a multi-value select.\n\nExample:\n```ts\n  const { watch } = useFormContext<{ selectedOptions string[] }>();\n\n  watch(({ selectedOptions }) => {\n    // selectedOptions has type (string | undefined)[] | undefined\n  });\n```\n\n**Describe the solution you'd like**\nI'd like the type of `selectedOptions` to be either `string[]` or `string[] | undefined` if `string[]` isn't accurate. I think the second one could be achieved by replacing `DeepPartial` with `DeepPartialSkipArrayKey`\n\n**Additional context**\n[Related issue](https://github.com/react-hook-form/react-hook-form/issues/9919)\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13266,
+        "title": "Add test coverage for update.ts utility",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nI noticed that `src/utils/update.ts` is missing unit test coverage, while all other similar utility functions (`append`, `move`, `insert`, `swap`, `remove`) have comprehensive tests.\n\nThe `update` utility is used in `useFieldArray.update()` method ([src/useFieldArray.ts:285](https://github.com/react-hook-form/react-hook-form/blob/master/src/useFieldArray.ts#L285)), which is a core feature for managing dynamic form fields. Having no tests for this utility creates a gap in test coverage consistency.\n\n**Current situation:**\n- \u2705 `append.ts` \u2192 has `append.test.ts`\n- \u2705 `move.ts` \u2192 has `move.test.ts`\n- \u2705 `insert.ts` \u2192 has `insert.test.ts`\n- \u274c `update.ts` \u2192 **no test file**\n\n---\n\n**Describe the solution you'd like**\n\nAdd `src/__tests__/utils/update.test.ts` following the same patterns used in other utility tests.\n\n**Test cases to include:**\n- Update element at valid index\n- Update with object arrays\n- Update with nested arrays\n- Type variations (string, number, object)\n- Verify mutable operation (should modify original array)\n\n**Example structure:**\n```typescript\nimport update from '../../utils/update';\n\ndescribe('update',",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13243,
+        "title": "perf: Optimize bundle size by tuning Terser compression options",
+        "body_excerpt": "**Title:** perf: Optimize bundle size by tuning Terser compression options\n\n---\n\n**Is your feature request related to a problem? Please describe.**\nThe current bundle size of `dist/index.cjs.js` is **11.22KB**, which is very close to the limit of **11.25KB**.\nWe need to secure a bit more margin for future updates without changing the source code logic or breaking backward compatibility.\n\n**Describe the solution you'd like**\nI suggest tuning the `Rollup` > `Terser` configuration to enable safer and more aggressive compression options.\n\nI have tested the following configuration changes in `scripts/rollup/createRollupConfig.js` and confirmed they are safe and effective:\n\n1.  **Safety First**: I avoided risky options like `mangle.properties`, `unsafe`, or `pure_getters` that could break internal logic or user access.\n2.  **Modern Syntax**: Enabled `ecma: 2020` output (using arrow functions, method shorthands) which is shorter than ES5.\n3.  **Better Compression**: Increased `passes` to 4 and enabled `toplevel` mangle/compress.\n\n**Proposed Configuration Changes:**\n\n```javascript\nterser({\n  ecma: 2020, // Use shorter modern syntax (optional chaining, etc.)\n  output: { comments: false },\n ",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13208,
+        "title": "Field changes from subscribe",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nIn a real world forms it's not an unusual case when we want to react to a change in one field by updating another.\nFor example, in complex forms it\u2019s common that some fields need to be reset based on another field\u2019s value.\n\nIn older versions, we could use `watch` with a callback to subscribe to field changes and dispatch changes from there, without introducing unnecessary rerenders at the form scope.\n\nHowever, the new `subscribe` API doesn\u2019t support dispatching changes from there, and it looks like the only option left is to do it through regular `watch` and a React `useEffect`. I find it unhandy and quite inefficient, especially for larger forms.\n\n**Describe the solution you'd like**\n\nI think `subscribe` should support dispatching changes in some way.\nIf the old approach (using `setValue` / `reset` returned from useForm) is problematic, the subscribe callback could receive a modified version of the controls through the params.\n\n**Describe alternatives you've considered**\n\nI can imagine moving such logic to a separate component that renders nothing, and implementing the required side effects using a `useWatch` / `u",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13207,
+        "title": "Rename Disabled Prop on Controller",
+        "body_excerpt": "We recently ran into a bug where disabling the controller (`<Controller disabled />`) was omitting the field value from the submission data altogether. While this is clearly intended behavior after reading the docs, this does not align with HTML form standards regarding disabled inputs.\n\nI would recommend renaming the `disabled` prop on the `<Controller />` component, as this will prevent future confusion with the expected HTML input disabled behavior.\n\nRename suggestions: `exclude`/`omit`/`viewOnly`.\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13182,
+        "title": "Export `deepEqual` for use in application and library code",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nI am building an application that requires a custom select component. The component receives an array of options shaped as follows:\n```tsx\ntype Option<TOptionValue> = {\n  readonly key?: string;\n  readonly label: string;\n  readonly value: TOptionValue\n}\n```\n\nThe `value` field is passed directly to `react-hook-form`'s `onChange` handler:\n```tsx\nconst { onChange, value: fieldValue, ...fieldProps } = useController({ control, name });\n\n// ...\n\noptions.forEach(({ label, value }) => (\n  <OptionButton onClick={() => onChange(value)} label={label} />\n));\n```\n\nTo render the currently selected label, I need to compare each option's `value` with the controller's `fieldValue`:\n```tsx\n<Label>{options.find(({ value }) => compare(value, fieldValue))?.label ?? ''}</Label>\n```\n\nA strict equality check is insufficient here, as `value` may be an object or other non-primitive structure. This is where access to the internal `deepEqual` function used by `react-hook-form` would be extremely helpful.\n\n**Describe the solution you'd like**\nCan `deepEqual` function be exported so that it can be used directly in application-level or library cod",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13164,
+        "title": "An option to explicitly differentiate value change from user action and \"manual\" setValue call",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nI'm trying to apply additional transformation the form values after user input in `control.watch` callback. At the moment it's not simple to determine whether the changes are made by the user or programatically via `setValue`. The type of the change is almost always `change`.\n\n**Describe the solution you'd like**\nThe `type` of action should differentiate between user input and programatic `setValue` call. \n1. Solution with `type` \n  a new `type` value like `set` could be used in meta when `setValue` is called directly from control\n3. Solution with additional `trigger` property \n  Maybe a \"trigger\" property would be useful, like `trigger: 'control' | 'event'`\n\n**Describe alternatives you've considered**\nAlternatively, a custom meta option could be added to `setValue` that could be used to mark the last change for recognition.\n\n**Additional context**\nThe mentioned watch method can be found at https://github.com/react-hook-form/react-hook-form/blob/master/src/logic/createFormControl.ts#L998C1-L999C1 with the signature of `WatchObserver`\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13153,
+        "title": "Add \"exact\" to useController props",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nI want to be able create a `Controller` with `exact: false` so that it can subscribe to form value changes properly even in nested forms, e.g. with lenses integration.\n\nAn issue I experienced is that setting entire objects in the form will not trigger the nested `Controller` because `exact` is true and changing `user` will not affect a controller subscribed to `user.name`.\n\n**Describe the solution you'd like**\nAdd `exact` as a prop for `useController`. Based on a previous issue, `exact` was deliberately hard-coded to `true` to optimize re-renders by default. So it can still default to `true`, but allow the user to explicitly pass in `false`.\n\n**Describe alternatives you've considered**\n* I wrote a custom wrapper around `useController` to handle the `exact` prop. This works, but I think official support from the library is trivial to implement and improves DX substantially.\n\n**Additional context**\nI have a nested object in my form, e.g. `user`, which has a lot of sub-properties like `user.name`. So I have a re-usable  \"user\" form that uses lenses to subscribe to each user property. But these properties will not be sy",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13128,
+        "title": "To know when form is being reset, to have new form state formState.lastResetAt",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\nYes we want to know if form is being reset\n**Describe the solution you'd like**\nby having simple `formState.lastResetAt` we can watch it in side effect useEffect\n\n**Additional context**\ncurrently and the accepted answer is only by detecting isDirty\nbut this method will not work on case where the form isClean and being reset \n\n\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13118,
+        "title": "Add strictSubmitMode option to useForm to block submission when manual errors exist",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n- In #13034, author described the inconvenience where manual errors set via setError do not block the submission process.\n\n**Describe the solution you'd like**\n- Add an optional option `strictSubmitMode` to useForm.\n- When enabled, handleSubmit should prevent submission (onValid callback) if any errors exist \u2014 including root (custom) errors.\n```ts\ntype UseFormProps<TFieldValues, TContext, TTransformedValues> = {\n  // ...existing\n  /**\n   * (Optional) When true, the form will not call onValid if root or custom errors exist during submission.\n   * Default: false\n   */\n  strictSubmitMode?: boolean;\n};\n```\n\n**Describe alternatives you've considered**\n- Validate errors manually in user code and create a separate flag to control the submit button state.\n\n",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13112,
+        "title": "Add `isPending` prop to useForm to sync react-hook-form state with useActionState",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nFeature request relates to usage of React 19's `useActionState` hook together with react-hook-form.\nCurrently, when trying to use both `useActionState` and react-hook-form, it is not possible for react-hook-form to know the state of `useActionState`: is it pending or not. There is no way to pass some kind of an option to react-hook-form to let it know about this.\n\nBecause of this problem, we cannot cleanly use `useActionState` with react-hook-form.\n\n**Describe the solution you'd like**\n\nThe `isPending` from `useActionState` would be passed as an option to `useForm`, so that react-hook-form could internally sync its state in regards to the `isPending` changes of `useActionState`.\n\nThe usage could look something like this:\n```ts\nconst useWrappedForm = () => {\n  const [serverFormState, formAction, isPending] = useActionState(...) \n  const form = useForm({\n    // other options...\n    isPending // We would pass this to sync RHF with useActionState\n  })\n\n  return { form, serverFormState, formAction }\n}\n```\n\n**Describe alternatives you've considered**\nAlternative would be to not sync react-hook-form with `isPending` and j",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13096,
+        "title": "Add optional form persistence hook (`useFormPersist`)",
+        "body_excerpt": "**Is your feature request related to a problem? Please describe.**\n\nMany developers need to **persist form state across page reloads or app restarts** to improve user experience, especially for long forms on web and mobile.  \nCurrently, developers must manually integrate `watch()` + `localStorage` (or AsyncStorage on React Native) and handle exclusions, debounce, and type-safe storage themselves.  \nThis can lead to **duplicate code** and potential **bugs/security issues** if passwords or files are accidentally persisted.\n\n**Describe the solution you'd like**\nIntroduce an **optional persistence hook** for React Hook Form, e.g. `useFormPersist(form, key, options)`, which:  \n\n- Automatically **saves form values** to storage (localStorage for web, AsyncStorage for React Native).  \n- **Excludes sensitive fields** like passwords and file inputs by default.  \n- Provides **debounce** for saving to prevent excessive writes.  \n- Restores saved values automatically via `reset()` when the form mounts.  \n- Allows developers to **manually clear** persisted data if needed.  \n- Supports **both web and mobile** with a unified API.\n\n**Example usage:**\n\n```ts\nuseFormPersist(form, \"signup-form\", { exc",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      },
+      {
+        "number": 13092,
+        "title": "Improve type safety for subscribe callback's name property to match watch",
+        "body_excerpt": "## Current Behavior\nThe subscribe method's callback receives a name parameter typed as string, which lacks the type safety that watch provides.\nWhen using watch with a callback:\n```ts\nconst subscription = watch((value, info) => {\n  // \u2705 info.name has detailed type inference:\n  // \"email\" | \"password\" | \"profile\" | \"profile.firstName\" | ...\n});\n```\nWhen using subscribe:\n```ts\nconst subscription = subscribe({\n  formState: { values: true },\n  callback: ({ values, name }) => {\n    // \u274c name is just: string | undefined\n    // No type safety for field paths\n  }\n});\n```\n\n## Why This Matters\nAccording to the official documentation, the watch callback is deprecated in favor of subscribe. However, subscribe currently provides inferior type safety compared to the deprecated approach. This creates a poor migration path and discourages adoption of the recommended API.\n\n## Expected Behavior\nThe name parameter in subscribe's callback should have the same type inference as watch\nExample with improved types:\n```ts\ntype FormValues = {\n  email: string;\n  password: string;\n  profile: {\n    firstName: string;\n    lastName: string;\n  };\n};\n\nconst subscription = subscribe({\n  formState: { values: true },",
+        "category": "feature",
+        "maintainer_labels": [
+          "waiting-up-vote",
+          "feature request"
+        ]
+      }
+    ]
+  },
+  "vercel/vercel": {
+    "repo": "vercel/vercel",
+    "n": 1,
+    "counts": {
+      "question": 1
+    },
+    "prior": {
+      "bug": 0.0,
+      "feature": 0.0,
+      "docs": 0.0,
+      "question": 1.0
+    },
+    "cells": {
+      "explicit_change": {
+        "n": 1,
+        "counts": {
+          "question": 1
+        },
+        "sampled_numbers": [
+          6541
+        ],
+        "rates": {
+          "bug": 0.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 1.0
+        },
+        "wilson_lower": {
+          "bug": 0.0,
+          "feature": 0.0,
+          "docs": 0.0,
+          "question": 0.2065
+        }
+      }
+    },
+    "sampled_numbers": [
+      6541
+    ],
+    "corrections_applied": 0,
+    "scanned_closed_issues": 400,
+    "sampled": [
+      {
+        "number": 6541,
+        "title": "Download Environment variables",
+        "body_excerpt": "Feature request to add a 1 click button to download all the environment variables that are setup for a project.\r\n\r\nDownload it as a `.env` file with key value pairs, default the name to `.env.local`\r\n\r\nUse case is I have my projects setup on my main PC, I quickly need to do some client changes but I am on my laptop. I now have to click edit on each entry and manually build the local env file.\r\n\r\nHaving this button to download would be an amazing time saver",
+        "category": "question",
+        "maintainer_labels": [
+          "question"
+        ]
+      }
+    ]
+  }
+}
