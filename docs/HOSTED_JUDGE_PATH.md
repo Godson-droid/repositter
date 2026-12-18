@@ -6,12 +6,18 @@ issue live, runs the Portal, Gemini and Groq quorum, chats with memory,
 and runs the closed loop moat flow. No install, no key in the browser,
 no GitHub write.
 
-Status honesty: this pack is deployable and locally proven
-(`runs/hosted-live/proof.json`, 15 of 15 checks). It is not claimed
-live at a public URL until the deploy steps below are done and the
-service URL is published in README, JUDGE and the dashboard config.
-Until then the dashboard stays live first where a service is attached
-and on clearly labelled recorded replay where none is.
+Status: live at https://repositter-classify.onrender.com on Render free
+plan, deployed 2026-12-18. The Pages dashboard defaults to this endpoint
+with no query parameter. Providers configured server side: Portal Gemma
+primary and Gemini fallback; Groq and OpenRouter are not configured.
+Live smoke 2026-12-18: `GET /health` 200 live, portal and gemini true;
+`POST /classify` 200 in 62.7s, Portal attempt timed out at 60.8s then
+Gemini returned bug; `POST /quorum` 200 in 75.0s, Portal timed out and
+the Gemini vote was preserved; `POST /chat` 200 grounded;
+`POST /demo/closed-loop` 200 in 75.0s. Portal inference success is not
+claimed from that smoke; live success came through Gemini fallback after
+Portal timeout, and the dashboard states that latency plainly. Local
+proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
 ## What the service does
 
@@ -103,16 +109,14 @@ Health must show mode live, primary route portal-gemma when the
 Portal key is set, and no key value anywhere. The proof script must
 pass every check including live provider configured.
 
-6. Attach the dashboard, either way:
-   - Immediate, no rebuild: link judges to
-     `https://godson-droid.github.io/repositter/?api=https://<service>`
-     The dashboard persists the endpoint and health checks it live
-     first, tolerating a free tier cold start with a waking state.
-   - Baked in: set `VITE_REPOSITTER_ENDPOINT=https://<service>` at
-     dashboard build time (see `web/.env.example`), rebuild
-     `web/dist`, republish Pages.
-7. Publish the service URL in README, JUDGE, DEMO and the BUIDL page,
-   replacing the deployable wording, only after step 5 passes.
+6. Dashboard attachment: the Pages build defaults to
+   `https://repositter-classify.onrender.com` in
+   `web/src/lib/liveEndpoint.ts`, health checks it live first, and
+   tolerates a free tier cold start with a waking state. Override only
+   when needed with `?api=<service base URL>`, `?api=off` for replay
+   only on that page load, or `VITE_REPOSITTER_ENDPOINT` at build time.
+7. Service URL is published in README, JUDGE and DEMO after the live
+   smoke above. Keep BUIDL wording in step with the same facts.
 8. Rollback: Render, service, Deploys, roll back to the previous
    deploy; or remove the `?api=` link and dashboard endpoint config,
    which returns judges to recorded replay with no data loss. The

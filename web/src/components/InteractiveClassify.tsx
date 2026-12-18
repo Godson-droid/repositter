@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { data } from '../lib/data'
 import {
   checkHealth,
-  configuredLiveEndpoint,
   defaultLiveEndpoint,
   liveModeLabel,
   postLive,
@@ -49,19 +48,17 @@ export function InteractiveClassify() {
         kind: report.item_kind,
         title: customTitle.trim() || report.title,
         body: customBody.trim() || report.summary,
-      }, 100000)
+      }, 180000)
       setLiveMode(liveModeLabel(payload))
       setLive(JSON.stringify(payload, null, 2))
     } catch (err) {
-      setLive(configuredLiveEndpoint
-        ? `Hosted live endpoint unreachable from this browser (${String(err)}). The replay above remains the recorded proof.`
-        : `Live endpoint unreachable from this browser (${String(err)}). Start it locally with: python3 scripts/classify_server.py --port 8765, with CORTENSOR_API_KEY set for Portal Gemma or a Groq key for the fallback route. The replay above remains the recorded proof.`)
+      setLive(`Hosted live endpoint unreachable from this browser (${String(err)}). The replay above remains the recorded fallback.`)
     } finally { setLiveBusy(false) }
   }
 
   useEffect(() => {
     if (!resolved.autoLive) {
-      setHealth({ state: 'unreachable', detail: 'no hosted service attached to this page yet; add ?api=<service base URL> or run the endpoint locally. Recorded replay below.' })
+      setHealth({ state: 'unreachable', detail: 'live service disabled for this page load with ?api=off. Recorded replay below.' })
       return
     }
     let cancelled = false
@@ -83,7 +80,7 @@ export function InteractiveClassify() {
       <SectionHeading
         eyebrow="Live classify, replay as fallback"
         title="Classify a real item live, or paste your own"
-        lede="Live first: the hosted service classifies through Portal Gemma when its server key is set, then Gemini, Groq and OpenRouter fallbacks, with every attempt recorded. No key lives in this page. Pick a recorded item or paste your own title and body. Recorded replay stays available if the service is unreachable, and demo mode is labelled when no provider key is configured on the service."
+        lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal can be slow or time out, so a live verdict may take about a minute before Gemini answers; that latency is shown, not hidden. No key lives in this page. Recorded replay stays available if the service is unreachable."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -126,9 +123,7 @@ export function InteractiveClassify() {
             </div>
             <div className="mt-8">
               <MicroLabel>Live endpoint</MicroLabel>
-              <p className="mt-2 text-small text-moon-500">{configuredLiveEndpoint
-                ? 'No key lives in this page. The hosted service holds the provider keys in its environment and answers live, or in clearly labelled demo mode when no key is configured there. The replay above remains the recorded proof.'
-                : <>No key lives in this page. Run <span className="font-mono">python3 scripts/classify_server.py --port 8765</span> locally with your own Portal or Groq key in the environment, then classify the selected item for real. Browsers may block a public page calling localhost; if so the error says so and the replay stands.</>}</p>
+              <p className="mt-2 text-small text-moon-500">Default endpoint is the hosted service. No key lives in this page; provider keys stay in the service environment. You can point this field at a local endpoint instead, for example http://127.0.0.1:8765 from python3 scripts/classify_server.py --port 8765. The replay above remains the recorded fallback.</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} aria-label="Classify endpoint base URL"
                   className="min-w-56 flex-1 rounded-full border border-line bg-night-900 px-4 py-2 font-mono text-[12.5px] text-moon-100" />

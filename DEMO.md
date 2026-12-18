@@ -19,8 +19,11 @@ on 0.1.27, remaining narrow gap is default list and versionless lookup
 returning no skills or `NOT_FOUND` without pointing to that view or
 admission, evidence
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
-no maintainer confirmation of the remaining gap claimed), dashboard Classify live against a
-locally run endpoint, and Portal/Gemma documented as F21 (signed in key created;
+no maintainer confirmation of the remaining gap claimed), dashboard live first against the hosted service
+https://repositter-classify.onrender.com (Portal Gemma primary, Gemini
+fallback, classify smoke 200 in 62.7s after a 60.8s Portal timeout,
+quorum and closed loop 200 in about 75s, chat 200; recorded replay is
+the labelled fallback), and Portal/Gemma documented as F21 (signed in key created;
 Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.)
 
 Multi router quorum and maintainer chat. Quorum classify votes Portal Gemma, Gemini and Groq independently and concurrently, preserves dissent and router failures, and reports per router latency; agreement is stated unanimous, majority, tie broken or single, with tie precedence Portal then Gemini then Groq. Maintainer chat answers grounded questions and can classify a pasted issue through the quorum; it can never approve or execute a GitHub write. Recorded run: four items, three unanimous, one Gemini HTTP 503 absorbed, no Portal key in that run stated plainly. See docs/QUORUM_CHAT.md and runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat beside POST /classify.

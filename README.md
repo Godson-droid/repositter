@@ -290,18 +290,22 @@ Details and evidence are in FINDINGS.md.
   bug found, with reproductions. `DEMO.md` — the demo recording
   runbook.
 
-Hosted live judge path: the dashboard is live first. Classify live,
-Run quorum live, maintainer chat and the closed loop moat flow call the
-hosted service (Portal Gemma primary, Gemini, Groq and OpenRouter
-fallbacks, quorum dissent under a deadline, repo label semantics
-profile, secondary taxonomy, correction learning, approval gate,
-verifier hashes, chat memory) with keys held only in the server
-environment. Attach a deployed service with `?api=<service base URL>`
-or `VITE_REPOSITTER_ENDPOINT` at build time, or run it locally with
-`python3 scripts/classify_server.py --port 8765`. Recorded replay
-remains the labelled fallback and demo mode is labelled when no
-provider key is configured. Deploy pack and local proof:
-docs/HOSTED_JUDGE_PATH.md and `python3 scripts/hosted_proof.py`.
+Hosted live judge path is live at
+https://repositter-classify.onrender.com and the Pages dashboard
+https://godson-droid.github.io/repositter/ defaults to it with no query
+parameter: health, Classify live, Run quorum live, maintainer chat and
+the closed loop moat flow are live first, recorded replay is the labelled
+fallback. Portal Gemma is primary and Gemini is the configured fallback,
+with keys held only in the Render environment; Groq is not configured on
+the hosted service. Live smoke on 2026-12-18: health 200 live with
+portal-gemma and gemini present; classify 200 in 62.7s after Portal
+timed out at 60.8s and Gemini returned bug; quorum 200 in 75.0s with
+Portal timed out and Gemini vote preserved; chat 200 grounded;
+closed loop 200 in 75.0s. That latency is the honest cost of Portal
+timeouts before fallback, not a fast live claim. Proof state: 612
+collected tests, offline evidence verifier 28/28, live probes 108/108,
+CI green on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
+remains `python3 scripts/classify_server.py --port 8765`.
 Another upstream issue was filed:
 [openminion issue 1230](https://github.com/openminion/openminion/issues/1230),
 tool names leaking into submit_output only internal calls on Groq.

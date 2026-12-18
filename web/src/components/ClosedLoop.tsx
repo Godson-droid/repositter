@@ -27,12 +27,12 @@ export function ClosedLoop() {
       const { payload } = await postLive(resolved.endpoint, '/demo/closed-loop', {
         repo: 'openminion/openminion', number: 0, kind: 'issue',
         title, body,
-      }, 90000)
+      }, 180000)
       setMode(liveModeLabel(payload) ||
         `Closed loop: ${String(payload.consensus_category ?? '')} with secondary ${String(payload.secondary_category ?? 'none')}, gate held, hash ${String((payload.hashes as Record<string, unknown> | undefined)?.closed_loop_core_sha256 ?? '').slice(0, 16)}`)
       setResult(JSON.stringify(payload, null, 2))
     } catch (err) {
-      setResult(`Closed loop service unreachable from this browser (${String(err)}). Attach the hosted service with ?api=<service base URL>; the feature gaps below state what the live flow proves.`)
+      setResult(`Closed loop service unreachable from this browser (${String(err)}). The hosted default is https://repositter-classify.onrender.com; the feature gaps below state what the live flow proves and recorded proof remains in the repo.`)
     } finally { setBusy(false) }
   }
 
@@ -41,7 +41,7 @@ export function ClosedLoop() {
       <SectionHeading
         eyebrow="Closed loop moat demo"
         title="Profile, quorum, correction, gate and hash in one run"
-        lede="One live flow rivals do not close: repo label semantics profile, Portal Gemini Groq quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. Demo mode is labelled when no provider key is configured on the service."
+        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. Portal timeouts can make the run take about a minute."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">

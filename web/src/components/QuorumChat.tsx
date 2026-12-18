@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Card, MicroLabel, SectionHeading } from './ui'
-import { configuredLiveEndpoint, liveModeLabel, postLive, resolveLiveEndpoint } from '../lib/liveEndpoint'
+import { liveModeLabel, postLive, resolveLiveEndpoint } from '../lib/liveEndpoint'
 
 const ITEMS = [
   { title: 'Crash on startup with traceback after upgrade', consensus: 'bug', agreement: 'single, Gemini 503 absorbed',
@@ -83,7 +83,7 @@ export function QuorumChat() {
       const { payload } = await postLive(resolved.endpoint, '/quorum', {
         repo: 'openminion/openminion', number: 0, kind: 'issue',
         title: item.title, body: '',
-      }, 90000)
+      }, 180000)
       setQuorumMode(liveModeLabel(payload) ||
         `Live quorum: ${String(payload.consensus_category ?? '')} (${String(payload.agreement ?? '')})`)
       setQuorumLive(JSON.stringify(payload, null, 2))
@@ -100,7 +100,7 @@ export function QuorumChat() {
       <SectionHeading
         eyebrow="Multi router quorum and maintainer chat"
         title="Routers vote, dissent stays, maintainers can ask"
-        lede={`Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. ${(configuredLiveEndpoint || resolved.autoLive) ? 'Run quorum live and chat call the hosted service live; demo mode is labelled when no provider key is configured there.' : 'The chat below replays grounded answers until a hosted service is attached with ?api=<service base URL>; the live endpoints are POST /chat and POST /quorum.'}`}
+        lede="Recorded run below: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Live quorum and chat now call https://repositter-classify.onrender.com by default: Portal Gemma primary, Gemini fallback, dissent and failed votes preserved. Portal timeouts can make quorum take about a minute; recorded votes remain the fallback proof. No key is exposed here." 
       />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <Card className="p-6 sm:p-8">

@@ -1,10 +1,11 @@
 // Live endpoint configuration for the dashboard.
 //
-// Set VITE_REPOSITTER_ENDPOINT at build time to the hosted service base
-// URL (for example https://repositter-classify.onrender.com) and the
-// classify and chat panels call it live; provider keys stay on that
-// service and never enter this page. Unset, the panels keep the recorded
-// replay and the local endpoint option exactly as before.
+// The Pages dashboard defaults to the hosted RepoSitter service below, so
+// health, classify, quorum, chat and closed loop are live first with no
+// query parameter needed. VITE_REPOSITTER_ENDPOINT can override that
+// default at build time. Provider keys stay on the service and never
+// enter this page. Recorded replay remains the labelled fallback when
+// the service is unreachable.
 export function normalizeEndpoint(value: unknown): string | null {
   if (typeof value !== 'string' || !value.trim()) return null
   let url: URL
@@ -21,12 +22,14 @@ export function normalizeEndpoint(value: unknown): string | null {
   return (url.origin + url.pathname).replace(/\/$/, '')
 }
 
+export const hostedLiveEndpoint = 'https://repositter-classify.onrender.com'
+
 export const configuredLiveEndpoint = normalizeEndpoint(
   import.meta.env.VITE_REPOSITTER_ENDPOINT,
 )
 
 export const defaultLiveEndpoint =
-  configuredLiveEndpoint ?? 'http://127.0.0.1:8765'
+  configuredLiveEndpoint ?? hostedLiveEndpoint
 
 export interface LiveResult {
   status: number
@@ -37,7 +40,7 @@ export async function postLive(
   endpoint: string,
   path: '/classify' | '/quorum' | '/chat' | '/demo/closed-loop',
   body: unknown,
-  timeoutMs = 90000,
+  timeoutMs = 180000,
 ): Promise<LiveResult> {
   const base = normalizeEndpoint(endpoint)
   if (!base) throw new Error('endpoint must be an https URL or a localhost http URL')
@@ -79,13 +82,14 @@ export function liveModeLabel(payload: Record<string, unknown>): string {
 }
 
 // --- Live-first resolution -------------------------------------------------
-// Priority: ?api=<https base> (persisted, ?api=off clears), the build time
-// VITE_REPOSITTER_ENDPOINT, then same origin when this dashboard is served
-// by the hosted service itself. On GitHub Pages with nothing configured
-// the panels stay on recorded replay and say how to attach a service.
+// Priority: ?api=<https base> (persisted, ?api=off clears it and disables
+// auto live for this page load), the build time
+// VITE_REPOSITTER_ENDPOINT, same origin when this dashboard is served by
+// the hosted service itself, then the hosted RepoSitter service default.
+// GitHub Pages therefore opens live first; recorded replay is fallback.
 export interface ResolvedEndpoint {
   endpoint: string
-  source: 'query' | 'stored' | 'configured' | 'same-origin' | 'local-default'
+  source: 'query' | 'stored' | 'configured' | 'same-origin' | 'hosted-default' | 'off'
   autoLive: boolean
 }
 
@@ -95,6 +99,7 @@ export function resolveLiveEndpoint(): ResolvedEndpoint {
     const api = params.get('api')
     if (api === 'off') {
       window.localStorage.removeItem('repositter-api')
+      return { endpoint: hostedLiveEndpoint, source: 'off', autoLive: false }
     } else if (api) {
       const normalized = normalizeEndpoint(api)
       if (normalized) {
@@ -118,8 +123,8 @@ export function resolveLiveEndpoint(): ResolvedEndpoint {
     return { endpoint: origin, source: 'same-origin', autoLive: true }
   }
   return {
-    endpoint: 'http://127.0.0.1:8765', source: 'local-default',
-    autoLive: local,
+    endpoint: defaultLiveEndpoint, source: 'hosted-default',
+    autoLive: true,
   }
 }
 
