@@ -215,8 +215,9 @@ verified by mock read back. Raw GitHub request calls stayed zero,
 FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
 Findings confirmation is separated in
 `docs/FINDINGS_CONFIRMATION_MATRIX.md`: 1 maintainer confirmed with
-merged fix, 2 filed upstream without maintainer confirmation, 17 self
-reported with local artifacts, and 2 historical. Portal and Gemma proof attempts (F21,
+merged fix, 4 filed upstream without maintainer confirmation
+(issues 1230, 1275, 1280 and 1281), 15 self reported with local
+artifacts, and 2 historical. Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
 reproducible with `scripts/portal_probe.py`): public health returned
 HTTP 200 from gateway instance `prod-redis-tokens-28182` listing
@@ -323,7 +324,7 @@ gap is the default list and versionless show, validate and debug lookup
 returning no skills or `NOT_FOUND` without pointing to the repository
 qualified view or the admission step. Evidence:
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
-No maintainer confirmation of the remaining gap is claimed.
+No maintainer confirmation of the remaining gap is claimed. Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either.
 
 
 ## Labelled benchmark and live endpoint

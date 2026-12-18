@@ -30,13 +30,16 @@ not endorsement of RepoSitter or its findings.
 
 | F2 default list and versionless lookup miss a pending skill | Filed as https://github.com/openminion/openminion/issues/1275 on 2026-12-18 after duplicate search. Related issue 329 is closed and issue 1159 is distinct. Maintainer review narrowed the finding and the broad list invisibility claim is withdrawn: a repository qualified `skill list` exposes the pending skill on openminion 0.1.27. The remaining narrow gap is the default list and versionless show, validate and debug lookup returning no skills or NOT_FOUND without pointing to the repository qualified view or admission step. No maintainer confirmation of the remaining gap is claimed. | Issue 1275 and evidence https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403; FINDINGS.md F2; `scripts/judge_setup.py` carries the working ingest and admit path. |
 
+| F7 memory.write canonicalizes a nonconforming key without stating it in the tool contract | Filed as https://github.com/openminion/openminion/issues/1280 on 2026-12-18. The write result returns the stored key in `data.key` on 0.1.27; the filed gap is contract guidance so matching logic uses that returned key. No maintainer confirmation is claimed. | Issue 1280; FINDINGS.md F7; census matches content and the returned slugified key. |
+| F4 telemetry response shape and F8 internal call breakdown | Filed as https://github.com/openminion/openminion/issues/1281 on 2026-12-18. The issue asks for finish reason, tool call count, output byte count and empty recovery flag on LLM call events with no bodies, plus run stats aggregated by call purpose. No maintainer confirmation is claimed. | Issue 1281; FINDINGS.md F4 and F8; relay log counts every request. |
+
 Engaged and narrowed on issues 1230 and 1275 is stronger than self
 reported and weaker than confirmed. Neither remaining claim is
 presented as maintainer confirmed. The workarounds are RepoSitter side and are
 not presented as upstream fixes. F2 was reprobed locally on
 2026-12-18 (`scripts/f2_pending_skill_repro.py`, global scope control
 included, validate and debug recorded in `docs/F2_PATCH_PACK.md`) and maintainer ready patch proposals
-for F2, F1 and F7 sit unfiled in
+for F2 and F1 sit unfiled in
 `docs/FINDINGS_PATCH_PROPOSALS.md`; preparing a proposal is not
 confirmation and nothing there has been filed or published.
 
@@ -46,11 +49,9 @@ confirmation and nothing there has been filed or published.
 | --- | --- |
 | F1 bracketed IPv6 NO_PROXY breaks provider calls | Recurred on 0.1.27; run.py normalizes the bypass list |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | `runs/run-01-failed-chunked-relay/`, buffered relay in `repositter/relay.py` |
-| F4 telemetry omits debug content | Relay log and capture relay; no SDK change observed |
 | F5 typed output fragility | Salvage plus identity restamp; classify logs flag salvages |
 | F6 memory.write confirmation default | Declarative auto rule in config |
-| F7 memory key rewriting | Census matches content and slugified key |
-| F8 internal request multiplication | `runs/relay.log` counts every request |
+| F8 internal request multiplication | `runs/relay.log` counts every request; related stats aggregation filed in issue 1281 |
 | F10 hostile default timeouts | Raised caps in config |
 | F11 cwd anchored config, absolute paths | `scripts/judge_setup.py` regenerates per clone |
 | F12 label vocabulary drift | Portal route filters labels; reports stay drafts |
@@ -71,13 +72,13 @@ confirmation and nothing there has been filed or published.
 
 ## Honest summary
 
-22 numbered findings: 1 maintainer confirmed with merged fix, 2 filed
-upstream without maintainer confirmation (issue 1230 engaged and
-narrowed; F2 issue 1275 narrowed with broad list claim withdrawn), 17 self
-reported with local artifacts, 2 historical. Any surface claiming more maintainer
-confirmation than this matrix is wrong. The F2 fix is patch ready
-locally in `docs/F2_PATCH_PACK.md`; it is not a pull request, nothing
-is pending review, and offering it waits on maintainer scope on
-issue 1275 plus explicit approval. The same applies to every
-proposal in `docs/FINDINGS_PATCH_PROPOSALS.md` and every exact text
-in `docs/FINDINGS_PUBLISH_PACK.md`: prepared, unfiled, unconfirmed.
+22 numbered findings: 1 maintainer confirmed with merged fix, 4 filed
+upstream without maintainer confirmation (issues 1230, 1275, 1280 and
+1281; issue 1230 engaged and narrowed, F2 issue 1275 narrowed with
+broad list claim withdrawn), 15 self reported with local artifacts,
+2 historical. Any surface claiming more maintainer confirmation than
+this matrix is wrong. The F2 docs only PR pack is ready in
+`docs/F2_DOCS_PR_PACK.md` for the maintainer accepted scope; it is not
+yet a pull request and no maintainer confirmation is claimed. Other
+proposals in `docs/FINDINGS_PATCH_PROPOSALS.md` remain prepared and
+unconfirmed unless their issue link above says filed.

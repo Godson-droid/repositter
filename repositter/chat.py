@@ -48,7 +48,8 @@ FACTS = {
         "Gemma reasoning starves low token budgets, usable JSON needs "
         "max_tokens 512 or more; F22 Portal route failure shapes. "
         "Confirmation matrix: 1 maintainer confirmed with merged fix, "
-        "2 filed upstream without maintainer confirmation, 17 self "
+        "4 filed upstream without maintainer confirmation (issues 1230, "
+        "1275, 1280 and 1281), 15 self "
         "reported, 2 historical. Upstream: issue 805 with fix pull "
         "request 815 merged, issue 1230 on tool names leaking into "
         "submit_output only calls with redacted evidence replied, and "
@@ -57,7 +58,8 @@ FACTS = {
         "the broad list invisibility claim is withdrawn. Remaining "
         "gap is default list and versionless lookup returning no "
         "skills or NOT_FOUND without pointing to that view or "
-        "admission."),
+        "admission. Issue 1280 covers memory key canonicalization; issue "
+        "1281 covers telemetry response shape and internal call stats."),
     "gate": (
         "Every GitHub write is held at the approval gate. Propose held "
         "with zero writes on SDK 0.1.27; approved resume executed "

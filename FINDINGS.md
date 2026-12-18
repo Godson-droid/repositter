@@ -958,11 +958,11 @@ chronology and not presented as current.
 | F1 NO_PROXY IPv6 | reproduced, fixed | Recurred on 0.1.27; run.py normalizes the bypass list. |
 | F2 default list and versionless lookup miss pending skill | narrowed after maintainer review, workaround fixed, filed upstream | Broad list invisibility withdrawn: repository qualified list exposes pending skill on 0.1.27. Remaining gap is default list and versionless lookup returning no skills or NOT_FOUND without pointing to qualified view or admission. Filed as issue 1275, evidence comment 7831659403; no maintainer confirmation of remaining gap claimed. |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | reproduced, fixed | Buffered relay; failed run kept as evidence. |
-| F4 telemetry omits content | reproduced | No SDK change observed; capture relay remains the workaround. |
+| F4 telemetry omits content | reproduced, filed upstream | Filed as issue 1281 for response shape fields with no bodies; capture relay remains the workaround. |
 | F5 typed output fragility | reproduced, fixed | Salvage plus identity restamp on both classify routes. |
 | F6 memory.write confirmation default | reproduced, fixed | Declarative auto rule in config. |
-| F7 memory key rewriting | reproduced, fixed | Census matches content and slugified key. |
-| F8 internal request multiplication | reproduced | Relay log counts every request; budget guidance stands. |
+| F7 memory key rewriting | reproduced, fixed, filed upstream | Filed as issue 1280 for tool contract guidance; census matches content and slugified key. |
+| F8 internal request multiplication | reproduced | Relay log counts every request; related purpose stats aggregation filed in issue 1281; budget guidance stands. |
 | F9 memctl memory.yaml | reproduced | Issue 805 filed; fix PR 815 merged upstream. |
 | F10 hostile default timeouts | reproduced, fixed | Raised caps in config. |
 | F11 cwd-anchored config, absolute paths | reproduced | judge_setup regenerates per clone. |
