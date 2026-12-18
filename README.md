@@ -12,7 +12,7 @@ Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
 human approval on the paused run thread.
 
-**Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command.
+**Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command. Demo video: https://youtu.be/-1R9VBXWsZA
 
 ## How a run works
 
