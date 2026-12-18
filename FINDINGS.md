@@ -59,8 +59,15 @@ default list and versionless show, validate and debug lookup return no
 skills or `NOT_FOUND` without pointing to the repository qualified view
 or the admission step. Evidence:
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
-The original reproduction below is preserved as the path that produced
-the overbroad claim.
+Reprobed 2026-12-18 with `scripts/f2_pending_skill_repro.py` on
+0.1.27, with validate and debug versionless NOT_FOUND also recorded
+in `docs/F2_PATCH_PACK.md`: the default list gap is specific to project scope,
+since a global pending skill does appear in the default list, while
+versionless show, validate and debug return the identical NOT_FOUND
+for a pending skill in either scope and for a skill that does not
+exist. Patch proposals are in `docs/FINDINGS_PATCH_PROPOSALS.md`,
+unfiled. The original reproduction below is preserved as the path that
+produced the overbroad claim.
 
 Reproduced end to end with `openminion skill` CLI against a project home:
 

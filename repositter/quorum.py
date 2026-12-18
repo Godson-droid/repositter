@@ -22,6 +22,24 @@ from .portal import PortalGemmaClassifier, portal_key_present
 
 ROUTER_PRECEDENCE = ["portal-gemma", "gemini", "groq"]
 
+# Provider name to the environment variable that must hold its key for a
+# hosted deployment. Local proof runs may use the credential surrogate
+# instead (see default_routers); env_routers is the hosted contract.
+PROVIDER_ENV_KEYS = {
+    "portal-gemma": "CORTENSOR_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+    "groq": "GROQ_API_KEY",
+}
+
+
+class NoRouterAnswered(RuntimeError):
+    """Every router failed. Carries the votes so failures stay visible."""
+
+    def __init__(self, votes):
+        self.votes = votes
+        super().__init__("no router answered: " + "; ".join(
+            f"{v.router}: {v.error}" for v in votes))
+
 
 @dataclass
 class RouterVote:
@@ -70,10 +88,12 @@ class QuorumResult:
         }
 
 
-def _portal_vote(item, repo_slug, classifier=None) -> RouterVote:
+def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> RouterVote:
     started = time.time()
-    clf = classifier or PortalGemmaClassifier()
     try:
+        clf = classifier or PortalGemmaClassifier(
+            timeout_seconds=timeout_seconds or 180.0,
+            deadline_seconds=timeout_seconds)
         result = clf.classify(
             instructions=CALIBRATED_INSTRUCTIONS, item=item, repo_slug=repo_slug)
         return RouterVote(
@@ -89,12 +109,14 @@ def _portal_vote(item, repo_slug, classifier=None) -> RouterVote:
             error=f"{type(exc).__name__}: {exc}"[:200])
 
 
-def _provider_vote(router, provider, model, item, repo_slug, classifier=None) -> RouterVote:
+def _provider_vote(router, provider, model, item, repo_slug, classifier=None,
+                   timeout_seconds=None) -> RouterVote:
     started = time.time()
-    clf = classifier or GroqClassifier(
-        instructions=CALIBRATED_INSTRUCTIONS, provider=provider,
-        model=model, max_attempts=1)
     try:
+        clf = classifier or GroqClassifier(
+            instructions=CALIBRATED_INSTRUCTIONS, provider=provider,
+            model=model, max_attempts=1, retry_wait=0,
+            timeout=timeout_seconds or 120)
         outcome = clf.classify(item=item, repo_slug=repo_slug)
         completion_id = None
         for attempt in outcome.attempts:
@@ -127,12 +149,43 @@ def default_routers(include_portal: bool | None = None) -> list:
     return routers
 
 
+def env_routers(providers=None, env=None, timeout_seconds=None) -> list:
+    """Hosted router list: only providers whose env key is configured.
+
+    providers, when given, is an iterable of provider names already
+    resolved from the environment by the caller. A provider with no key
+    never joins, so a hosted quorum cannot silently fall back to a local
+    credential surrogate or fail on a missing key it never had.
+    """
+    import os
+
+    if providers is None:
+        env = os.environ if env is None else env
+        providers = [
+            name for name in ROUTER_PRECEDENCE
+            if str(env.get(PROVIDER_ENV_KEYS[name], "")).strip()
+        ]
+    wanted = set(providers)
+    routers = []
+    if "portal-gemma" in wanted:
+        routers.append(("portal-gemma", lambda item, slug: _portal_vote(
+            item, slug, timeout_seconds=timeout_seconds)))
+    if "gemini" in wanted:
+        routers.append(("gemini", lambda item, slug: _provider_vote(
+            "gemini", "gemini", "gemini-3.5-flash-lite", item, slug,
+            timeout_seconds=timeout_seconds)))
+    if "groq" in wanted:
+        routers.append(("groq", lambda item, slug: _provider_vote(
+            "groq", "groq", "openai/gpt-oss-120b", item, slug,
+            timeout_seconds=timeout_seconds)))
+    return routers
+
+
 def tally(votes: list[RouterVote]) -> QuorumResult:
     """Pure consensus tally, separated so tests need no network."""
     answered = [v for v in votes if v.ok and v.category]
     if not answered:
-        raise RuntimeError("no router answered: " + "; ".join(
-            f"{v.router}: {v.error}" for v in votes))
+        raise NoRouterAnswered(votes)
     counts: dict[str, int] = {}
     for vote in answered:
         counts[vote.category] = counts.get(vote.category, 0) + 1
@@ -154,9 +207,16 @@ def tally(votes: list[RouterVote]) -> QuorumResult:
                 break
         agreement = "tie-broken"
     dissent = [v.public() for v in answered if v.category != consensus]
-    winner = next((v for v in answered if v.category == consensus
-                   and v.router == ROUTER_PRECEDENCE[0]), None) or next(
-        v for v in answered if v.category == consensus)
+    # The report carried forward follows the same precedence as a tie,
+    # regardless of the order votes happened to arrive or be listed in.
+    winner = None
+    for router in ROUTER_PRECEDENCE:
+        winner = next((v for v in answered if v.category == consensus
+                       and v.router == router), None)
+        if winner is not None:
+            break
+    if winner is None:
+        winner = next(v for v in answered if v.category == consensus)
     return QuorumResult(
         consensus_category=consensus, agreement=agreement,
         confidence=round(top / len(answered), 3), votes=votes,
@@ -174,15 +234,36 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
     votes only. No deadline keeps the original wait for all behaviour.
     """
     routers = routers if routers is not None else default_routers()
+    if not routers:
+        raise RuntimeError("no router answered: no routers configured")
     started = time.time()
+
+    def run_router(name, fn):
+        # A router that raises instead of returning a failed vote is
+        # still just a failed router: it must not fail the quorum
+        # while another router answered.
+        try:
+            vote = fn(item, repo_slug)
+        except Exception as exc:
+            return RouterVote(
+                router=name, model="", ok=False,
+                seconds=round(time.time() - started, 3),
+                error=f"{type(exc).__name__}: {exc}"[:200])
+        if not isinstance(vote, RouterVote):
+            return RouterVote(
+                router=name, model="", ok=False,
+                seconds=round(time.time() - started, 3),
+                error=f"router returned {type(vote).__name__}, not a vote")
+        return vote
+
     pool = ThreadPoolExecutor(max_workers=len(routers))
     try:
-        futures = {pool.submit(fn, item, repo_slug): name
+        futures = {pool.submit(run_router, name, fn): name
                    for name, fn in routers}
         if deadline_seconds is None:
             votes = [f.result() for f in futures]
         else:
-            done, pending = wait(futures, timeout=deadline_seconds)
+            done, pending = wait(futures, timeout=max(0.0, deadline_seconds))
             votes = []
             for future, name in futures.items():
                 if future in done:

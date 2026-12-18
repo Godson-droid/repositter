@@ -27,7 +27,7 @@ question, key revoked after, latency 17 to 64 seconds stated.
 4. Endpoint: POST /quorum and POST /chat beside POST /classify.
    Portal Gemma joins the quorum when the key is set, max_tokens
    floored at 512 from finding F21.
-5. Close on proof: 102 tests, benchmark 90 issues at 70.0 percent v2
+5. Close on proof: 609 tests, benchmark 90 issues at 70.0 percent v2
    with v3 negative, v5 mixed negative and v6 infrastructure blocked
    negative published, docs recall 61.5 percent and question recall
    9.5 percent on the larger fresh holdout stated plainly, 22 findings, upstream issues 805 and

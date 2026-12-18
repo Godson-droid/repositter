@@ -55,6 +55,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -182,8 +183,10 @@ class GroqPacer:
             payload = json.loads(body)
             for key in ("max_completion_tokens", "max_tokens"):
                 value = payload.get(key)
-                if isinstance(value, int) and value > 0:
-                    completion = value
+                if isinstance(value, bool):
+                    continue
+                if isinstance(value, (int, float)) and value > 0:
+                    completion = int(value)
                     break
         except Exception:
             pass
@@ -218,31 +221,49 @@ class GroqPacer:
             limit = headers.get("x-ratelimit-limit-tokens")  # type: ignore[attr-defined]
         except Exception:
             return seen
-        if limit is not None:
-            seen["rl_limit_tokens"] = int(limit)
-        if remaining is not None:
-            seen["rl_remaining_tokens"] = int(remaining)
+        # Header values are upstream controlled: float shaped,
+        # negative or garbage values must not crash the relay
+        # after a successful upstream call.
+        try:
+            if limit is not None:
+                seen["rl_limit_tokens"] = int(float(limit))
+        except (TypeError, ValueError):
+            pass
+        try:
+            remaining_value = float(remaining) if remaining is not None else None
+        except (TypeError, ValueError):
+            remaining_value = None
+        if remaining_value is not None:
+            remaining_value = max(0.0, remaining_value)
+            seen["rl_remaining_tokens"] = int(remaining_value)
             with self.lock:
                 self._refill(time.monotonic())
-                self.tokens = min(self.tokens, float(remaining))
+                self.tokens = min(self.tokens, remaining_value)
         return seen
 
     def retry_delay(self, headers: object, attempt: int) -> float:
         """Seconds to wait before retrying after an HTTP 429."""
         delay: float | None = None
+        # Each header is tried independently: a garbage Retry-After
+        # must not discard a valid reset header.
         try:
             retry_after = headers.get("Retry-After")  # type: ignore[attr-defined]
             if retry_after:
                 delay = float(retry_after)
-            else:
-                reset = headers.get("x-ratelimit-reset-tokens")  # type: ignore[attr-defined]
-                if reset:
-                    delay = _parse_duration_seconds(str(reset))
         except Exception:
             delay = None
         if delay is None:
-            delay = min(5.0 * (2**attempt), 60.0)
-        return delay + 0.5
+            try:
+                reset = headers.get("x-ratelimit-reset-tokens")  # type: ignore[attr-defined]
+                if reset:
+                    delay = _parse_duration_seconds(str(reset))
+            except Exception:
+                delay = None
+        if delay is None:
+            delay = min(5.0 * (2**max(0, attempt)), 60.0)
+        # A negative or absurd Retry-After must never reach
+        # time.sleep as a negative wait or stall the SDK.
+        return max(0.0, min(delay, self.MAX_RETRY_WAIT_SECONDS)) + 0.5
 
 
 def _model_of(body: bytes) -> str:
@@ -296,9 +317,11 @@ def _parse_duration_seconds(text: str) -> float | None:
     """Parse Groq duration strings like '1.065s', '7m12s', '2m30.5s'."""
     total = 0.0
     matched = False
-    for value, unit in re.findall(r"([0-9]+(?:\.[0-9]+)?)([hms])", text):
+    # ms before m: "500ms" is half a second, not 500 minutes.
+    for value, unit in re.findall(r"([0-9]+(?:\.[0-9]+)?)(ms|h|m|s)", text):
         matched = True
-        total += float(value) * {"h": 3600.0, "m": 60.0, "s": 1.0}[unit]
+        total += float(value) * {"h": 3600.0, "m": 60.0, "s": 1.0,
+                                 "ms": 0.001}[unit]
     return total if matched else None
 
 
@@ -320,12 +343,28 @@ def make_handler(state: RelayState) -> type[BaseHTTPRequestHandler]:
                 self.wfile.write(body)
 
         def _forward(self, method: str) -> None:
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                self._send(400, "application/json",
+                           b'{"error": "invalid Content-Length"}')
+                return
+            if length < 0 or length > 2_000_000:
+                # A negative length would read until close and hang
+                # the relay thread; an unbounded one is a memory sink.
+                self._send(413, "application/json",
+                           b'{"error": "request body too large"}')
+                return
             body = self.rfile.read(length) if length else b""
-            if self.path == "/health":
+            path = self.path.split("?", 1)[0]
+            if path == "/health":
                 self._send(200, "application/json", b'{"ok": true}')
                 return
-            if not self.path.startswith("/v1/"):
+            # Reject traversal before the credential is attached:
+            # /v1/../... would reach provider endpoints outside the
+            # OpenAI compatible surface this relay exists to forward.
+            decoded = urllib.parse.unquote(path)
+            if not path.startswith("/v1/") or ".." in decoded.split("/"):
                 self._send(404, "application/json", b'{"error": "relay only forwards /v1/*"}')
                 return
             url = upstream_base + self.path[len("/v1"):]

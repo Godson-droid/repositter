@@ -5,6 +5,8 @@ import { Stats } from './components/Stats'
 import { Triage } from './components/Triage'
 import { InteractiveClassify } from './components/InteractiveClassify'
 import { QuorumChat } from './components/QuorumChat'
+import { Moat } from './components/Moat'
+import { ClosedLoop } from './components/ClosedLoop'
 import { Runs } from './components/Runs'
 import { Gate } from './components/Gate'
 import { Memory } from './components/Memory'
@@ -23,6 +25,8 @@ export default function App() {
         <Triage />
         <InteractiveClassify />
         <QuorumChat />
+        <Moat />
+        <ClosedLoop />
         <Runs />
         <Gate />
         <Memory />

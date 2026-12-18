@@ -183,8 +183,8 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-106 tests passing (`tests/`, no network, model or
-GitHub write), offline evidence verifier 23/23, live deterministic scan fetched 25 open items from
+609 tests passing (`tests/`, no network, model or
+GitHub write), offline evidence verifier 28/28, live probes 108/108 across 9 clusters (multi repo GitHub scan and closed loop on live items, classify routes, Portal health shape, quorum dissent and deadline, secondary and correction, chat, endpoint security, recorded verifier; docs/LIVE_PROBES.md, runs/live-probes/proof.json), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
 (`runs/run-0127-retest8/`). Record stage proof on
@@ -290,12 +290,18 @@ Details and evidence are in FINDINGS.md.
   bug found, with reproductions. `DEMO.md` — the demo recording
   runbook.
 
-Interactive dashboard demo: pick any of seven recorded live items, replay
-the Portal Gemma classify route, typed verdict and approval hold, or use
-Classify live against a locally run endpoint
-(`python3 scripts/classify_server.py --port 8765`) with your own key in
-that local process environment. The hosted page exposes no API key and
-labels the recorded replay plainly.
+Hosted live judge path: the dashboard is live first. Classify live,
+Run quorum live, maintainer chat and the closed loop moat flow call the
+hosted service (Portal Gemma primary, Gemini, Groq and OpenRouter
+fallbacks, quorum dissent under a deadline, repo label semantics
+profile, secondary taxonomy, correction learning, approval gate,
+verifier hashes, chat memory) with keys held only in the server
+environment. Attach a deployed service with `?api=<service base URL>`
+or `VITE_REPOSITTER_ENDPOINT` at build time, or run it locally with
+`python3 scripts/classify_server.py --port 8765`. Recorded replay
+remains the labelled fallback and demo mode is labelled when no
+provider key is configured. Deploy pack and local proof:
+docs/HOSTED_JUDGE_PATH.md and `python3 scripts/hosted_proof.py`.
 Another upstream issue was filed:
 [openminion issue 1230](https://github.com/openminion/openminion/issues/1230),
 tool names leaking into submit_output only internal calls on Groq.
@@ -352,3 +358,23 @@ recall them; it can never execute a GitHub write. Recorded run: four items, thre
 HTTP 503 absorbed. See docs/QUORUM_CHAT.md and
 runs/quorum-chat/proof.json. Endpoints: POST /quorum and POST /chat
 beside POST /classify.
+
+## Closed loop moat
+
+One command runs every mechanism as a single loop, each stage output
+feeding the next: recorded repo label semantics profile (ruff, n 142)
+to Portal, Gemini and Groq quorum with dissent preserved and a
+deadline exhibit, to a held secondary taxonomy proposal, to a
+maintainer correction in chat that updates the profile (question rate
+0.2308 to 0.2593, three consistent corrections flip promotion), to an
+approval gated write hold (two blocked attempts, one mock write,
+second approval blocked, zero real writes, real write pack dry run
+and labelled not landed), to benchmark negatives v3, v5, v6 and v8
+published beside the wins, to multi repo probes where the same item
+promotes under one of eight recorded profiles, with every stage hash
+chained for offline recomputation. Without provider keys the Portal
+leg is the recorded Portal Gemma vote and the dissent and deadline
+exhibits are injected, each labelled in the artifact. Run
+`.venv/bin/python scripts/moat_proof.py`; artifact
+`runs/moat-closed-loop/proof.json`; rival gap per stage, dashboard
+copy and video script in docs/MOAT_CLOSED_LOOP.md.

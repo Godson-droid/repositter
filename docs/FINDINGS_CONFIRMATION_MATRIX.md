@@ -33,7 +33,12 @@ not endorsement of RepoSitter or its findings.
 Engaged and narrowed on issues 1230 and 1275 is stronger than self
 reported and weaker than confirmed. Neither remaining claim is
 presented as maintainer confirmed. The workarounds are RepoSitter side and are
-not presented as upstream fixes.
+not presented as upstream fixes. F2 was reprobed locally on
+2026-12-18 (`scripts/f2_pending_skill_repro.py`, global scope control
+included, validate and debug recorded in `docs/F2_PATCH_PACK.md`) and maintainer ready patch proposals
+for F2, F1 and F7 sit unfiled in
+`docs/FINDINGS_PATCH_PROPOSALS.md`; preparing a proposal is not
+confirmation and nothing there has been filed or published.
 
 ## Self reported, reproduced locally with artifacts
 
@@ -70,4 +75,9 @@ not presented as upstream fixes.
 upstream without maintainer confirmation (issue 1230 engaged and
 narrowed; F2 issue 1275 narrowed with broad list claim withdrawn), 17 self
 reported with local artifacts, 2 historical. Any surface claiming more maintainer
-confirmation than this matrix is wrong.
+confirmation than this matrix is wrong. The F2 fix is patch ready
+locally in `docs/F2_PATCH_PACK.md`; it is not a pull request, nothing
+is pending review, and offering it waits on maintainer scope on
+issue 1275 plus explicit approval. The same applies to every
+proposal in `docs/FINDINGS_PATCH_PROPOSALS.md` and every exact text
+in `docs/FINDINGS_PUBLISH_PACK.md`: prepared, unfiled, unconfirmed.

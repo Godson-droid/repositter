@@ -1,0 +1,107 @@
+--- a/openminion/cli/commands/skill.py
++++ b/openminion/cli/commands/skill.py
+@@ -168,6 +168,46 @@
+     )
+ 
+ 
++def _empty_skill_list_hint(repository_root: str | None) -> str:
++    """Explain an empty list without claiming any skill exists.
++
++    A pending project skill is only visible in the repository
++    qualified view, so an empty default list is not evidence that an
++    ingest was lost.
++    """
++    if repository_root:
++        return (
++            "No admitted or pending skills are visible for this "
++            "repository. A skill ingested under another scope or "
++            "repository root will not appear here."
++        )
++    return (
++        "This default view only covers global scope. A pending "
++        "project skill is visible with "
++        "`openminion skill list --repository-root <git checkout>` "
++        "and becomes visible here only after admission "
++        "(`openminion skill admit --help`)."
++    )
++
++
++def _versionless_not_found_hint(skill_id: str) -> str:
++    """Explain a versionless NOT_FOUND without confirming existence."""
++    return (
++        "A versionless lookup only resolves an admitted active "
++        "version. If this skill was ingested and is still pending "
++        "admission, list it with "
++        "`openminion skill list --repository-root <git checkout>`, "
++        f"then retry with the staged hash: "
++        f"`openminion skill show {skill_id} --version <version-hash>`. "
++        "Admission is `openminion skill admit --help`."
++    )
++
++
++def _add_pending_hint(exc: SkillError, skill_id: str, version: Any) -> None:
++    if exc.code == "NOT_FOUND" and not version:
++        exc.details.setdefault("hint", _versionless_not_found_hint(skill_id))
++
++
+ def _run_skill_ingest(args, app: Any | None = None) -> int:
+     _attach_app(args, app)
+     if not _check_skill_available():
+@@ -209,6 +249,19 @@
+             }
+             owner = ctl.get_skill_owner(skill_id=skill_id)
+             result["repository_root"] = owner["repository_root"] if owner else None
++            if "admission.pending" in warnings:
++                steps = []
++                if result["repository_root"]:
++                    steps.append(
++                        "openminion skill list --repository-root "
++                        f"{result['repository_root']}"
++                    )
++                steps.append(
++                    f"openminion skill show {skill_id} "
++                    f"--version {version_hash}"
++                )
++                steps.append("openminion skill admit --help")
++                result["next_steps"] = steps
+             print_json_payload(result, sort_keys=False)
+             return 0
+         finally:
+@@ -325,10 +378,13 @@
+             )
+             if args.json:
+                 payload = {"ok": True, "skills": skills, "pending_versions": pending}
++                if not skills and not pending:
++                    payload["hint"] = _empty_skill_list_hint(repository_root)
+                 print_json_payload(payload, sort_keys=False)
+             else:
+                 if not skills and not pending:
+                     print("No skills found.")
++                    print(_empty_skill_list_hint(repository_root))
+                 for skill in skills:
+                     print(
+                         f"{skill['skill_id']} | {skill.get('name', 'N/A')} | {skill.get('status', 'N/A')} | {skill.get('version_hash', 'N/A')[:12]}..."
+@@ -623,6 +679,7 @@
+         finally:
+             ctl.close()
+     except SkillError as exc:
++        _add_pending_hint(exc, args.skill_id, args.version)
+         print_json_payload(
+             {
+                 "ok": False,
+@@ -740,6 +797,7 @@
+         finally:
+             ctl.close()
+     except SkillError as exc:
++        _add_pending_hint(exc, args.skill_id, args.version)
+         print_json_payload(
+             {
+                 "ok": False,
+@@ -858,6 +916,7 @@
+         finally:
+             ctl.close()
+     except SkillError as exc:
++        _add_pending_hint(exc, args.skill_id, args.version)
+         print_json_payload(
+             {
+                 "ok": False,

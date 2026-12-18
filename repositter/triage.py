@@ -87,6 +87,39 @@ Output rules, all mandatory:
 
 PRIORITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
+# Rubric label vocabulary. Suggested labels come from a model, so
+# anything outside this set never reaches a record prompt or a
+# proposed write: a label carrying quotes or newlines is prompt
+# injection into the ops agent, not a label.
+LABEL_VOCABULARY = {
+    "bug", "enhancement", "question", "documentation", "needs info",
+    "good first issue", "help wanted", "duplicate", "wontfix",
+}
+CATEGORY_LABEL = {
+    "bug": "bug", "feature": "enhancement",
+    "question": "question", "docs": "documentation",
+}
+
+
+def _safe_labels(report) -> list[str]:
+    labels = []
+    for label in report.suggested_labels or []:
+        normalised = " ".join(
+            str(label).strip().lower().replace("-", " ")
+            .replace("_", " ").split())
+        if normalised in LABEL_VOCABULARY and normalised not in labels:
+            labels.append(normalised)
+    if not labels:
+        head = CATEGORY_LABEL.get(report.category)
+        labels = [head] if head else ["needs info"]
+    return labels
+
+
+def _safe_title(title: str) -> str:
+    # One line, no quote break-out: issue titles are attacker
+    # controlled text embedded in the record prompt.
+    return " ".join(str(title).split()).replace('"', "'")[:200]
+
 
 @dataclass
 class ProjectConfig:
@@ -182,19 +215,31 @@ def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int
         ).fetchall()
     finally:
         con.close()
+    any_repo_re = re.compile(
+        r"Triaged (\S+/\S+) (?:issue|pull_request) #(\d+)")
     for key, content_json in rows:
-        match = key_re.match(key or "")
-        if match:
-            numbers.add(int(match.group(1)))
-            continue
         try:
             content = json.loads(content_json) if content_json else ""
         except Exception:
             content = content_json or ""
-        if isinstance(content, str):
-            match = content_re.search(content)
-            if match:
-                numbers.add(int(match.group(1)))
+        if isinstance(content, dict):
+            content = content.get("content") or ""
+        if not isinstance(content, str):
+            content = ""
+        match = key_re.match(key or "")
+        if match:
+            # The store slug folds punctuation to underscores, so
+            # a-b/c and a/b-c share a key shape. When the record
+            # content names a repo, it decides: a record for the
+            # colliding repo must not mark this repo's item triaged.
+            named = any_repo_re.search(content)
+            if named and named.group(1) != f"{owner}/{repo}":
+                continue
+            numbers.add(int(match.group(1)))
+            continue
+        match = content_re.search(content)
+        if match:
+            numbers.add(int(match.group(1)))
     return numbers
 
 
@@ -214,7 +259,9 @@ def _deterministic_scan(cfg: ProjectConfig, project_dir: Path) -> ScanReport:
     triage_tools.fetch_open_items()
     fetched = triage_tools.last_fetch()
     known = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
-    fetched_numbers = [it["number"] for it in fetched]
+    # Dedupe preserving fetch order: a duplicated item must be
+    # classified and recorded once, and new/already stay disjoint.
+    fetched_numbers = list(dict.fromkeys(it["number"] for it in fetched))
     already = [n for n in fetched_numbers if n in known]
     new = [n for n in fetched_numbers if n not in known]
     return ScanReport(
@@ -263,8 +310,9 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
         lines.append(
             f'record_type "fact", key "triaged:{cfg.owner}/{cfg.repo}#{r.item_number}", '
             f'content "Triaged {cfg.owner}/{cfg.repo} {r.item_kind} #{r.item_number} '
-            f"'{r.title}': category={r.category} priority={r.priority} "
-            f'labels={", ".join(r.suggested_labels)} on {today}"'
+            f"'{_safe_title(r.title)}': category={r.category} "
+            f"priority={r.priority} "
+            f'labels={", ".join(_safe_labels(r))} on {today}"'
         )
     records_block = "\n".join(lines)
     attempts = []
@@ -336,8 +384,14 @@ def _propose_write(
     A held policy confirmation is success for this stage. The write is
     resumed only when approve_write is explicitly true.
     """
+    if not reports:
+        return {
+            "ok": False, "held": False, "item": None, "label": None,
+            "attempts": [], "approved": False,
+            "error": "propose stage called with no reports",
+        }
     top = sorted(reports, key=lambda r: PRIORITY_ORDER[r.priority])[0]
-    label = top.suggested_labels[0] if top.suggested_labels else "bug"
+    label = _safe_labels(top)[0]
     attempts = []
     for attempt in (1, 2):
         agent = Agent(
@@ -391,23 +445,52 @@ def _propose_write(
                 # not pre-decided before the run starts.
                 approved = approve_write(result) if callable(approve_write) else approve_write
                 if approved:
+                    # Exactly one resume for exactly one approval. If
+                    # the resumed run ends by emitting the policy
+                    # confirmation prompt again (seen live 2026-12-18
+                    # after the write tool errored on a 401), that
+                    # second prompt is recorded, never auto answered:
+                    # answering it could re-execute the write, and the
+                    # approval covered one execution only.
                     resumed = agent.run("yes", thread_id=held.thread_id, timeout_seconds=900)
                     _dump(run_dir / "approval_resumed.json", _result_payload(resumed))
+                    resumed_meta = resumed.metadata or {}
+                    resumed_text = resumed.text or ""
+                    second_prompt = (
+                        resumed_meta.get("respond_kind") == "policy_confirmation_prompt"
+                        or resumed_text.lstrip().startswith(
+                            "openminion: Policy confirmation required"
+                        )
+                    )
                     get_issue = verify_issue or github_api.get_issue
                     issue = get_issue(cfg.owner, cfg.repo, top.item_number)
-                    landed = [lbl["name"] for lbl in issue.get("labels", [])]
+                    raw_labels = issue.get("labels", []) \
+                        if isinstance(issue, dict) else []
+                    landed = [
+                        lbl.get("name") if isinstance(lbl, dict) else lbl
+                        for lbl in raw_labels or []]
+                    landed = [name for name in landed
+                              if isinstance(name, str)]
                     result.update(
                         {
                             "approved": True,
                             "resumed_run_id": resumed.run_id,
                             "resumed_text": resumed.text,
-                            "resumed_tool_calls_count": (resumed.metadata or {}).get(
-                                "tool_calls_count"
-                            ),
+                            "resumed_respond_kind": resumed_meta.get("respond_kind"),
+                            "resumed_tool_calls_count": resumed_meta.get("tool_calls_count"),
+                            "resumed_tool_errors": (resumed.stats or {}).get("tool_errors"),
+                            "second_policy_prompt": second_prompt,
                             "labels_after": landed,
                             "label_landed": label in landed,
                         }
                     )
+                    if second_prompt and label not in landed:
+                        result["ok"] = False
+                        result["error"] = (
+                            "resumed run re-emitted the policy confirmation prompt "
+                            "and the label did not land; the second prompt was not "
+                            "answered (one approval covers one execution)"
+                        )
                 return result
         except Exception as exc:
             attempts.append({"attempt": attempt, "error": f"{type(exc).__name__}: {exc}"})

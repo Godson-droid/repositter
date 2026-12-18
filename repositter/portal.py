@@ -97,16 +97,24 @@ def _extract_json_object(text: str) -> dict | None:
 
 
 def _content_of(payload: dict) -> tuple[str, str | None]:
+    if not isinstance(payload, dict):
+        return "", None
     choices = payload.get("choices") or []
-    if not choices or not isinstance(choices[0], dict):
+    if not isinstance(choices, list) or not choices \
+            or not isinstance(choices[0], dict):
         return "", None
     message = choices[0].get("message") or {}
+    if not isinstance(message, dict):
+        return "", choices[0].get("finish_reason")
     content = message.get("content")
     if isinstance(content, list):  # some gateways return content parts
         content = "".join(
-            part.get("text", "") for part in content if isinstance(part, dict)
+            part.get("text") for part in content
+            if isinstance(part, dict) and isinstance(part.get("text"), str)
         )
-    return (content or ""), choices[0].get("finish_reason")
+    if not isinstance(content, str):
+        content = ""
+    return content, choices[0].get("finish_reason")
 
 
 def _validate_report(parsed: dict, item: dict) -> TriageReport:
@@ -120,8 +128,18 @@ def _validate_report(parsed: dict, item: dict) -> TriageReport:
     parsed["item_number"] = item["number"]
     parsed["item_kind"] = item["kind"]
     parsed["title"] = item["title"]
-    labels = [str(l) for l in parsed.get("suggested_labels") or []]
-    labels = [l for l in labels if l in LABEL_VOCABULARY]
+    raw_labels = parsed.get("suggested_labels") or []
+    if isinstance(raw_labels, str):
+        raw_labels = [raw_labels]
+    labels = []
+    for label in raw_labels if isinstance(raw_labels, list) else []:
+        # Normalise case and spacing drift (" Bug ", "needs-info")
+        # onto the vocabulary instead of dropping a usable label;
+        # anything still outside it is dropped, duplicates once.
+        normalised = str(label).strip().lower().replace("-", " ").replace("_", " ")
+        normalised = " ".join(normalised.split())
+        if normalised in LABEL_VOCABULARY and normalised not in labels:
+            labels.append(normalised)
     head = CATEGORY_LABEL.get(str(parsed.get("category", "")))
     if head and head not in labels:
         labels.insert(0, head)
@@ -134,7 +152,8 @@ class PortalGemmaClassifier:
 
     def __init__(self, *, api_key: str | None = None, base_url: str | None = None,
                  max_tokens: int = MIN_MAX_TOKENS, opener=None,
-                 timeout_seconds: float = 180.0, sleep=time.sleep):
+                 timeout_seconds: float = 180.0, sleep=time.sleep,
+                 deadline_seconds: float | None = None):
         self.api_key = (api_key if api_key is not None
                         else os.environ.get(ENV_KEY, "")).strip()
         self.base_url = (base_url or os.environ.get(ENV_BASE_URL)
@@ -144,6 +163,10 @@ class PortalGemmaClassifier:
         self.opener = opener or urllib.request.urlopen
         self.timeout_seconds = timeout_seconds
         self.sleep = sleep
+        # Overall bound across the 512 then 1024 attempts, so a hosted
+        # caller deadline cannot be doubled by the empty reasoning retry.
+        self.deadline_seconds = deadline_seconds
+        self._deadline_at = None
 
     def _post(self, prompt: str, max_tokens: int) -> tuple[dict, dict]:
         body = json.dumps({
@@ -163,15 +186,33 @@ class PortalGemmaClassifier:
             method="POST",
         )
         attempt = {"max_tokens": max_tokens, "model": MODEL_ALIAS}
+        timeout = self.timeout_seconds
+        if self._deadline_at is not None:
+            timeout = min(timeout, self._deadline_at - time.time())
+            if timeout <= 0:
+                raise PortalClassifyError(
+                    "Portal classify deadline exceeded before attempt")
         try:
-            with self.opener(request, timeout=self.timeout_seconds) as resp:
-                payload = json.loads(resp.read().decode() or "{}")
-                attempt["status"] = resp.status
-                attempt["request_id"] = resp.headers.get("x-request-id")
+            with self.opener(request, timeout=max(0.1, timeout)) as resp:
+                raw_body = resp.read()
+                attempt["status"] = getattr(resp, "status", 200)
+                headers = getattr(resp, "headers", None) or {}
+                attempt["request_id"] = headers.get("x-request-id")
+                try:
+                    payload = json.loads(raw_body.decode() or "{}")
+                except (ValueError, UnicodeDecodeError):
+                    # A 200 with an unusable body is invalid output,
+                    # not transport failure: classify retries it once
+                    # at the raised budget like empty content.
+                    payload = {}
+                    attempt["error_code"] = "invalid_json_body"
         except urllib.error.HTTPError as exc:
-            raw = exc.read().decode(errors="replace")
+            try:
+                raw = exc.read().decode(errors="replace")
+            except Exception:
+                raw = ""
             attempt["status"] = exc.code
-            attempt["request_id"] = exc.headers.get("x-request-id")
+            attempt["request_id"] = (exc.headers or {}).get("x-request-id")
             try:
                 err = (json.loads(raw).get("error") or {})
                 attempt["error_code"] = str(err.get("code", ""))[:80] or None
@@ -181,12 +222,20 @@ class PortalGemmaClassifier:
                 f"Portal classify HTTP {exc.code}",
                 status=exc.code, request_id=attempt["request_id"],
             ) from None
+        except PortalClassifyError:
+            raise
         except Exception as exc:  # network, timeout, bad JSON: fallback absorbs
             attempt["status"] = None
             attempt["error_code"] = type(exc).__name__
             raise PortalClassifyError(
                 f"Portal classify transport failure: {type(exc).__name__}"
             ) from None
+        if not isinstance(payload, dict):
+            # A gateway answering 200 with a non-object body is
+            # invalid output: retry once at the raised budget, then
+            # the fallback absorbs it. Never a crash.
+            payload = {}
+            attempt["error_code"] = "non_object_json_body"
         attempt["completion_id"] = payload.get("id")
         return payload, attempt
 
@@ -202,6 +251,8 @@ class PortalGemmaClassifier:
             f"Body:\n{item.get('body_excerpt', '')}"
         )
         started = time.time()
+        self._deadline_at = (started + self.deadline_seconds
+                             if self.deadline_seconds else None)
         attempts: list[dict] = []
         budgets = [self.max_tokens]
         if self.max_tokens < RETRY_MAX_TOKENS:

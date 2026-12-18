@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Card, MicroLabel, SectionHeading } from './ui'
+import { configuredLiveEndpoint, liveModeLabel, postLive, resolveLiveEndpoint } from '../lib/liveEndpoint'
 
 const ITEMS = [
   { title: 'Crash on startup with traceback after upgrade', consensus: 'bug', agreement: 'single, Gemini 503 absorbed',
@@ -26,19 +27,72 @@ const ANSWERS: [RegExp, string][] = [
 export function QuorumChat() {
   const [selected, setSelected] = useState(0)
   const [messages, setMessages] = useState<{ role: string; text: string }[]>([
-    { role: 'assistant', text: 'Ask about the benchmark, the approval gate, the routes, or why a verdict won. Recorded proof, no key in your browser.' },
+    { role: 'assistant', text: 'Ask about the benchmark, the approval gate, the routes, or why a verdict won. Live when the service is attached, recorded replay otherwise. No key in your browser.' },
   ])
   const [draft, setDraft] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [resolved] = useState(resolveLiveEndpoint)
+  const [quorumBusy, setQuorumBusy] = useState(false)
+  const [quorumLive, setQuorumLive] = useState('')
+  const [quorumMode, setQuorumMode] = useState('')
+  const history = useRef<Record<string, unknown>[]>([])
   const item = ITEMS[selected]
 
-  function send() {
-    const text = draft.trim()
-    if (!text) return
+  function replayAnswer(text: string) {
     const hit = ANSWERS.find(([pattern]) => pattern.test(text.toLowerCase()))
-    setMessages((m) => [...m,
-      { role: 'maintainer', text },
-      { role: 'assistant', text: hit ? hit[1] : 'Ask about the benchmark, approval gate, routes, findings, or why a verdict won.' }])
+    return hit ? hit[1] : 'Ask about the benchmark, approval gate, routes, findings, or why a verdict won.'
+  }
+
+  async function send() {
+    const text = draft.trim()
+    if (!text || busy) return
     setDraft('')
+    if (!resolved.autoLive) {
+      setMessages((m) => [...m,
+        { role: 'maintainer', text },
+        { role: 'assistant', text: replayAnswer(text) }])
+      return
+    }
+    setBusy(true)
+    setMessages((m) => [...m, { role: 'maintainer', text }])
+    try {
+      const { payload } = await postLive(resolved.endpoint, '/chat', {
+        message: text, history: history.current,
+      })
+      const reply = typeof payload.reply === 'string'
+        ? payload.reply
+        : (typeof payload.message === 'string' ? payload.message : 'Live chat returned no reply.')
+      const turn: Record<string, unknown> = {}
+      for (const key of ['verdict', 'correction', 'note']) {
+        if (payload[key] !== undefined) turn[key] = payload[key]
+      }
+      if (Object.keys(turn).length) history.current = [...history.current, turn].slice(-50)
+      setMessages((m) => [...m, { role: 'assistant', text: reply }])
+    } catch {
+      setMessages((m) => [...m, {
+        role: 'assistant',
+        text: `Live endpoint unreachable; recorded replay answer: ${replayAnswer(text)}`,
+      }])
+    } finally { setBusy(false) }
+  }
+
+  async function runQuorum() {
+    if (quorumBusy) return
+    setQuorumBusy(true); setQuorumLive(''); setQuorumMode('')
+    try {
+      const { payload } = await postLive(resolved.endpoint, '/quorum', {
+        repo: 'openminion/openminion', number: 0, kind: 'issue',
+        title: item.title, body: '',
+      }, 90000)
+      setQuorumMode(liveModeLabel(payload) ||
+        `Live quorum: ${String(payload.consensus_category ?? '')} (${String(payload.agreement ?? '')})`)
+      setQuorumLive(JSON.stringify(payload, null, 2))
+      if (payload.ok === true) {
+        history.current = [...history.current, { verdict: payload }].slice(-50)
+      }
+    } catch (err) {
+      setQuorumLive(`Live quorum unreachable from this browser (${String(err)}). The recorded votes remain the proof.`)
+    } finally { setQuorumBusy(false) }
   }
 
   return (
@@ -46,7 +100,7 @@ export function QuorumChat() {
       <SectionHeading
         eyebrow="Multi router quorum and maintainer chat"
         title="Routers vote, dissent stays, maintainers can ask"
-        lede="Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. The chat below replays grounded answers; the live endpoint is POST /chat and POST /quorum."
+        lede={`Recorded live run: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Portal Gemma joins the quorum when CORTENSOR_API_KEY is set; no Portal key was present in this run and none is exposed here. ${(configuredLiveEndpoint || resolved.autoLive) ? 'Run quorum live and chat call the hosted service live; demo mode is labelled when no provider key is configured there.' : 'The chat below replays grounded answers until a hosted service is attached with ?api=<service base URL>; the live endpoints are POST /chat and POST /quorum.'}`}
       />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <Card className="p-6 sm:p-8">
@@ -60,7 +114,14 @@ export function QuorumChat() {
               </button>
             ))}
           </div>
-          <div className="mt-6 space-y-3">
+          <button onClick={runQuorum} disabled={quorumBusy}
+            className="mt-6 rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50">
+            {quorumBusy ? 'Voting live...' : 'Run quorum live'}
+          </button>
+          {quorumMode ? <p className="mt-4 text-small text-teal-200">{quorumMode}</p> : null}
+          {quorumLive ? <pre className="mt-4 max-h-80 overflow-auto rounded-panel bg-night-950 p-5 font-mono text-[12px] leading-relaxed text-teal-200">{quorumLive}</pre> : null}
+          <p className="mt-6 text-small text-moon-500">Recorded proof votes for this item:</p>
+          <div className="mt-3 space-y-3">
             {item.votes.map(([router, vote, seconds]) => (
               <div key={router} className="flex items-center justify-between rounded-panel border border-line bg-night-900 p-4">
                 <span className="font-mono text-[13px] text-moon-100">{router}</span>
@@ -85,7 +146,7 @@ export function QuorumChat() {
               onKeyDown={(e) => { if (e.key === 'Enter') send() }}
               placeholder="Compare verdicts? Why did docs win? Benchmark?"
               className="w-full rounded-full border border-line bg-night-900 px-5 py-3 text-dense text-moon-100" />
-            <button onClick={send} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950">Ask</button>
+            <button onClick={send} disabled={busy} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50">{busy ? 'Asking...' : 'Ask'}</button>
           </div>
         </Card>
       </div>

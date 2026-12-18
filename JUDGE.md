@@ -53,11 +53,18 @@ Demo: https://youtu.be/s-pxa3iJuQ8
 Dashboard: https://godson-droid.github.io/repositter/
 Findings: `FINDINGS.md`
 
-Dashboard interactive demo: recorded live items, Portal route replay,
-typed verdict and approval hold, plus Classify live against a locally
-run endpoint (`python3 scripts/classify_server.py --port 8765`) with
-your own key in that local process environment. The hosted page exposes
-no API key and labels recorded replay plainly.
+Hosted live judge path: the dashboard is live first. Classify live,
+Run quorum live, maintainer chat and the closed loop moat flow call the
+hosted service (Portal Gemma primary, Gemini, Groq and OpenRouter
+fallbacks, quorum dissent under a deadline, repo label semantics
+profile, secondary taxonomy, correction learning, approval gate,
+verifier hashes, chat memory) with keys held only in the server
+environment. Attach a deployed service with `?api=<service base URL>`
+or `VITE_REPOSITTER_ENDPOINT` at build time, or run it locally with
+`python3 scripts/classify_server.py --port 8765`. Recorded replay
+remains the labelled fallback and demo mode is labelled when no
+provider key is configured. Deploy pack and local proof:
+docs/HOSTED_JUDGE_PATH.md and `python3 scripts/hosted_proof.py`.
 Findings confirmation matrix: docs/FINDINGS_CONFIRMATION_MATRIX.md
 (1 maintainer confirmed with merged fix, 2 filed upstream without
 maintainer confirmation, 17 self reported, 2 historical). F2 was filed
@@ -71,7 +78,7 @@ and versionless show, validate and debug lookup returning no skills or
 admission step:
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
 No maintainer confirmation of the remaining gap is claimed. Offline
-evidence verifier: 23/23.
+evidence verifier: 28/28. Live probes: 108/108 in 9 clusters (docs/LIVE_PROBES.md), tiers separated into live network, local live server, local deterministic and recorded.
 Another upstream issue filed: [openminion issue 1230](https://github.com/openminion/openminion/issues/1230), with maintainer narrowing accepted on the issue and redacted relay evidence replied, no reconstruction, no paid rerun. Benchmark: docs/BENCHMARK.md, 90 labelled closed issues frozen before the run, v2 capability remedy ensemble, preregistered before its run, 70.0 percent accuracy (63 of 90) against 52.2 percent keyword baseline, up from v1 68.9 percent; frozen 36 subset 69.4 percent; feature recall 45.0 percent remains the weak spot. V3 boundary adjudication was preregistered and published as a negative result at 68.9 percent with feature recall unchanged at 45.0 percent, so v2 stays default; secondary category capture records the docs enhancement boundary for maintainer approval, and quorum deadline mode bounds Portal latency. V4 repo taxonomy profile learned from disjoint maintainer history promotes the secondary category only on profile evidence: frozen accuracy 81.1 percent, feature recall 95.0 percent, docs recall 56.7 percent, ten promotions all helped; fresh holdout in new repositories 48.5 percent base and v4 with zero promotions, question recall 20.0 percent and docs recall 40.0 percent stated weak. V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 symptom stated maintainer question, preregistered before any v6 fetch, learned larger disjoint symptom taxonomy profiles from 2000 recent closed issues per repository and ran a fresh holdout of 56 issues in new repositories. Profiles showed symptom stated history is bug dominated, one promotion fired and hurt, and free tier caps across Gemini, Groq and OpenRouter blocked completion at 16 of 56 rows with 40 errors counted wrong, question recall 8.3 percent on that blocked proof. V6 is an infrastructure blocked negative result, question recall 9.5 percent from v5 is not fixed, docs 61.5 percent and latency improvement from v5 stand, prior default stands, rerun resumes error rows only. V7 repo label semantics preregistered: fresh holdout 54, question recall 43.3 percent, secondary question recall 73.3 percent, docs guard exploratory accuracy 50.0 percent, maintainer correction learning on approval. V8 fresh guard confirmation neutral across 103 rows in 16 fresh repositories, guard never fired and remains unconfirmed.
 
 Quorum and chat: docs/QUORUM_CHAT.md. POST /quorum votes Portal
@@ -79,4 +86,12 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 106 tests passing.
+plainly. 609 tests passing.
+
+Closed loop moat, one minute, no key and no GitHub write:
+`.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent
+and deadline, secondary proposal, chat correction learning, approval
+gate hold, benchmark negatives and multi repo probes as one hash
+chained loop. Recorded and injected legs are labelled in
+runs/moat-closed-loop/proof.json; rival gaps, dashboard copy and the
+video script are in docs/MOAT_CLOSED_LOOP.md.

@@ -8,6 +8,7 @@ decision before this function is ever invoked.
 
 from __future__ import annotations
 
+import copy
 import json
 
 from openminion import tool
@@ -18,13 +19,17 @@ _STATE: dict = {"owner": "", "repo": "", "items": []}
 
 
 def configure(owner: str, repo: str) -> None:
-    _STATE["owner"] = owner
-    _STATE["repo"] = repo
+    _STATE["owner"] = str(owner).strip()
+    _STATE["repo"] = str(repo).strip()
 
 
 def last_fetch() -> list[dict]:
-    """Items from the most recent fetch, with full body excerpts."""
-    return list(_STATE["items"])
+    """Items from the most recent fetch, with full body excerpts.
+
+    A deep copy: callers annotating an item must not mutate the
+    cache the orchestrator compares against memory.
+    """
+    return copy.deepcopy(_STATE["items"])
 
 
 @tool(min_scope="READ_ONLY", idempotent=True)
@@ -35,6 +40,13 @@ def fetch_open_items(limit: int = 25) -> str:
     title, current labels, author, creation date and comment count for each
     open item, newest first.
     """
+    # Clamp into the API page size: a negative limit would slice
+    # items off the end of the fetch instead of bounding it.
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError):
+        limit = 25
+    limit = max(1, min(100, limit))
     items = github_api.list_open_items(_STATE["owner"], _STATE["repo"], limit=limit)
     _STATE["items"] = items
     compact = [
@@ -61,14 +73,32 @@ def propose_github_write(item_number: int, action: str, label: str = "", comment
     Only call this when a human is expected to approve the exact write.
     """
     owner, repo = _STATE["owner"], _STATE["repo"]
-    if action == "add_label":
-        if not label:
-            return "error: add_label needs a label"
-        github_api.add_labels(owner, repo, item_number, [label])
-        return f"applied label '{label}' to {owner}/{repo}#{item_number}"
-    if action == "post_comment":
-        if not comment:
-            return "error: post_comment needs a comment"
-        created = github_api.add_comment(owner, repo, item_number, comment)
-        return f"posted comment on {owner}/{repo}#{item_number}: {created.get('html_url', '')}"
+    if not owner or not repo:
+        return "error: no repository configured"
+    if isinstance(item_number, bool) or not isinstance(item_number, int) \
+            or item_number <= 0:
+        return "error: item_number must be a positive integer"
+    label = str(label or "").strip()
+    comment = str(comment or "").strip()
+    try:
+        if action == "add_label":
+            if not label or len(label) > 50 \
+                    or any(ch in label for ch in "\r\n"):
+                return "error: add_label needs one label name"
+            github_api.add_labels(owner, repo, item_number, [label])
+            return f"applied label '{label}' to {owner}/{repo}#{item_number}"
+        if action == "post_comment":
+            if not comment:
+                return "error: post_comment needs a comment"
+            created = github_api.add_comment(owner, repo, item_number, comment)
+            return f"posted comment on {owner}/{repo}#{item_number}: {created.get('html_url', '')}"
+    except github_api.GitHubAPIError as exc:
+        # Return the upstream failure as the tool result instead of
+        # raising into the runtime. On SDK 0.1.27 a raised tool error
+        # was swallowed (tool_errors 1, tool_no_success) and the run
+        # ended by re-emitting the policy confirmation prompt, so the
+        # 401 behind the 2026-12-18 real write attempt was nowhere in
+        # the artifacts. A structured error string is captured in the
+        # resumed text and cannot be mistaken for success.
+        return f"error: {action} failed http_status={exc.status} {exc}"
     return f"error: unknown action {action!r}"

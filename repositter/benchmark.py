@@ -10,14 +10,14 @@ paid equivalent, never a claimed invoice.
 from __future__ import annotations
 import json, math, re, statistics, time, urllib.error, urllib.request
 from dataclasses import dataclass, field
-from .portal import _extract_json_object, _validate_report
+from .portal import _content_of, _extract_json_object, _validate_report
 from .relay import attach_credential
 from .schemas import TriageReport
 
 LABEL_TO_CATEGORY={"bug":"bug","type: bug":"bug","enhancement":"feature","feature":"feature","type: enhancement":"feature","improvement":"feature","documentation":"docs","docs":"docs","type: docs":"docs","question":"question","*question":"question"}
 LABEL_TO_CATEGORY_V5={**LABEL_TO_CATEGORY,"bug v2":"bug","bug v1":"bug","feature request":"feature","issue type: bug report":"bug","issue type: documentation":"docs","category: documentation":"docs","issue type: enhancement":"feature","issue type: feature request":"feature","issue type: question":"question","00 - bug":"bug","01 - enhancement":"feature","04 - documentation":"docs","33 - question":"question","usage question":"question","new feature":"feature"}
 LABEL_QUERIES_V5=[("bug","bug"),("bug V2","bug"),("00 - Bug","bug"),("Issue Type: Bug Report","bug"),("enhancement","feature"),("feature","feature"),("feature request","feature"),("01 - Enhancement","feature"),("Issue Type: Enhancement","feature"),("New Feature","feature"),("documentation","docs"),("docs","docs"),("04 - Documentation","docs"),("Issue Type: Documentation","docs"),("question","question"),("33 - Question","question"),("Usage Question","question"),("Issue Type: Question","question")]
-LABEL_TO_CATEGORY_V6={**LABEL_TO_CATEGORY_V5,"type: question":"question","kind/question":"question","triage/question":"question","area/question":"question","support question":"question","type: support":"question","type: bug report":"bug","type: feature request":"feature","kind/enhancement":"feature","type: documentation request":"docs","kind/documentation":"docs"}
+LABEL_TO_CATEGORY_V6={**LABEL_TO_CATEGORY_V5,"type: question":"question","kind/question":"question","triage/question":"question","area/question":"question","support question":"question","type: support":"question","type: bug report":"bug","type: feature request":"feature","kind/enhancement":"feature","type: documentation":"docs","type: documentation request":"docs","kind/documentation":"docs"}
 LABEL_QUERIES_V6=[("bug","bug"),("bug V2","bug"),("00 - Bug","bug"),("Issue Type: Bug Report","bug"),("Type: Bug Report","bug"),("type: bug","bug"),("enhancement","feature"),("feature","feature"),("feature request","feature"),("01 - Enhancement","feature"),("Issue Type: Enhancement","feature"),("Type: Feature Request","feature"),("New Feature","feature"),("documentation","docs"),("docs","docs"),("04 - Documentation","docs"),("Issue Type: Documentation","docs"),("type: documentation","docs"),("question","question"),("33 - Question","question"),("Usage Question","question"),("Issue Type: Question","question"),("Type: Question","question"),("type: question","question")]
 LABEL_QUERIES=[("bug","bug"),("type: bug","bug"),("enhancement","feature"),("type: enhancement","feature"),("improvement","feature"),("documentation","docs"),("docs","docs"),("type: docs","docs"),("question","question")]
 CATEGORIES=["bug","feature","docs","question"]
@@ -113,11 +113,17 @@ class GroqClassifier:
             except (urllib.error.URLError,ConnectionError):
                 if attempt==self.max_attempts-1: raise
                 time.sleep(min(15,self.retry_wait)*(attempt+1))
-        content=payload["choices"][0]["message"]["content"]
-        parsed=_extract_json_object(content)
+        # Malformed gateway shapes are a stated ValueError the
+        # fallback chain can record, never a KeyError crash.
+        content,_finish=_content_of(payload if isinstance(payload,dict) else {})
+        parsed=_extract_json_object(content) if content else None
         if parsed is None: raise ValueError("no JSON in model reply")
-        usage=payload.get("usage") or {}
-        return ClassifyOutcome(report=_validate_report(parsed,item),seconds=round(time.time()-started,3),prompt_tokens=int(usage.get("prompt_tokens") or 0),completion_tokens=int(usage.get("completion_tokens") or 0),model=self.model,attempts=[{"status":200,"completion_id":payload.get("id")}])
+        usage=payload.get("usage") if isinstance(payload,dict) else None
+        usage=usage if isinstance(usage,dict) else {}
+        def _tokens(value):
+            try: return max(0,int(float(value)))
+            except (TypeError,ValueError): return 0
+        return ClassifyOutcome(report=_validate_report(parsed,item),seconds=round(time.time()-started,3),prompt_tokens=_tokens(usage.get("prompt_tokens")),completion_tokens=_tokens(usage.get("completion_tokens")),model=self.model,attempts=[{"status":200,"completion_id":payload.get("id")}])
 
 _KEYWORDS={"bug":["crash","error","fails","broken","regression","exception","wrong","bug","not working"],"feature":["add support","feature request","please add","enhancement","would be nice","allow"],"docs":["documentation","readme","docs","example","typo","guide"],"question":["how do","how to","is it possible","question","why does","can i"]}
 _SIGNAL_PATTERNS={
@@ -147,9 +153,9 @@ def change_requested(item):
 def intent_gate(item,base_category,scores=None):
     """V5 selective adjudication gate; strong intent conflict only."""
     scores=scores or signal_scores(item,"v5")
-    if scores["question"]>=3 and base_category!="question" and not change_requested(item):
+    if scores.get("question",0)>=3 and base_category!="question" and not change_requested(item):
         return "question_intent"
-    if scores["docs"]>=3 and base_category in ("feature","bug") and scores["feature"]<=scores["docs"]:
+    if scores.get("docs",0)>=3 and base_category in ("feature","bug") and scores.get("feature",0)<=scores.get("docs",0):
         return "docs_remedy"
     return None
 

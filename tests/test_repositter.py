@@ -1490,3 +1490,51 @@ def test_v7_proof_disjoint_and_decision():
     assert _sqp(item,"docs")==None
     assert _pv7(item,"docs","question",profile,docs_guard=False)[0]=="question"
     assert _pv7(item,"docs","question",profile)[0]=="docs"
+
+def test_v9_naive_bayes_learned_profile_classifier():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+    import benchmark_v9 as v9
+    rows=[
+      {"title":"Crash on startup","body_excerpt":"exception traceback fails","category":"bug"},
+      {"title":"Crash on save","body_excerpt":"exception fails again","category":"bug"},
+      {"title":"Add support for themes","body_excerpt":"please add option","category":"feature"},
+      {"title":"Add option for export","body_excerpt":"support for csv please","category":"feature"},
+      {"title":"Documentation example unclear","body_excerpt":"guide example missing","category":"docs"},
+      {"title":"Docs guide typo","body_excerpt":"documentation example wrong","category":"docs"},
+      {"title":"How do I configure this","body_excerpt":"why does it behave this way","category":"question"},
+      {"title":"How to use plugins","body_excerpt":"what is recommended way","category":"question"}]
+    clf=v9.NaiveBayes().fit(rows)
+    assert clf.predict("Add support for dark mode","please add")[0]=="feature"
+    assert clf.predict("How do I export","why is this needed")[0]=="question"
+    assert clf.predict("Documentation example","guide")[0]=="docs"
+    # uniform prior and preregistered parameters, not fitted values
+    assert (v9.ALPHA,v9.MIN_DF)==(1.0,2)
+    assert v9.assert_fresh()==[]
+
+def test_v9_proof_disjoint_and_decision():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    proof=json.loads((root/"runs/benchmark/proof-v9.json").read_text())
+    rows=proof["holdout"]["rows"]
+    holdout={(r["repo"],r["number"]) for r in rows}
+    assert proof["holdout"]["n"]==len(rows)>=1
+    for repo,profile in proof["profiles"].items():
+        assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout
+    assert proof["training"]["rows"]==sum(
+        p["n"] for p in proof["profiles"].values())
+    assert proof["holdout"]["errors"]==sum(
+        r["v9_predicted"]=="error" for r in rows)
+    assert all(r["route"].startswith("deterministic") or
+               r["route"].startswith("error") for r in rows)
+    decision=proof["decision"]
+    assert decision["v9_success"]==all(
+        v for k,v in decision.items()
+        if k not in ("v9_success","bug_recall_testable"))
+    # metrics recomputed from rows match the proof headline
+    for key,field in (("current_predicted","current_guarded"),
+                      ("v9_predicted","v9")):
+        correct=sum(r[key]==r["truth"] for r in rows)
+        assert proof["holdout"][field]["correct"]==correct

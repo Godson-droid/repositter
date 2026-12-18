@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { data } from '../lib/data'
+import {
+  checkHealth,
+  configuredLiveEndpoint,
+  defaultLiveEndpoint,
+  liveModeLabel,
+  postLive,
+  resolveLiveEndpoint,
+  type HealthStatus,
+} from '../lib/liveEndpoint'
 import { Card, Chip, MicroLabel, SectionHeading } from './ui'
 
 const STEPS = [
@@ -14,8 +23,13 @@ export function InteractiveClassify() {
   const reports = data.reports
   const [selected, setSelected] = useState(0)
   const [step, setStep] = useState(-1)
-  const [endpoint, setEndpoint] = useState('http://127.0.0.1:8765')
+  const [resolved] = useState(resolveLiveEndpoint)
+  const [endpoint, setEndpoint] = useState(resolved.autoLive ? resolved.endpoint : defaultLiveEndpoint)
+  const [health, setHealth] = useState<HealthStatus | null>(null)
+  const [customTitle, setCustomTitle] = useState('')
+  const [customBody, setCustomBody] = useState('')
   const [live, setLive] = useState<string>('')
+  const [liveMode, setLiveMode] = useState<string>('')
   const [liveBusy, setLiveBusy] = useState(false)
   const report = reports[selected]
   const done = step >= STEPS.length
@@ -27,18 +41,36 @@ export function InteractiveClassify() {
   }, null, 2), [report])
 
   async function runLive() {
-    setLiveBusy(true); setLive('')
+    setLiveBusy(true); setLive(''); setLiveMode('')
     try {
-      const res = await fetch(`${endpoint.replace(/\/$/, '')}/classify`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ repo: 'openminion/openminion', number: report.item_number, kind: report.item_kind, title: report.title, body: report.summary }),
-      })
-      const payload = await res.json()
+      const { payload } = await postLive(endpoint, '/classify', {
+        repo: 'openminion/openminion',
+        number: customTitle.trim() ? 0 : report.item_number,
+        kind: report.item_kind,
+        title: customTitle.trim() || report.title,
+        body: customBody.trim() || report.summary,
+      }, 100000)
+      setLiveMode(liveModeLabel(payload))
       setLive(JSON.stringify(payload, null, 2))
     } catch (err) {
-      setLive(`Live endpoint unreachable from this browser (${String(err)}). Start it locally with: python3 scripts/classify_server.py --port 8765, with CORTENSOR_API_KEY set for Portal Gemma or a Groq key for the fallback route. The replay above remains the recorded proof.`)
+      setLive(configuredLiveEndpoint
+        ? `Hosted live endpoint unreachable from this browser (${String(err)}). The replay above remains the recorded proof.`
+        : `Live endpoint unreachable from this browser (${String(err)}). Start it locally with: python3 scripts/classify_server.py --port 8765, with CORTENSOR_API_KEY set for Portal Gemma or a Groq key for the fallback route. The replay above remains the recorded proof.`)
     } finally { setLiveBusy(false) }
   }
+
+  useEffect(() => {
+    if (!resolved.autoLive) {
+      setHealth({ state: 'unreachable', detail: 'no hosted service attached to this page yet; add ?api=<service base URL> or run the endpoint locally. Recorded replay below.' })
+      return
+    }
+    let cancelled = false
+    void checkHealth(resolved.endpoint, (status) => {
+      if (!cancelled) setHealth(status)
+    })
+    return () => { cancelled = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (step < 0 || done) return
@@ -49,9 +81,9 @@ export function InteractiveClassify() {
   return (
     <section id="interactive" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="Interactive classify demo"
-        title="Pick a recorded live item and run the route"
-        lede="These items and verdicts were recorded from the live OpenMinion repository. Replay the recorded verdict, or use Classify live against your locally run endpoint with your own key in that local process. This hosted page exposes no API key. In the pipeline, Portal Gemma is tried first at max_tokens 512 or more, empty reasoning retries at 1024, and 429 or 503 falls back to the bounded subagent."
+        eyebrow="Live classify, replay as fallback"
+        title="Classify a real item live, or paste your own"
+        lede="Live first: the hosted service classifies through Portal Gemma when its server key is set, then Gemini, Groq and OpenRouter fallbacks, with every attempt recorded. No key lives in this page. Pick a recorded item or paste your own title and body. Recorded replay stays available if the service is unreachable, and demo mode is labelled when no provider key is configured on the service."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -66,12 +98,37 @@ export function InteractiveClassify() {
                 </button>
               ))}
             </div>
-            <button onClick={() => setStep(0)} className="mt-6 rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950">
-              Run classify route replay
-            </button>
+            {health ? (
+              <p className="mt-5 rounded-panel border border-line bg-night-900 p-4 text-small text-moon-300" role="status">
+                <span className={health.state === 'live' ? 'text-teal-300' : 'text-amber-300'}>
+                  {health.state === 'live' ? '● Live service' : health.state === 'demo' ? '● Demo mode service' : health.state === 'unreachable' ? '○ Replay only' : '● Checking service'}
+                </span>{' '}{health.detail}
+              </p>
+            ) : null}
+            <div className="mt-6 space-y-3">
+              <MicroLabel>Or paste your own issue</MicroLabel>
+              <input value={customTitle} onChange={(e) => setCustomTitle(e.target.value)}
+                placeholder="Issue title, for example: Crash on startup after upgrade"
+                aria-label="Custom issue title"
+                className="w-full rounded-panel border border-line bg-night-900 px-4 py-3 text-dense text-moon-100" />
+              <textarea value={customBody} onChange={(e) => setCustomBody(e.target.value)}
+                placeholder="Issue body (optional)"
+                aria-label="Custom issue body" rows={3}
+                className="w-full rounded-panel border border-line bg-night-900 px-4 py-3 text-dense text-moon-100" />
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button onClick={runLive} disabled={liveBusy} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50">
+                {liveBusy ? 'Classifying live...' : 'Classify live'}
+              </button>
+              <button onClick={() => setStep(0)} className="rounded-full border border-line px-6 py-3 font-semibold text-moon-100">
+                Run classify route replay
+              </button>
+            </div>
             <div className="mt-8">
-              <MicroLabel>Or run it live against your own endpoint</MicroLabel>
-              <p className="mt-2 text-small text-moon-500">No key lives in this page. Run <span className="font-mono">python3 scripts/classify_server.py --port 8765</span> locally with your own Portal or Groq key in the environment, then classify the selected item for real. Browsers may block a public page calling localhost; if so the error says so and the replay stands.</p>
+              <MicroLabel>Live endpoint</MicroLabel>
+              <p className="mt-2 text-small text-moon-500">{configuredLiveEndpoint
+                ? 'No key lives in this page. The hosted service holds the provider keys in its environment and answers live, or in clearly labelled demo mode when no key is configured there. The replay above remains the recorded proof.'
+                : <>No key lives in this page. Run <span className="font-mono">python3 scripts/classify_server.py --port 8765</span> locally with your own Portal or Groq key in the environment, then classify the selected item for real. Browsers may block a public page calling localhost; if so the error says so and the replay stands.</>}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} aria-label="Classify endpoint base URL"
                   className="min-w-56 flex-1 rounded-full border border-line bg-night-900 px-4 py-2 font-mono text-[12.5px] text-moon-100" />
@@ -79,6 +136,7 @@ export function InteractiveClassify() {
                   {liveBusy ? 'Classifying live...' : 'Classify live'}
                 </button>
               </div>
+              {liveMode ? <p className="mt-4 text-small text-teal-200">{liveMode}</p> : null}
               {live ? <pre className="mt-4 max-h-80 overflow-auto rounded-panel bg-night-950 p-5 font-mono text-[12px] leading-relaxed text-teal-200">{live}</pre> : null}
             </div>
           </div>

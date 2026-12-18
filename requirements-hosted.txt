@@ -1,0 +1,5 @@
+# Hosted classify/quorum/chat service only. The endpoint path needs
+# pydantic (typed TriageReport) and the standard library; it does not
+# need the OpenMinion SDK, so the hosted image stays small and cannot
+# reach agent tooling. Version matches uv.lock.
+pydantic==2.14.4

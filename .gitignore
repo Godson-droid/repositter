@@ -7,5 +7,9 @@ __pycache__/
 
 # Relay request log is kept as budget evidence; rotate it locally if needed.
 # (It contains only timestamps, paths, model names, statuses and counts.)
-node_modules/
-web/dist/
+
+# Local environment files; examples are committed, values never are.
+.env
+.env.local
+web/.env
+web/.env.local

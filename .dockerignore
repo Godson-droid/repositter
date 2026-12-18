@@ -1,0 +1,16 @@
+# Whitelist: only the hosted service enters the image. Everything else,
+# including any local .env, runs, dashboard build and agent state, stays
+# out by construction.
+*
+!Dockerfile
+!requirements-hosted.txt
+!repositter/
+!repositter/**
+!scripts/
+!scripts/classify_server.py
+!web/
+!web/dist/
+!web/dist/**
+**/__pycache__
+**/*.pyc
+**/.env*

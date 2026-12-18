@@ -14,9 +14,12 @@ table. Weak holdouts are listed here, not buried.
 | V2 rubric ensemble | frozen expanded 90, preregistered | 70.0% (63 of 90) | default rubric |
 | V4 fresh holdout | 33 issues, new repositories | 48.5% (16 of 33), docs recall 40.0%, question recall 20.0% | weak, published |
 | V5 fresh holdout | 75 issues, six new repositories | 53.3% (40 of 75), docs recall 61.5%, question recall 9.5% | mixed negative |
-| V6 fresh holdout | 56 issues, new repositories | 19.6% (11 of 56), 23 errors counted wrong | infrastructure blocked negative |
+| V6 fresh holdout | 56 issues, new repositories | 35.7% (20 of 56), 23 errors counted wrong | infrastructure blocked negative |
 | V7 fresh holdout | 54 issues, new repositories, deterministic base | 42.6% preregistered, 50.0% (27 of 54) with exploratory docs guard, question recall 43.3% (13 of 30) | guard exploratory |
 | V8 guard confirmation | 66 plus 37 issues, 16 fresh repositories, deterministic base | 42.4% (28 of 66) and 40.5% (15 of 37), guard never fired | neutral, guard unconfirmed |
+| V9 learned profile classifier | 20 issues, 8 fresh repositories, deterministic naive Bayes | 55.0% (11 of 20) against 80.0% current on identical rows, no question support | negative, published |
+| V10 docs and question repair | 22 plus 34 issues, 16 fresh repositories, deterministic signals plus two route promotion | attempt 1 77.3% (17 of 22) against 59.1% current, no question support; attempt 2 32.4% (11 of 34) against 29.4% current, docs recall 75.0%, question recall 50.0%, feature recall 0.0% | mixed, attempt 2 negative |
+| V11 two model ensemble | 43 issues, fresh repositories, Gemini plus Groq | 27.9% (12 of 43) against 58.1% deterministic signal on identical rows, caps collapsed | infrastructure blocked negative |
 
 Closed issues from pytest-dev/pytest, pallets/flask, psf/requests and
 vercel/next.js. Ground truth is a single unambiguous maintainer category
@@ -339,9 +342,9 @@ Profiles learned the label semantic plainly: symptom stated
 maintainer history is bug dominated, not question. Celery symptom
 uncertainty surface n 51 with 49 bug, scikit-learn n 13 all bug,
 aiohttp n 3 all bug, redis n 3 with 1 question; sympy, urllib3
-and django profiles n 0 under the label map. One promotion fired
-and hurt: celery question 4070 promoted question to bug on that
-bug dominated profile evidence. Symptom gate adjudication fired
+and django profiles n 0 under the label map. Promotions on the current proof net hurt: four fired, one
+helped and three promoted question truth to bug on that bug
+dominated profile evidence. Symptom gate adjudication fired
 once in completed rows. The symptom patterns also missed several
 question titles in this holdout, for example TypeError titles and
 not honored wording; that is recorded here after the run and was
@@ -350,16 +353,21 @@ titles would be gaming.
 
 Infrastructure blocked completion: Gemini, Groq gpt-oss-120b,
 Groq gpt-oss-20b and OpenRouter free routes all hit HTTP 429 or
-empty content under free tier caps. Sixteen of 56 rows completed
-(1 Gemini, 13 Groq 120b, 2 Groq 20b, provider per row in the
-proof), 40 rows finalized as error and counted wrong. Base vote
-21.4 percent (12 of 56), gated 21.4 percent, v6 19.6 percent
-(11 of 56) after the hurting promotion, keyword baseline 46.4
-percent. Question recall 8.3 percent (1 of 12) against base 16.7
-percent, docs recall 58.3 percent, bug recall 6.7 percent, all
-dominated by the 40 counted errors and not comparable with v5
-Gemini numbers. Latency mean 1.785s and p95 7.952s include zero
-second error rows, so they are not a latency claim. Decision
+empty content under free tier caps. The current proof, after a
+later openrouter/free completion pass, has 33 of 56 rows
+completed (17 openrouter/free, 13 Groq 120b, 2 Groq 20b, 1
+Gemini, provider per row in the proof) and 23 rows finalized
+as error and counted wrong. Base vote 39.3 percent (22 of 56),
+gated 39.3 percent, v6 35.7 percent (20 of 56) after promotions
+that net hurt, keyword baseline 46.4 percent. Question recall
+8.3 percent (1 of 12) against base 33.3 percent, docs recall
+66.7 percent, bug recall 46.7 percent, feature recall 23.5
+percent, all dominated by the 23 counted errors and not
+comparable with v5 Gemini numbers. Latency mean 11.059s and
+p95 44.121s include zero second error rows, so they are not a
+latency claim. An earlier interim proof read 19.6 percent with
+40 errors; the numbers here match the current proof file.
+Decision
 rule failed on accuracy, question recall and bug recall. V6 is
 therefore an infrastructure blocked negative result, question
 recall 9.5 percent from v5 is not fixed, docs 61.5 percent and
@@ -472,3 +480,204 @@ Rerun v8:
 
     python scripts/benchmark_v8_guard.py --per-class 6 --attempt 1
     python scripts/benchmark_v8_guard.py --per-class 6 --attempt 2
+
+## V11 two model ensemble, preregistered, infrastructure blocked negative
+
+V11 tested a Gemini plus Groq ensemble with adjudication on
+disagreement and the guarded v7 taxonomy layer, preregistered in
+docs/BENCHMARK_V11_PREREGISTRATION.md before any v11 fetch.
+Fresh holdout: 43 closed issues across cli/cli,
+supabase/supabase, huggingface/transformers, getsentry/sentry,
+Homebrew/brew and openai/openai-python; grafana/grafana and
+apache/airflow yielded zero rows under the fixed label map, an
+enumeration limit stated, not filled. Support bug 9, feature
+13, docs 12, question 9.
+
+Caps collapsed during the run. Gemini returned HTTP 429 on 37
+of 43 rows, Groq HTTP 429 on 15 and HTTP 400 on 16. Routes:
+models agree 3, adjudicated 0, one model error 12, both models
+error 28. Error rows counted wrong, no deterministic fallback
+substituted. Ensemble plus taxonomy accuracy 27.9 percent
+(12 of 43), docs recall 33.3 percent, question recall 11.1
+percent, secondary question recall 22.2 percent, zero taxonomy
+promotions. Deterministic v5 signal on identical rows scored
+58.1 percent with docs recall 75.0 and question recall 44.4;
+keyword baseline 53.5 percent. Completed rows alone were 12
+correct of 15, diagnostic only, not the headline. Decision
+rule failed on accuracy against signal, docs, question, bug,
+feature and error rate; only accuracy at or above the best
+single model passed, because both single models were also cap
+blocked. V11 is therefore an infrastructure blocked negative
+result, the ensemble docs and question improvement is not
+proven, and the prior default stands. Proof
+runs/benchmark/proof-v11.json.
+
+Rerun v11:
+
+    python scripts/benchmark_v11.py --per-class 3 --concurrency 2
+
+## V9 learned profile classifier, preregistered, negative published
+
+V9 was preregistered in docs/BENCHMARK_V9_PREREGISTRATION.md
+before any v9 fetch or scoring, from aggregate v4 to v8
+confusion counts only, with no tuning on scored rows. Diagnosis:
+model routes read symptom stated question truth as bug and free
+tier caps dominate latency and errors (v4 mean 25.739s p95
+93.224s, v5 question recall 9.5 percent with 17 errors, v6 23
+errors); the deterministic hand signal base collapses feature
+truth to bug (v7 feature recall 16.7 percent, v8 attempts 45.8
+and 27.8 percent) while secondary question recall is 73 to 94
+percent and primary promotion almost never fires outside ruff.
+V9 therefore replaced only the base vote with a multinomial
+naive Bayes classifier learned from maintainer labelled profile
+history disjoint from the holdout (uniform prior, Laplace alpha
+1.0, title tokens twice, title bigrams, document frequency at
+least 2), keeping the secondary question proposal and guarded
+v7 promotion unchanged. Deterministic route, no model call, so
+no cap or retry wait can distort the result. Current guarded
+classifier, v9 base and v9 were scored on identical fresh rows
+in eight repositories never scored or profiled before (babel,
+prettier, vite, tailwindcss, vscode, kubernetes, rails,
+laravel), up to 4 per category per repository, labels stripped,
+profile numbers excluded and asserted disjoint.
+
+Result, negative: holdout yield was only 20 rows (vite 8,
+tailwindcss 4, kubernetes 4, rails 4; babel, prettier, vscode
+and laravel zero under the fixed label map and query order, an
+enumeration limit stated, not filled), support bug 4, feature
+4, docs 12, question 0. Current guarded accuracy 80.0 percent
+(16 of 20) on this small docs heavy set, v9 base and v9 both
+55.0 percent (11 of 20), keyword baseline 70.0 percent. V9
+recall: bug 25.0 percent (1 of 4) against current 100 percent,
+feature 50.0 (2 of 4) against 75.0, docs 66.7 (8 of 12)
+against 75.0, question not testable with zero support and zero
+secondary question recall denominator. Zero promotions fired,
+zero error rows. Prediction latency measured per row: mean
+0.00021s, max 0.000331s; training 274 rows in 0.774s. Latency
+is the one clear gain and it does not rescue accuracy.
+
+Why it failed, stated plainly: chronological profile history
+is a skewed training set. Pooled training rows were bug 231,
+feature 25, docs 18, question 0 of 274, and 256 of 274 came
+from vscode and kubernetes, so learned tokens are mostly two
+repositories bug vocabulary and question cannot be predicted
+at all. A uniform prior cannot create a missing class or
+transfer sparse docs and feature evidence. Decision rule
+failed on accuracy at least 5 points above current, feature
+recall, question recall and bug recall; only docs recall at
+least 40 percent passed. V9 is therefore a negative result,
+the prior default stands, and v4 to v8 negatives are preserved
+beside it. Any follow up, for example label stratified disjoint
+training history or a model route inside a hard deadline with
+deterministic fallback recorded per row, needs a new
+preregistration and a new fresh holdout; nothing was tuned on
+these 20 rows. Proof: runs/benchmark/proof-v9.json, dataset
+and profiles beside it.
+
+Rerun v9:
+
+    python scripts/benchmark_v9.py --per-class 4
+
+## V10 docs and question repair, preregistered, mixed published
+
+V10 was preregistered in docs/BENCHMARK_V10_PREREGISTRATION.md
+before any v10 fetch, after row level diagnosis of the 157
+deterministic v7 plus v8 rows: base accuracy 66 of 157, macro
+recall 46.8 percent, 47 rows firing no signal and defaulting
+to bug with truth mostly feature and question, docs title
+anchoring missing bracketed and mid title docs markers while
+uncapped body words inflated docs, feature imperatives absent
+from the patterns, and v7 promotion thresholds starving on
+sparse minority question labels (zero promotions across 103
+fresh v8 rows despite 73.3 to 94.4 percent secondary question
+recall). Promoting every secondary proposal was rejected in
+the preregistration because retrospectively it collapses bug
+and feature recall. V10, in repositter/v10_classifier.py, is
+presence capped expanded signals (title pattern weight 3, body
+pattern weight 1, each pattern once per field) plus two route
+question promotion: explicit uncertainty on a bug base, or at
+least one question labelled row in the matching repo label
+semantics cell learned from disjoint maintainer history. The
+docs guard, explicit change veto and specification assertion
+veto are retained. Deterministic, no model call.
+
+Attempt 1: 22 fresh rows, support bug 4, feature 6, docs 12,
+question 0; yield storybook 4, mui 4, gradio 0, langchain 6,
+angular 8, tensorflow 0, keras 0, streamlit 0, three zero
+profile repositories under the fixed label map. V10 accuracy
+77.3 percent (17 of 22) against current guarded 59.1 percent
+(13 of 22) and keyword 59.1 percent; macro recall 77.8 against
+58.3 percent; docs precision 90.0 and recall 75.0 percent
+(9 of 12) against current recall 58.3; feature recall 83.3
+(5 of 6) against 66.7; bug recall 75.0 (3 of 4) against 50.0;
+question not testable, zero support, secondary question recall
+undefined; zero promotions, zero errors; prediction latency
+mean 0.001s, p95 0.002s as rounded in the proof. Every testable
+decision condition passed, but a docs heavy success with no
+question rows does not close the question deduction.
+
+Attempt 2 was therefore preregistered in
+docs/BENCHMARK_V10_ATTEMPT2_PREREGISTRATION.md before any
+attempt 2 fetch, classifier frozen, with holdout label query
+pagination to page 3 because profile exclusion eats the first
+page, and eight new fresh repositories. Result, negative or
+mixed: 34 rows, support bug 8, feature 8, docs 4, question 14;
+yield astro 0, nuxt 4, remix 0, trpc 0, TanStack query 14,
+chakra 0, react-hook-form 12, vercel 4, five zero or near zero
+profile repositories. V10 accuracy 32.4 percent (11 of 34)
+against current 29.4 percent (10 of 34) and keyword 35.3
+percent; v10 base alone 26.5 percent, so promotion added 2 net
+rows. Macro recall 34.4 against 30.8 percent. Docs precision
+25.0 and recall 75.0 percent (3 of 4) against current recall
+50.0; question precision 50.0 and recall 50.0 percent (7 of
+14) against current 35.7; secondary question recall 64.3
+percent for v10 against 71.4 current, reported separately and
+never counted as primary. Seven promotions fired, 3 helped,
+1 hurt, 3 neutral wrong to wrong; route A explicit uncertainty
+2, route B repo cell question history 5, all route B in
+react-hook-form, the one attempt 2 repository with question
+profile history. Feature recall collapsed to 0.0 percent
+(0 of 8) against current 25.0, with feature truth promoted to
+question 4 times, and bug recall stayed 12.5 percent (1 of 8).
+Latency mean 0.002s, p95 0.003s, zero errors. Decision rule
+failed on accuracy at least 5 points above current, feature
+recall and bug recall; macro, docs and question conditions
+passed. No third attempt was run and nothing was tuned on
+either attempt.
+
+Combined across both attempts, stated as arithmetic on two
+different fresh sets and not a pooled confirmatory claim: v10
+28 of 56 against current 23 of 56, docs recall 12 of 16
+against 9 of 16, question recall 7 of 14 against 5 of 14,
+feature recall 5 of 14 against 6 of 14, bug recall 4 of 12
+against 3 of 12. The docs and question gains replicate in
+direction; feature and bug do not. V10 is therefore mixed,
+attempt 2 negative, and the prior default stands until a
+separate decision; v4 to v9 and v11 negatives are preserved
+beside it. Proofs: runs/benchmark/proof-v10.json and
+runs/benchmark/proof-v10-attempt2.json, datasets and profiles
+beside them.
+
+Moat and rival gap, stated plainly: the defensible difference
+is not a single label vote, which rivals also have, but the
+held secondary proposal, repo label semantics learned from
+disjoint maintainer history, promotion only with recorded
+evidence and route, and maintainer correction learning on
+approval that updates the repo cell without a GitHub write
+(unit tested end to end for v10 route B). The measured gap is
+that this moat only fires where question history exists in the
+profile: route B fired only in react-hook-form, five of seven
+attempt 2 promotions, and question profile history was zero in
+most fresh repositories in both attempts, so in those
+repositories the taxonomy layer is inert and the classifier is
+only its signals. Secondary question recall (64.3 to 94.4
+percent across v7, v8 and v10 attempt 2) is consistently far
+above primary question recall, which is the remaining
+unconverted value and the honest rival gap to close, by
+correction learning over time rather than by blanket
+promotion, which attempt 2 shows eats feature recall.
+
+Rerun v10:
+
+    python scripts/benchmark_v10.py --per-class 4 --attempt 1
+    python scripts/benchmark_v10.py --per-class 4 --attempt 2

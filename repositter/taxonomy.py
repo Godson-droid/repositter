@@ -14,7 +14,8 @@ DOCS_TITLE=re.compile(r"^\s*docs?\b|^\s*documentation\b",re.I)
 MIN_N=20; MIN_RATE=0.60; MIN_WILSON_LOWER=0.50
 
 def wilson_lower(k,n,z=1.96):
-    if not n: return 0.0
+    if not n or n<0: return 0.0
+    k=max(0,min(k,n))  # counts outside [0,n] are caller error, not a crash
     p=k/n; d=1+z*z/n
     centre=(p+z*z/(2*n))/d
     margin=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d
@@ -210,7 +211,11 @@ def apply_correction(profile,correction):
     Returns a new profile; original history is not rewritten and no
     GitHub write occurs. Correction: {repo,cell,to_category}.
     """
-    if not profile or correction.get("repo") not in (None,profile.get("repo")):
+    if not profile or not isinstance(correction,dict) \
+      or correction.get("repo") not in (None,profile.get("repo")) \
+      or correction.get("to_category") not in ("bug","feature","docs","question"):
+        # An unknown category would inflate n while leaving the
+        # four category rates summing below one.
         return profile
     out=_copy.deepcopy(profile); cat=correction["to_category"]
     cell_name=correction.get("cell") or "other"

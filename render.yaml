@@ -1,0 +1,43 @@
+# Render blueprint for the RepoSitter hosted classify/quorum/chat service.
+# Deploy boundary: creating the service and setting the secret values in
+# Render is a manual, approved step; nothing here contains a key. With no
+# key set the service answers in clearly labelled demo mode.
+services:
+  - type: web
+    name: repositter-classify
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      # Dashboard origin allowlist (exact match, no wildcard).
+      - key: REPOSSITTER_CORS_ORIGINS
+        value: https://godson-droid.github.io
+      - key: REPOSSITTER_ALLOW_LOCALHOST_ORIGINS
+        value: "false"
+      # Render terminates TLS and sets X-Forwarded-For; rate limits key
+      # on the first forwarded address only because this is set.
+      - key: REPOSSITTER_TRUST_PROXY
+        value: "true"
+      - key: REPOSSITTER_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: REPOSSITTER_CHAT_RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: REPOSSITTER_MAX_BODY_BYTES
+        value: "32768"
+      - key: REPOSSITTER_MAX_CONCURRENT
+        value: "4"
+      - key: REPOSSITTER_PROVIDER_TIMEOUT_SECONDS
+        value: "60"
+      - key: REPOSSITTER_QUORUM_DEADLINE_SECONDS
+        value: "75"
+      # Secrets: set in the Render dashboard, never in this file.
+      # Any subset may be set; quorum votes with the providers present.
+      - key: CORTENSOR_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false

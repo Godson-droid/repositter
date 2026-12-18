@@ -1,0 +1,133 @@
+# Hosted live judge path and deploy pack
+
+One hosted service closes the rival hosted demo gap: a judge opens the
+dashboard, sees live service status, classifies a recorded or pasted
+issue live, runs the Portal, Gemini and Groq quorum, chats with memory,
+and runs the closed loop moat flow. No install, no key in the browser,
+no GitHub write.
+
+Status honesty: this pack is deployable and locally proven
+(`runs/hosted-live/proof.json`, 15 of 15 checks). It is not claimed
+live at a public URL until the deploy steps below are done and the
+service URL is published in README, JUDGE and the dashboard config.
+Until then the dashboard stays live first where a service is attached
+and on clearly labelled recorded replay where none is.
+
+## What the service does
+
+`repositter/endpoint.py`, stdlib only, pydantic for the typed report.
+The hosted image does not install the OpenMinion SDK and cannot reach
+agent tooling; the SDK pipeline remains the repository proof.
+
+| Route | Behaviour |
+| --- | --- |
+| `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
+| `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
+| `POST /quorum` | Configured routers vote concurrently under a 75 second deadline. Dissent, failures and latency kept. |
+| `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
+| `POST /demo/closed-loop` | Integrated moat flow, below. |
+| `GET /` | Built dashboard when `web/dist` is present beside the service, else health JSON. |
+
+Demo mode: with no provider key configured, classify, quorum and chat
+classify answer from the deterministic signal heuristic, labelled
+demo in the payload, the model field and the dashboard. Forced demo
+mode (`REPOSSITTER_DEMO_MODE=1`) overrides configured keys.
+
+Hardening: per client rate limits (20 model, 60 chat per minute by
+default), global model cap, concurrency cap of 4 with 503 busy,
+64 KiB body cap, strict field validation, per route deadlines
+(classify 90s, quorum and chat 75s, provider cap 60s), exact CORS
+allowlist (dashboard origin plus localhost unless disabled), security
+headers, request ids, secret and bearer scrubbing of every response,
+and logs with method, path, status and latency only.
+
+## Closed loop moat flow
+
+`POST /demo/closed-loop` with `{repo, number, kind, title, body}` and
+optional `correction_category` and `profile_sample` runs seven steps
+in one response, each stating the rival gap it closes:
+
+1. Repo label semantics profile: surface cell and prior from a caller
+   supplied labelled sample, or clearly labelled illustrative seed
+   rows when none is supplied. Generic classifiers have no repo
+   memory to condition on.
+2. Taxonomy and secondary category: boundary issues carry a second
+   category instead of one forced wrong label.
+3. Quorum dissent deadline: live routers vote concurrently, dissent
+   and failures preserved; demo mode is one labelled heuristic vote.
+4. Approval gate: proposed labels held, zero GitHub writes, chat
+   cannot execute a write.
+5. Correction learning updates the profile: before and after cell
+   counts and corrections applied shown. Static demos learn nothing.
+6. Chat memory: why the verdict won, the correction recorded, and a
+   conversation summary recalled in the same flow.
+7. Verifier hashes: SHA256 over the canonical result core plus the
+   approval artifact manifest hash when present, recomputable by a
+   judge.
+
+The dashboard carries the same flow in the Closed loop panel, with
+the gap each feature creates stated beside it.
+
+## Deploy pack, exact steps
+
+Boundary: creating the Render service and entering secret values is
+an account action for the owner. Everything else is prepared.
+
+1. Push this repository tree to GitHub main, including `render.yaml`,
+   `Dockerfile`, `.dockerignore`, `requirements-hosted.txt`,
+   `repositter/`, `scripts/classify_server.py` and the rebuilt
+   `web/dist` dashboard.
+2. In Render, New, Blueprint, select the repository. The blueprint
+   creates web service `repositter-classify`, Docker runtime, free
+   plan, health check `/health`, auto deploy off.
+3. Set the three secret environment variables in the Render
+   dashboard when prompted: `CORTENSOR_API_KEY` (Portal Gemma,
+   primary), `GEMINI_API_KEY`, `GROQ_API_KEY`. Any subset works;
+   Portal alone gives live classify and a single router quorum.
+   Never put values in `render.yaml`, the dashboard or chat.
+4. Deploy. Note the service base URL Render assigns.
+5. Verify live, from any machine:
+
+```bash
+curl https://<service>/health
+python3 scripts/hosted_proof.py --base-url https://<service> --expect-live
+curl -X POST https://<service>/classify -H 'Content-Type: application/json' \
+  -d '{"repo":"openminion/openminion","number":0,"kind":"issue","title":"Crash on startup","body":"traceback after upgrade"}'
+curl -X POST https://<service>/demo/closed-loop -H 'Content-Type: application/json' \
+  -d '{"repo":"openminion/openminion","title":"Docs: add polling example for webhook retries","body":"documentation example needed"}'
+```
+
+Health must show mode live, primary route portal-gemma when the
+Portal key is set, and no key value anywhere. The proof script must
+pass every check including live provider configured.
+
+6. Attach the dashboard, either way:
+   - Immediate, no rebuild: link judges to
+     `https://godson-droid.github.io/repositter/?api=https://<service>`
+     The dashboard persists the endpoint and health checks it live
+     first, tolerating a free tier cold start with a waking state.
+   - Baked in: set `VITE_REPOSITTER_ENDPOINT=https://<service>` at
+     dashboard build time (see `web/.env.example`), rebuild
+     `web/dist`, republish Pages.
+7. Publish the service URL in README, JUDGE, DEMO and the BUIDL page,
+   replacing the deployable wording, only after step 5 passes.
+8. Rollback: Render, service, Deploys, roll back to the previous
+   deploy; or remove the `?api=` link and dashboard endpoint config,
+   which returns judges to recorded replay with no data loss. The
+   service holds no state worth keeping.
+
+Free tier honesty: the service sleeps when idle and the first health
+check can take about a minute. The dashboard says waking, retries,
+and keeps recorded replay available throughout. A paid instance or a
+keep warm ping removes the cold start; neither is claimed here.
+
+## Local proof
+
+```bash
+python3 scripts/hosted_proof.py          # loopback, demo mode, 15 checks
+python3 scripts/classify_server.py --port 8765
+curl http://127.0.0.1:8765/health
+```
+
+With provider keys in the local environment the same server answers
+live; keys stay in that process environment only.
