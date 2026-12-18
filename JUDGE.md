@@ -86,7 +86,7 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 609 tests passing.
+plainly. 612 tests passing.
 
 Closed loop moat, one minute, no key and no GitHub write:
 `.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent

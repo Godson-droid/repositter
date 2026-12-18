@@ -91,9 +91,13 @@ class QuorumResult:
 def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> RouterVote:
     started = time.time()
     try:
+        # timeout_seconds is the overall quorum deadline. Cap one
+        # Portal attempt at 75 seconds (recorded legs 17 to 64) so a
+        # transient retry can use the remaining deadline window.
+        overall = timeout_seconds or 180.0
         clf = classifier or PortalGemmaClassifier(
-            timeout_seconds=timeout_seconds or 180.0,
-            deadline_seconds=timeout_seconds)
+            timeout_seconds=min(75.0, overall),
+            deadline_seconds=overall)
         result = clf.classify(
             instructions=CALIBRATED_INSTRUCTIONS, item=item, repo_slug=repo_slug)
         return RouterVote(
@@ -116,7 +120,7 @@ def _provider_vote(router, provider, model, item, repo_slug, classifier=None,
         clf = classifier or GroqClassifier(
             instructions=CALIBRATED_INSTRUCTIONS, provider=provider,
             model=model, max_attempts=1, retry_wait=0,
-            timeout=timeout_seconds or 120)
+            timeout=min(75.0, timeout_seconds or 120))
         outcome = clf.classify(item=item, repo_slug=repo_slug)
         completion_id = None
         for attempt in outcome.attempts:

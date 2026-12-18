@@ -3,7 +3,7 @@
 
 Every Portal failure shape from F21/F22, exercised against a local
 stub with the real pipeline code: success, empty reasoning retry,
-capacity 429/503 fallback, invalid JSON fallback, missing key, and
+capacity 429/503 transient retry then fallback, invalid JSON fallback, missing key, and
 label drift filtering. Writes runs/scenario-matrix/proof.json.
 No network, no key, no GitHub write.
 """
@@ -47,8 +47,12 @@ SCENARIOS = [
     ("portal_ok_512", [(200, payload(json.dumps(REPORT)))], "portal-gemma"),
     ("empty_reasoning_retry_1024",
      [(200, payload("", "length")), (200, payload(json.dumps(REPORT)))], "portal-gemma"),
-    ("capacity_429_fallback", [(429, {"error": {"code": "blocked_by_gateway"}})], "fallback"),
-    ("capacity_503_fallback", [(503, {"error": {"code": "blocked_by_gateway"}})], "fallback"),
+    ("capacity_429_retry_then_fallback",
+     [(429, {"error": {"code": "blocked_by_gateway"}}),
+      (429, {"error": {"code": "blocked_by_gateway"}})], "fallback"),
+    ("capacity_503_retry_then_fallback",
+     [(503, {"error": {"code": "blocked_by_gateway"}}),
+      (503, {"error": {"code": "blocked_by_gateway"}})], "fallback"),
     ("invalid_json_fallback",
      [(200, payload("not json")), (200, payload("still not json"))], "fallback"),
     ("schema_invalid_fallback",
@@ -60,7 +64,7 @@ def run_matrix() -> dict:
     rows = []
     for name, responses, expected in SCENARIOS:
         seen = []
-        clf = PortalGemmaClassifier(api_key="matrix-stub", opener=opener(list(responses), seen))
+        clf = PortalGemmaClassifier(api_key="matrix-stub", opener=opener(list(responses), seen), sleep=lambda _: None)
         try:
             result = clf.classify(instructions="rubric", item=ITEM, repo_slug="o/r")
             outcome, detail = "portal-gemma", {

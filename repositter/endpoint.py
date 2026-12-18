@@ -119,9 +119,9 @@ class EndpointConfig:
 
     env: dict = field(default_factory=lambda: os.environ)
     cors_origins: tuple = DEFAULT_CORS_ORIGINS
-    classify_deadline_seconds: float = 90.0
-    quorum_deadline_seconds: float = 75.0
-    chat_deadline_seconds: float = 75.0
+    classify_deadline_seconds: float = 150.0
+    quorum_deadline_seconds: float = 120.0
+    chat_deadline_seconds: float = 120.0
     rate_limit_per_minute: int = 20
     chat_rate_limit_per_minute: int = 60
     global_rate_limit_per_minute: int = 120
@@ -129,7 +129,7 @@ class EndpointConfig:
     max_body_bytes: int = 65536
     trust_proxy: bool = False
     allow_localhost_origins: bool = True
-    provider_timeout_seconds: float = 60.0
+    provider_timeout_seconds: float = 75.0
     demo_fallback: bool = True
     providers: tuple | None = None
     demo_mode: bool = False
@@ -166,11 +166,11 @@ class EndpointConfig:
             env=env,
             cors_origins=tuple(origins) if origins else DEFAULT_CORS_ORIGINS,
             classify_deadline_seconds=_env_float(
-                env, "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS", 90, 5, 300),
+                env, "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS", 150, 5, 300),
             quorum_deadline_seconds=_env_float(
-                env, "REPOSSITTER_QUORUM_DEADLINE_SECONDS", 75, 5, 300),
+                env, "REPOSSITTER_QUORUM_DEADLINE_SECONDS", 120, 5, 300),
             chat_deadline_seconds=_env_float(
-                env, "REPOSSITTER_CHAT_DEADLINE_SECONDS", 75, 5, 300),
+                env, "REPOSSITTER_CHAT_DEADLINE_SECONDS", 120, 5, 300),
             rate_limit_per_minute=_env_int(
                 env, "REPOSSITTER_RATE_LIMIT_PER_MINUTE", 20, 1, 10000),
             chat_rate_limit_per_minute=_env_int(
@@ -188,7 +188,7 @@ class EndpointConfig:
                 env, "REPOSSITTER_ALLOW_LOCALHOST_ORIGINS")).strip().lower()
             not in ("0", "false", "no"),
             provider_timeout_seconds=_env_float(
-                env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 60, 5, 300),
+                env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 75, 5, 300),
             demo_fallback=str(_env_get(
                 env, "REPOSSITTER_DEMO_FALLBACK")).strip().lower()
             not in ("0", "false", "no"),
@@ -253,10 +253,15 @@ def _safe_error(exc: Exception, env=None) -> str:
     return scrub_secrets(f"{type(exc).__name__}: {exc}", env)[:300]
 
 
-def _provider_classifier(name: str, budget_seconds: float):
+def _provider_classifier(name: str, budget_seconds: float,
+                         provider_timeout_seconds: float = 75.0):
     if name == "portal-gemma":
+        # Recorded Portal legs took 17 to 64 seconds. The per attempt
+        # cap is 75 seconds; the overall budget is longer so one
+        # transient retry at 512 tokens can still run inside it.
         return PortalGemmaClassifier(
-            timeout_seconds=max(1.0, budget_seconds),
+            timeout_seconds=max(1.0, min(provider_timeout_seconds,
+                                         budget_seconds)),
             deadline_seconds=max(1.0, budget_seconds))
     return GroqClassifier(
         instructions=INSTRUCTIONS, provider=name,
@@ -351,9 +356,9 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 and providers is None):
             started = time.time()
             return _demo_classify(item, repo_slug, started,
-                                  float(deadline_seconds or 90.0))
+                                  float(deadline_seconds or 150.0))
     env = os.environ if env is None else env
-    deadline = float(deadline_seconds or 90.0)
+    deadline = float(deadline_seconds or 150.0)
     started = time.time()
     if providers is not None:
         chain = list(providers)
@@ -384,12 +389,20 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                              "error": "deadline exceeded before attempt"})
             break
         later = len(chain) - index - 1
+        # Reserve fallback time, but let Portal use a retry window:
+        # 75 second attempt cap plus up to 60 seconds for one
+        # transient retry, inside the 150 second classify deadline.
         budget = remaining if not later else max(
-            5.0, remaining - min(30.0, 15.0 * later))
+            5.0, remaining - min(45.0, 20.0 * later))
         budget = min(budget, remaining)
         if provider_timeout_seconds:
-            budget = min(budget, float(provider_timeout_seconds))
-        clf = classifier or _provider_classifier(name, budget)
+            cap = float(provider_timeout_seconds)
+            if name == "portal-gemma":
+                cap += 60.0
+            budget = min(budget, cap)
+        clf = classifier or _provider_classifier(
+            name, budget,
+            provider_timeout_seconds=float(provider_timeout_seconds or 75.0))
         payload, attempt = _run_provider(name, clf, item, repo_slug, env)
         attempts.append(attempt)
         if payload is not None:
@@ -467,7 +480,7 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
         if config.demo and routers is None:
             return demo_quorum(item, repo_slug)
     env = os.environ if env is None else env
-    deadline = float(deadline_seconds or 75.0)
+    deadline = float(deadline_seconds or 120.0)
     if routers is None:
         routers = env_routers(env=env, timeout_seconds=deadline)
     if not routers:

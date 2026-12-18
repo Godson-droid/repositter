@@ -8,9 +8,13 @@ floor live: max_tokens 128 returned HTTP 200 with empty content and
 finish_reason ``length``, while 512 returned usable JSON. This route
 therefore floors max_tokens at 512, starts at 512, and retries once
 at 1024 when the reply is empty or unparseable. Capacity answers
-(429/503, also measured in F21) raise PortalClassifyError so the
-orchestrator falls back to the delegated subagent route instead of
-failing the run.
+(429/503, also measured in F21) and transport timeouts retry once at
+the same 512 budget inside the caller deadline, with every attempt
+preserved; a second failure raises PortalClassifyError so the
+orchestrator falls back instead of failing the run. Recorded Portal
+legs took 17 to 64 seconds, so hosted callers allow a 75 second
+per attempt cap inside a longer overall deadline rather than cutting
+the primary route at 60 seconds.
 """
 
 from __future__ import annotations
@@ -44,11 +48,15 @@ class PortalClassifyError(RuntimeError):
     """Portal classify failed in a way the fallback route should absorb."""
 
     def __init__(self, message: str, *, status: int | None = None,
-                 request_id: str | None = None, attempts: list | None = None):
+                 request_id: str | None = None, attempts: list | None = None,
+                 attempt: dict | None = None):
         super().__init__(message)
         self.status = status
         self.request_id = request_id
         self.attempts = attempts or []
+        # The single detailed attempt that raised, so classify can
+        # preserve status, request id and error code across a retry.
+        self.attempt = attempt
 
 
 @dataclass
@@ -190,8 +198,11 @@ class PortalGemmaClassifier:
         if self._deadline_at is not None:
             timeout = min(timeout, self._deadline_at - time.time())
             if timeout <= 0:
+                attempt["status"] = None
+                attempt["error_code"] = "deadline_exceeded"
                 raise PortalClassifyError(
-                    "Portal classify deadline exceeded before attempt")
+                    "Portal classify deadline exceeded before attempt",
+                    attempt=attempt)
         try:
             with self.opener(request, timeout=max(0.1, timeout)) as resp:
                 raw_body = resp.read()
@@ -221,14 +232,23 @@ class PortalGemmaClassifier:
             raise PortalClassifyError(
                 f"Portal classify HTTP {exc.code}",
                 status=exc.code, request_id=attempt["request_id"],
+                attempt=attempt,
             ) from None
         except PortalClassifyError:
             raise
         except Exception as exc:  # network, timeout, bad JSON: fallback absorbs
             attempt["status"] = None
-            attempt["error_code"] = type(exc).__name__
+            # urllib surfaces a socket timeout as TimeoutError or as
+            # URLError wrapping one; name it plainly so the retry
+            # rule and the judge facing attempt record agree.
+            reason = getattr(exc, "reason", exc)
+            timed_out = isinstance(reason, TimeoutError) or (
+                "timed out" in str(reason).lower())
+            attempt["error_code"] = ("timeout" if timed_out
+                                     else type(exc).__name__)
             raise PortalClassifyError(
-                f"Portal classify transport failure: {type(exc).__name__}"
+                f"Portal classify transport failure: {attempt['error_code']}",
+                attempt=attempt,
             ) from None
         if not isinstance(payload, dict):
             # A gateway answering 200 with a non-object body is
@@ -254,19 +274,37 @@ class PortalGemmaClassifier:
         self._deadline_at = (started + self.deadline_seconds
                              if self.deadline_seconds else None)
         attempts: list[dict] = []
-        budgets = [self.max_tokens]
-        if self.max_tokens < RETRY_MAX_TOKENS:
-            budgets.append(RETRY_MAX_TOKENS)
+        # One transient retry (429/503/timeout, same budget) and one
+        # empty reasoning retry (1024) may each fire once, bounded by
+        # the caller deadline and a three attempt ceiling.
+        queue = [self.max_tokens]
+        transient_retried = False
+        budget_raised = self.max_tokens >= RETRY_MAX_TOKENS
         last_error: PortalClassifyError | None = None
-        for budget in budgets:
+        while queue and len(attempts) < 3:
+            budget = queue.pop(0)
             try:
                 payload, attempt = self._post(prompt, budget)
             except PortalClassifyError as exc:
-                attempts.append({"max_tokens": budget, "model": MODEL_ALIAS,
-                                 "status": exc.status, "request_id": exc.request_id})
+                attempt = exc.attempt or {
+                    "max_tokens": budget, "model": MODEL_ALIAS,
+                    "status": exc.status, "request_id": exc.request_id}
+                attempts.append(attempt)
                 exc.attempts = attempts
-                # Capacity answers are the fallback's job, not a retry
-                # loop against a busy gateway (F21 429/503).
+                transient = exc.status in (429, 503) or (
+                    attempt.get("error_code") == "timeout")
+                remaining = (self._deadline_at - time.time()
+                             if self._deadline_at is not None else None)
+                if (transient and not transient_retried
+                        and len(attempts) < 3
+                        and (remaining is None or remaining > 12.0)):
+                    transient_retried = True
+                    attempt["transient_retry"] = True
+                    self.sleep(2.0 if remaining is None
+                               else min(2.0, max(0.0, remaining - 10.0)))
+                    queue.insert(0, budget)
+                    last_error = exc
+                    continue
                 raise
             content, finish_reason = _content_of(payload)
             attempt["finish_reason"] = finish_reason
@@ -280,6 +318,9 @@ class PortalGemmaClassifier:
                     last_error = PortalClassifyError(
                         f"Portal reply failed TriageReport validation: {type(exc).__name__}",
                         attempts=attempts)
+                    if not budget_raised and len(attempts) < 3:
+                        budget_raised = True
+                        queue.append(RETRY_MAX_TOKENS)
                     continue
                 return PortalResult(
                     report=report, attempts=attempts,
@@ -292,5 +333,8 @@ class PortalGemmaClassifier:
                 "Portal reply had no usable JSON "
                 f"(finish_reason={finish_reason}, content_chars={len(content)})",
                 attempts=attempts)
+            if not budget_raised and len(attempts) < 3:
+                budget_raised = True
+                queue.append(RETRY_MAX_TOKENS)
         assert last_error is not None
         raise last_error

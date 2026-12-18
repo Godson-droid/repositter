@@ -23,7 +23,7 @@ agent tooling; the SDK pipeline remains the repository proof.
 | --- | --- |
 | `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
 | `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
-| `POST /quorum` | Configured routers vote concurrently under a 75 second deadline. Dissent, failures and latency kept. |
+| `POST /quorum` | Configured routers vote concurrently under a 120 second deadline. Dissent, failures and latency kept. |
 | `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
 | `POST /demo/closed-loop` | Integrated moat flow, below. |
 | `GET /` | Built dashboard when `web/dist` is present beside the service, else health JSON. |
@@ -36,7 +36,7 @@ mode (`REPOSSITTER_DEMO_MODE=1`) overrides configured keys.
 Hardening: per client rate limits (20 model, 60 chat per minute by
 default), global model cap, concurrency cap of 4 with 503 busy,
 64 KiB body cap, strict field validation, per route deadlines
-(classify 90s, quorum and chat 75s, provider cap 60s), exact CORS
+(classify 150s, quorum and chat 120s, per attempt provider cap 75s; recorded Portal legs took 17 to 64s, and one 429/503/timeout retry at 512 tokens runs inside the deadline with attempts preserved), exact CORS
 allowlist (dashboard origin plus localhost unless disabled), security
 headers, request ids, secret and bearer scrubbing of every response,
 and logs with method, path, status and latency only.

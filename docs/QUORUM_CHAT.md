@@ -69,7 +69,7 @@ does not call a model from the browser and no key is exposed.
 
 ## Tests
 
-609 tests passing, including quorum majority with dissent preserved,
+612 tests passing, including quorum majority with dissent preserved,
 unanimous and single agreement, tie broken by precedence and stated,
 router failure tolerated, all routers failing raises, concurrent
 latency, chat grounded intents, chat explaining dissent, chat

@@ -451,7 +451,7 @@ def test_endpoint_config_env_clamps_and_cors_dedupes():
     })
     assert cfg.rate_limit_per_minute == 10000
     assert cfg.max_body_bytes == 1024
-    assert cfg.classify_deadline_seconds == 90
+    assert cfg.classify_deadline_seconds == 150
     assert cfg.cors_origins == (
         "https://godson-droid.github.io", "https://example.com")
     assert cfg.trust_proxy is True

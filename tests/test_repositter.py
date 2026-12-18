@@ -890,13 +890,55 @@ def test_portal_empty_reasoning_retries_at_1024():
 def test_portal_capacity_error_raises_for_fallback_without_key_leak():
     from repositter.portal import PortalClassifyError, PortalGemmaClassifier
     seen = []
-    clf = PortalGemmaClassifier(api_key="secret-test", opener=_portal_opener(
-        [(503, {"error": {"code": "blocked_by_gateway"}})], seen))
+    clf = PortalGemmaClassifier(api_key="secret-test", sleep=lambda _: None,
+        opener=_portal_opener(
+        [(503, {"error": {"code": "blocked_by_gateway"}}),
+         (503, {"error": {"code": "blocked_by_gateway"}})], seen))
     with pytest.raises(PortalClassifyError) as excinfo:
         clf.classify(instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
     assert excinfo.value.status == 503
+    assert [s["body"]["max_tokens"] for s in seen] == [512, 512]
+    assert len(excinfo.value.attempts) == 2
+    assert excinfo.value.attempts[0]["error_code"] == "blocked_by_gateway"
+    assert excinfo.value.attempts[0]["transient_retry"] is True
     assert "secret-test" not in str(excinfo.value)
     assert "secret-test" not in json.dumps(excinfo.value.attempts)
+
+
+def test_portal_transient_429_then_success_at_512():
+    from repositter.portal import PortalGemmaClassifier
+    seen = []
+    clf = PortalGemmaClassifier(api_key="secret-test", sleep=lambda _: None,
+        opener=_portal_opener([
+            (429, {"error": {"code": "blocked_by_gateway"}}),
+            (200, _portal_payload(json.dumps(_PORTAL_REPORT),
+                                  cid="chatcmpl-retry"))], seen))
+    result = clf.classify(instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
+    assert [s["body"]["max_tokens"] for s in seen] == [512, 512]
+    assert result.completion_id == "chatcmpl-retry"
+    assert result.attempts[0]["status"] == 429
+    assert result.attempts[1]["status"] == 200
+
+
+def test_portal_timeout_then_success_and_attempts_preserved():
+    from repositter.portal import PortalGemmaClassifier
+    seen = []
+    calls = {"n": 0}
+    ok = _portal_opener(
+        [(200, _portal_payload(json.dumps(_PORTAL_REPORT),
+                               cid="chatcmpl-after-timeout"))], seen)
+    def opener(request, timeout=None):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            seen.append({"body": json.loads(request.data.decode())})
+            raise TimeoutError("timed out")
+        return ok(request, timeout=timeout)
+    clf = PortalGemmaClassifier(api_key="secret-test", opener=opener,
+                                sleep=lambda _: None)
+    result = clf.classify(instructions="r", item=_PORTAL_ITEM, repo_slug="o/r")
+    assert result.completion_id == "chatcmpl-after-timeout"
+    assert result.attempts[0]["error_code"] == "timeout"
+    assert result.attempts[0]["transient_retry"] is True
 
 
 def test_portal_missing_key_and_route_defaults(monkeypatch):

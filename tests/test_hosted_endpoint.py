@@ -105,6 +105,26 @@ def test_config_from_env_providers_origins_and_clamps():
     assert legacy.trust_proxy is True
 
 
+def test_hosted_deadlines_cover_recorded_portal_latency():
+    # Recorded Portal legs took 17 to 64 seconds; a 60 second cap
+    # cut the primary route. Defaults must leave a retry window.
+    config = EndpointConfig.from_env({})
+    assert config.provider_timeout_seconds == 75
+    assert config.classify_deadline_seconds == 150
+    assert config.quorum_deadline_seconds == 120
+    assert config.chat_deadline_seconds == 120
+    clf = endpoint._provider_classifier("portal-gemma", 105)
+    assert clf.timeout_seconds == 75
+    assert clf.deadline_seconds == 105
+    assert clf.max_tokens == 512
+    render = (ROOT / "render.yaml").read_text()
+    for needle in ('REPOSSITTER_PROVIDER_TIMEOUT_SECONDS',
+                   'REPOSSITTER_CLASSIFY_DEADLINE_SECONDS',
+                   'REPOSSITTER_QUORUM_DEADLINE_SECONDS',
+                   'REPOSSITTER_CHAT_DEADLINE_SECONDS'):
+        assert needle in render
+
+
 def test_scrub_removes_env_keys_and_bearer_tokens():
     env = {"GROQ_API_KEY": "gsk-secret-value-123456"}
     out = scrub_secrets(

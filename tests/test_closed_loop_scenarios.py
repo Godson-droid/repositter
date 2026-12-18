@@ -408,13 +408,16 @@ def test_portal_malformed_first_reply_retries_then_recovers(bad_first):
 @pytest.mark.parametrize("status", [400, 401, 403, 404, 429, 500, 503])
 def test_portal_http_errors_raise_for_fallback_once(status):
     seen = []
+    responses = [(status, {"error": {"code": "x"}})]
+    if status in (429, 503):
+        responses.append((status, {"error": {"code": "x"}}))
     clf = portal.PortalGemmaClassifier(
-        api_key="test-key", opener=_portal_opener(
-            [(status, {"error": {"code": "x"}})], seen))
+        api_key="test-key", sleep=lambda _: None,
+        opener=_portal_opener(responses, seen))
     with pytest.raises(portal.PortalClassifyError) as excinfo:
         clf.classify(instructions="r", item=_ITEM, repo_slug="o/r")
     assert excinfo.value.status == status
-    assert len(seen) == 1                    # no retry loop on HTTP error
+    assert len(seen) == (2 if status in (429, 503) else 1)
     assert "test-key" not in str(excinfo.value)
     assert excinfo.value.attempts[0]["status"] == status
 
