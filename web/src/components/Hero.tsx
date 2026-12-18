@@ -123,7 +123,7 @@ export function Hero() {
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
             className="mt-6 block rounded-panel border border-line bg-night-850/90 p-5 shadow-card"
           >
-            <MicroLabel>Upgraded benchmark · 612 tests passing</MicroLabel>
+            <MicroLabel>Upgraded benchmark · 614 tests passing</MicroLabel>
             <p className="mt-2 text-dense leading-relaxed text-moon-300">
               90 labelled closed issues frozen before the run: preregistered v2
               ensemble <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}

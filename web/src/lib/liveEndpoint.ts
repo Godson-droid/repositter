@@ -40,7 +40,7 @@ export async function postLive(
   endpoint: string,
   path: '/classify' | '/quorum' | '/chat' | '/demo/closed-loop',
   body: unknown,
-  timeoutMs = 180000,
+  timeoutMs = 120000,
 ): Promise<LiveResult> {
   const base = normalizeEndpoint(endpoint)
   if (!base) throw new Error('endpoint must be an https URL or a localhost http URL')

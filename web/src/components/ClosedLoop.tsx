@@ -27,7 +27,7 @@ export function ClosedLoop() {
       const { payload } = await postLive(resolved.endpoint, '/demo/closed-loop', {
         repo: 'openminion/openminion', number: 0, kind: 'issue',
         title, body,
-      }, 180000)
+      }, 120000)
       setMode(liveModeLabel(payload) ||
         `Closed loop: ${String(payload.consensus_category ?? '')} with secondary ${String(payload.secondary_category ?? 'none')}, gate held, hash ${String((payload.hashes as Record<string, unknown> | undefined)?.closed_loop_core_sha256 ?? '').slice(0, 16)}`)
       setResult(JSON.stringify(payload, null, 2))
@@ -41,7 +41,7 @@ export function ClosedLoop() {
       <SectionHeading
         eyebrow="Closed loop moat demo"
         title="Profile, quorum, correction, gate and hash in one run"
-        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. Portal timeouts can make the run take about a minute."
+        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. The live quorum leg is capped at 90 seconds."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">

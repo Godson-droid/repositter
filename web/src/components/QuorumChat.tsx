@@ -83,7 +83,7 @@ export function QuorumChat() {
       const { payload } = await postLive(resolved.endpoint, '/quorum', {
         repo: 'openminion/openminion', number: 0, kind: 'issue',
         title: item.title, body: '',
-      }, 180000)
+      }, 120000)
       setQuorumMode(liveModeLabel(payload) ||
         `Live quorum: ${String(payload.consensus_category ?? '')} (${String(payload.agreement ?? '')})`)
       setQuorumLive(JSON.stringify(payload, null, 2))
@@ -100,7 +100,7 @@ export function QuorumChat() {
       <SectionHeading
         eyebrow="Multi router quorum and maintainer chat"
         title="Routers vote, dissent stays, maintainers can ask"
-        lede="Recorded run below: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Live quorum and chat now call https://repositter-classify.onrender.com by default: Portal Gemma primary, Gemini fallback, dissent and failed votes preserved. Portal timeouts can make quorum take about a minute; recorded votes remain the fallback proof. No key is exposed here." 
+        lede="Recorded run below: Gemini and Groq voted concurrently on four items, three unanimous, one Gemini 503 absorbed with the failure kept in proof. Live quorum and chat now call https://repositter-classify.onrender.com by default: Portal Gemma primary, Gemini fallback, dissent and failed votes preserved. Quorum is capped at 90 seconds with dissent and deadline failures kept; recorded votes remain the fallback proof. No key is exposed here." 
       />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <Card className="p-6 sm:p-8">

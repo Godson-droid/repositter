@@ -413,11 +413,11 @@ def classify_probes(p: Probes):
                     and bool(exc.detail.get("route_attempts"))), exc.code
     p.check(c, t, "all providers fail 502 with attempts", all_fail_502)
     def deadline():
-        out = classify_item(ITEM, "a/b", env={}, deadline_seconds=0.001,
+        out = classify_item(ITEM, "a/b", env={}, deadline_seconds=0.1,
                             providers=[("portal-gemma", FakePortal()),
                                        ("groq", FakeProvider())])
         return (out["mode"] in ("demo", "live")
-                and out["deadline_seconds"] == 0.001,
+                and out["deadline_seconds"] == 0.1,
                 f"deadline honoured, mode={out['mode']}")
     p.check(c, t, "deadline bound stated", deadline)
     def label_vocab():

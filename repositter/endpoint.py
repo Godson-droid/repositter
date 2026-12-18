@@ -7,10 +7,11 @@ issue without installing anything and without any key in the browser.
 
 Route order for ``POST /classify`` is Portal Gemma first (when
 ``CORTENSOR_API_KEY`` is set in the server environment), then Gemini,
-Groq and OpenRouter for whichever keys the server holds. Any provider
-failure (capacity 429/503, transport, unusable JSON, deadline) falls
-through to the next configured provider and every attempt is recorded
-in the response. ``POST /quorum`` votes the configured routers
+Groq and OpenRouter for whichever keys the server holds. Classify is
+hedged: Portal starts first, the next provider starts after a short
+hedge delay or immediately on Portal failure, and the first success
+wins inside a 90 second ceiling. Failed and still pending attempts are
+recorded, so a Gemini win is never presented as Portal success. ``POST /quorum`` votes the configured routers
 concurrently under a deadline. ``POST /chat`` answers grounded
 maintainer questions and classifies through the same hosted quorum;
 it never executes a GitHub write.
@@ -31,6 +32,7 @@ import mimetypes
 import os
 import re
 import threading
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import time
 import uuid
 from collections import deque
@@ -119,9 +121,9 @@ class EndpointConfig:
 
     env: dict = field(default_factory=lambda: os.environ)
     cors_origins: tuple = DEFAULT_CORS_ORIGINS
-    classify_deadline_seconds: float = 150.0
-    quorum_deadline_seconds: float = 120.0
-    chat_deadline_seconds: float = 120.0
+    classify_deadline_seconds: float = 90.0
+    quorum_deadline_seconds: float = 90.0
+    chat_deadline_seconds: float = 90.0
     rate_limit_per_minute: int = 20
     chat_rate_limit_per_minute: int = 60
     global_rate_limit_per_minute: int = 120
@@ -130,6 +132,7 @@ class EndpointConfig:
     trust_proxy: bool = False
     allow_localhost_origins: bool = True
     provider_timeout_seconds: float = 75.0
+    classify_hedge_delay_seconds: float = 20.0
     demo_fallback: bool = True
     providers: tuple | None = None
     demo_mode: bool = False
@@ -166,11 +169,11 @@ class EndpointConfig:
             env=env,
             cors_origins=tuple(origins) if origins else DEFAULT_CORS_ORIGINS,
             classify_deadline_seconds=_env_float(
-                env, "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS", 150, 5, 300),
+                env, "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS", 90, 5, 90),
             quorum_deadline_seconds=_env_float(
-                env, "REPOSSITTER_QUORUM_DEADLINE_SECONDS", 120, 5, 300),
+                env, "REPOSSITTER_QUORUM_DEADLINE_SECONDS", 90, 5, 90),
             chat_deadline_seconds=_env_float(
-                env, "REPOSSITTER_CHAT_DEADLINE_SECONDS", 120, 5, 300),
+                env, "REPOSSITTER_CHAT_DEADLINE_SECONDS", 90, 5, 90),
             rate_limit_per_minute=_env_int(
                 env, "REPOSSITTER_RATE_LIMIT_PER_MINUTE", 20, 1, 10000),
             chat_rate_limit_per_minute=_env_int(
@@ -188,7 +191,9 @@ class EndpointConfig:
                 env, "REPOSSITTER_ALLOW_LOCALHOST_ORIGINS")).strip().lower()
             not in ("0", "false", "no"),
             provider_timeout_seconds=_env_float(
-                env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 75, 5, 300),
+                env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 75, 5, 90),
+            classify_hedge_delay_seconds=_env_float(
+                env, "REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS", 20, 0, 60),
             demo_fallback=str(_env_get(
                 env, "REPOSSITTER_DEMO_FALLBACK")).strip().lower()
             not in ("0", "false", "no"),
@@ -257,8 +262,8 @@ def _provider_classifier(name: str, budget_seconds: float,
                          provider_timeout_seconds: float = 75.0):
     if name == "portal-gemma":
         # Recorded Portal legs took 17 to 64 seconds. The per attempt
-        # cap is 75 seconds; the overall budget is longer so one
-        # transient retry at 512 tokens can still run inside it.
+        # cap is 75 seconds inside the 90 second classify ceiling;
+        # hedging starts fallback sooner instead of waiting serially.
         return PortalGemmaClassifier(
             timeout_seconds=max(1.0, min(provider_timeout_seconds,
                                          budget_seconds)),
@@ -291,15 +296,23 @@ def _run_provider(name, classifier, item, repo_slug, env):
                 "report": outcome.report.model_dump(),
             }
     except Exception as exc:
-        return None, {
+        attempt = {
             "route": name, "model": PROVIDER_MODELS.get(name, ""),
             "ok": False, "seconds": round(time.time() - attempt_started, 3),
             "error": _safe_error(exc, env),
             "status": getattr(exc, "status", None),
         }
+        nested = getattr(exc, "attempts", None)
+        if nested:
+            attempt["attempts"] = nested
+        elif getattr(exc, "attempt", None):
+            attempt["attempts"] = [exc.attempt]
+        return None, attempt
     return payload, {
         "route": name, "model": payload["model"], "ok": True,
         "seconds": round(time.time() - attempt_started, 3),
+        "completion_id": payload.get("completion_id"),
+        "attempts": payload.get("attempts", []),
     }
 
 
@@ -339,26 +352,33 @@ def _portal_key_present(env):
 def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                   deadline_seconds=None, env=None, providers=None,
                   provider_timeout_seconds=None, demo_fallback=True,
-                  config=None):
-    """Classify with Portal first and a recorded fallback chain.
+                  config=None, hedge_delay_seconds=None):
+    """Hedged classify: Portal first, fallback staggered, first win.
 
-    ``portal`` and ``groq`` inject prebuilt classifiers (tests, local
-    runs). Otherwise only providers whose key is present in ``env`` are
-    attempted, in CLASSIFY_ORDER, inside one overall deadline.
+    Portal starts at once. Each later provider starts after the hedge
+    delay from the previous start, or immediately when an earlier
+    provider fails. The first successful verdict wins; providers still
+    pending at that moment are recorded as hedged out, never as a
+    success or a dissenting vote. Total wall clock is capped at 90s.
     """
     if config is not None:
         env = config.env if env is None else env
         deadline_seconds = deadline_seconds or config.classify_deadline_seconds
         provider_timeout_seconds = (provider_timeout_seconds
                                     or config.provider_timeout_seconds)
+        hedge_delay_seconds = (config.classify_hedge_delay_seconds
+                               if hedge_delay_seconds is None
+                               else hedge_delay_seconds)
         demo_fallback = demo_fallback and config.demo_fallback
         if (config.demo and portal is None and groq is None
                 and providers is None):
             started = time.time()
             return _demo_classify(item, repo_slug, started,
-                                  float(deadline_seconds or 150.0))
+                                  min(90.0, float(deadline_seconds or 90.0)))
     env = os.environ if env is None else env
-    deadline = float(deadline_seconds or 150.0)
+    deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
+    hedge_delay = max(0.0, float(
+        20.0 if hedge_delay_seconds is None else hedge_delay_seconds))
     started = time.time()
     if providers is not None:
         chain = list(providers)
@@ -381,41 +401,108 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
             "No classify provider key is configured on the server. Set "
             "CORTENSOR_API_KEY (Portal Gemma, primary) or GEMINI_API_KEY, "
             "GROQ_API_KEY or OPENROUTER_API_KEY in the server environment.")
-    attempts = []
-    for index, (name, classifier) in enumerate(chain):
+
+    attempts = [None] * len(chain)
+    futures = {}
+    started_at = {}
+    next_index = 0
+    executor = ThreadPoolExecutor(max_workers=len(chain),
+                                  thread_name_prefix="repositter-classify")
+
+    def launch(index):
+        name, classifier = chain[index]
         remaining = deadline - (time.time() - started)
-        if remaining <= 0:
-            attempts.append({"route": name, "ok": False,
-                             "error": "deadline exceeded before attempt"})
-            break
-        later = len(chain) - index - 1
-        # Reserve fallback time, but let Portal use a retry window:
-        # 75 second attempt cap plus up to 60 seconds for one
-        # transient retry, inside the 150 second classify deadline.
-        budget = remaining if not later else max(
-            5.0, remaining - min(45.0, 20.0 * later))
-        budget = min(budget, remaining)
-        if provider_timeout_seconds:
-            cap = float(provider_timeout_seconds)
-            if name == "portal-gemma":
-                cap += 60.0
-            budget = min(budget, cap)
+        budget = max(0.1, remaining)
         clf = classifier or _provider_classifier(
             name, budget,
             provider_timeout_seconds=float(provider_timeout_seconds or 75.0))
-        payload, attempt = _run_provider(name, clf, item, repo_slug, env)
-        attempts.append(attempt)
-        if payload is not None:
-            return {
-                "ok": True, "live": True, "mode": "live",
-                "seconds": round(time.time() - started, 3),
-                "deadline_seconds": deadline,
-                "fallback_used": index > 0,
-                "fallback_from": [a for a in attempts if not a["ok"]],
-                "demo": False,
-                "route_attempts": attempts,
-                **payload,
-            }
+        started_at[index] = time.time()
+        futures[executor.submit(_run_provider, name, clf, item,
+                                repo_slug, env)] = index
+
+    def pending_attempt(index, reason):
+        name = chain[index][0]
+        return {"route": name, "model": PROVIDER_MODELS.get(name, ""),
+                "ok": False, "status": None,
+                "seconds": round(time.time() - started_at[index], 3),
+                "error": reason, "hedged_out": True}
+
+    try:
+        launch(0)
+        next_index = 1
+        next_launch_at = started + hedge_delay
+        while True:
+            now = time.time()
+            elapsed = now - started
+            if elapsed >= deadline:
+                break
+            timeout = deadline - elapsed
+            if next_index < len(chain):
+                timeout = min(timeout, max(0.0, next_launch_at - now))
+            done, _ = wait(list(futures), timeout=max(0.0, timeout),
+                           return_when=FIRST_COMPLETED)
+            winner = None
+            failed = False
+            for future in done:
+                index = futures.pop(future)
+                payload, attempt = future.result()
+                attempts[index] = attempt
+                if payload is not None and winner is None:
+                    winner = (index, payload)
+                elif payload is None:
+                    failed = True
+            if winner is not None:
+                index, payload = winner
+                for pending_index in list(futures.values()):
+                    attempts[pending_index] = pending_attempt(
+                        pending_index,
+                        "still pending when a hedged provider succeeded; "
+                        "not counted as success or dissent")
+                for unstarted in range(next_index, len(chain)):
+                    attempts[unstarted] = {
+                        "route": chain[unstarted][0],
+                        "model": PROVIDER_MODELS.get(chain[unstarted][0], ""),
+                        "ok": False, "status": None, "seconds": 0.0,
+                        "error": "not started before hedged winner",
+                        "hedged_out": True}
+                return {
+                    "ok": True, "live": True, "mode": "live",
+                    "seconds": round(time.time() - started, 3),
+                    "deadline_seconds": deadline,
+                    "hedged": len(chain) > 1,
+                    "hedge_delay_seconds": hedge_delay,
+                    "winner_route": chain[index][0],
+                    "fallback_used": index > 0,
+                    "fallback_from": [a for a in attempts[:index]
+                                      if a and not a["ok"]],
+                    "demo": False,
+                    "route_attempts": attempts,
+                    **payload,
+                }
+            if next_index < len(chain) and (
+                    failed or time.time() >= next_launch_at):
+                launch(next_index)
+                next_index += 1
+                next_launch_at = time.time() + hedge_delay
+                continue
+            if not futures and next_index >= len(chain):
+                break
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
+
+    for index in list(futures.values()):
+        if attempts[index] is None:
+            attempts[index] = pending_attempt(
+                index, f"deadline exceeded after {deadline:g}s; "
+                       "attempt not counted")
+    for index in range(next_index, len(chain)):
+        if attempts[index] is None:
+            attempts[index] = {
+                "route": chain[index][0],
+                "model": PROVIDER_MODELS.get(chain[index][0], ""),
+                "ok": False, "status": None, "seconds": 0.0,
+                "error": "deadline exceeded before attempt"}
+    attempts = [a for a in attempts if a is not None]
     elapsed = time.time() - started
     raise ProviderUnavailable(
         scrub_secrets(attempts, env),
@@ -480,7 +567,7 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
         if config.demo and routers is None:
             return demo_quorum(item, repo_slug)
     env = os.environ if env is None else env
-    deadline = float(deadline_seconds or 120.0)
+    deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
     if routers is None:
         routers = env_routers(env=env, timeout_seconds=deadline)
     if not routers:
@@ -765,6 +852,8 @@ def health_payload(config: EndpointConfig) -> dict:
             "classify_deadline_seconds": config.classify_deadline_seconds,
             "quorum_deadline_seconds": config.quorum_deadline_seconds,
             "chat_deadline_seconds": config.chat_deadline_seconds,
+            "classify_hedge_delay_seconds":
+                config.classify_hedge_delay_seconds,
             "rate_limit_per_minute": config.rate_limit_per_minute,
             "chat_rate_limit_per_minute": config.chat_rate_limit_per_minute,
             "max_concurrent": config.max_concurrent,

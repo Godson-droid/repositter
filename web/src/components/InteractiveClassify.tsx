@@ -48,7 +48,7 @@ export function InteractiveClassify() {
         kind: report.item_kind,
         title: customTitle.trim() || report.title,
         body: customBody.trim() || report.summary,
-      }, 180000)
+      }, 120000)
       setLiveMode(liveModeLabel(payload))
       setLive(JSON.stringify(payload, null, 2))
     } catch (err) {
@@ -80,7 +80,7 @@ export function InteractiveClassify() {
       <SectionHeading
         eyebrow="Live classify, replay as fallback"
         title="Classify a real item live, or paste your own"
-        lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal can be slow or time out, so a live verdict may take about a minute before Gemini answers; that latency is shown, not hidden. No key lives in this page. Recorded replay stays available if the service is unreachable."
+        lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal starts first; Gemini hedges in after 20 seconds if Portal is still pending, first success wins inside 90 seconds, and pending Portal is recorded as hedged out, not success. No key lives in this page. Recorded replay stays available if the service is unreachable."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">

@@ -106,22 +106,27 @@ def test_config_from_env_providers_origins_and_clamps():
 
 
 def test_hosted_deadlines_cover_recorded_portal_latency():
-    # Recorded Portal legs took 17 to 64 seconds; a 60 second cap
-    # cut the primary route. Defaults must leave a retry window.
-    config = EndpointConfig.from_env({})
+    # Portal legs took 17 to 64 seconds, but serial retry plus
+    # fallback exceeded judge patience. Hedge instead, cap at 90.
+    config = EndpointConfig.from_env({
+        "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS": "150",
+        "REPOSSITTER_QUORUM_DEADLINE_SECONDS": "120",
+        "REPOSSITTER_CHAT_DEADLINE_SECONDS": "120"})
     assert config.provider_timeout_seconds == 75
-    assert config.classify_deadline_seconds == 150
-    assert config.quorum_deadline_seconds == 120
-    assert config.chat_deadline_seconds == 120
-    clf = endpoint._provider_classifier("portal-gemma", 105)
+    assert config.classify_deadline_seconds == 90
+    assert config.quorum_deadline_seconds == 90
+    assert config.chat_deadline_seconds == 90
+    assert config.classify_hedge_delay_seconds == 20
+    clf = endpoint._provider_classifier("portal-gemma", 90)
     assert clf.timeout_seconds == 75
-    assert clf.deadline_seconds == 105
+    assert clf.deadline_seconds == 90
     assert clf.max_tokens == 512
     render = (ROOT / "render.yaml").read_text()
     for needle in ('REPOSSITTER_PROVIDER_TIMEOUT_SECONDS',
                    'REPOSSITTER_CLASSIFY_DEADLINE_SECONDS',
                    'REPOSSITTER_QUORUM_DEADLINE_SECONDS',
-                   'REPOSSITTER_CHAT_DEADLINE_SECONDS'):
+                   'REPOSSITTER_CHAT_DEADLINE_SECONDS',
+                   'REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS'):
         assert needle in render
 
 
@@ -383,6 +388,40 @@ def test_classify_falls_back_from_portal_and_scrubs_error():
     assert out["route_attempts"][0]["route"] == "portal-gemma"
     assert out["route_attempts"][0]["ok"] is False
     assert "abcdefgh12345678" not in json.dumps(out)
+
+
+def test_classify_hedges_fallback_while_portal_pending():
+    import time as _time
+    class _SlowPortal:
+        def classify(self, *, instructions, item, repo_slug):
+            _time.sleep(0.4)
+            raise RuntimeError("portal late failure")
+    started = _time.time()
+    out = classify_item(ITEM, "o/r", portal=_SlowPortal(),
+                        groq=_FakeGroq(), env={}, deadline_seconds=2,
+                        hedge_delay_seconds=0.05)
+    assert _time.time() - started < 0.3
+    assert out["route"] == "groq" and out["winner_route"] == "groq"
+    assert out["fallback_used"] is True and out["hedged"] is True
+    portal_attempt = out["route_attempts"][0]
+    assert portal_attempt["ok"] is False
+    assert portal_attempt["hedged_out"] is True
+    assert "not counted as success or dissent" in portal_attempt["error"]
+
+
+def test_classify_portal_fast_win_does_not_start_fallback():
+    from repositter.portal import PortalResult
+    class _FastPortal:
+        def classify(self, *, instructions, item, repo_slug):
+            return PortalResult(report=report(), model="gemma4",
+                completion_id="chatcmpl-test", attempts=[{"status": 200}])
+    out = classify_item(ITEM, "o/r", portal=_FastPortal(),
+                        groq=_FakeGroq(), env={}, deadline_seconds=2,
+                        hedge_delay_seconds=1)
+    assert out["route"] == "portal-gemma"
+    assert out["fallback_used"] is False
+    assert out["route_attempts"][0]["completion_id"] == "chatcmpl-test"
+    assert "not started" in out["route_attempts"][1]["error"]
 
 
 def test_classify_all_routes_fail_is_error_never_demo_substitute():
