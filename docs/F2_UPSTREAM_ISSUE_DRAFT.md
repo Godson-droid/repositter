@@ -2,8 +2,7 @@
 
 Filed 2026-12-18 as
 https://github.com/openminion/openminion/issues/1275 after duplicate
-search. Related issue 329 is closed and issue 1159 is distinct. No
-maintainer confirmation is claimed. Per CONTRIBUTING as recorded for
+search. Related issue 329 is closed and issue 1159 is distinct. No maintainer confirmation of the remaining gap is claimed. Per CONTRIBUTING as recorded for
 issue 1230, maintainers validate first and describe the smallest
 accepted scope; offer a focused PR only after that. The filed text is
 preserved below.
@@ -14,6 +13,16 @@ on 0.1.27 project ingest without it fails with INVALID_ARGUMENT
 "project ingest requires repository_root", and a non git directory
 fails with "repository_root must identify a local Git checkout".
 With a git checkout it reproduces exactly as below.
+
+Correction after maintainer review: the broad list invisibility claim
+below is withdrawn. A repository qualified `skill list` exposes the
+pending skill on openminion 0.1.27. The remaining narrow gap is the
+default list and versionless show, validate and debug lookup returning
+no skills or NOT_FOUND without pointing to the repository qualified
+view or admission step. Evidence:
+https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
+The original filed text is preserved below as history, not as the
+current claim.
 
 ---
 

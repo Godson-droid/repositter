@@ -12,8 +12,14 @@ approved resume with exactly one mock write and zero real GitHub writes
 (`runs/run-0127-propose-resume-proof/`), offline evidence verifier with
 23/23 checks, findings confirmation matrix in
 docs/FINDINGS_CONFIRMATION_MATRIX.md, F2 filed as openminion issue
-1275 after duplicate search (related 329 closed, 1159 distinct, no
-maintainer confirmation claimed), dashboard Classify live against a
+1275 after duplicate search (related 329 closed, 1159 distinct;
+maintainer review narrowed F2, broad list invisibility withdrawn
+because a repository qualified `skill list` exposes the pending skill
+on 0.1.27, remaining narrow gap is default list and versionless lookup
+returning no skills or `NOT_FOUND` without pointing to that view or
+admission, evidence
+https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
+no maintainer confirmation of the remaining gap claimed), dashboard Classify live against a
 locally run endpoint, and Portal/Gemma documented as F21 (signed in key created;
 Low token budgets returned empty reasoning. Raising the budget fixed it: at max_tokens 512 Gemma returned usable bug JSON ({"label":"bug","confidence":0.95,"reason":"crash"}, chatcmpl-264) and at max_tokens 1024 it returned usable docs JSON (chatcmpl-607), while max_tokens 128 stayed empty with finish_reason length (chatcmpl-43). Usable Gemma classification is proven in the Portal playground. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. Earlier 429 and 503 capacity responses remain part of finding F21.)
 

@@ -6,7 +6,7 @@ const HEADLINES: string[] = [
   'The Groq free tier token per minute limit is spent in seconds by the SDK helper call bursts; a token bucket pacer in the relay fixed it.',
   'The memctl CLI could not run in the standard layout; filed as issue 805, maintainer confirmed, fix delivered as pull request 815.',
   'Typed outputs are fragile with small free models; an orchestrator side salvage extracts the first balanced JSON object.',
-  'An ingested skill is invisible until admitted, and nothing in the product says so.',
+  'A pending skill is exposed by repository qualified list, but default list and versionless lookup still return no skills or NOT_FOUND without pointing there.',
 ]
 
 export function Headlines() {

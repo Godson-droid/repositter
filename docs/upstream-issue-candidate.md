@@ -10,6 +10,16 @@ root; filed text in docs/F2_UPSTREAM_ISSUE_DRAFT.md, confirmation
 status in docs/FINDINGS_CONFIRMATION_MATRIX.md. No maintainer
 confirmation is claimed.
 
+Correction after maintainer review: the broad list invisibility claim
+below is withdrawn. A repository qualified `skill list` exposes the
+pending skill on openminion 0.1.27. The remaining narrow gap is the
+default list and versionless show, validate and debug lookup returning
+no skills or NOT_FOUND without pointing to the repository qualified
+view or admission step. Evidence:
+https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
+The original filed text is preserved below as history, not as the
+current claim.
+
 ## Reproduction
 
 With openminion 0.1.27 and a fresh project home:

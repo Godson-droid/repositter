@@ -49,7 +49,18 @@ first-hand during this project; request counts come from the relay log
 - Note: environment-specific, but the error message sends you to the
   wrong layer. A clearer httpx/SDK error would save real debugging time.
 
-### F2. Skill lifecycle: an ingested skill is invisible until admitted, and the errors do not say so
+### F2. Skill lifecycle: default list and versionless lookup miss a pending skill
+
+Correction after maintainer review on issue 1275: the broad claim that
+an ingested skill is invisible in `skill list` until admitted is
+withdrawn. A repository qualified `skill list` exposes the pending
+skill on openminion 0.1.27. The remaining narrow gap is that the
+default list and versionless show, validate and debug lookup return no
+skills or `NOT_FOUND` without pointing to the repository qualified view
+or the admission step. Evidence:
+https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
+The original reproduction below is preserved as the path that produced
+the overbroad claim.
 
 Reproduced end to end with `openminion skill` CLI against a project home:
 
@@ -78,11 +89,13 @@ Reproduced end to end with `openminion skill` CLI against a project home:
    (`d39f44de...` for project scope, `5684b201...` for global), so the
    hash printed by a failed first ingest cannot be reused.
 
-- Expected: ingest output (or `skill list`) would show the skill as
-  pending admission, and NOT_FOUND errors would distinguish "missing"
-  from "exists but not admitted / not visible in this scope".
-- Actual: a successfully ingested skill is indistinguishable from a
-  missing one until you read the plugin source. The full path
+- Expected: the default list and versionless lookup would point to
+  the repository qualified pending view and admission step, and
+  NOT_FOUND errors would distinguish "missing" from "exists but not
+  admitted / not visible in this scope".
+- Actual, narrowed: repository qualified list does expose the pending
+  skill. Default list and versionless lookup still make it look missing
+  and do not name that qualified view. The full path
   (ingest as global, remove on conflict, admit with verification
   evidence) does work, and is documented in the README.
 - Minor: ingest also emits six `parse.warning:h2_flattened_into_parent`
@@ -936,7 +949,7 @@ chronology and not presented as current.
 | Finding | Status | Audit note |
 | --- | --- | --- |
 | F1 NO_PROXY IPv6 | reproduced, fixed | Recurred on 0.1.27; run.py normalizes the bypass list. |
-| F2 skill admission invisibility | reproduced, workaround fixed, filed upstream | judge_setup.py performs ingest and admit; filed as issue 1275 on 2026-12-18 after duplicate search, related 329 closed and 1159 distinct; no maintainer confirmation claimed. |
+| F2 default list and versionless lookup miss pending skill | narrowed after maintainer review, workaround fixed, filed upstream | Broad list invisibility withdrawn: repository qualified list exposes pending skill on 0.1.27. Remaining gap is default list and versionless lookup returning no skills or NOT_FOUND without pointing to qualified view or admission. Filed as issue 1275, evidence comment 7831659403; no maintainer confirmation of remaining gap claimed. |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | reproduced, fixed | Buffered relay; failed run kept as evidence. |
 | F4 telemetry omits content | reproduced | No SDK change observed; capture relay remains the workaround. |
 | F5 typed output fragility | reproduced, fixed | Salvage plus identity restamp on both classify routes. |

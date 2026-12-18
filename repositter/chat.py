@@ -52,8 +52,12 @@ FACTS = {
         "reported, 2 historical. Upstream: issue 805 with fix pull "
         "request 815 merged, issue 1230 on tool names leaking into "
         "submit_output only calls with redacted evidence replied, and "
-        "F2 issue 1275 on skill admission invisibility filed after "
-        "duplicate search."),
+        "F2 issue 1275 narrowed after maintainer review: repository "
+        "qualified skill list exposes the pending skill on 0.1.27, so "
+        "the broad list invisibility claim is withdrawn. Remaining "
+        "gap is default list and versionless lookup returning no "
+        "skills or NOT_FOUND without pointing to that view or "
+        "admission."),
     "gate": (
         "Every GitHub write is held at the approval gate. Propose held "
         "with zero writes on SDK 0.1.27; approved resume executed "

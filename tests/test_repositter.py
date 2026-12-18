@@ -1064,6 +1064,8 @@ def test_chat_grounded_intents():
     assert chat_reply("apply the label now")["intent"]=="gate"
     assert "never" in chat_reply("help")["reply"].lower()
     assert chat_reply("findings?")["intent"]=="findings"
+    assert "repository qualified" in chat_reply("findings?")["reply"]
+    assert "broad list invisibility claim is withdrawn" in chat_reply("findings?")["reply"]
 
 def test_chat_explains_last_verdict_with_dissent():
     from repositter.chat import chat_reply

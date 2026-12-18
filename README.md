@@ -302,10 +302,17 @@ tool names leaking into submit_output only internal calls on Groq.
 Maintainer review narrowed the attribution: the schema errors match
 two different structured shapes, not one Decision request, and that
 narrowing is accepted on the issue with redacted relay evidence, no
-reconstruction and no paid rerun. Finding F2, skill admission invisibility, was filed upstream as
+reconstruction and no paid rerun. Finding F2 was filed upstream as
 [openminion issue 1275](https://github.com/openminion/openminion/issues/1275)
 on 2026-12-18 after duplicate search; related issue 329 is closed and
-issue 1159 is distinct. No maintainer confirmation is claimed.
+issue 1159 is distinct. Maintainer review then narrowed F2, and the
+broad list invisibility claim is withdrawn: a repository qualified
+`skill list` exposes the pending skill on 0.1.27. The remaining narrow
+gap is the default list and versionless show, validate and debug lookup
+returning no skills or `NOT_FOUND` without pointing to the repository
+qualified view or the admission step. Evidence:
+https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403
+No maintainer confirmation of the remaining gap is claimed.
 
 
 ## Labelled benchmark and live endpoint

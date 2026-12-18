@@ -28,11 +28,11 @@ not endorsement of RepoSitter or its findings.
 | --- | --- | --- |
 | Tool names in agent instructions leak into SDK internal structured decision calls, Groq rejects with HTTP 400 tool_use_failed (F19 mechanism, diagnosed on 0.1.27) | Filed as https://github.com/openminion/openminion/issues/1230 on 2026-12-17. Maintainer wireindevice replied twice the same day, narrowed the attribution (two schema shapes, request bodies not retained, no reconstruction, no paid rerun), and kept the investigation and provider brain hold on the maintainer side. Narrowed evidence reply posted with redacted relay artifact referenced by hash. | Issue 1230 and its comments; local runs `runs/run-0127-retest2` to `runs/run-0127-retest5`, relay log error codes. |
 
-| F2 skill ingest succeeds but list, show, validate and debug report NOT_FOUND until admission | Filed as https://github.com/openminion/openminion/issues/1275 on 2026-12-18 after duplicate search. Related issue 329 is closed and issue 1159 is distinct. Reproduced again locally on openminion 0.1.27 in a fresh home: project ingest with `--repository-root` pointing at a git checkout returned ok true, skill id `triage_rubric`, version hash and warning `admission.pending`; `skill list` then printed no skills found and `skill show triage_rubric` returned NOT_FOUND. No maintainer confirmation is claimed. | Issue 1275; local reproduction in `docs/F2_UPSTREAM_ISSUE_DRAFT.md`; FINDINGS.md F2; `scripts/judge_setup.py` carries the working ingest and admit path. |
+| F2 default list and versionless lookup miss a pending skill | Filed as https://github.com/openminion/openminion/issues/1275 on 2026-12-18 after duplicate search. Related issue 329 is closed and issue 1159 is distinct. Maintainer review narrowed the finding and the broad list invisibility claim is withdrawn: a repository qualified `skill list` exposes the pending skill on openminion 0.1.27. The remaining narrow gap is the default list and versionless show, validate and debug lookup returning no skills or NOT_FOUND without pointing to the repository qualified view or admission step. No maintainer confirmation of the remaining gap is claimed. | Issue 1275 and evidence https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403; FINDINGS.md F2; `scripts/judge_setup.py` carries the working ingest and admit path. |
 
-Engaged and narrowed on issue 1230 is stronger than self reported and
-weaker than confirmed. Issue 1275 is newly filed and is not presented
-as maintainer confirmed. The workarounds are RepoSitter side and are
+Engaged and narrowed on issues 1230 and 1275 is stronger than self
+reported and weaker than confirmed. Neither remaining claim is
+presented as maintainer confirmed. The workarounds are RepoSitter side and are
 not presented as upstream fixes.
 
 ## Self reported, reproduced locally with artifacts
@@ -68,6 +68,6 @@ not presented as upstream fixes.
 
 22 numbered findings: 1 maintainer confirmed with merged fix, 2 filed
 upstream without maintainer confirmation (issue 1230 engaged and
-narrowed; F2 issue 1275 newly filed after duplicate search), 17 self
+narrowed; F2 issue 1275 narrowed with broad list claim withdrawn), 17 self
 reported with local artifacts, 2 historical. Any surface claiming more maintainer
 confirmation than this matrix is wrong.
