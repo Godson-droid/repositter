@@ -1,6 +1,7 @@
-# Whitelist: only the hosted service enters the image. Everything else,
-# including any local .env, runs, dashboard build and agent state, stays
-# out by construction.
+# Whitelist: only the hosted service and the dashboard source enter the
+# build context. Everything else, including any local .env, runs,
+# agent state and prebuilt dashboard output, stays out by construction.
+# web/dist is built inside the image from committed source.
 *
 !Dockerfile
 !requirements-hosted.txt
@@ -9,8 +10,11 @@
 !scripts/
 !scripts/classify_server.py
 !web/
-!web/dist/
-!web/dist/**
+!web/**
+web/node_modules/
+web/node_modules/**
+web/dist/
+web/dist/**
 **/__pycache__
 **/*.pyc
 **/.env*

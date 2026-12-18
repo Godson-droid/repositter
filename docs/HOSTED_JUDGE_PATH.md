@@ -75,8 +75,10 @@ an account action for the owner. Everything else is prepared.
 
 1. Push this repository tree to GitHub main, including `render.yaml`,
    `Dockerfile`, `.dockerignore`, `requirements-hosted.txt`,
-   `repositter/`, `scripts/classify_server.py` and the rebuilt
-   `web/dist` dashboard.
+   `repositter/`, `scripts/classify_server.py` and the `web/` dashboard
+   source. `web/dist` is not committed; the multi stage Dockerfile
+   builds it from committed source inside the image, so a clean
+   checkout deploys with no local prebuild.
 2. In Render, New, Blueprint, select the repository. The blueprint
    creates web service `repositter-classify`, Docker runtime, free
    plan, health check `/health`, auto deploy off.
