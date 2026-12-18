@@ -425,12 +425,19 @@ def test_deploy_files_ship_no_key_and_no_broad_copy():
     dockerfile = (ROOT / "Dockerfile").read_text()
     assert "USER repositter" in dockerfile
     assert "requirements-hosted.txt" in dockerfile
-    assert "COPY web/dist/" in dockerfile
+    # web/dist is not committed: the dashboard is built from committed
+    # source in a Node stage and copied into the Python runtime, so a
+    # clean checkout builds with no local prebuild.
+    assert "FROM node:" in dockerfile and "AS web-build" in dockerfile
+    assert "npm ci" in dockerfile and "vite build" in dockerfile
+    assert "COPY --from=web-build /build/web/dist/ ./web/dist/" in dockerfile
     assert "COPY . " not in dockerfile and "COPY ./" not in dockerfile
     assert "HEALTHCHECK" in dockerfile and "/health" in dockerfile
     dockerignore = (ROOT / ".dockerignore").read_text()
     assert "\n*\n" in dockerignore and "**/.env*" in dockerignore
-    assert "!web/dist/**" in dockerignore
+    assert "!web/**" in dockerignore
+    assert "web/node_modules/**" in dockerignore
+    assert "web/dist/**" in dockerignore
     render = (ROOT / "render.yaml").read_text()
     assert "healthCheckPath: /health" in render
     assert render.count("sync: false") == 4
