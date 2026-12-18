@@ -30,9 +30,9 @@ import hashlib
 import json
 import mimetypes
 import os
+import queue
 import re
 import threading
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import time
 import uuid
 from collections import deque
@@ -275,7 +275,7 @@ def _provider_classifier(name: str, budget_seconds: float,
 
 
 def _run_provider(name, classifier, item, repo_slug, env):
-    attempt_started = time.time()
+    attempt_started = time.monotonic()
     try:
         if name == "portal-gemma":
             result = classifier.classify(
@@ -298,7 +298,7 @@ def _run_provider(name, classifier, item, repo_slug, env):
     except Exception as exc:
         attempt = {
             "route": name, "model": PROVIDER_MODELS.get(name, ""),
-            "ok": False, "seconds": round(time.time() - attempt_started, 3),
+            "ok": False, "seconds": round(time.monotonic() - attempt_started, 3),
             "error": _safe_error(exc, env),
             "status": getattr(exc, "status", None),
         }
@@ -310,7 +310,7 @@ def _run_provider(name, classifier, item, repo_slug, env):
         return None, attempt
     return payload, {
         "route": name, "model": payload["model"], "ok": True,
-        "seconds": round(time.time() - attempt_started, 3),
+        "seconds": round(time.monotonic() - attempt_started, 3),
         "completion_id": payload.get("completion_id"),
         "attempts": payload.get("attempts", []),
     }
@@ -372,14 +372,14 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
         demo_fallback = demo_fallback and config.demo_fallback
         if (config.demo and portal is None and groq is None
                 and providers is None):
-            started = time.time()
+            started = time.monotonic()
             return _demo_classify(item, repo_slug, started,
                                   min(90.0, float(deadline_seconds or 90.0)))
     env = os.environ if env is None else env
     deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
     hedge_delay = max(0.0, float(
         20.0 if hedge_delay_seconds is None else hedge_delay_seconds))
-    started = time.time()
+    started = time.monotonic()
     if providers is not None:
         chain = list(providers)
     else:
@@ -403,94 +403,110 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
             "GROQ_API_KEY or OPENROUTER_API_KEY in the server environment.")
 
     attempts = [None] * len(chain)
-    futures = {}
+    pending = set()
     started_at = {}
     next_index = 0
-    executor = ThreadPoolExecutor(max_workers=len(chain),
-                                  thread_name_prefix="repositter-classify")
+    results = queue.Queue()
 
     def launch(index):
+        # Provider construction and calls run on daemon threads. A
+        # hanging provider can therefore never hold the response, the
+        # handler thread, or the concurrency slot past the deadline.
         name, classifier = chain[index]
-        remaining = deadline - (time.time() - started)
-        budget = max(0.1, remaining)
-        clf = classifier or _provider_classifier(
-            name, budget,
-            provider_timeout_seconds=float(provider_timeout_seconds or 75.0))
-        started_at[index] = time.time()
-        futures[executor.submit(_run_provider, name, clf, item,
-                                repo_slug, env)] = index
+        started_at[index] = time.monotonic()
+        pending.add(index)
+
+        def worker():
+            try:
+                remaining = deadline - (time.monotonic() - started)
+                clf = classifier or _provider_classifier(
+                    name, max(0.1, remaining),
+                    provider_timeout_seconds=float(
+                        provider_timeout_seconds or 75.0))
+                payload, attempt = _run_provider(
+                    name, clf, item, repo_slug, env)
+            except Exception as exc:  # construction failure is an attempt
+                payload = None
+                attempt = {
+                    "route": name,
+                    "model": PROVIDER_MODELS.get(name, ""),
+                    "ok": False, "status": getattr(exc, "status", None),
+                    "seconds": round(
+                        time.monotonic() - started_at[index], 3),
+                    "error": _safe_error(exc, env)}
+            results.put((index, payload, attempt))
+
+        threading.Thread(
+            target=worker, daemon=True,
+            name=f"repositter-classify-{name}").start()
 
     def pending_attempt(index, reason):
         name = chain[index][0]
         return {"route": name, "model": PROVIDER_MODELS.get(name, ""),
                 "ok": False, "status": None,
-                "seconds": round(time.time() - started_at[index], 3),
+                "seconds": round(time.monotonic() - started_at[index], 3),
                 "error": reason, "hedged_out": True}
 
-    try:
-        launch(0)
-        next_index = 1
-        next_launch_at = started + hedge_delay
-        while True:
-            now = time.time()
-            elapsed = now - started
-            if elapsed >= deadline:
-                break
-            timeout = deadline - elapsed
-            if next_index < len(chain):
-                timeout = min(timeout, max(0.0, next_launch_at - now))
-            done, _ = wait(list(futures), timeout=max(0.0, timeout),
-                           return_when=FIRST_COMPLETED)
-            winner = None
-            failed = False
-            for future in done:
-                index = futures.pop(future)
-                payload, attempt = future.result()
-                attempts[index] = attempt
-                if payload is not None and winner is None:
-                    winner = (index, payload)
-                elif payload is None:
-                    failed = True
-            if winner is not None:
-                index, payload = winner
-                for pending_index in list(futures.values()):
-                    attempts[pending_index] = pending_attempt(
-                        pending_index,
-                        "still pending when a hedged provider succeeded; "
-                        "not counted as success or dissent")
-                for unstarted in range(next_index, len(chain)):
-                    attempts[unstarted] = {
-                        "route": chain[unstarted][0],
-                        "model": PROVIDER_MODELS.get(chain[unstarted][0], ""),
-                        "ok": False, "status": None, "seconds": 0.0,
-                        "error": "not started before hedged winner",
-                        "hedged_out": True}
-                return {
-                    "ok": True, "live": True, "mode": "live",
-                    "seconds": round(time.time() - started, 3),
-                    "deadline_seconds": deadline,
-                    "hedged": len(chain) > 1,
-                    "hedge_delay_seconds": hedge_delay,
-                    "winner_route": chain[index][0],
-                    "fallback_used": index > 0,
-                    "fallback_from": [a for a in attempts[:index]
-                                      if a and not a["ok"]],
-                    "demo": False,
-                    "route_attempts": attempts,
-                    **payload,
-                }
-            if next_index < len(chain) and (
-                    failed or time.time() >= next_launch_at):
-                launch(next_index)
-                next_index += 1
-                next_launch_at = time.time() + hedge_delay
-                continue
-            if not futures and next_index >= len(chain):
-                break
-    finally:
-        executor.shutdown(wait=False, cancel_futures=True)
+    launch(0)
+    next_index = 1
+    next_launch_at = started + hedge_delay
+    while pending or next_index < len(chain):
+        now = time.monotonic()
+        elapsed = now - started
+        if elapsed >= deadline:
+            break
+        timeout = deadline - elapsed
+        if next_index < len(chain):
+            timeout = min(timeout, max(0.0, next_launch_at - now))
+        winner = None
+        failed = False
+        try:
+            index, payload, attempt = results.get(
+                timeout=max(0.0, timeout))
+        except queue.Empty:
+            pass
+        else:
+            pending.discard(index)
+            attempts[index] = attempt
+            if payload is not None:
+                winner = (index, payload)
+            else:
+                failed = True
+        if winner is not None:
+            index, payload = winner
+            for pending_index in list(pending):
+                attempts[pending_index] = pending_attempt(
+                    pending_index,
+                    "still pending when a hedged provider succeeded; "
+                    "not counted as success or dissent")
+            for unstarted in range(next_index, len(chain)):
+                attempts[unstarted] = {
+                    "route": chain[unstarted][0],
+                    "model": PROVIDER_MODELS.get(chain[unstarted][0], ""),
+                    "ok": False, "status": None, "seconds": 0.0,
+                    "error": "not started before hedged winner",
+                    "hedged_out": True}
+            return {
+                "ok": True, "live": True, "mode": "live",
+                "seconds": round(time.monotonic() - started, 3),
+                "deadline_seconds": deadline,
+                "hedged": len(chain) > 1,
+                "hedge_delay_seconds": hedge_delay,
+                "winner_route": chain[index][0],
+                "fallback_used": index > 0,
+                "fallback_from": [a for a in attempts[:index]
+                                  if a and not a["ok"]],
+                "demo": False,
+                "route_attempts": attempts,
+                **payload,
+            }
+        if next_index < len(chain) and (
+                failed or time.monotonic() >= next_launch_at):
+            launch(next_index)
+            next_index += 1
+            next_launch_at = time.monotonic() + hedge_delay
 
-    for index in list(futures.values()):
+    for index in list(pending):
         if attempts[index] is None:
             attempts[index] = pending_attempt(
                 index, f"deadline exceeded after {deadline:g}s; "
@@ -503,7 +519,7 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 "ok": False, "status": None, "seconds": 0.0,
                 "error": "deadline exceeded before attempt"}
     attempts = [a for a in attempts if a is not None]
-    elapsed = time.time() - started
+    elapsed = time.monotonic() - started
     raise ProviderUnavailable(
         scrub_secrets(attempts, env),
         message=("Every configured classify provider failed or exceeded "
@@ -523,7 +539,7 @@ def _demo_classify(item, repo_slug, started, deadline, attempts=None):
             "route": "demo-heuristic",
             "model": "demo-heuristic (no model call)",
             "notice": DEMO_NOTICE,
-            "seconds": round(time.time() - started, 3),
+            "seconds": round(time.monotonic() - started, 3),
             "deadline_seconds": deadline, "fallback_used": True,
             "route_attempts": attempts or [
                 {"route": "demo-heuristic", "ok": True,
@@ -968,6 +984,44 @@ def _chat_is_expensive(message: str) -> bool:
     return low.startswith("classify") or len(message) > 80
 
 
+def _run_with_hard_deadline(fn, deadline_seconds, route):
+    """Run model work on a daemon thread with a hard wall deadline.
+
+    Provider level deadlines should return first. This is the last
+    guard: even if a route function itself hangs, the handler gets a
+    504 by the hard deadline and releases its concurrency slot. The
+    abandoned daemon thread may finish later; its result is discarded
+    and never presented as a verdict.
+    """
+    results = queue.Queue(maxsize=1)
+
+    def worker():
+        try:
+            results.put((True, fn()))
+        except BaseException as exc:  # re-raised in handler thread
+            results.put((False, exc))
+
+    threading.Thread(
+        target=worker, daemon=True,
+        name=f"repositter-hard-deadline-{route}").start()
+    try:
+        ok, value = results.get(
+            timeout=max(0.01, float(deadline_seconds)))
+    except queue.Empty:
+        raise EndpointError(
+            504, "deadline_exceeded",
+            f"Live {route} exceeded the hard "
+            f"{float(deadline_seconds):g}s deadline. No demo verdict "
+            "was substituted; recorded replay stays available on "
+            "the dashboard.",
+            detail={"seconds": round(float(deadline_seconds), 3),
+                    "deadline_seconds": float(deadline_seconds),
+                    "route_attempts": [], "attempted_routes": []})
+    if ok:
+        return value
+    raise value
+
+
 def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
     config = config or EndpointConfig.from_env()
     limiter = RateLimiter()
@@ -1107,7 +1161,8 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                     f"{retry} seconds. Recorded replay stays available "
                     "on the dashboard.", retry_after=retry)
 
-        def _model_work(self, fn):
+        def _model_work(self, fn, hard_deadline_seconds=91.0,
+                        route="classify"):
             self._rate_limit("model-global",
                              config.global_rate_limit_per_minute,
                              client="all")
@@ -1118,8 +1173,12 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                     "recorded replay stays available on the dashboard.",
                     retry_after=5)
             try:
-                return fn()
+                return _run_with_hard_deadline(
+                    fn, hard_deadline_seconds, route)
             finally:
+                # Released even when the worker is abandoned at the
+                # hard deadline, so hanging providers cannot exhaust
+                # every live slot for later judges.
                 semaphore.release()
 
         def _serve_static(self, path: str) -> bool:
@@ -1233,7 +1292,10 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                         self._rate_limit("model",
                                          config.rate_limit_per_minute)
                         result = self._model_work(
-                            lambda: chat_fn(message, history))
+                            lambda: chat_fn(message, history),
+                            hard_deadline_seconds=min(
+                                91.0, config.chat_deadline_seconds + 1),
+                            route="chat")
                     else:
                         result = chat_fn(message, history)
                     self._send_json(200, result)
@@ -1249,14 +1311,26 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                         raise _invalid(
                             "Field profile_sample must be a list of at "
                             "most 200 labelled rows.")
-                    result = self._model_work(lambda: closed_loop_item(
-                        item, repo, config=config,
-                        correction_category=payload.get(
-                            "correction_category"),
-                        profile_sample=sample))
+                    result = self._model_work(
+                        lambda: closed_loop_item(
+                            item, repo, config=config,
+                            correction_category=payload.get(
+                                "correction_category"),
+                            profile_sample=sample),
+                        hard_deadline_seconds=min(
+                            95.0, config.quorum_deadline_seconds + 5),
+                        route="closed-loop")
                 else:
                     fn = quorum_fn if path == "/quorum" else classify_fn
-                    result = self._model_work(lambda: fn(item, repo))
+                    route_deadline = (
+                        config.quorum_deadline_seconds
+                        if path == "/quorum"
+                        else config.classify_deadline_seconds)
+                    result = self._model_work(
+                        lambda: fn(item, repo),
+                        hard_deadline_seconds=min(
+                            91.0, route_deadline + 1),
+                        route=path.lstrip("/"))
                 self._send_json(200, result)
             except EndpointError as err:
                 self._send_error(err)
@@ -1274,9 +1348,13 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
     return Handler
 
 
+class _DaemonThreadingHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+
 def make_server(host="127.0.0.1", port=8765, config=None, **handler_kwargs):
     config = config or EndpointConfig.from_env()
-    return ThreadingHTTPServer(
+    return _DaemonThreadingHTTPServer(
         (host, port), make_handler(config=config, **handler_kwargs))
 
 

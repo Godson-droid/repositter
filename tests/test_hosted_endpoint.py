@@ -564,3 +564,82 @@ def test_closed_loop_route_over_http():
         payload = as_json(body)
         assert status == 200 and payload["ok"] is True
         assert payload["steps"][4]["correction"]["to_category"] == "question"
+
+
+def test_classify_hanging_providers_return_by_deadline():
+    # Scaled version of the 90s ceiling / 91s hard wall: both
+    # providers hang far past deadline, hedge starts fallback, and
+    # classify still returns a 502 with attempts by the deadline.
+    import time as _time
+
+    class _HangingPortal:
+        def classify(self, *, instructions, item, repo_slug):
+            _time.sleep(5)
+
+    class _HangingGroq:
+        def classify(self, *, item, repo_slug):
+            _time.sleep(5)
+
+    started = _time.monotonic()
+    with pytest.raises(EndpointError) as caught:
+        classify_item(ITEM, "o/r", portal=_HangingPortal(),
+                      groq=_HangingGroq(), env={},
+                      deadline_seconds=0.6, hedge_delay_seconds=0.05)
+    elapsed = _time.monotonic() - started
+    assert elapsed < 1.1
+    assert caught.value.status == 502
+    attempts = caught.value.detail["route_attempts"]
+    assert [a["route"] for a in attempts] == ["portal-gemma", "groq"]
+    assert all("deadline exceeded" in a["error"] for a in attempts)
+    assert all(a["hedged_out"] is True for a in attempts)
+
+
+def test_quorum_hanging_routers_return_by_deadline():
+    import time as _time
+    from repositter.quorum import NoRouterAnswered, quorum_classify
+
+    def hang(item, slug):
+        _time.sleep(5)
+
+    started = _time.monotonic()
+    with pytest.raises(NoRouterAnswered) as caught:
+        quorum_classify(
+            ITEM, "o/r",
+            routers=[("portal-gemma", hang), ("gemini", hang)],
+            deadline_seconds=0.4)
+    assert _time.monotonic() - started < 0.9
+    assert len(caught.value.votes) == 2
+    assert all("deadline exceeded" in v.error
+               for v in caught.value.votes)
+
+
+def test_handler_hard_deadline_releases_concurrency_slot():
+    # One slot only. First classify hangs past the hard wall and
+    # must 504; the abandoned daemon must not keep the slot, so a
+    # second classify succeeds immediately after.
+    import time as _time
+    calls = {"n": 0}
+
+    def classify_fn(item, repo):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            _time.sleep(5)
+        return {"ok": True, "route": "fake", "report": report().model_dump()}
+
+    config = demo_config(max_concurrent=1,
+                         classify_deadline_seconds=0.2)
+    handler = endpoint.make_handler(
+        classify_fn=classify_fn, config=config)
+    with serve(handler) as base:
+        started = _time.monotonic()
+        status, _headers, body = request(
+            base, "/classify", method="POST",
+            payload={"title": "Crash on startup"})
+        elapsed = _time.monotonic() - started
+        assert status == 504
+        assert elapsed < 1.7  # 0.2 deadline + 1s grace, scaled 91s
+        assert as_json(body)["error"] == "deadline_exceeded"
+        status, _headers, body = request(
+            base, "/classify", method="POST",
+            payload={"title": "Crash on startup"})
+        assert status == 200 and as_json(body)["ok"] is True

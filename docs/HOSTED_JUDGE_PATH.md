@@ -137,3 +137,6 @@ curl http://127.0.0.1:8765/health
 
 With provider keys in the local environment the same server answers
 live; keys stay in that process environment only.
+
+
+Hard wall deadline: classify, quorum and chat return by 91 seconds even if a provider thread hangs. Provider and route workers are daemon threads; at the deadline the handler returns 504 with attempts recorded, releases its concurrency slot, and discards any late worker result. No demo verdict is substituted; the dashboard recorded replay remains the fallback.

@@ -65,7 +65,7 @@ portal-gemma and gemini present; classify 200 in 62.7s after Portal
 timed out at 60.8s and Gemini returned bug; quorum 200 in 75.0s with
 Portal timed out and Gemini vote preserved; chat 200 grounded;
 closed loop 200 in 75.0s. That latency is the honest cost of Portal
-timeouts before fallback, not a fast live claim. Proof state: 612
+timeouts before fallback, not a fast live claim. Proof state: 617
 collected tests, offline evidence verifier 28/28, live probes 108/108,
 CI green on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
@@ -90,7 +90,7 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 614 tests passing.
+plainly. 617 tests passing.
 
 Closed loop moat, one minute, no key and no GitHub write:
 `.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent

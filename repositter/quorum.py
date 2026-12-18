@@ -13,8 +13,9 @@ keys or the local credential surrogate, exactly like the benchmark.
 """
 from __future__ import annotations
 
+import queue
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
 from .benchmark import CALIBRATED_INSTRUCTIONS, GroqClassifier
@@ -89,7 +90,7 @@ class QuorumResult:
 
 
 def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> RouterVote:
-    started = time.time()
+    started = time.monotonic()
     try:
         # timeout_seconds is the overall quorum deadline. Cap one
         # Portal attempt at 75 seconds (recorded legs 17 to 64) so a
@@ -103,19 +104,19 @@ def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> Rout
         return RouterVote(
             router="portal-gemma", model=result.model, ok=True,
             category=result.report.category, priority=result.report.priority,
-            seconds=round(time.time() - started, 3),
+            seconds=round(time.monotonic() - started, 3),
             completion_id=result.completion_id,
             report=result.report.model_dump())
     except Exception as exc:
         return RouterVote(
             router="portal-gemma", model="gemma4", ok=False,
-            seconds=round(time.time() - started, 3),
+            seconds=round(time.monotonic() - started, 3),
             error=f"{type(exc).__name__}: {exc}"[:200])
 
 
 def _provider_vote(router, provider, model, item, repo_slug, classifier=None,
                    timeout_seconds=None) -> RouterVote:
-    started = time.time()
+    started = time.monotonic()
     try:
         clf = classifier or GroqClassifier(
             instructions=CALIBRATED_INSTRUCTIONS, provider=provider,
@@ -129,7 +130,7 @@ def _provider_vote(router, provider, model, item, repo_slug, classifier=None,
         return RouterVote(
             router=router, model=outcome.model or model, ok=True,
             category=outcome.report.category, priority=outcome.report.priority,
-            seconds=round(time.time() - started, 3),
+            seconds=round(time.monotonic() - started, 3),
             completion_id=completion_id,
             prompt_tokens=outcome.prompt_tokens,
             completion_tokens=outcome.completion_tokens,
@@ -137,7 +138,7 @@ def _provider_vote(router, provider, model, item, repo_slug, classifier=None,
     except Exception as exc:
         return RouterVote(
             router=router, model=model, ok=False,
-            seconds=round(time.time() - started, 3),
+            seconds=round(time.monotonic() - started, 3),
             error=f"{type(exc).__name__}: {exc}"[:200])
 
 
@@ -240,7 +241,7 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
     routers = routers if routers is not None else default_routers()
     if not routers:
         raise RuntimeError("no router answered: no routers configured")
-    started = time.time()
+    started = time.monotonic()
 
     def run_router(name, fn):
         # A router that raises instead of returning a failed vote is
@@ -251,38 +252,52 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
         except Exception as exc:
             return RouterVote(
                 router=name, model="", ok=False,
-                seconds=round(time.time() - started, 3),
+                seconds=round(time.monotonic() - started, 3),
                 error=f"{type(exc).__name__}: {exc}"[:200])
         if not isinstance(vote, RouterVote):
             return RouterVote(
                 router=name, model="", ok=False,
-                seconds=round(time.time() - started, 3),
+                seconds=round(time.monotonic() - started, 3),
                 error=f"router returned {type(vote).__name__}, not a vote")
         return vote
 
-    pool = ThreadPoolExecutor(max_workers=len(routers))
-    try:
-        futures = {pool.submit(run_router, name, fn): name
-                   for name, fn in routers}
-        if deadline_seconds is None:
-            votes = [f.result() for f in futures]
-        else:
-            done, pending = wait(futures, timeout=max(0.0, deadline_seconds))
-            votes = []
-            for future, name in futures.items():
-                if future in done:
-                    votes.append(future.result())
-                else:
-                    votes.append(RouterVote(
-                        router=name, model="", ok=False,
-                        seconds=round(time.time() - started, 3),
-                        error=(f"deadline exceeded after "
-                               f"{deadline_seconds}s; vote not counted")))
-    finally:
-        # Do not block on a slow router past the deadline. Its thread
-        # finishes in the background and its result is discarded, which
-        # the recorded deadline failure states plainly.
-        pool.shutdown(wait=False, cancel_futures=False)
+    # Daemon router threads plus a result queue: a hanging router
+    # cannot hold the response or a concurrency slot past deadline.
+    results = queue.Queue()
+
+    def worker(name, fn):
+        results.put((name, run_router(name, fn)))
+
+    for name, fn in routers:
+        threading.Thread(
+            target=worker, args=(name, fn), daemon=True,
+            name=f"repositter-quorum-{name}").start()
+    votes_by_name = {}
+    if deadline_seconds is None:
+        while len(votes_by_name) < len(routers):
+            name, vote = results.get()
+            votes_by_name[name] = vote
+    else:
+        deadline_at = started + max(0.0, float(deadline_seconds))
+        while len(votes_by_name) < len(routers):
+            remaining = deadline_at - time.monotonic()
+            if remaining <= 0:
+                break
+            try:
+                name, vote = results.get(timeout=remaining)
+            except queue.Empty:
+                break
+            votes_by_name[name] = vote
+    votes = []
+    for name, _fn in routers:
+        vote = votes_by_name.get(name)
+        if vote is None:
+            vote = RouterVote(
+                router=name, model="", ok=False,
+                seconds=round(time.monotonic() - started, 3),
+                error=(f"deadline exceeded after "
+                       f"{deadline_seconds}s; vote not counted"))
+        votes.append(vote)
     result = tally(votes)
-    result.seconds = round(time.time() - started, 3)
+    result.seconds = round(time.monotonic() - started, 3)
     return result
