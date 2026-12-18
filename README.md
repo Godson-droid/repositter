@@ -183,7 +183,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-609 tests passing (`tests/`, no network, model or
+609 collected tests from 329 tests functions passing (`tests/`, no network, model or
 GitHub write), offline evidence verifier 28/28, live probes 108/108 across 9 clusters (multi repo GitHub scan and closed loop on live items, classify routes, Portal health shape, quorum dissent and deadline, secondary and correction, chat, endpoint security, recorded verifier; docs/LIVE_PROBES.md, runs/live-probes/proof.json), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
