@@ -1,16 +1,20 @@
-# Upstream issue candidate, not filed
+# Upstream issue filed as issue 1275
 
 Title: Skill ingest succeeds but list, show, validate and debug report NOT_FOUND until admission
 
-Source finding: F2 in FINDINGS.md. This is a genuine second upstream
-candidate beside issue 805 and merged fix PR 815. It has not been filed.
-Search upstream for duplicates immediately before filing.
+Source finding: F2 in FINDINGS.md. Filed 2026-12-18 as
+https://github.com/openminion/openminion/issues/1275 after duplicate
+search; related issue 329 is closed and issue 1159 is distinct.
+Reproduced on openminion 0.1.27 with a git checkout as repository
+root; filed text in docs/F2_UPSTREAM_ISSUE_DRAFT.md, confirmation
+status in docs/FINDINGS_CONFIRMATION_MATRIX.md. No maintainer
+confirmation is claimed.
 
 ## Reproduction
 
 With openminion 0.1.27 and a fresh project home:
 
-1. Run `openminion skill ingest --file SKILL.md --name triage-rubric --scope project --trust trusted_local`.
+1. Run `openminion skill ingest --file SKILL.md --name triage-rubric --scope project --repository-root <git checkout> --trust trusted_local`. On 0.1.27 project ingest without repository root fails INVALID_ARGUMENT, and a non git directory is refused.
 2. Observe success, a skill id, a version hash and warning `admission.pending`.
 3. Run `openminion skill list`.
 4. Run `openminion skill show`, `validate` and `debug` for the returned id.

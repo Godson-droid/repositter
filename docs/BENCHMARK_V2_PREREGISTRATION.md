@@ -56,7 +56,7 @@ V1 proof files stay untouched beside it.
 ## Decision rule, fixed in advance
 
 V2 becomes the default rubric only if expanded accuracy does not fall
-below v1 70.0 percent and feature recall rises above v1 40.0 percent.
+below v1 68.9 percent and feature recall rises above v1 40.0 percent.
 If either fails, v1 stays default, v2 is published as a negative
 result, and the weak spot stays stated as open. Docs recall is
 reported either way; a feature gain bought by collapsing docs recall

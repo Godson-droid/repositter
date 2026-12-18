@@ -936,7 +936,7 @@ chronology and not presented as current.
 | Finding | Status | Audit note |
 | --- | --- | --- |
 | F1 NO_PROXY IPv6 | reproduced, fixed | Recurred on 0.1.27; run.py normalizes the bypass list. |
-| F2 skill admission invisibility | reproduced, fixed | judge_setup.py performs ingest and admit. |
+| F2 skill admission invisibility | reproduced, workaround fixed, filed upstream | judge_setup.py performs ingest and admit; filed as issue 1275 on 2026-12-18 after duplicate search, related 329 closed and 1159 distinct; no maintainer confirmation claimed. |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | reproduced, fixed | Buffered relay; failed run kept as evidence. |
 | F4 telemetry omits content | reproduced | No SDK change observed; capture relay remains the workaround. |
 | F5 typed output fragility | reproduced, fixed | Salvage plus identity restamp on both classify routes. |

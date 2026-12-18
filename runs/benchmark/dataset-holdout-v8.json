@@ -1,0 +1,1283 @@
+[
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "rule",
+      "feature"
+    ],
+    "item": {
+      "number": 19517,
+      "kind": "issue",
+      "title": "New Rule: no-explicit-coercion",
+      "body_excerpt": "### Rule details\n\nDisallow explicit type conversions\n\n### Related ECMAScript feature\n\nCore types\n\n### What type of rule is this?\n\nWarns about a potential problem\n\n### Example code\n\n```js\nconst b = +foo;\nconst b1 = Number(foo);\nconst n = String(foo);\nconst sorted = myArray.toSorted((a, b) => +a - +b);\nconst sorted2 = myArray.toSorted((a, b) => Number(a) - Number(b));\n```\n\n### Why should this rule be in the core instead of a plugin?\n\nType conversions, both explicit and implicit, is an escape-hatch from type checking. Therefore there should be safety measures in place to prevent this from happening unintentionally.\n\nI often find myself writing code which converts dates to numbers when sorting. An example is `const sorted = myArray.toSorted((a, b) => +a - +b)`. The problem is, if `myArray` changes in the future, e.g. from dates to objects, then TypeScript won't notice it. This is a realistic source for bugs in code which is quite possibly not noticed until at runtime (and maybe after some digging).\n\nYes, there exists a rule called https://eslint.org/docs/latest/rules/no-implicit-coercion which can warn you when you try to use `+foo` , but then you would just change your code to use `Nu",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-14T10:36:04Z",
+      "comments": 3
+    },
+    "url": "https://github.com/eslint/eslint/issues/19517"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "rule",
+      "feature",
+      "stale"
+    ],
+    "item": {
+      "number": 20294,
+      "kind": "issue",
+      "title": "New Rule: no-deprecated-rules",
+      "body_excerpt": "### Rule details\n\nWarn when deprecated rules that will be removed in the future are in use\n\n### Related ECMAScript feature\n\neslint\n\n### What type of rule is this?\n\nWarns about a potential problem\n\n### Example code\n\n```js\nrules: {\n\tsemi: ['error', 'always', { 'omitLastInOneLineBlock': true }], //Warning here\n}\n```\n\n### Why should this rule be in the core instead of a plugin?\n\nESLint deprecates rules as described [here](https://eslint.org/docs/latest/use/rule-deprecation), aiming to minimize disruption and ensure there is a functionally equivalent rule in a plugin.  However, the migration to the plugin rules won't happen if developers don't know that the rule is deprecated in favor of one in a plugin, and will be removed in the future.  Plugins also sometimes deprecate rules and should not have to each figure out their own separate ways of informing users about that.\n\n### Participation\n\n- [ ] I am willing to submit a pull request to implement this rule.\n\n### Additional comments\n\nI recently visited https://eslint.org/docs/latest/rules/semi which I do not do often; this rule is pretty straightforward and has been around since ESLint v0.0.6.  I was very surprised to see a little note at",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-06T15:24:30Z",
+      "comments": 15
+    },
+    "url": "https://github.com/eslint/eslint/issues/20294"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "core",
+      "accepted",
+      "breaking",
+      "feature"
+    ],
+    "item": {
+      "number": 13481,
+      "kind": "issue",
+      "title": "Implement Flat Config",
+      "body_excerpt": "This issue describes the implementation plan for eslint/rfcs#9, which will take place in several phases:\n\n## Phase 1: Extract current config system\n\n- [x] Create new GitHub repository (`eslint/eslintrc`)\n- [x] Copy`eslintrc` source files and tests into new GitHub repository\n- [x] Create Jenkins release job for `@eslint/eslintrc`\n- [x] Publish `@eslint/eslintrc` to npm\n- [x] Update ESLint to use `@eslint/eslintrc`\n- [x] Remove in-memory filesystem from tests\n- [x] Update `CLIEngine` to use `CascadingConfigArrayFactory` from `@eslint/eslintrc`\n\n## Phase 2: Implement flat config with `eslintrc` compatibility\n\n- [x] Create the `FlatCompat` class in `eslint/eslintrc` repository\n- [x] Create `FlatConfigArray` to represent simple configs\n- [x] Update `Linter` class to understand `FlatConfigArray` objects\n- [x] Ensure `Linter#defineRule` and `Linter#definePlugin` throw errors when using `FlatConfigArray`\n- [x] Add `context.languageOptions` in backwards-compatible way to `context` in `Linter`\n- [x] Ensure `context.parserPath` still works in `Linter` for `FlatConfigArray` (for now)\n- [x] Create `FlatRuleTester` to allow rule testing with `FlatConfigArray` format\n- [x] Create `FlatESLint` cla",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-07-10T16:04:34Z",
+      "comments": 30
+    },
+    "url": "https://github.com/eslint/eslint/issues/13481"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "core",
+      "feature"
+    ],
+    "item": {
+      "number": 20378,
+      "kind": "issue",
+      "title": "RFC: Allow processors to associate child files with real filesystem paths for typed linting",
+      "body_excerpt": "### Environment\n\n## Environment\n\n- Node version: v20.19.6\n- npm version: 10.8.2\n- Local ESLint version: v9.39.1\n- Global ESLint version: none (ESLint not installed globally)\n- Operating System: Windows (win32 10.0.26100)\n\n### What parser are you using?\n\n@typescript-eslint/parser\n\n### What did you do?\n\nThis issue proposes an RFC-level feature for ESLint\u2019s processor pipeline and language integration: **allow processors to optionally associate each child file with a real filesystem path** (a \u201cphysical filename\u201d), in addition to the existing virtual child filename.\n\nWhen a processor opts in, ESLint would:\n\n- Keep using the existing **virtual child filename** for configuration matching and reporting (e.g. `file.md/0.ts`, `file.mdc/0_0.ts`), and  \n- Thread an optional **physical filename** through to the internal `VFile` and finally to the parser as `filePath`, so that tools like `@typescript-eslint/parser` with `project` / `projectService` can operate on **real files on disk**.\n\nThe goal is to enable advanced scenarios such as **typed linting of code blocks extracted by processors** (Markdown, MDX, `.mdc`, custom formats) while keeping existing behavior 100% unchanged for processors and",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-05T10:36:19Z",
+      "comments": 4
+    },
+    "url": "https://github.com/eslint/eslint/issues/20378"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature"
+    ],
+    "item": {
+      "number": 20186,
+      "kind": "issue",
+      "title": "Performance: Incremental Linting Optimizations for CI/CD and Large Codebases",
+      "body_excerpt": "## Summary\n\nESLint's performance in CI/CD pipelines and large codebases could be significantly improved through strategic caching and memoization of various linting operations. This issue proposes several incremental optimization opportunities that would benefit the entire JavaScript ecosystem.\n\n## Motivation\n\nIn modern development workflows, ESLint is often run multiple times:\n- Pre-commit hooks\n- CI/CD pipelines on every push\n- IDE integrations (on file save)\n- Local development builds\n\nCurrently, ESLint re-processes files even when neither the file content nor the configuration has changed. For large codebases (1000+ files), this results in:\n- Longer CI/CD pipeline times\n- Slower developer feedback loops\n- Increased CPU usage and power consumption\n- Redundant computation across multiple runs\n\n## Proposed Optimizations\n\n### 1. **Rule Execution Result Caching**\nCache complete lint results keyed by:\n- File content hash (SHA-256)\n- Configuration hash (including rule configs)\n- Parser options hash\n\n**Impact:** Enables instant retrieval for unchanged files, most beneficial in watch mode and incremental linting scenarios.\n\n**Implementation considerations:**\n- Use LRU cache with configu",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-04T22:05:10Z",
+      "comments": 1
+    },
+    "url": "https://github.com/eslint/eslint/issues/20186"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "feature",
+    "maintainer_labels": [
+      "rule",
+      "feature"
+    ],
+    "item": {
+      "number": 20147,
+      "kind": "issue",
+      "title": "New Rule: Make defaultExport consistent.",
+      "body_excerpt": "### Rule details\n\nWhen a module default export something, then another module should use the same name when it import the default exported thing.\n\n### Related ECMAScript feature\n\nI think it is default export?\n\n### What type of rule is this?\n\nWarns about a potential problem\n\n### Example code\n\n```js\nx.ts:\n\n\nconst a = 1;\nexport default a;\n\n\ny.ts:\n\n// This will trigger a warn that `b` is inconsistent the default exported `a` from `x.ts`.\nimport b from \"a\";\n// This is okay.\nimport a from \"a\";\n// Explicit rename is okay too.\nimport a as b from \"a\";\n```\n\n### Why should this rule be in the core instead of a plugin?\n\nConsistence is important. The other benefit may be that when a developer rename default exported name, LS could change all related imported name smartly.\n\n### Participation\n\n- [x] I am willing to submit a pull request to implement this rule.\n\n### Additional comments\n\nI could call AI to write the rule.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-22T09:33:25Z",
+      "comments": 1
+    },
+    "url": "https://github.com/eslint/eslint/issues/20147"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "rule",
+      "documentation",
+      "accepted"
+    ],
+    "item": {
+      "number": 20410,
+      "kind": "issue",
+      "title": "Bug: [for-direction] Error inconsistency without entering the loop",
+      "body_excerpt": "### Environment\n\nESLint Playground\n\n### What parser are you using?\n\nDefault (Espree)\n\n### What did you do?\n\n### Playground Code\n```js\n/*eslint for-direction: \"error\"*/\nfor (let i = 0; i > 10; i++) {\n}\n\nfor (let i = 0; i > 0; i++) {\n}\n\nfor (let i = 0; i < 0; i++) {\n}\n\nfor (let i = 0; 0 < i; i++) {\n}\n\nfor (let i = 0; 0 > i; i++) {\n}\n\n```\n\n### ESLint Configuration \n<details> \n <summary> Tap to see full config </summary> \n\n```js\nexport default [\n    {}\n];\n```\n </details>\n\n### ESLint Output\n```\n2:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n5:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n11:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n```\n\n\n### What did you expect to happen?\n\nNo Output\n\nor\n\n```\n2:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n5:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n8:1 The update clause in this loop moves the variable in the wrong direction. (for-direction)\n11:1 The update clause in this loop moves the variable in the wrong direction. ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-23T20:59:25Z",
+      "comments": 10
+    },
+    "url": "https://github.com/eslint/eslint/issues/20410"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "accepted"
+    ],
+    "item": {
+      "number": 20528,
+      "kind": "issue",
+      "title": "Update docs related to inline configuration comment descriptions",
+      "body_excerpt": "### Rule details\n\nFlag any use of an inline configuration which has no description ( https://eslint.org/docs/latest/use/configure/rules#use-configuration-comments )\n\n### Related ECMAScript feature\n\nNor an ECMA feature but I think this still makes more sense as a rule, though it could also work like `reportUnusedDisableDirectives`\n\n### What type of rule is this?\n\nWarns about a potential problem\n\n### Example code\n\n```js\nWarns about a disabled rule if disabled using an inline comment. Typically this means that there is some special reason why the rule is disabled for this one line only and this reason must be written down.\n\nError:\n\n// eslint-disable-next-line unicorn/no-immediate-mutation\nisMobileIntegration.value = false;\n\n\nOk\n\n// eslint-disable-next-line unicorn/no-immediate-mutation -- Intentional to trigger setter\nisMobileIntegration.value = false;\n```\n\n### Why should this rule be in the core instead of a plugin?\n\nHow comments work is something specific to eslint itself so I would have the rule in eslint itself.\n\n### Participation\n\n- [ ] I am willing to submit a pull request to implement this rule.\n\n### AI acknowledgment\n\n- [x] I did not use AI to generate this issue report.\n- [ ]",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-20T10:59:56Z",
+      "comments": 5
+    },
+    "url": "https://github.com/eslint/eslint/issues/20528"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "evaluating"
+    ],
+    "item": {
+      "number": 20561,
+      "kind": "issue",
+      "title": "Docs: Add speciesist language awareness to documentation guidelines",
+      "body_excerpt": "## Docs page(s)\n\nhttps://eslint.org/docs/latest/contribute/\n\n## What documentation issue do you want to solve?\n\nESLint's documentation and contributing guidelines don't currently address speciesist language \u2014 animal-derived idioms that normalize violence toward animals. The tech industry has recognized language matters in other areas (whitelist/blacklist, master/slave). Speciesist language is a natural extension.\n\nESLint is uniquely positioned: as a linting tool, it's fundamentally about communication standards. A community-built plugin already exists: [eslint-plugin-speciesism](https://github.com/Open-Paws/eslint-plugin-speciesism).\n\n## What do you think is the correct solution?\n\n### 1. Add speciesist language guidance to documentation writing conventions\n\n| Instead of | Use |\n|---|---|\n| kill two birds with one stone | accomplish two things at once |\n| beat a dead horse | belabor the point |\n| guinea pig | test subject |\n| monkey patch | runtime patch |\n| canary deployment | progressive rollout |\n\n### 2. Consider featuring eslint-plugin-speciesism\n\nThe [eslint-plugin-speciesism](https://github.com/Open-Paws/eslint-plugin-speciesism) plugin provides a no-speciesist-language rule t",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-25T14:23:42Z",
+      "comments": 6
+    },
+    "url": "https://github.com/eslint/eslint/issues/20561"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "repro:needed"
+    ],
+    "item": {
+      "number": 20556,
+      "kind": "issue",
+      "title": "Docs: incorrect information for \"Configuration File Resolution\"",
+      "body_excerpt": "### Docs page(s)\n\nhttps://eslint.org/docs/latest/use/configure/configuration-files#configuration-file-resolution\n\n### What documentation issue do you want to solve?\n\nCurrently, the  \"Configuration File Resolution\" section describes the old `.eslintrc` behaviour:\n\n> When ESLint is run on the command line, it determines configuration for each target file by first looking in the directory that contains the file and then searching up ancestor directories until it finds an `eslint.config.*` file. This behavior improves support for monorepos, where subdirectories can have their own configuration files.\n\nI came across this during testing, as AI was giving me a description of the behaviour I was observing while running the CLI with flat config. This behaviour is that ESLint no longer searches for configs relative to the linted file, but instead based on the current working directory + upwards.\n\nI have concluded that the current behaviour of flat config resolution is the one described in [this discussion](https://github.com/eslint/eslint/discussions/16960), [this blog post](https://eslint.org/blog/2022/08/new-config-system-part-2/#the-new-config-file%3A-eslint.config.js) and actually [used ",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-24T23:42:06Z",
+      "comments": 3
+    },
+    "url": "https://github.com/eslint/eslint/issues/20556"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "evaluating"
+    ],
+    "item": {
+      "number": 20532,
+      "kind": "issue",
+      "title": "Docs: missing explanation and CLI link for rule types problem / suggestion / layout",
+      "body_excerpt": "### Docs page(s)\n\nhttps://eslint.org/docs/latest/extend/custom-rules#rule-structure\n\n### What documentation issue do you want to solve?\n\nThe [Rule Structure](https://eslint.org/docs/latest/extend/custom-rules#rule-structure) type explanation for `problem` / `suggestion` / `layout` describes the meaning of the types of rule. It does not however describe what this is used for and what it affects.\n\n### What do you think is the correct solution?\n\nInclude a link in [Rule Structure](https://eslint.org/docs/latest/extend/custom-rules#rule-structure) to the CLI [--fix-type](https://eslint.org/docs/latest/use/command-line-interface#--fix-type) option.\n\n### Participation\n\n- [x] I am willing to submit a pull request for this change.\n\n### AI acknowledgment\n\n- [x] I did not use AI to generate this issue report.\n- [ ] (If the above is not checked) I have reviewed the AI-generated content before submitting.\n\n### Additional comments\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-20T17:18:40Z",
+      "comments": 3
+    },
+    "url": "https://github.com/eslint/eslint/issues/20532"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "accepted"
+    ],
+    "item": {
+      "number": 20279,
+      "kind": "issue",
+      "title": "Docs: navigation elements are too big when `noscript`",
+      "body_excerpt": "### Docs page(s)\n\n`https://eslint.org/docs/*`\n\n### What documentation issue do you want to solve?\n\n> [!note]\n> This is not about the content, it's about the pages themselves\n\nWhen the CSS detects the \"screen is small\", it places the `site-header` and `docs-nav` at the start of the page, forcing users to scroll **a lot** just to get to the actual content.\n\nI do appreciate that there's a \"Skip to main content\" button, but it's unsatisfactory for 2 reasons:\n- It's hidden until the user presses <kbd>Tab</kbd> (not discoverable, but it does follow common standards)\n- [Doesn't work consistently in ELinks](https://github.com/rkd77/elinks/issues/401)\n\n[I even have filters that hide both elements from the DOM](https://github.com/Rudxain/uBO-rules/blob/9ef13d0897c61e1918258123be82d26a4f9f471e/rx.abp#L43-L44), because I rarely (if ever) click any of the links in them\n\n### What do you think is the correct solution?\n\nIdeally, the [expand/collapse behavior should work without any scripting](https://www.htmhell.dev/adventcalendar/2023/2/#accordions). But there would be no need for that if the elements didn't occupy so much real-state of the main document.\n\nAs I explained above, this is only a maj",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-03T03:34:20Z",
+      "comments": 10
+    },
+    "url": "https://github.com/eslint/eslint/issues/20279"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "needs info",
+      "repro:needed"
+    ],
+    "item": {
+      "number": 20593,
+      "kind": "issue",
+      "title": "Bug: (fill in) VSCode - await on non awaitable",
+      "body_excerpt": "### Environment\n\nNode version:  v25.2.1.\nnpm version: bun 1.3.8\nLocal ESLint version: don't know, \"eslint\": \"^10.0.2\"\nGlobal ESLint version: don't know\nOperating System: Win 11\n\n\ntypescript, nuxt 4, mikro-orm version 7-dev\n\n### What parser are you using?\n\nDefault (Espree)\n\n### What did you do?\n\n<img width=\"782\" height=\"188\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a8d0e622-3c17-4a76-8a14-5d408a220d02\" />\n\n\n>    create<Convert extends boolean = false, Data extends EntityData<Entity, Convert> = EntityData<Entity, Convert>>(data: Data & IsSubset<EntityData<Entity, Convert>, Data>, options: CreateOptions<Convert> & {\n        partial: true;\n    }): Entity;\n\n\n### What did you expect to happen?\n\nawait on create need to say that it is not needed here like on x constant\n\n### What actually happened?\n\nnothing\n\n### Link to Minimal Reproducible Example\n\nhttp://github.com\n\n### Participation\n\n- [ ] I am willing to submit a pull request for this issue.\n\n### AI acknowledgment\n\n- [ ] I did not use AI to generate this issue report.\n- [ ] (If the above is not checked) I have reviewed the AI-generated content before submitting.\n\n### Additional comments\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-03-06T10:15:59Z",
+      "comments": 4
+    },
+    "url": "https://github.com/eslint/eslint/issues/20593"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 18851,
+      "kind": "issue",
+      "title": "Bug: (fill in) structuredClone is not defined",
+      "body_excerpt": "### Environment\n\nNode version: 20.17.0\nnpm version: 10.8.2\nLocal ESLint version: 9.9.1\nGlobal ESLint version: null\nOperating System: macOS Catalina 10.15.7\n\n\n### What parser are you using?\n\nDefault (Espree)\n\n### What did you do?\n\n<summary>eslint.config.js configuration</summary>\nDefault configuration used.\n\n```\nimport globals from \"globals\";\nimport pluginJs from \"@eslint/js\";\nimport tseslint from \"typescript-eslint\";\nimport pluginVue from \"eslint-plugin-vue\";\n\n\nexport default [\n  {files: [\"**/*.{js,mjs,cjs,ts,vue}\"]},\n  {languageOptions: { globals: {...globals.browser, ...globals.node} }},\n  pluginJs.configs.recommended,\n  ...tseslint.configs.recommended,\n  ...pluginVue.configs[\"flat/essential\"],\n  {files: [\"**/*.vue\"], languageOptions: {parserOptions: {parser: tseslint.parser}}},\n];\n\n```\n\n<summary>Command line input</summary>\n\n```\npnpm dlx eslint\n```\n\n\n\n### What did you expect to happen?\n\nCorrectly execute the eslint program.\n\n### What actually happened?\n\n<summary>Command line output</summary>\n\n```\nPackages: +89\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 89, reused 89, downloaded 0, added 89, done\n\nOops! Something w",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-09-04T05:30:45Z",
+      "comments": 12
+    },
+    "url": "https://github.com/eslint/eslint/issues/18851"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 19251,
+      "kind": "issue",
+      "title": "Change Request: allow `allowReserved` regardless of version",
+      "body_excerpt": "### ESLint version\n\n9.17.0\n\n### What problem do you want to solve?\n\nPer this difficult to find reference https://eslint.org/docs/latest/use/configure/language-options#specifying-parser-options, the `allowReserved` option is tied to the ECMA v3 setting. I very much have a case where I need to test that reserved words do not interfere with operations. As a result, I seem to be completely blocked on being able to upgrade to eslint v9.\n\nhttps://github.com/newrelic/node-newrelic/blob/47b8398820d665a85a96ae84e30eaaf20564dcf8/test/unit/instrumentation/connect.test.js#L130-L140\n\n### What do you think is the correct solution?\n\nAllow us to turn off this not very helpful error.\n\n### Participation\n\n- [ ] I am willing to submit a pull request for this change.\n\n### Additional comments\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-18T17:47:57Z",
+      "comments": 0
+    },
+    "url": "https://github.com/eslint/eslint/issues/19251"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 19253,
+      "kind": "issue",
+      "title": "Change Request:  Support a \"staged files\" mode (`--staged-files`?) that suppresses \"File ignored because of a matching ignore pattern\" warnings.",
+      "body_excerpt": "### ESLint version\n\nAll of them\n\n### What problem do you want to solve?\n\nOne of the most common use cases for`eslint` is to check files as part of `git` pre-commit hooks.  There are various tools for this: `husky`, `lint-staged`, and `lefthook`, to name a few.\n\nThese tools all work by enumerating the complete list of git-staged files as command-line arguments.  It's not uncommon for this list to include files that match an ignore pattern in eslint.  This is normal, and the expectation in this case is that eslint will simply ignore any files that match it's configured `ignore` patterns. \n\nUnfortunately that is not `eslint`'s current behavior.  Instead, it logs \"File ignored because of a matching ignore pattern...\" warnings which are (in this case) annoying and distinctly unhelpful.  Moreover, there is no simple way of \"fixing\" or suppressing these warnings other than to pre-filter the list of files in some way.  (Alas, this is not practicable with the tools mentioned.)\n\nAnd, yes, I'm aware this issue has been raised many times before.  See also\n\n- https://github.com/eslint/eslint/issues/17436\n- https://github.com/eslint/eslint/issues/16602\n- https://github.com/eslint/eslint/issues/1",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-19T00:04:05Z",
+      "comments": 2
+    },
+    "url": "https://github.com/eslint/eslint/issues/19253"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 19247,
+      "kind": "issue",
+      "title": "Bug: Ignored files still report Parsing Errors",
+      "body_excerpt": "### Environment\n\nNode version: 22.11.0\nnpm version: 10.9.0\nLocal ESLint version: 9.17.0\nGlobal ESLint version: 9.17.0\nOperating System: windows\n\n### What parser are you using?\n\nDefault (Espree)\n\n### What did you do?\n\n\nAs a minimal reproducer, I created a very simple node app that has only one directory: `ignore` and in it only 2 files:\n\n/ignore/global-return.js\n```\nreturn;\n```\n\nignore/unused-var.js\n```\nvar unusedVar = 1;\n```\n\nUsing the following `eslint.config.js`\n```\n'use strict';\n\nmodule.exports = {\n  files: ['**/*.js'],\n  ignores: ['node_modules', 'ignore/**/*.js'],\n  languageOptions: {\n    parserOptions: {\n      ecmaFeatures: {\n        globalReturn: true,\n      }\n    },\n    'ecmaVersion': 2024,\n    'sourceType': 'commonjs'\n  },\n  rules: {\n    'no-unused-vars': 'error'\n  }\n};\n```\n\n### What did you expect to happen?\n\ndetails below\n\n### What actually happened?\n\nI run eslint:\n```\nPS C:\\Dev\\webapps\\simple-lint> eslint ./\n\nC:\\Dev\\webapps\\simple-lint\\ignore\\global-return.js\n  1:1  error  Parsing error: 'return' outside of function\n\n\u2716 1 problem (1 error, 0 warnings)\n```\n\nI expected that the `ignore` directory will be entirely ignore, but I still get an error for \"return outside of func",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-16T17:28:54Z",
+      "comments": 2
+    },
+    "url": "https://github.com/eslint/eslint/issues/19247"
+  },
+  {
+    "repo": "eslint/eslint",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "archived due to age"
+    ],
+    "item": {
+      "number": 18581,
+      "kind": "issue",
+      "title": "Bug: TypeError: Key \"rules\": Key \"no-useless-assignment\": Could not find \"no-useless-assignment\" in plugin \"@\".",
+      "body_excerpt": "### Environment\r\n\r\nNode version: v18.8.0\r\nnpm version: v8.18.0\r\nLocal ESLint version: v8.57.0 (Currently used)\r\nGlobal ESLint version: Not found\r\nOperating System: win32 10.0.22631\r\n\r\n\r\n### What parser are you using?\r\n\r\nDefault (Espree)\r\n\r\n### What did you do?\r\n\r\n<details>\r\n<summary>Configuration</summary>\r\n\r\n```\r\nnpm install eslint --save-dev\r\nnpm install eslint-config-eslint --save-dev\r\n<!-- Paste your configuration here -->\r\nimport eslintConfigESLint from \"eslint-config-eslint\";\r\n\r\nexport default [\r\n    ...eslintConfigESLint\r\n];\r\n</details>\r\n\r\n```ts\r\nconst test = async () => {\r\n    for(let i = 0; i < 10; i++) {\r\n      await fetch('https://jsonplaceholder.typicode.com/todos/1')\r\n    }\r\n  }\r\n```\r\n\r\n\r\n### What did you expect to happen?\r\n\r\nMy Files to be linted\r\n\r\n### What actually happened?\r\n\r\nWhen running `npx eslint .`\r\n```\r\nOops! Something went wrong! :(\r\n\r\nESLint: 8.57.0\r\n\r\nTypeError: Key \"rules\": Key \"no-useless-assignment\": Could not find \"no-useless-assignment\" in plugin \"@\".\r\n```\r\n\r\n### Link to Minimal Reproducible Example\r\n\r\nhttps://stackblitz.com/edit/stackblitz-starters-tp3l6j?file=package.json\r\n\r\n### Participation\r\n\r\n- [ ] I am willing to submit a pull request for this ",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-06-10T22:46:22Z",
+      "comments": 1
+    },
+    "url": "https://github.com/eslint/eslint/issues/18581"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "status:needs discussion",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 18553,
+      "kind": "issue",
+      "title": "Screenshot updates lead to merge conflicts which require manual resolution",
+      "body_excerpt": "### Problem\n\nWe use screenshots for visual regression testing. This often makes updating UI across multiple PRs painful because each conflict leads to a state which:\n- a) requires tedious manual resolution locally; it is tedious because we need to checkout multiple `png` files from multiple directories to resolve conflicts\n- b) cannot be resolved from GitHub UI\n\n### Proposed Solution\n\nTo address (a), in our `.gitattributes` we could add:\n\n```gitattributes\n*.png merge=ours\n```\n\nThis allows developers to opt-in for automatically resolving the conflicts be keeping their version of the png file, once they run:\n\n```\ngit config merge.ours.driver true\n```\n\nThis of course won't merge the changes made in other PRs, but it will allow to proceed by regenerating snapshots without the need to manually mark binary files as resolved.\n\n---\n\nWe cannot solve (b) because this a GitHub limitation:\n- https://github.com/orgs/community/discussions/46549\n- https://github.com/orgs/community/discussions/9288\n\nGitLab does [support custom merge drivers](https://docs.gitlab.com/user/project/repository/files/git_attributes/#custom-merge-drivers), albeit only for self-hosted instances.\n\n### Additional context\n\nI",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-23T11:56:19Z",
+      "comments": 2
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/18553"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 17786,
+      "kind": "issue",
+      "title": "In JupyterLab, **redo** should be done with `Ctrl+Y` **by default** but not with `Ctrl+Shift+Z`.",
+      "body_excerpt": "In JupyterLab, **redo** is done with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> **by default** but not with <kbd>Ctrl</kbd>+<kbd>Y</kbd>.\nActually in many apps and platforms, <kbd>Ctrl</kbd>+<kbd>Y</kbd> is used to **redo** so a lot of people intuitively try to **redo** with <kbd>Ctrl</kbd>+<kbd>Y</kbd> in them.\nAnd, pressing 2 buttons is easier than pressing 3 buttons.\nSo in JupyterLab, **redo** should be done with <kbd>Ctrl</kbd>+<kbd>Y</kbd> **by default** but not with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-08-15T07:24:48Z",
+      "comments": 2
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/17786"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 18852,
+      "kind": "issue",
+      "title": "Lack of visual feedback when refreshing file browser",
+      "body_excerpt": "## Problem\n\nRefreshing the file browser currently happens without any visible feedback, which can make it unclear whether the refresh action has been triggered successfully.\n\n## Proposed solution\n\nAnimate the refresh button while awaiting the file browser refresh request to complete.\n\nThis provides lightweight and non-intrusive visual feedback without blocking interaction.\n\n## Context\n\nThis came up during a discussion in the Jupyter Notebook repository, where it was clarified that the file browser implementation lives in JupyterLab.\n\nRelated discussion:\n(https://github.com/jupyter/notebook/issues/7904)\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-05-07T14:42:02Z",
+      "comments": 0
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/18852"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "help wanted",
+      "tag:design and ux",
+      "tag:lumino",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 10514,
+      "kind": "issue",
+      "title": "Keep size of Titlebar when pressing \"x\".",
+      "body_excerpt": "https://user-images.githubusercontent.com/44469195/124001368-d84ab180-d9d4-11eb-95cf-7812e5c7fcc2.mov\r\n\r\n### Problem\r\n\r\nI would like it if the \"x\" Button would not change position when having lots of open notebooks. Currently, it is moving (see movie).\r\n\r\n### Proposed Solution\r\n\r\nThe Titlebar could only expend, when the mouse is moving, as it is the case in Google Chrome (see second part of the video) \r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-06-30T17:02:10Z",
+      "comments": 9
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/10514"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "status:needs discussion"
+    ],
+    "item": {
+      "number": 13228,
+      "kind": "issue",
+      "title": "Preserve \"deletable\" cell metadata when a cell is copied",
+      "body_excerpt": "## Description\r\n\r\nIf you have a cell that contains the metadata `\"deletable\": false` and create a copy of that cell, the copy will lose the `\"deletable\"` metadata field. Other metadata fields such as `\"editable\"` are preserved.\r\n\r\n## Reproduce\r\n\r\nCopy a cell with the cell metadata `\"deletable\": false` and then try to delete the copy.\r\n\r\n## Expected behavior\r\n\r\nMetadata is preserved\r\n\r\n## Context\r\n\r\n<!--Complete the following for context, and add any other relevant context-->\r\n\r\n- Operating System and version: PopOS/Ubuntu 22.04\r\n- Browser and version: Firefox 105\r\n- JupyterLab version:\r\n\r\n```\r\nSelected Jupyter core packages...\r\nIPython          : 8.5.0\r\nipykernel        : 6.15.2\r\nipywidgets       : not installed\r\njupyter_client   : 7.3.5\r\njupyter_core     : 4.11.1\r\njupyter_server   : 1.18.1\r\njupyterlab       : 3.4.6\r\nnbclient         : 0.6.7\r\nnbconvert        : 7.0.0\r\nnbformat         : 5.4.0\r\nnotebook         : 6.4.12\r\nqtconsole        : not installed\r\ntraitlets        : 5.3.0\r\n\r\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-10-12T00:12:21Z",
+      "comments": 4
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/13228"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "status:needs discussion",
+      "pkg:application",
+      "status:needs design"
+    ],
+    "item": {
+      "number": 18733,
+      "kind": "issue",
+      "title": "Enable Drag-and-Drop Reordering in Accordion Panels",
+      "body_excerpt": "> Yes, drag handles may work well here. I wonder if we would want them implemented universally for all panels like that (in a separate PR). \n\n_Originally posted by @krassowski in https://github.com/jupyterlab/jupyterlab/issues/18703#issuecomment-4189325240_\n\n### Description\n\nJupyterLab uses accordion panels in several places, such as:\n<img width=\"278\" height=\"247\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ee320090-64da-487f-99cd-cb9c0174340b\" />\n\nThese are also used in the Extension Manager panel, Property Inspector panel, and Debugger panel.\n\nCurrently, the order of items in these panels is fixed and cannot be rearranged.\n\n### Proposed Solution\n\nIt would be beneficial to add drag handlers to allow users to rearrange items, as explored in #18703.\n\n<img width=\"270\" height=\"197\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d8053f1f-6558-4a65-bc92-7d331a5413c5\" />\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-04-08T12:15:46Z",
+      "comments": 0
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/18733"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "item": {
+      "number": 7427,
+      "kind": "issue",
+      "title": "Associate file type to an existing text editor syntax highlight or a custom one.",
+      "body_excerpt": "There already issue #4223 (and all those related one: #5064, #4005, #3858, #4048, #6442, #6813) that is talking about this, but none of them seem to be giving a working solution. I have already try what @BoPeng suggest in issue #4423 but it's not working and I kind of have to figure a solution quickly for this. So that's why I'm re-posting this issue, to have some feedback and have a clear solution, because all those issue are kind of dated and it's not clear what is available in the curent 1.1 version.\r\n\r\nI have a file format that I want to open with the text editor (codemirror) and the syntax highlighter mathematica that is already there. So I did an application plugins and used the @jupyterlab/application.JupyterFrontEnd.docRegistry.addFileType(), but it's not working like I want it to. It's opening the text editor but it's not setting the language (syntaxe highlighter) correctly. I tough that the \"mimeTypes\" was the thing that specified to the text editor what syntax highlight to use, but apparently it's not the case. I tried many type of mimeTypes but it's not changing the result.\r\n\r\nHere's my code:\r\n\r\n```\r\nimport { JupyterFrontEnd, JupyterFrontEndPlugin } from '@jupyterlab/ap",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-10-28T15:34:08Z",
+      "comments": 7
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/7427"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 17311,
+      "kind": "issue",
+      "title": "Document workspace selector widget and TopBar extension point",
+      "body_excerpt": "> As a follow-up it would be great to add a mention of the top bar in https://jupyterlab.readthedocs.io/en/stable/user/interface.html. It is not even mentioned in https://jupyterlab.readthedocs.io/en/stable/user/interface_customization.html#toolbars. \r\n> \r\n> _Originally posted by @krassowski in https://github.com/jupyterlab/jupyterlab/pull/17256#pullrequestreview-2622917812_\r\n            ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-02-19T13:35:46Z",
+      "comments": 0
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/17311"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "tag:examples",
+      "pkg:services",
+      "good first issue",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 6536,
+      "kind": "issue",
+      "title": "\"browser\" services example error:  404 GET /example/bundle.js",
+      "body_excerpt": "**UPDATE**\r\nI was getting the error because the documentation for the services/examples/browser example README.md does not mention running `npm run build` (the typescript-browser-with-output example on the other hand does mention this in the readme), which resolved the issue. I would suggest updating the readme. Also, there is a typo in main.py \"examplehander\" instead of \"examplehandler\". \r\n\r\n**Screenshots**\r\n![image](https://user-images.githubusercontent.com/15185105/59310221-b1957300-8c73-11e9-92ec-08d6ff195786.png)\r\n![image](https://user-images.githubusercontent.com/15185105/59311106-5618b480-8c76-11e9-9048-0c0d69f3e0e3.png)\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-06-11T22:10:15Z",
+      "comments": 4
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/6536"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "item": {
+      "number": 4583,
+      "kind": "issue",
+      "title": "Update Docs for New Shortcuts",
+      "body_excerpt": "See recent PR's by @palewire for reference\r\n\r\neg https://github.com/jupyterlab/jupyterlab/pull/4560 and https://github.com/jupyterlab/jupyterlab/pull/4558",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-05-16T15:58:32Z",
+      "comments": 9
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/4583"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "item": {
+      "number": 7049,
+      "kind": "issue",
+      "title": "No option for a keyboard shortcut of \"New Console for Notebook\"",
+      "body_excerpt": "I cannot find an option for \"New Console for Notebook,\" which appears in the right click menu, in the keyboard shortcuts settings. Could you please add this option?",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-08-19T07:09:06Z",
+      "comments": 9
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/7049"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "docs",
+    "maintainer_labels": [
+      "help wanted",
+      "documentation",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 2047,
+      "kind": "issue",
+      "title": "Long hold on buttons causes Character Accents Popup instead of Key Repeat inside terminal, editor",
+      "body_excerpt": "I'm not sure if this is a bug or an an enhancement request, but all of the various windows within JupyterLab on OSX inherit the browser's `ApplePressAndHoldEnabled` value so that holding down keys causes a popup instead of repeats of that character. This results in a real finger workout particularly when in vim mode in the editor, or using the terminal (IMO). For example when in vim mode in the editor, holding down any of the navigation keys `j k l m` does not cause repeated movement as it normally does e.g. in a desktop terminal application. It can be changed globally by running a command in the terminal:\r\n\r\n`defaults write -g ApplePressAndHoldEnabled -bool false` \r\nthen logging out and back in \r\n\r\nMaybe this should be entered in a troubleshooting section, or someone who knows more about setting these preferences on a per-app basis. ",
+      "labels": [],
+      "author": "",
+      "created_at": "2017-04-17T16:01:00Z",
+      "comments": 7
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/2047"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 4674,
+      "kind": "issue",
+      "title": "Undo Cut Cell",
+      "body_excerpt": "The scissor button is placed directly under the notebook/file tabs. It'd be nice if there was an option to undo cut cells. ",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-06-01T14:04:03Z",
+      "comments": 3
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/4674"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 5660,
+      "kind": "issue",
+      "title": "IPython.notebook.kernel object not available in Jupyterlab",
+      "body_excerpt": "**Describe the bug**\r\nWhen running a javascript cell in Jupyterlab, there is no IPython.notebook.kernel object available\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\nRun this code from a Jupyterlab cell:\r\n\r\n%%javascript\r\nvar offset = new Date().getTimezoneOffset();\r\nIPython.notebook.kernel.execute('browser_timezone=\"' + offset + '\";');\r\n\r\n**Expected behavior**\r\nSame behavior of a classic notebook, i.e., a variable \"browser_timezone\" is created on the python side with the numeric value of \"offset\" fetched by the javascript side.\r\n\r\n**Error Message**\r\nI get the following error message:\r\nJavascript Error: IPython is not defined\r\n\r\n**Desktop (please complete the following information):**\r\n\r\n- OS: [Fedora 29]\r\n- Browser [Firefox 63]\r\n- JupyterLab [e.g. 0.35.4]\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-11-22T03:13:52Z",
+      "comments": 41
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/5660"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "status:resolved-locked",
+      "trigent: closed"
+    ],
+    "item": {
+      "number": 3516,
+      "kind": "issue",
+      "title": "Evolution of JupyterLab into a Cloud IDE",
+      "body_excerpt": "I came across an interesting product which is RIDE Server for R, Python and SQL. From the appearance, I can tell that it leverages JupyterLab. However, it goes much further. It feels like a modern cloud IDE. \r\n\r\nhttps://r-brain.io/en/rideserver/\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-01-02T12:11:56Z",
+      "comments": 3
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/3516"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "status:resolved-locked",
+      "trigent: closed"
+    ],
+    "item": {
+      "number": 5650,
+      "kind": "issue",
+      "title": "How to handle Conflicting Dependencies when creating custom extension (e.g., xkcd example)",
+      "body_excerpt": "I'm following the tutorial for creating a custom extension (https://jupyterlab.readthedocs.io/en/stable/developer/xkcd_extension_tutorial.html), but I was surprised to find that I couldn't get the example in the docs to work. I'm running jupyter notebook 5.6.0 and jupyterlab 0.34.11.\r\n\r\nAfter I used cookiecutter to create the project, ran jlpm to install dependencies, and then ran \"jupyter labextension install . --no-build\", but I get this error:\r\n\r\n\"jupyterlab_xkcd@0.0.1\" is not compatible with the current JupyterLab\r\nConflicting Dependencies:\r\nJupyterLab           Extension        Package\r\n>=0.18.4 <0.19.0     >=0.19.1 <0.20.0 @jupyterlab/apputils\r\n\r\nDespite the clarity of the error, I find myself befuddled about how to proceed. What's the culprit here? Is this telling me my Jupyterlab (0.34.11) is too new to work with @jupyterlab/apputils (0.19.1)? What can I do about this? Trying to downgrade jupyterlab seems: (a) backwards, and (b) raises a host of additional conflicts with other packages/extensions I have installed. \r\n\r\nIn any case, advise on how to resolve this particular conflict, and these sorts of conflicting dependency issues more generally would be greatly appreciated.\r",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-11-19T16:25:34Z",
+      "comments": 3
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/5650"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "status:resolved-locked"
+    ],
+    "item": {
+      "number": 5277,
+      "kind": "issue",
+      "title": "plugin settings",
+      "body_excerpt": "I need some help on storing plugin settings.\r\n\r\nIn the old notebook I can store my plugin settings in a json file ~/.jupyter/nbconfig/ and read it in javascript..\r\n\r\nwhat is the new way to achieve the same effect in Jupyterlab? \r\n\r\nI'm trying to use ISettingRegistry and ConfigSection in the new lab plugin.. is this the correct way of doing things?\r\n\r\nI had a look at the google-drive-plugin, the google clientId was stored in user-settings/@jupyterlab/google-drive ... \r\n\r\nI need to do the same thing for my own plugin but still haven't got it working yet.\r\n\r\nThank you very much",
+      "labels": [],
+      "author": "",
+      "created_at": "2018-09-07T01:28:54Z",
+      "comments": 7
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/5277"
+  },
+  {
+    "repo": "jupyterlab/jupyterlab",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 10450,
+      "kind": "issue",
+      "title": "No menu point for exporting notebook, e.g. to PDF.",
+      "body_excerpt": "![image](https://user-images.githubusercontent.com/3391614/122625420-4781e680-d062-11eb-8f24-cf7560038200.png)\r\nI am missing the menu point for exporting to PDF in JupyterLab 3.0.14.\r\n\r\nIs there something that I have to install??",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-06-19T00:24:21Z",
+      "comments": 3
+    },
+    "url": "https://github.com/jupyterlab/jupyterlab/issues/10450"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module",
+      "feature",
+      "p3",
+      "bot_closed"
+    ],
+    "item": {
+      "number": 84952,
+      "kind": "issue",
+      "title": "allow known_hosts module to create ~/.ssh dir",
+      "body_excerpt": "### Summary\n\nThe known_hosts module fails when ~/.ssh doesn't exist. This has been reported in #75606 and documented in #75615.\n\nI have not found a rationale why instead of creating that directory, it has been decided to instead to document that behavior.\n\nI propose to add an option \"create_ssh_dir\" that would create the default ssh directory if it doesn't exist.  \n\n### Issue Type\n\nFeature Idea\n\n### Component Name\n\nknown_hosts\n\n### Additional Information\n\n<!--- Paste example playbooks or commands between quotes below -->\n```yaml (paste below)\n\n```\n\n\n### Code of Conduct\n\n- [x] I agree to follow the Ansible Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-10T14:06:19Z",
+      "comments": 4
+    },
+    "url": "https://github.com/ansible/ansible/issues/84952"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "easyfix",
+      "has_pr",
+      "feature",
+      "p3"
+    ],
+    "item": {
+      "number": 82792,
+      "kind": "issue",
+      "title": "RFE: sort entries in FILES.json for reproducibility",
+      "body_excerpt": "### Summary\n\nI'm working on reproducible builds in Fedora (https://docs.fedoraproject.org/en-US/reproducible-builds/) and the ansible-collection-community-general is different on each rebuild. The difference is that the `/usr/share/ansible/collections/ansible_collections/community/general/FILES.json` generated by `ansible-galaxy collection build` has files in some semi-random order.\r\n\r\nPlease sort the entries in the JSON file.\r\n\r\nAdvantages:\r\n- this is of course necessary for reproducible build efforts\r\n- it reduces churn between updates, because if a user compares what changed, they don't get a huge diff, but only a diff for newly inserted or removed files.\r\n- it allows skipping a file transfer when using rsync or something similar to avoid transferring unchanged files.\r\n- the file is easier to read for humans ;)\r\n\n\n### Issue Type\n\nFeature Idea\n\n### Component Name\n\nansible-galaxy\n\n### Additional Information\n\nExample diff below.\r\n\r\n<details>\r\n\r\n```diff\r\ndiff -u FILES.json FILES.json.rebuild                   \r\n--- FILES.json\t2024-02-27 01:00:00.000000000 +0100\r\n+++ FILES.json.rebuild\t2024-02-27 01:00:00.000000000 +0100\r\n@@ -1233,213 +1233,213 @@\r\n    \"format\": 1\r\n   },\r\n   {\r\n-   \"",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-03-07T11:21:58Z",
+      "comments": 3
+    },
+    "url": "https://github.com/ansible/ansible/issues/82792"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "p2",
+      "feature"
+    ],
+    "item": {
+      "number": 84449,
+      "kind": "issue",
+      "title": "Add support for PowerShell 7.x",
+      "body_excerpt": "### Summary\r\n\r\nAdd support for PowerShell 7.x\r\n\r\n### Issue Type\r\n\r\nFeature Idea\r\n\r\n### Component Name\r\n\r\n`ansible-test`",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-09T15:53:38Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ansible/ansible/issues/84449"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module",
+      "feature",
+      "bot_closed"
+    ],
+    "item": {
+      "number": 84880,
+      "kind": "issue",
+      "title": "Make apt clean mark as change only if something was actually cleaned",
+      "body_excerpt": "### Summary\n\n\n### Limitation\nI'm using ansible [core 2.17.9] and an `apt` task with a single `clean: true` it always returns `changed: true`, even if there was nothing to be cleaned.\n\n### Proposal\nThis could be improved if we detected that nothing will be done, as `apt-get` can tell us what it will be doing.\nAn improvement could be done based on the `apt-get clean --dry-run` which outputs `(r)glob` expressions :\n\n```\nsudo apt-get clean --dry-run\nDel /var/cache/apt/archives/* /var/cache/apt/archives/partial/*\nDel /var/lib/apt/lists/partial/*\nDel /var/cache/apt/pkgcache.bin /var/cache/apt/srcpkgcache.bin\n```\n\nThis feature and format has been present in upstream APT for about 10 years :\nhttps://salsa.debian.org/apt-team/apt/-/blob/1.1_exp15/apt-private/private-download.cc#L301\n\n### Issue Type\n\nFeature Idea\n\n### Component Name\n\napt\n\n### Additional Information\n\n\n### Implementation suggestion\n\nThe `changed` result could be set to true if any of the (r?)glob expressions provided by `--dry-run` match anything.\nStopping on first match found, and maybe even starting from the two non-glob expression, should make it pretty fast.\n\nThe change could be done in `lib.ansible.modules.apt.aptclean()`",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-22T18:34:53Z",
+      "comments": 2
+    },
+    "url": "https://github.com/ansible/ansible/issues/84880"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "has_pr",
+      "feature",
+      "ansible-test"
+    ],
+    "item": {
+      "number": 84446,
+      "kind": "issue",
+      "title": "Update galaxy_ng container for CI",
+      "body_excerpt": "### Summary\r\n\r\nUpdate the `galaxy_ng` container for CI.  The quay.io/pulp/galaxy_ng container is slated for EOL sometime soon.  We should try to utilize the mechanism from the `galaxy_ng` repo to spin galaxy up, however it will require some significant work to both spinning up the container, as well as creating the container image.  \r\n\r\nWe should also aim to pre-poulate the image as best as possible to reduce CI execution time. This may include:\r\n\r\n* postgres start up and migrations\r\n* pre-populate with test collections made via `setup_collections`\r\n\r\n\r\n### Issue Type\r\n\r\nFeature Idea\r\n\r\n### Component Name\r\n\r\n`ansible-test`",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-09T15:47:15Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ansible/ansible/issues/84446"
+  },
+  {
+    "repo": "ansible/ansible",
+    "truth": "feature",
+    "maintainer_labels": [
+      "module",
+      "has_pr",
+      "feature",
+      "p3"
+    ],
+    "item": {
+      "number": 86157,
+      "kind": "issue",
+      "title": "Add PQC key support to `rpm_key` module",
+      "body_excerpt": "### Summary\n\nThe `rpm_key` module assumes that repo keys can be handled via GnuPG, however future keys will utilize PQC algorithms only available in Sequoia OpenPGP v6.\n\n### Issue Type\n\nFeature Idea\n\n### Component Name\n\nrpm_key\n\n### Additional Information\n\nAttempting to handle the abstraction to determine whether to use `sq` or `gpg` commands is likely not a feasible proposition. Additionally, the `sq` binary provided by `sequioa-sq` may not be installed, and would add an extra dep for the module to operate.\n\nInstead, we likely need to utilize `ctypes` to access the public APIs of `librpm` that already abstracts the details of the underlying crypto library.\n\nAdditionally, we may need to add use of the `rpm` python bindings for querying the RPM database to get a list of the installed keys, or otherwise rely on `rpm -q` for this purpose.\n\n### Code of Conduct\n\n- [x] I agree to follow the Ansible Code of Conduct",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-10T20:48:52Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ansible/ansible/issues/86157"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 180171,
+      "kind": "issue",
+      "title": "Matter Endpoint Keyerror Issue",
+      "body_excerpt": "### Checklist\n\n- [x] I have updated to the latest available Home Assistant version.\n- [x] I have cleared the cache of my browser.\n- [x] I have tried a different browser to see if it is related to my browser.\n- [ ] I have tried reproducing the issue in [safe mode](https://www.home-assistant.io/blog/2023/11/01/release-202311/#restarting-into-safe-mode) to rule out problems with unsupported custom resources.\n\n### Describe the issue you are experiencing\n\nThe Matter integration\u2019s event listener crashes with an unhandled KeyError in endpoint_added_callback whenever a bridged device\u2019s endpoints are (re-)added \u2014 e.g. during initial commissioning, re-commissioning, or a bridge reconnect. The crash kills the client\u2019s _client_listen loop, so no further live Matter events (button presses, state updates) are delivered for the affected device until the integration is reloaded. A reload performs a fresh full node read, which is why the last known event becomes visible again \u2014 but nothing arrives live afterward, because the same crash recurs on the next endpoint (re-)registration.\n\nThis has been reproduced twice in a row on the same device, with the only difference being which endpoint ID triggere",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-25T13:44:27Z",
+      "comments": 8
+    },
+    "url": "https://github.com/home-assistant/core/issues/180171"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "by-code-owner",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 189802,
+      "kind": "issue",
+      "title": "Matter: battery_time_remaining/battery_time_to_full_charge sensors not discovered if value is null during pairing",
+      "body_excerpt": "### The problem\nThe Matter `PowerSourceBatTimeRemaining` and `PowerSourceBatTimeToFullCharge` sensor\ndiscovery schemas (`homeassistant/components/matter/sensor.py`) do not set\n`allow_none_value=True`.\n\nBoth `PowerSource.Attributes.BatTimeRemaining` and\n`PowerSource.Attributes.BatTimeToFullCharge` are typed as\n`Optional[Nullable[uint32]]` per the Matter spec, and a `null` value is valid\n(e.g. `BatTimeToFullCharge` is `null` while the battery is already fully charged).\n\nDiscovery filters out any schema whose primary attribute value is `None`/`NullValue`\nat discovery time, unless `allow_none_value=True` is set\n(see `homeassistant/components/matter/discovery.py`, \"check if PRIMARY value\nexists but is none/null\").\n\nAs a result, if a battery-powered Matter device is paired while its battery is\nalready fully charged (or not currently discharging), these two sensor entities\nare silently never created, even though the attribute is supported by the device\nand will later report real values.\n\n### What version of Home Assistant Core has the issue?\ncore-2025.11 (also present in `dev`)\n\n### What was the last working version of Home Assistant Core?\nUnknown \u2014 likely present since these schemas were",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-01T06:15:29Z",
+      "comments": 1
+    },
+    "url": "https://github.com/home-assistant/core/issues/189802"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "core",
+      "integration: recorder",
+      "integration: automation"
+    ],
+    "item": {
+      "number": 186743,
+      "kind": "issue",
+      "title": "Startup blocked for ~130 s in automation setup: \"Error priming condition durations from history\" with purpose-specific conditions using \"for at least\"",
+      "body_excerpt": "### The problem\n\nWith purpose-specific conditions (e.g. `illuminance.is_value`, `door.is_closed`, `occupancy.is_not_detected`) that have a \"For at least\" duration set, the setup of the `automation` domain takes about 130 seconds at startup. This delays the whole bootstrap, and the frontend and other integrations wait for it.\n\nDuring the delay, `homeassistant.helpers.condition` logs the following every 10 seconds, with an empty error message:\n\n`DEBUG (MainThread) [homeassistant.helpers.condition] Error priming condition durations from history:`\n\nAfter I replaced the purpose-specific conditions with classic state conditions (also with \"For at least\"), startup is immediate. The delay is fully reproducible, and I have not seen it without these conditions.\n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.10.1\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nAutomation\n\n### Link to integration documentation on our website\n\n_No response_\n\n### Diagnostics information\n\n[home-assistant_2026-10-15T16-46-46.012Z.log](https://github.com/user-attac",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-15T20:46:32Z",
+      "comments": 14
+    },
+    "url": "https://github.com/home-assistant/core/issues/186743"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 177585,
+      "kind": "issue",
+      "title": "Port 80 is being set for existing installs",
+      "body_excerpt": "### The problem\n\nUpdating an existing HAOS install to 2026.8.0b0 changes the HTTP port from 8123 to 80. Port 8123 stops responding and the UI is inaccessible unless you either manually browse to the host using port 80, or you wait the 5 minutes timer. If you manually browse you get the popup for confirming the port change.\nThis isn't the intended behaviour when we designed/developed this feature. Existing installs should not have their port changed.\n\nI've reproduced this in a test environment using fresh install of latest 2026.7 and updating to the beta channel. I'm not sure what logs etc are useful, so let me know if anything is needed and I can work with you to get that.\n\n### What version of Home Assistant Core has the issue?\n\n2026.8.0b0\n\n### What was the last working version of Home Assistant Core?\n\n2026.7\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nhttp\n\n### Link to integration documentation on our website\n\n_No response_\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\n\n```\n\n### Additional information\n\nI got Claude to analy",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-29T21:21:29Z",
+      "comments": 3
+    },
+    "url": "https://github.com/home-assistant/core/issues/177585"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "integration: knx"
+    ],
+    "item": {
+      "number": 176602,
+      "kind": "issue",
+      "title": "Importing ETS project with two level Group Address Style changes unique_id of yaml config",
+      "body_excerpt": "### The problem\n\nImporting an ETS project into an existing YAML-configured KNX setup, with matching Group Address Style notation, silently regenerates `unique_id` for every YAML-defined entity on the next reload/restart. \nThe original becomes an orphaned, `unavailable`/`restored: true` entity that still holds its Area assignment and Recorder/Statistics history.\n\n\n### Reproduction steps\n\n1. Create an ETS project. Set the project's Group Address Style to **Two-level** (ETS -> Project Details).\n2. Set up the KNX integration in Home Assistant *without* uploading a project file yet. Add YAML-configured entities (`knx: light: / cover: / switch: ...`) using group addresses written in the same two-level notation as the project, e.g. address: \"1/28\".\n3. Manually assign Areas to these entities via Settings -> Devices & services -> Entities\n4. Let it run so entities accumulate Recorder/Statistics history.\n5. Import the ETS project file\n6. Restart Home Assistant Core.\n\n### Expected behavior\n\nSince the group addresses in `knx.yaml` never changed, and the imported project's Group Address Style matches the notation already used, every entity should keep the same identity (`unique_id`) it always h",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-16T09:57:02Z",
+      "comments": 3
+    },
+    "url": "https://github.com/home-assistant/core/issues/176602"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "integration: mqtt"
+    ],
+    "item": {
+      "number": 172922,
+      "kind": "issue",
+      "title": "MQTT: Issue with Fan entity configuration wizard.",
+      "body_excerpt": "### The problem\n\nWhen configuring an MQTT Fan entity through the UI, the \"Value Template\" configration field changes the \"value_template\" key in the MQTT configuration. According to Home Assistant documentation, \"value_template\" is not a valid key for the fan entity, it is instead \"state_value_template\", just for this entity type.\n[Home Assistant Docs](https://www.home-assistant.io/integrations/fan.mqtt/#state_value_template)\n\nAfter configurating a fan entity through the UI, a \"Schema violation occurred when trying to set up entity from subentry\" error appears in Home Assistnat logs.\n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.5.4\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nMQTT Fan\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/fan.mqtt/#state_value_template\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\nYAML Produced by \"Export MQTT Device Configuration\" button uses the invalid \"value_template\" key.\n\n- fan:\n    availability_topic: vehicle/08",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-06-03T15:09:29Z",
+      "comments": 3
+    },
+    "url": "https://github.com/home-assistant/core/issues/172922"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: alexa_devices"
+    ],
+    "item": {
+      "number": 146622,
+      "kind": "issue",
+      "title": "Unable to remove devices for Alexa Devices",
+      "body_excerpt": "### The problem\n\nI have just removed a device from my Amazon account but without deleting and re-adding the integration there is no way to delete the device.\n\n### What version of Home Assistant Core has the issue?\n\ncore-2025.6.0\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant Container\n\n### Integration causing the issue\n\nalexa_devices\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/alexa_devices\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\n\n```\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-06-12T09:14:30Z",
+      "comments": 5
+    },
+    "url": "https://github.com/home-assistant/core/issues/146622"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: modbus"
+    ],
+    "item": {
+      "number": 96213,
+      "kind": "issue",
+      "title": "[modbus/climate] Support modbus command 16 (Write Multiple Registers) for target_temperature",
+      "body_excerpt": "### The problem\n\nAs seen in #86469, some devices require the use of modbus command 16 (Write Multiple Registers) for writing any kind of data.\r\n\r\nHere's a screenshot of my HVAC documentation regarding the supported commands:\r\n\r\n![image](https://github.com/home-assistant/core/assets/48335/983e9a51-dcbc-4f9a-8dfb-a971b16ec559)\r\n\r\n#89695 brought support for this, by allowing the user to \"force\" HA to write `HVAC_MODE` and `HVAC_ONOFF` via command 16, even though HA is writing to a single register.\r\n\r\nAs of now, there's no way to do the same for `target_temperature`, which is needed to control those devices.\r\n\r\n### HA modbus config\r\n\r\n<details>\r\n<summary>Config</summary>\r\n\r\n```yaml\r\nname: \"pac_hub\"\r\ntype: tcp\r\nhost: 192.168.36.150\r\nport: 8899\r\ndelay: 1\r\nretries: 3\r\nretry_on_empty: true\r\nclimates:\r\n  - name: \"PAC Bureau\"\r\n    slave: 1\r\n    address: 0x2A\r\n    input_type: holding\r\n    target_temp_register: 0x1A\r\n    temp_step: 1.0\r\n    scale: 0.01\r\n```\r\n\r\n</details>\r\n\r\n<details>\r\n<summary>Logs, after setting the temperature</summary>\r\n\r\n```\r\n2023-07-09 19:20:17.440 DEBUG (SyncWorker_0) [pymodbus.logging] Current transaction state - IDLE\r\n2023-07-09 19:20:17.440 DEBUG (SyncWorker_0) [pymod",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-07-09T17:44:31Z",
+      "comments": 16
+    },
+    "url": "https://github.com/home-assistant/core/issues/96213"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: smartthings"
+    ],
+    "item": {
+      "number": 24209,
+      "kind": "issue",
+      "title": "SmartThings + Dome Water Valve, creates a binary sensor",
+      "body_excerpt": "**Home Assistant release with the issue:**\r\n0.93.2\r\n\r\n**Last working Home Assistant release (if known):**\r\nn/a\r\n\r\n**Operating environment (Hass.io/Docker/Windows/etc.):**\r\ndocker\r\n\r\n**Component/platform:**\r\nsmartthings component\r\n\r\n**Description of problem:**\r\nWhen pairing a Dome zwave water valve, the device comes into HA as a binary sensor. I'd expect it to come into HA as a switch instead. In SmartThings, I can control the valve, and it functions like a switch. \r\nCC @andrewsayre \r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-05-31T00:14:47Z",
+      "comments": 10
+    },
+    "url": "https://github.com/home-assistant/core/issues/24209"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: smartthings",
+      "stale"
+    ],
+    "item": {
+      "number": 42006,
+      "kind": "issue",
+      "title": "[SmartThings] Samsung DV80N62532W (Dryer) not reporting power consumption",
+      "body_excerpt": "## The problem\r\nSmartThings integration is not reporting the power consumption from my Samsung DV80N62532W (Dryer). I'm able to see the past consumption in the SmartThings app. Would be great to have this in HA, along with the current consumption during a program.\r\n\r\n## Environment\r\n- Home Assistant Core release with the issue: 0.116.3\r\n- Operating environment: HassOS 4.13\r\n- Integration causing this issue: SmartThings\r\n- Link to integration documentation on our website: https://www.home-assistant.io/integrations/smartthings/\r\n\r\n## Additional information\r\nI also saw the following issue #36904. Not sure if it is related or not. \r\n\r\nName | Value | Attributes\r\n------------ | ------------- | -------------\r\nsensor.dryer_dryer_completion_time | 2020-10-17T19:27:24Z | friendly_name: Dryer Dryer Completion Time  <br>device_class: timestamp\r\nsensor.dryer_dryer_job_state | none | friendly_name: Dryer Dryer Job State\r\nsensor.dryer_dryer_machine_state | stop | friendly_name: Dryer Dryer Machine State\r\nswitch.dryer | on | friendly_name: Dryer\r\n\r\n\r\n\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-10-17T17:49:11Z",
+      "comments": 19
+    },
+    "url": "https://github.com/home-assistant/core/issues/42006"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: androidtv"
+    ],
+    "item": {
+      "number": 31033,
+      "kind": "issue",
+      "title": "Implement volume_set for Android TV",
+      "body_excerpt": "**Home Assistant release with the issue:**\r\n0.104.2\r\n\r\n**Operating environment (Hass.io/Docker/Windows/etc.):**\r\nDocker\r\n\r\n**Integration:**\r\n[Android TV](https://www.home-assistant.io/integrations/androidtv/)\r\n\r\n**Description of problem:**\r\nvolume_set does not work, the other related volume services do.\r\n\r\n**Problem-relevant `configuration.yaml` entries and (fill out even if it seems unimportant):**\r\nCall service volume_set like:\r\n```yaml\r\nentity_id: media_player.bedroom_1_tv_adb\r\nvolume_level: 0.6\r\n```",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-01-20T23:18:17Z",
+      "comments": 7
+    },
+    "url": "https://github.com/home-assistant/core/issues/31033"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "integration: heos",
+      "stale"
+    ],
+    "item": {
+      "number": 23785,
+      "kind": "issue",
+      "title": "Forced to log into Heos directly on the avr after power loss",
+      "body_excerpt": "**Home Assistant release with the issue:**\r\n0.92 Docker\r\n\r\n**Operating environment (Hass.io/Docker/Windows/etc.):**\r\n0.92 Official Docker on Unraid\r\n\r\n**Component/platform:**\r\nHEOS\r\n\r\n**Description of problem:**\r\nNot much a long other than it telling my that heos is not logged so cant access favorites. I have noticed that after a power loss for any amount of time even though im still logged into heos on my phone through the app, I have to go into the avr and log in there and restart HA before it will connect again.\r\n\r\nIm not sure if its normal for the avr to loose its login info but its annoying atm as this spring we have experience a number of short power outages. I remember when I first setup heos I only had to use the app\r\n\r\nThis could be more of a Denon issue but I just find it weird and hopefully @andrewsayre can help.\r\n\r\nI am using the Denon AVR-S740H",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-05-10T01:43:36Z",
+      "comments": 10
+    },
+    "url": "https://github.com/home-assistant/core/issues/23785"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "integration: fritz"
+    ],
+    "item": {
+      "number": 156747,
+      "kind": "issue",
+      "title": "Fritz!Box-Tools / Unknown error occurred (failed auth)",
+      "body_excerpt": "### The problem\n\nI got this error after updating my Repeater 3000ax with the latest Beta firmware 8.10-126203 BETA\n\n\n### What version of Home Assistant Core has the issue?\n\ncore-2025.11.2\n\n### What was the last working version of Home Assistant Core?\n\ncore-2025.11.2\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nFritz!Box Tools\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/fritz\n\n### Diagnostics information\n\n<img width=\"516\" height=\"471\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/37e43a6a-6f31-4cf7-b23d-3cce021d2179\" />\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\nLogger: aiohttp.server\nQuelle: /usr/local/lib/python3.13/site-packages/aiohttp/web_protocol.py:481\nErstmals aufgetreten: 15. November 2025 um 10:17:36 (2 Vorkommnisse)\nZuletzt protokolliert: 13:24:36\n\nError handling request from fe80::6df0:c46f:67b7:518a\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.13/site-packages/aiohttp/web_protocol.py\", line 510, in _handle_request\n    resp = await request_handler(request)\n           ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-17T12:31:11Z",
+      "comments": 30
+    },
+    "url": "https://github.com/home-assistant/core/issues/156747"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "integration: alexa"
+    ],
+    "item": {
+      "number": 161205,
+      "kind": "issue",
+      "title": "Cannot get proactive_events implemented for Alexa on HA",
+      "body_excerpt": "### The problem\n\nI followed the setup completely, and I got most things working.\nI added 3 door locks, it can lock and unlock them succesfully.\nI tried to set proactive_events because the state of lock is stale, if I lock from alexa, but unlock from HA, Alexa has no idea.\nAlso, until an action is done against it, it is in error state the device.\n\nI really am confused on Client_id and client_secret to be used for proactive events. I tried using the ones from Alexa Skill Messaging but they don't seem to work. \n\nI used the Security profile ones, they don't work either.\n\nI am not sure what I am missing here.\n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.1.2\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\n_No response_\n\n### Link to integration documentation on our website\n\n_No response_\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\n\n```\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-01-19T06:12:06Z",
+      "comments": 7
+    },
+    "url": "https://github.com/home-assistant/core/issues/161205"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "potential-duplicate",
+      "integration: alexa_devices"
+    ],
+    "item": {
+      "number": 146589,
+      "kind": "issue",
+      "title": "Alexa Devices: OTP required for setup, but OTP not required for Amazon account",
+      "body_excerpt": "### The problem\n\nCan only be used with OTP, but OTP is not a requirement for an Amazon account so it should be optional or is should be clearly indicated that the user must enable OTP for this integration to work.\nIt is not possible to use this integration therefore if OTP is not enabled as an empty input is not accepted.\n\n### What version of Home Assistant Core has the issue?\n\ncore-2025.6.0\n\n### What was the last working version of Home Assistant Core?\n\ncore-2025.6.0\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nalexa_devices\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/alexa_devices\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\n\n```\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-06-12T05:24:44Z",
+      "comments": 12
+    },
+    "url": "https://github.com/home-assistant/core/issues/146589"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "wontfix",
+      "documentation",
+      "integration: mqtt"
+    ],
+    "item": {
+      "number": 142662,
+      "kind": "issue",
+      "title": "MQTT sensor: undocumented special meaning of value 'None'",
+      "body_excerpt": "### The problem\n\nInitially I wanted to report only a documentation issue. But then I got aware that this undocumented behaviour could (and I would bet: does) harm more seriously by accident:\n\nHaving configured a MQTT sensor: whenever this receives the value `None`, then this results in the previous value disappearing and shown in `Unknown` state, see https://github.com/home-assistant/core/blob/7af6a4f493404fcc720c8250d100afe00a205cb9/homeassistant/components/mqtt/sensor.py#L325.\n\nThis behaviour is exactly what I was searching for (SO SUCH POSSIBILITY MUST REMAIN!), as sometimes the sender expresses that there is currently no data available. For that purpose I manipulate the incoming MQTT data in that case to `None` bwo a `state_template`.\n\nBut this behaviour is not documented afais.\n\nAnd it has a nasty side-effect: I am quite sure, that some sensors will have a nominal value `None` - and as surprise this results in a gap in the history, with showing `Unknown` live.\n\nSo IMHO this hidden feature needs to be documented.\n\nAnd the handling in it's present way must optionally be disabled (to keep with current behaviour) or optionally enabled (breaking with current behaviour) - but in any",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-10T12:08:03Z",
+      "comments": 7
+    },
+    "url": "https://github.com/home-assistant/core/issues/142662"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "integration: alexa"
+    ],
+    "item": {
+      "number": 115863,
+      "kind": "issue",
+      "title": "Unable to link Alexa account - \"app needs an update\"",
+      "body_excerpt": "### The problem\r\n\r\nI am trying to use Alexa via the Smart Home skill as described here:\r\nhttps://www.home-assistant.io/integrations/alexa.smart_home/\r\n\r\nI just followed the instructions today, I haven't tried it before.\r\nAfter trying to add the skill in the Alexa mobile app, it prompts me to log in, and then I get:\r\n\r\n```\r\nUnable to link accounts. Your Alexa app needs an update.\r\nThere's a problem with the installed version of your Alexa app.\r\n\r\nPlease re-install or update the Alexa app to link your accounts.\r\n```\r\n\r\nI've tried multiple times, and I always get this error. I tried Googling it, but I've found no results at all for this error (even unrelated to HA).\r\nIs it possible that HA is using an outdated way to authenticate with Alexa? Maybe they recently updated it? The Android app I am using is the latest version and I even tried reinstalling it.\r\n\r\nThe URL it redirects to is:\r\n`https://XXX.duckdns.org:1234/auth/authorize?client_id=https%3A%2F%2Fpitangui.amazon.com%2F&response_type=code&scope=smart_home&redirect_uri=https%3A%2F%2Fpitangui.amazon.com%2Fapi%2Fskill%2Flink%2FMXXXXX&state=AmaseyXXXXXXXX%3D`\r\nAnd the error is displayed at:\r\n`https://pitangui.amazon.com/api/v1/accou",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-04-19T22:20:49Z",
+      "comments": 42
+    },
+    "url": "https://github.com/home-assistant/core/issues/115863"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "stale"
+    ],
+    "item": {
+      "number": 68448,
+      "kind": "issue",
+      "title": "Developer / API docs are not all generating",
+      "body_excerpt": "### The problem\n\nI've noticed this over the last month or more. I really don't know how long it's been an issue, but a lot of the docs at https://dev-docs.home-assistant.io/ are not generating. In particular https://dev-docs.home-assistant.io/en/master/api/core.html and parts of https://dev-docs.home-assistant.io/en/master/api/helpers.html are what I've noticed, but clicking around I see a lot of blank or function names only with no additional description including the function signature!\n\n### What version of Home Assistant Core has the issue?\n\nmaster\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\n_No response_\n\n### Link to integration documentation on our website\n\n_No response_\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n_No response_\n\n### Anything in the logs that might be useful for us?\n\n_No response_\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-03-19T18:22:40Z",
+      "comments": 1
+    },
+    "url": "https://github.com/home-assistant/core/issues/68448"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "problem in device",
+      "integration: matter",
+      "waiting-for-diagnostics"
+    ],
+    "item": {
+      "number": 185758,
+      "kind": "issue",
+      "title": "Ikea color bulbs green when set to red",
+      "body_excerpt": "<img width=\"1080\" height=\"2316\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e387b1f7-d848-47db-b051-fd1bdf04dc92\" />\n\n<img width=\"1080\" height=\"2316\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/da19ed68-0cf5-4856-b124-43fe203f1942\" />\n<img width=\"1080\" height=\"2316\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/c704a97d-a8b5-48b8-9184-decc3cf25ec2\" />\n\n<img width=\"1080\" height=\"2316\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/58b0fae5-3247-4697-b8a3-960c7a1d47b6\" />\n<img width=\"3000\" height=\"4000\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b8231cf9-6b8d-4e7e-a847-105188466c3e\" />\n\n### The problem\n\nWhen setting ikea color bulbs red they get set as green.\n\n\n\n### What version of Home Assistant Core has the issue?\n\n2026.10.1\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\n_No response_\n\n### Link to integration documentation on our website\n\n_No response_\n\n### Diagnostics information\n\n_No response_\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be u",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-11T07:34:59Z",
+      "comments": 6
+    },
+    "url": "https://github.com/home-assistant/core/issues/185758"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "problem in device",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 192574,
+      "kind": "issue",
+      "title": "New Matter map shows no connections between devices and no Thread radio",
+      "body_excerpt": "### The problem\n\nI am attempting to use the new Matter map to visualize my Thread network.  I am using the Home Assistant Connect ZBT-1 USB dongle for my Thread radio and I have one Thread device that works fine.  However, in the new Matter map, I only have an icon for Home assistant and the Thread device. No border router is listed, and there are no connectivity lines in the map.  See the included image.\n\n<img width=\"1168\" height=\"500\" alt=\"map\" src=\"https://github.com/user-attachments/assets/9fc4c5ca-158e-4fc5-9002-5574c377fe8c\" />\n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.10.4\n\n### What was the last working version of Home Assistant Core?\n\n2026.7.3, which did not include this feature.  I upgraded from 2026.7.3 to 2026.10.4\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nMatter\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/matter/\n\n### Diagnostics information\n\n[config_entry-matter-01JV3FFTYNEBH6PBC6RGMN7BWV.json](https://github.com/user-attachments/files/34812641/config_entry-matter-01JV3FFTYNEBH6PBC6RGMN7BWV.json)\n\n### Example YAML snippet\n\n```yaml\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-13T16:10:41Z",
+      "comments": 5
+    },
+    "url": "https://github.com/home-assistant/core/issues/192574"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 193047,
+      "kind": "issue",
+      "title": "Aqara Matter Cameras failed streaming",
+      "body_excerpt": "### The problem\n\nAfter initiating the camera stream, the player would be stuck for a few seconds in blank screen and return error message:\n\n\"Failed to start the WebRTC stream: The camera ended theWebRTC session\"\n\n<img width=\"1260\" height=\"847\" alt=\"0367e90c2ec791f05027723f50137897\" src=\"https://github.com/user-attachments/assets/c4fb1664-2124-4999-abf9-dbbe3a18026e\" />\n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.11.1\n\n### What was the last working version of Home Assistant Core?\n\nNot working since the feature was introduced in Core.\n\n### What type of installation are you running?\n\nHome Assistant OS\n\n### Integration causing the issue\n\nMatter\n\n### Link to integration documentation on our website\n\nhttps://www.home-assistant.io/integrations/matter/\n\n### Diagnostics information\n\n[matter-8688f0fa81484be23dad574cf1fd53e4-Aqara Camera G100-f9071ca998cf4ba4d5a5e1489485fa5f.json](https://github.com/user-attachments/files/34955477/matter-8688f0fa81484be23dad574cf1fd53e4-Aqara.Camera.G100-f9071ca998cf4ba4d5a5e1489485fa5f.json)\n\n### Example YAML snippet\n\n```yaml\n\n```\n\n### Anything in the logs that might be useful for us?\n\n```txt\n\n```\n\n### Additional information\n\nWhat work",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-17T06:19:35Z",
+      "comments": 8
+    },
+    "url": "https://github.com/home-assistant/core/issues/193047"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 177694,
+      "kind": "issue",
+      "title": "Matter: device is commissioned and added, but the post-pairing name/area dialog never appears",
+      "body_excerpt": "> **Edited to clarify.** The original report included observations about duplicate node IDs and retry behaviour. Those are **not part of this issue** and have been removed \u2014 a second commissioning attempt with the same data correctly errors, as noted in the discussion below. This report is narrowed to the actual defect: the post-pairing UI step. The package attribution has also been corrected.\n\n### The problem\n\nCommissioning a Matter device completes successfully, but the **post-pairing onboarding step in the UI never appears**. The dialog that asks you to name the device and assign an area just spins indefinitely, with no error.\n\nThe device itself is fine: the node is commissioned, Home Assistant creates the device and all its entities, and it is immediately usable. Only the UI step that finalises the add \u2014 naming, area assignment \u2014 never runs. Reloading the frontend reveals the device sitting there, unnamed and unassigned.\n\nReproduced with Matter-over-Wi-Fi and Matter-over-Thread devices, from three vendors, in the **iOS companion app and a desktop browser**, on Matter Server add-on 9.1.0 and 9.1.1.\n\n### Evidence\n\nBoth sides of the WebSocket captured simultaneously \u2014 Home Assista",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-07-31T02:49:05Z",
+      "comments": 11
+    },
+    "url": "https://github.com/home-assistant/core/issues/177694"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 184177,
+      "kind": "issue",
+      "title": "Set Wi-Fi Credentials in Matter options section not applying",
+      "body_excerpt": "### The problem\n\nThis might be something that I just don't understand how it's supposed to work but no matter how long I look online I don't seem to find any information of what this setting actually does.  \n[Settings -> Connectivity -> Matter ->](<https://my.home-assistant.io/redirect/config_matter/>) `Options` -> `Set Wi-Fi Credentials`\n\nIf it's supposed to store a certain network credentials (for example an IOT network), and apply these credentials event though the device used for pairing is on another network, this doesn't work.  \n\nThis is probably the most logical way of understanding the purpose of this option.  The way matter works I'm not actually sure if it'll be possible to have something like this working, but I have to say that it would be really nice to link a new matter over wifi device without changing from main wifi network to an IOT network.  \n\nAs long as these networks are on a single router obviously (VLAN separated, with firewall rules to allow home assistant to communicate with devices on IOT network).  \n\n### What version of Home Assistant Core has the issue?\n\ncore-2026.9.4\n\n### What was the last working version of Home Assistant Core?\n\n_No response_\n\n### What ",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-03T23:10:41Z",
+      "comments": 7
+    },
+    "url": "https://github.com/home-assistant/core/issues/184177"
+  },
+  {
+    "repo": "home-assistant/core",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "integration: matter"
+    ],
+    "item": {
+      "number": 191303,
+      "kind": "issue",
+      "title": "Matter: Switch multi-press events above 8 are silently dropped; MultiPressOngoing/InitialPress ignored (IKEA BILRESA scroll wheel)",
+      "body_excerpt": "### The problem\n\nThe Matter event entity caps the generated event types at 8, regardless of the device's `MultiPressMax`, and then drops any event whose type is not in that list without logging:\n\n```python\nmax_presses_supported = min(max_presses_supported or 2, 8)\n...\nif event_type not in self.event_types:\n    # this should not happen, but guard for bad things\n    return\n```\n\nThe IKEA BILRESA scroll wheel exposes rotation as Switch endpoints with MultiPress (FeatureMap 22, `MultiPressMax = 18`). Each detent counts as one press. A rotation of more than 8 detents ends in `MultiPressComplete` with `totalNumberOfPressesCounted` of 9 to 18, which becomes `multi_press_9` ... `multi_press_18`. It is dropped, so a large rotation produces no event at all.\n\nIn addition, for multi-press switches the entity drops `InitialPress` and `MultiPressOngoing`. The wheel sends them about every 500 ms while turning, with a running `currentNumberOfPressesCounted`. As a result HA only learns about a rotation after it has ended, which is ~0.5 s or more of latency for dimming.\n\nCaptured from the Matter server for one rotation:\n```\nep4 InitialPress {newPosition:1}\nep4 MultiPressOngoing {currentNumberOfPresse",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-08T17:02:56Z",
+      "comments": 2
+    },
+    "url": "https://github.com/home-assistant/core/issues/191303"
+  }
+]

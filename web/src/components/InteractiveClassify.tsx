@@ -14,6 +14,9 @@ export function InteractiveClassify() {
   const reports = data.reports
   const [selected, setSelected] = useState(0)
   const [step, setStep] = useState(-1)
+  const [endpoint, setEndpoint] = useState('http://127.0.0.1:8765')
+  const [live, setLive] = useState<string>('')
+  const [liveBusy, setLiveBusy] = useState(false)
   const report = reports[selected]
   const done = step >= STEPS.length
   const verdict = useMemo(() => JSON.stringify({
@@ -22,6 +25,20 @@ export function InteractiveClassify() {
     priority: report.priority,
     summary: report.summary,
   }, null, 2), [report])
+
+  async function runLive() {
+    setLiveBusy(true); setLive('')
+    try {
+      const res = await fetch(`${endpoint.replace(/\/$/, '')}/classify`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repo: 'openminion/openminion', number: report.item_number, kind: report.item_kind, title: report.title, body: report.summary }),
+      })
+      const payload = await res.json()
+      setLive(JSON.stringify(payload, null, 2))
+    } catch (err) {
+      setLive(`Live endpoint unreachable from this browser (${String(err)}). Start it locally with: python3 scripts/classify_server.py --port 8765, with CORTENSOR_API_KEY set for Portal Gemma or a Groq key for the fallback route. The replay above remains the recorded proof.`)
+    } finally { setLiveBusy(false) }
+  }
 
   useEffect(() => {
     if (step < 0 || done) return
@@ -34,7 +51,7 @@ export function InteractiveClassify() {
       <SectionHeading
         eyebrow="Interactive classify demo"
         title="Pick a recorded live item and run the route"
-        lede="These items and verdicts were recorded from the live OpenMinion repository. This page replays the recorded verdict, it does not call Portal from your browser and no API key is exposed. In the pipeline, Portal Gemma is tried first at max_tokens 512 or more, empty reasoning retries at 1024, and 429 or 503 falls back to the bounded subagent."
+        lede="These items and verdicts were recorded from the live OpenMinion repository. Replay the recorded verdict, or use Classify live against your locally run endpoint with your own key in that local process. This hosted page exposes no API key. In the pipeline, Portal Gemma is tried first at max_tokens 512 or more, empty reasoning retries at 1024, and 429 or 503 falls back to the bounded subagent."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -50,8 +67,20 @@ export function InteractiveClassify() {
               ))}
             </div>
             <button onClick={() => setStep(0)} className="mt-6 rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950">
-              Run classify route
+              Run classify route replay
             </button>
+            <div className="mt-8">
+              <MicroLabel>Or run it live against your own endpoint</MicroLabel>
+              <p className="mt-2 text-small text-moon-500">No key lives in this page. Run <span className="font-mono">python3 scripts/classify_server.py --port 8765</span> locally with your own Portal or Groq key in the environment, then classify the selected item for real. Browsers may block a public page calling localhost; if so the error says so and the replay stands.</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} aria-label="Classify endpoint base URL"
+                  className="min-w-56 flex-1 rounded-full border border-line bg-night-900 px-4 py-2 font-mono text-[12.5px] text-moon-100" />
+                <button onClick={runLive} disabled={liveBusy} className="rounded-full border border-teal-300 px-5 py-2 font-semibold text-teal-200 disabled:opacity-50">
+                  {liveBusy ? 'Classifying live...' : 'Classify live'}
+                </button>
+              </div>
+              {live ? <pre className="mt-4 max-h-80 overflow-auto rounded-panel bg-night-950 p-5 font-mono text-[12px] leading-relaxed text-teal-200">{live}</pre> : null}
+            </div>
           </div>
           <div>
             <MicroLabel>Route replay</MicroLabel>

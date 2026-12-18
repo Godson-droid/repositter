@@ -1,5 +1,23 @@
 # Labelled benchmark
 
+## Read this first: which number means what
+
+The strongest number below is not a fresh holdout number.
+Frozen set and fresh holdout results are different evidence
+and must not be quoted interchangeably. Routes also differ
+between runs, so accuracies across rows are not a league
+table. Weak holdouts are listed here, not buried.
+
+| Evidence | Set | Accuracy | Status |
+| --- | --- | --- | --- |
+| V4 taxonomy promotion | frozen expanded 90, exploratory after amendment | 81.1% (73 of 90), feature recall 95.0% (19 of 20) | strongest, not untouched |
+| V2 rubric ensemble | frozen expanded 90, preregistered | 70.0% (63 of 90) | default rubric |
+| V4 fresh holdout | 33 issues, new repositories | 48.5% (16 of 33), docs recall 40.0%, question recall 20.0% | weak, published |
+| V5 fresh holdout | 75 issues, six new repositories | 53.3% (40 of 75), docs recall 61.5%, question recall 9.5% | mixed negative |
+| V6 fresh holdout | 56 issues, new repositories | 19.6% (11 of 56), 23 errors counted wrong | infrastructure blocked negative |
+| V7 fresh holdout | 54 issues, new repositories, deterministic base | 42.6% preregistered, 50.0% (27 of 54) with exploratory docs guard, question recall 43.3% (13 of 30) | guard exploratory |
+| V8 guard confirmation | 66 plus 37 issues, 16 fresh repositories, deterministic base | 42.4% (28 of 66) and 40.5% (15 of 37), guard never fired | neutral, guard unconfirmed |
+
 Closed issues from pytest-dev/pytest, pallets/flask, psf/requests and
 vercel/next.js. Ground truth is a single unambiguous maintainer category
 label; labels are stripped before classification, so the classifier sees
@@ -388,3 +406,69 @@ V6 completion: openrouter/free at 2048 tokens completed rows to
 33 of 56, 23 errors remain under caps, question recall 8.3
 percent on that proof. Remaining rows need Portal or cap reset;
 completed rows are never reclassified.
+
+## V8 fresh confirmation of the v7 docs guard, preregistered, neutral published
+
+The v7 docs guard was exploratory, written after v7 scoring.
+V8 tested it on entirely fresh repositories and issues,
+disjoint from every prior scored and profile set, preregistered
+in docs/BENCHMARK_V8_GUARD_CONFIRMATION_PREREGISTRATION.md
+before any v8 fetch. Deterministic v5 signal base vote, the
+route the v7 holdout actually used; base, v7 unguarded and
+v7 guarded scored on identical rows, the only difference
+being the guard. Decision rule fixed in advance: confirmed
+only if at least one promotion is blocked, at least one
+blocked row has docs truth, and guarded accuracy, docs
+recall and question recall are each at or above unguarded.
+
+Attempt 1: eight fresh repositories (eslint, jupyterlab,
+webpack, prometheus, docker/compose, ansible,
+home-assistant/core, ant-design), 66 rows, support bug 6,
+feature 24, docs 18, question 18; webpack, prometheus,
+docker/compose and ant-design yielded zero holdout rows
+under the fixed label map and profile exclusion, an
+enumeration limit stated, not filled. Base, unguarded and
+guarded all 42.4 percent (28 of 66) against 27.3 percent
+keyword; docs recall 72.2 percent, question recall 16.7
+percent, secondary question recall 94.4 percent both ways.
+Zero promotions fired and zero were blocked, because no
+profile was question heavy: question prior 0 in five
+repositories, 0.0108 jupyterlab, 0.0733 docker/compose,
+home-assistant profile only 2 labelled rows. Verdict by the
+fixed rule: neutral or inconclusive. Proof
+runs/benchmark/proof-v8-guard-confirmation.json.
+
+Attempt 2, preregistered in
+docs/BENCHMARK_V8_GUARD_REPLICATION_PREREGISTRATION.md after
+attempt 1 scored and before any attempt 2 fetch, targeted
+repositories where a question workflow plausibly exists,
+selection disclosed as not a random sample: biome, bun,
+pnpm, flutter, zig, npm/cli, oxc, turborepo. Thirty seven
+rows, support bug 1, feature 18, docs 6, question 12;
+biome, flutter, oxc and turborepo yielded zero. Base,
+unguarded and guarded all 40.5 percent (15 of 37) against
+18.9 percent keyword; docs recall 50.0 percent, question
+recall 50.0 percent, secondary question recall 91.7 percent
+both ways. Again zero promotions and zero blocked: the
+highest question prior was zig at 19 of 313, below the 0.15
+promotion threshold, and no docs surface cell met the
+promotion rule. Verdict: neutral or inconclusive again.
+Proof runs/benchmark/proof-v8-guard-confirmation-attempt2.json.
+
+Conclusion stated plainly: across 103 fresh rows in 16
+fresh repositories the guard neither helped nor hurt,
+because question promotion never fired outside the
+question heavy ruff profile where the guard was discovered.
+The guard is therefore still unconfirmed on fresh data and
+the exploratory v7 guard result, 50.0 percent (27 of 54)
+with docs recall 66.7 percent (8 of 12), must be quoted as
+exploratory, not confirmatory. No third attempt was run.
+The guard stays in the product because it can only block a
+promotion over a docs primary on docs surface and it did
+not hurt fresh rows, but that is a safety argument, not a
+measured fresh benefit.
+
+Rerun v8:
+
+    python scripts/benchmark_v8_guard.py --per-class 6 --attempt 1
+    python scripts/benchmark_v8_guard.py --per-class 6 --attempt 2

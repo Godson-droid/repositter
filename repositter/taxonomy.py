@@ -173,24 +173,24 @@ def build_semantics_profile(repo,sampled):
       "cells":cells,"sampled_numbers":[r["number"] for r in sampled],
       "corrections_applied":0}
 
-def secondary_question_proposal(item,primary):
+def secondary_question_proposal(item,primary,docs_guard=True):
     """Held proposal second label; never counted as primary recall."""
     if primary not in ("bug","feature","docs"): return None
     text=item.get("title","")+" "+item.get("body_excerpt","")
     if _CHANGE.search(text) or _SPEC_ASSERT.search(text): return None
-    if primary=="docs" and surface_cell(item)=="docs_surface":
+    if docs_guard and primary=="docs" and surface_cell(item)=="docs_surface":
         return None
     if _INTERROGATIVE.search(item.get("title","")) or _UNCERTAIN.search(text):
         return "question"
     return None
 
-def promote_v7(item,primary,secondary,profile):
+def promote_v7(item,primary,secondary,profile,docs_guard=True):
     if secondary!="question" or not profile: return primary,secondary,None
     text=item.get("title","")+" "+item.get("body_excerpt","")
     if _CHANGE.search(text) or _SPEC_ASSERT.search(text):
         return primary,secondary,None
     cell_name=surface_cell(item)
-    if primary=="docs" and cell_name=="docs_surface":
+    if docs_guard and primary=="docs" and cell_name=="docs_surface":
         return primary,secondary,None
     cell=(profile.get("cells") or {}).get(cell_name)
     if not cell: return primary,secondary,None

@@ -1464,3 +1464,27 @@ def test_v7_proof_disjoint_and_decision():
     decision=proof["decision"]
     assert decision["v7_success"]==all(v for k,v in decision.items() if k!="v7_success")
     assert proof["holdout"]["secondary_question_recall"] is not None
+    # v8 fresh guard confirmation: both attempts neutral, guard
+    # never fired, disjoint from profiles, decision honest
+    for name in ("proof-v8-guard-confirmation.json",
+                 "proof-v8-guard-confirmation-attempt2.json"):
+        v8=json.loads((root/"runs/benchmark"/name).read_text())
+        rows=v8["holdout"]["rows"]
+        assert v8["verdict"]=="neutral_or_inconclusive"
+        assert v8["decision"]["guard_confirmed"]==False
+        assert v8["holdout"]["guard_blocked_promotions"]==[]
+        assert v8["holdout"]["v7_guarded"]["accuracy"]==v8["holdout"]["v7_unguarded"]["accuracy"]
+        holdout8={(r["repo"],r["number"]) for r in rows}
+        for repo,profile in v8["profiles"].items():
+            assert not {(repo,n) for n in profile["sampled_numbers"]} & holdout8
+    # guard parameter: unguarded promotes docs surface, guarded blocks
+    from repositter.taxonomy import (build_semantics_profile as _bsp,
+        promote_v7 as _pv7, secondary_question_proposal as _sqp)
+    rows=[{"number":i,"title":"docs: how does polling work","body_excerpt":"is this intended?","category":"question"} for i in range(14)]
+    rows+=[{"number":100+i,"title":"docs: polling guide","body_excerpt":"clarify example","category":"docs"} for i in range(6)]
+    profile=_bsp("o/r",rows)
+    item={"title":"docs: how does polling work","body_excerpt":"is this intended or am I missing something?"}
+    assert _sqp(item,"docs",docs_guard=False)=="question"
+    assert _sqp(item,"docs")==None
+    assert _pv7(item,"docs","question",profile,docs_guard=False)[0]=="question"
+    assert _pv7(item,"docs","question",profile)[0]=="docs"

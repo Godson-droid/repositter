@@ -62,12 +62,14 @@ conversation history, never to GitHub: chat still cannot approve or
 execute a write.
 
 The dashboard carries a recorded quorum panel and chat demo with the
-same four items and grounded answers. It replays recorded proof, it
+same four items and grounded answers, plus Classify live against a
+locally run endpoint with the judge's own key in that local process
+environment. It replays recorded proof for the quorum panel, it
 does not call a model from the browser and no key is exposed.
 
 ## Tests
 
-102 tests passing, including quorum majority with dissent preserved,
+106 tests passing, including quorum majority with dissent preserved,
 unanimous and single agreement, tie broken by precedence and stated,
 router failure tolerated, all routers failing raises, concurrent
 latency, chat grounded intents, chat explaining dissent, chat
@@ -76,4 +78,6 @@ references, correction and note memory, the Portal quorum proof
 refusal without a key, and the recorded proof shape.
 
 Benchmark v4: repo taxonomy profile from disjoint maintainer history, frozen 81.1 percent, feature recall 95.0 percent, fresh holdout 48.5 percent, question and docs weak. See docs/BENCHMARK.md.
-V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands. V6 was an infrastructure blocked negative result, question not fixed. V7 question bundle: question recall 43.3 percent (13 of 30), secondary 73.3 percent (22 of 30), docs 33.3 percent (4 of 12) failed the docs guard; exploratory docs guard amendment accuracy 50.0 percent (27 of 54), question 43.3 percent, docs 66.7 percent (8 of 12), exploratory and fresh confirmation required, prior default stands.
+V5 docs and question intent, preregistered in docs/BENCHMARK_V5_PREREGISTRATION.md before any v5 fetch, ran a larger fresh holdout of 75 closed issues in six new repositories, disjoint from every prior scored and profile number, with larger surface taxonomy profiles scanned from 1000 recent closed issues per repository. Result published regardless: 53.3 percent (40 of 75) against 41.3 percent keyword baseline, docs recall 61.5 percent up from v4 holdout 40.0 percent, question recall 9.5 percent down from 20.0 percent, mean latency 5.957s and p95 15.71s against v4 holdout 25.739s and 93.224s, 17 free tier errors counted wrong, one gated adjudication, zero profile promotions because question surface profiles were too small and docs surface profiles were bug dominated. Decision rule failed on question recall, so v5 is a mixed negative result and the prior default stands.
+
+V6 symptom stated maintainer question was preregistered and published as an infrastructure blocked negative result: free tier caps blocked completion at 16 of 56 rows with 40 errors counted wrong, question recall 8.3 percent on that blocked proof, prior default stands. V7 repo label semantics preregistered: fresh holdout 54, question recall 43.3 percent, secondary question recall 73.3 percent, docs guard exploratory accuracy 50.0 percent, maintainer correction learning on approval.

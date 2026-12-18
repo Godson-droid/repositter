@@ -385,7 +385,12 @@ def _propose_write(
                     # before any approval is sent, so a sentinel can
                     # record the write count at the gate itself.
                     result["on_held"] = on_held(result)
-                if approve_write:
+                # approve_write may be a callable invoked at the hold
+                # with the held proposal; only a true return resumes.
+                # This keeps the human decision at the gate itself,
+                # not pre-decided before the run starts.
+                approved = approve_write(result) if callable(approve_write) else approve_write
+                if approved:
                     resumed = agent.run("yes", thread_id=held.thread_id, timeout_seconds=900)
                     _dump(run_dir / "approval_resumed.json", _result_payload(resumed))
                     get_issue = verify_issue or github_api.get_issue

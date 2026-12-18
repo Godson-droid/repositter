@@ -35,19 +35,25 @@ FACTS = {
         "V6 symptom stated question preregistered, larger disjoint "
         "profiles bug dominated, fresh holdout 56 blocked by free "
         "tier caps at 16 completed, 40 errors counted wrong, "
-        "infrastructure blocked negative, question not fixed. "         "V7 question bundle: question recall 43.3 percent (13 of 30), "         "secondary 73.3 percent (22 of 30), docs 33.3 percent (4 of 12) "         "failed the docs guard; exploratory docs guard amendment "         "accuracy 50.0 percent (27 of 54), docs 66.7 percent (8 of 12), "         "exploratory and fresh confirmation required, prior default "         "stands. "
+        "infrastructure blocked negative, question not fixed. "
         "V7 repo label semantics: conditional cells over all "
         "labelled history, secondary question proposal reported "
         "separately, maintainer correction learning on approval. "
+        "V8 fresh guard confirmation neutral across 103 rows in 16 "
+        "fresh repositories, guard never fired and remains unconfirmed. "
         "Proof: runs/benchmark/proof-expanded90-v2.json, "
         "docs/BENCHMARK.md."),
     "findings": (
         "22 numbered findings in FINDINGS.md. Headlines: F21 Portal "
         "Gemma reasoning starves low token budgets, usable JSON needs "
-        "max_tokens 512 or more; F22 Portal route failure shapes. Two "
-        "upstream issues filed: openminion issue 805 with fix pull "
-        "request 815 merged, and issue 1230 on tool names leaking into "
-        "submit_output only calls, with redacted evidence replied."),
+        "max_tokens 512 or more; F22 Portal route failure shapes. "
+        "Confirmation matrix: 1 maintainer confirmed with merged fix, "
+        "2 filed upstream without maintainer confirmation, 17 self "
+        "reported, 2 historical. Upstream: issue 805 with fix pull "
+        "request 815 merged, issue 1230 on tool names leaking into "
+        "submit_output only calls with redacted evidence replied, and "
+        "F2 issue 1275 on skill admission invisibility filed after "
+        "duplicate search."),
     "gate": (
         "Every GitHub write is held at the approval gate. Propose held "
         "with zero writes on SDK 0.1.27; approved resume executed "

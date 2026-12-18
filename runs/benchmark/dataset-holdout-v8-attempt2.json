@@ -1,0 +1,715 @@
+[
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "sql"
+    ],
+    "item": {
+      "number": 25035,
+      "kind": "issue",
+      "title": "Support for type parsing control in SQL client",
+      "body_excerpt": "### What is the problem this feature would solve?\n\nThe built-in SQL client is great! One this holding me back from switching to it is that I make heavy use of custom type parsing in `pg` using [`pg.types.setTypeParser()`](https://github.com/brianc/node-pg-types).\n\nUnless I missed something, this is not available in Bun's SQL client.\n\n### What is the feature you are proposing to solve the problem?\n\nAdd support for type parsing.\n\n### What alternatives have you considered?\n\nManually doing it myself.",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-24T12:20:08Z",
+      "comments": 1
+    },
+    "url": "https://github.com/oven-sh/bun/issues/25035"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "node.js"
+    ],
+    "item": {
+      "number": 20768,
+      "kind": "issue",
+      "title": "module-sync condition support?",
+      "body_excerpt": "### What is the problem this feature would solve?\n\nFrom what I can tell from the documentation,\n\nhttps://bun.sh/docs/runtime/modules#importing-packages\n\nbun supports the following conditions when an imported package defines conditional exports:\n\n```json\n{\n  \"name\": \"foo\",\n  \"exports\": {\n    \"bun\": \"./index.js\",\n    \"node\": \"./index.js\",\n    \"require\": \"./index.js\", // if importer is CommonJS\n    \"import\": \"./index.mjs\", // if importer is ES module\n    \"default\": \"./index.js\",\n  }\n}\n```\n\nGiven the release of require(esm) support in Node.js, it seems that cross platform compatibility could be enhanced if bun would also support module-sync?\n\nSee the scheme in https://github.com/nodejs/node/issues/52174#issuecomment-2653277806\n\n```json\n{\n  \"name\": \"foo\",\n  \"exports\": {\n    \"module-sync\": \"./foo.mjs\",\n    \"node\": \"./foo.cjs\",\n    \"default\": \"./foo.mjs\"\n  }\n}\n```\n\nI think this would make sense, as I believe bun has supported synchronous requires of esm packages for some time?\n\nAs a workaround, of course, you could always do:\n\n```json\n{\n  \"name\": \"foo\",\n  \"exports\": {\n    \"bun\": \"./foo.mjs\",\n    \"module-sync\": \"./foo.mjs\",\n    \"node\": \"./foo.cjs\",\n    \"default\": \"./foo.mjs\"\n  }\n}\n```\n\n###",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-02T12:29:12Z",
+      "comments": 4
+    },
+    "url": "https://github.com/oven-sh/bun/issues/20768"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "web-api",
+      "wintercg"
+    ],
+    "item": {
+      "number": 2286,
+      "kind": "issue",
+      "title": "URLPattern",
+      "body_excerpt": "### What is the problem this feature would solve?\n\nhttps://developer.mozilla.org/en-US/docs/Web/API/URLPattern\r\n\n\n### What is the feature you are proposing to solve the problem?\n\nAlthough this is an experimental function, it is undoubtedly very practical for bun routing, and deno has already implemented it, so we can't live without it.\n\n### What alternatives have you considered?\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-03-03T15:54:06Z",
+      "comments": 37
+    },
+    "url": "https://github.com/oven-sh/bun/issues/2286"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 8664,
+      "kind": "issue",
+      "title": "Allow `bunx` to run bin's from current package",
+      "body_excerpt": "### What version of Bun is running?\r\n\r\n1.0.25+a8ff7be64\r\n\r\n### What platform is your computer?\r\n\r\nLinux 6.5.0-15-generic x86_64 x86_64\r\n\r\n### What steps can reproduce the bug?\r\n\r\nI wanted to create bunx package executable by using Package Runner. I've created bin file in /dist directory as index.js and I've also referenced it to package.json. Additionally, /dist/index.js file is simple js file that consists `console.log` also Shebang line.\r\n\r\nAfter these configurations I tried to run `bunx my-cli` which is the package name, and than I'd got the error. \r\n\r\nHere's the package.json file:\r\n\r\n```json\r\n{\r\n  \"name\": \"my-cli\",\r\n  \"module\": \"index.ts\",\r\n  \"type\": \"module\",\r\n  \"bin\": {\r\n    \"my-cli\": \"dist/index.js\"\r\n  },\r\n  \"devDependencies\": {\r\n    \"@types/bun\": \"latest\"\r\n  },\r\n  \"peerDependencies\": {\r\n    \"typescript\": \"^5.0.0\"\r\n  }\r\n}\r\n```\r\n\r\nHere's the /dist/index.js file:\r\n\r\n```js\r\n#!/usr/bin/env bun\r\n\r\nconsole.log(\"Hello world!\");\r\n```\r\n\r\n### What is the expected behavior?\r\n\r\n```sh\r\nHello world!\r\n```\r\n\r\n### What do you see instead?\r\n\r\n```sh\r\nfs.js:43\r\n} = primordials;\r\n    ^\r\n\r\nReferenceError: primordials is not defined\r\n    at fs.js:43:5\r\n    at req_ (/tmp/pesto@latest--bunx/node_mod",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-02-03T13:39:46Z",
+      "comments": 3
+    },
+    "url": "https://github.com/oven-sh/bun/issues/8664"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 40140,
+      "kind": "issue",
+      "title": "Implement Promise.allKeyed and Promise.allSettledKeyed (TC39 await dictionary proposal)",
+      "body_excerpt": "### What is the problem this feature would solve?\n\nBun 1.4 does not implement Promise.allKeyed / Promise.allSettledKeyed (TC39 proposal-await-dictionary, reached Stage 3 July 2026). Users must manually await values and reconstruct the result object, which is verbose and error-prone. Firefox 155 is already shipping this; Bun lacks parity.\n\nhttps://github.com/tc39/proposal-await-dictionary\n\n### What is the feature you are proposing to solve the problem?\n\nAdd Promise.allKeyed(promises) and Promise.allSettledKeyed(promises) to the global Promise constructor, following the TC39 await dictionary spec and matching Firefox/core-js behavior. It should accept an object/dictionary of promises and resolve/reject with an object preserving the same keys.\n\nhttps://github.com/tc39/proposal-await-dictionary\n\n### What alternatives have you considered?\n\nManual workaround: await Promise.all(Object.values(obj)) then remap keys by hand. 2) Use a polyfill (e.g. core-js/proposals/promise-all-keyed). 3) Wait for TC39 Stage 4 before implementing; but it is already Stage 3 and Firefox is shipping it.",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-23T01:57:39Z",
+      "comments": 2
+    },
+    "url": "https://github.com/oven-sh/bun/issues/40140"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "cli"
+    ],
+    "item": {
+      "number": 25100,
+      "kind": "issue",
+      "title": "override system environment variables with the local .env file env vars",
+      "body_excerpt": "### What is the problem this feature would solve?\n\nCurrently, Bun automatically loads environment variables from .env files, but it strictly prioritizes system environment variables over them. If a variable is already defined in the shell or system (e.g., process.env), Bun ignores the value in the .env file.\nThis behavior makes it difficult to locally override global environment variables (like USER, NODE_ENV, or CI-injected variables) without manually unsetting them in the shell before running Bun. It breaks the workflow where a developer expects their local .env file to be the \"source of truth\" for that specific execution context, regardless of what is set globally in their Zsh/Bash profile or CI environment.\n\n### What is the feature you are proposing to solve the problem?\n\nI propose overriding system defined env vars\n\nI acknowledge this is a breaking change so it would probably have to wait for bun 2.0.0\n\n### What alternatives have you considered?\n\nManual Unsetting: Running unset VAR && bun run .... This is tedious and error-prone.\nUsing dotenv-override: Installing a third-party package like dotenv-override or dotenv-flow and manually configuring it in the application code. This",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-26T08:53:30Z",
+      "comments": 4
+    },
+    "url": "https://github.com/oven-sh/bun/issues/25100"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "build"
+    ],
+    "item": {
+      "number": 46591,
+      "kind": "issue",
+      "title": "Build failure on rustc 1.99: core::mem::type_info::of removed (multi_array_list.rs)",
+      "body_excerpt": "## What happened\n\nBuilding `bun` 1.4.4 from source with a newer Rust toolchain fails in\n`src/collections/multi_array_list.rs`: `core::mem::type_info` no longer\nprovides the free function `of`.\n\n```\nerror[E0425]: cannot find function `of` in module `type_info`\n   --> src/collections/multi_array_list.rs:321:29\n    |\n321 |         let id = type_info::of::<T>();\n    |                             ^^ not found in `type_info`\n```\n\nSame error at lines 355, 469, 474\n(`f.type_id() == type_info::of::<F>()`).\n\nToolchain: `rustc 1.99.0`, `cargo 1.99.0`.\n\n## Why you haven't seen it\n\n`rust-toolchain.toml` pins `nightly-2026-09-15`, which still ships\n`type_info::of`, so CI never exercises the removal. Any move to a newer\nnightly (or a distro toolchain built from the 1.99 series) breaks the\nbuild the same way.\n\n## Context from the source\n\nThe file's own docs say the port deliberately uses\n`type_info::of::<F>()` as \"`TypeId::of` without the `'static` bound\",\nsince reflected field ids are not `'static`-restricted. So the obvious\n`TypeId::of` substitution changes the bounds the column-caller design\nrelies on \u2014 I'm filing this instead of guessing at a downstream patch.\n\n## Ask\n\nWhat is the intended mig",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-23T13:22:02Z",
+      "comments": 2
+    },
+    "url": "https://github.com/oven-sh/bun/issues/46591"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "bun:sqlite"
+    ],
+    "item": {
+      "number": 18918,
+      "kind": "issue",
+      "title": "How to Evaluate Multi-Statement SQL Queries at once & get result returned in `bun:sqlite`?",
+      "body_excerpt": "I'm building an educational platform where students write SQL queries in a Monaco Editor for database-related assignments. The system auto-evaluates their submissions by comparing the query results to expected outputs and assigns marks accordingly. I'm using the `bun:sqlite` modules for SQLite operations in a Bun environment, but I'm hitting roadblocks in executing and evaluating multi-statement SQL queries effectively.\n\n## Background\n\nThe platform uses a Monaco Editor where students input SQL queries. Here\u2019s an example:\n\n- **Sample Assignment**: Create a table `student` with fields `id`, `phone`, `email`, and `age`, insert 4 rows, and query the table to fetch all student data.\n- **Sample Student Answer**:\n  ```sql\n  -- Create the table\n  CREATE TABLE student (\n      id INT PRIMARY KEY,\n      phone VARCHAR(15),\n      email VARCHAR(100),\n      age INT\n  )\n\n  -- Insert 4 rows into the table\n  INSERT INTO student (id, phone, email, age)\n  VALUES \n  (1, '123-456-7890', 'student1@example.com', 20),\n  (2, '234-567-8901', 'student2@example.com', 21),\n  (3, '345-678-9012', 'student3@example.com', 22),\n  (4, '456-789-0123', 'student4@example.com', 23)\n\n  -- Query to fetch all student data\n ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-10T04:59:57Z",
+      "comments": 2
+    },
+    "url": "https://github.com/oven-sh/bun/issues/18918"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "bun install",
+      "cli"
+    ],
+    "item": {
+      "number": 14819,
+      "kind": "issue",
+      "title": "DX: time taken printed inconsistently",
+      "body_excerpt": "### What version of Bun is running?\n\n1.1.33\n\n### What platform is your computer?\n\nwindows11 x64\n\n### What steps can reproduce the bug?\n\nwhen running `bun install` we get nice information how long things took.\nI was wondering, why sometimes the time-taken is printed in the very front of a message and why it sometimes is at the very end.\n\nwould be great to have this consistent\n\n![Image](https://github.com/user-attachments/assets/12c43d07-8b7b-4945-b6db-dbcfca89067d)\n\n\n### What is the expected behavior?\n\n_No response_\n\n### What do you see instead?\n\n_No response_\n\n### Additional information\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-10-25T10:11:32Z",
+      "comments": 1
+    },
+    "url": "https://github.com/oven-sh/bun/issues/14819"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 20225,
+      "kind": "issue",
+      "title": "(Question): Regarding *.debug.pile files in the cache folder of bun",
+      "body_excerpt": "Recently when using bun, I specified a new path using the environment variable: `BUN_INSTALL_CACHE_DIR`, but bun still generated a lot of `*.debug.pile` under the `~/.bun/install/cache` directory.\nIs this normal, or should they exist in the directory I specified?\n\nVersion\nOS: Windows 11\nBun: 1.2.15",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-06-06T08:27:03Z",
+      "comments": 2
+    },
+    "url": "https://github.com/oven-sh/bun/issues/20225"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 7318,
+      "kind": "issue",
+      "title": "What is the stack size limit and how can I configure it?",
+      "body_excerpt": "I have a program that runs perfectly fine in my macos M1 machine but throw stack overflow error on linux server\r\n\r\n```\r\nerr: {\r\n  \"type\": \"RangeError\",\r\n  \"message\": \"Maximum call stack size exceeded.\",\r\n  \"stack\":\r\n      RangeError: Maximum call stack size exceeded.\r\n          at mergeQueries (/home/bun/app/node_modules/drizzle-orm/sql/sql.js:19:18)\r\n          at <anonymous> (/home/bun/app/node_modules/drizzle-orm/sql/sql.js:52:26)\r\n          at <anonymous> (/home/bun/app/node_modules/drizzle-orm/pg-core/query-builders/insert.js:73:5)\r\n          at <anonymous> (/home/bun/app/node_modules/drizzle-orm/pg-core/query-builders/insert.js:81:5)\r\n          at then (/home/bun/app/node_modules/drizzle-orm/query-promise.js:20:54)\r\n          at processTicksAndRejections (:61:39)\r\n  \"originalLine\": 7,\r\n  \"originalColumn\": 52\r\n}\r\n```\r\n\r\nI noticed that this happens on dealing is huge object, so my suspection is that the stack size limit is higher on my mbp than the linux server.\r\n\r\nIs there a way to check the stack size limit and how can I increase it?",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-11-25T22:14:19Z",
+      "comments": 3
+    },
+    "url": "https://github.com/oven-sh/bun/issues/7318"
+  },
+  {
+    "repo": "oven-sh/bun",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "bundler"
+    ],
+    "item": {
+      "number": 23529,
+      "kind": "issue",
+      "title": "build.onStart and build.onEnd are not defined in Bun plugins",
+      "body_excerpt": "### What version of Bun is running?\n\n1.3.0+b0a6feca5\n\n### What platform is your computer?\n\nLinux 6.16.10-200.fc42.x86_64 x86_64 unknown\n\n### What steps can reproduce the bug?\n\nWhen defining a plugin, the build object provided to the setup function does not include `onStart` and `onEnd`.\n\nAccording to the documentation, these callbacks should be available to register callbacks at the start and end of builds.\n\n### Reproduction\n\n**plugins/foo.ts**\n\n```ts\nimport { plugin } from \"bun\";\n\nawait plugin({\n\tname: \"foo\",\n\tasync setup(build) {\n\t\tbuild.onStart(() => {\n\t\t\tconsole.log(\"Foo plugin starting\u2026\");\n\t\t});\n\t},\n});\n```\n\n**bunfig.toml**\n\n```\npreload = [\"./plugins/foo.ts\"]\n```\n\n**Command**\n\n```\nbun somefile.ts\n```\n\n### What is the expected behavior?\n\nThe file should be executed and the log should report a build object containing the `onStart` and `onEnd` functions.\n\n### What do you see instead?\n\nThe plugin fails with the following error:\n\n```\nBuild: {\n  target: \"bun\",\n  onLoad: [Function: onLoad],\n  onResolve: [Function: onResolve],\n  module: [Function: module],\n}\n3 | await plugin({\n4 |     name: \"foo\",\n5 |     async setup(build) {\n6 |             console.log(\"Build:\", build);\n7 | \n8 |     ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-12T13:43:45Z",
+      "comments": 3
+    },
+    "url": "https://github.com/oven-sh/bun/issues/23529"
+  },
+  {
+    "repo": "pnpm/pnpm",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "product: pacquet"
+    ],
+    "item": {
+      "number": 11841,
+      "kind": "issue",
+      "title": "pacquet: registry metadata fetch issues a single request \u2014 port pnpm's retry policy",
+      "body_excerpt": "## Summary\n\n`fetch_full_metadata` in `pacquet-resolving-npm-resolver` issues exactly one `reqwest::Client::send().await` and treats any error as fatal. Pnpm's TypeScript implementation routes every registry fetch through `make-fetch-happen`, which retries transient network errors (`fetchRetries`, default `2`, exponential backoff). The gap is a known follow-up \u2014 pacquet's own [`Config::fetch_retries` doc comment at `8695496`](https://github.com/pnpm/pnpm/blob/8695496/pacquet/crates/config/src/lib.rs#L555-L570) says:\n\n> Today this only gates the `pacquet-tarball` download path; `crates/registry`'s metadata fetches still issue a single request. Threading the same retry policy through the registry client is a follow-up.\n\nThis issue tracks that follow-up.\n\n## Where the gap is\n\nThe metadata fetcher at [`pacquet/crates/resolving-npm-resolver/src/fetch_full_metadata.rs:73-78` (`8695496`)](https://github.com/pnpm/pnpm/blob/8695496/pacquet/crates/resolving-npm-resolver/src/fetch_full_metadata.rs#L73-L78):\n\n```rust\nlet response = request\n    .send()\n    .await\n    .map_err(|error| FetchMetadataError::Network { url: url.clone(), error })?\n    .error_for_status()\n    .map_err(|error| FetchMetad",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-05-21T21:36:57Z",
+      "comments": 0
+    },
+    "url": "https://github.com/pnpm/pnpm/issues/11841"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "contributor friendly",
+      "arch-aarch64",
+      "backend-self-hosted"
+    ],
+    "item": {
+      "number": 21172,
+      "kind": "issue",
+      "title": "100% behavior tests passing for the aarch64 backend",
+      "body_excerpt": "Issue close criteria:\r\n\r\n```\r\n$ stage3/bin/zig test ../test/behavior.zig -target aarch64-linux --test-cmd qemu-aarch64 --test-cmd-bin\r\n...\r\n1832 passed; 111 skipped; 0 failed.\r\n$ stage3/bin/zig test ../test/behavior.zig -target aarch64-linux --test-cmd qemu-aarch64 --test-cmd-bin -fno-llvm -fno-lld\r\nSegmentation fault (core dumped)\r\n```\r\n\r\nWhen the second command has a number passing >= to the first command, this issue can be closed.\r\n\r\nRelated:\r\n* #22256",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-08-22T21:04:49Z",
+      "comments": 2
+    },
+    "url": "https://github.com/ziglang/zig/issues/21172"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "linking"
+    ],
+    "item": {
+      "number": 23616,
+      "kind": "issue",
+      "title": "change compiler linker API to pass all exports every update",
+      "body_excerpt": "Right now, the frontend communicates exports to the linker using 2 functions:\n```zig\n    /// This is called for every exported thing. `exports` is almost always\n    /// a list of size 1, meaning that `exported` is exported once. However, it is possible\n    /// to export the same thing with multiple different symbol names (aliases).\n    /// May be called before or after updateDecl for any given Decl.\n    pub fn updateExports(\n        base: *File,\n        pt: Zcu.PerThread,\n        exported: Zcu.Exported,\n        export_indices: []const Zcu.Export.Index,\n    ) UpdateExportsError!void;\n\n    pub fn deleteExport(\n        base: *File,\n        exported: Zcu.Exported,\n        name: InternPool.NullTerminatedString,\n    ) void;\n```\n\nHowever, notice the doc comment on `updateExports`; it tells the linker about *every* export of `exported`. In fact, the frontend calls this function (for every exported thing) at the end of every incremental update, *after doing a traversal over every export and gathering them up*. This traversal is necessary to report export name conflicts, so the concept of `updateExports` is reasonable.\n\nThe problem then is... what even is the point of `deleteExport`? Well, i",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-20T00:59:09Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ziglang/zig/issues/23616"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "zig build system"
+    ],
+    "item": {
+      "number": 20602,
+      "kind": "issue",
+      "title": "make `zig build --watch` detect modifications to the build script and rerun itself",
+      "body_excerpt": "Extracted from https://github.com/ziglang/zig/pull/20580.\r\n\r\nThe build runner already communicates with its parent process, for example when encountering an unfulfilled lazy dependency, it writes that information to a special file, and then exits, relying on the `zig build` process to rerun the build runner after fetching those needed dependencies.\r\n\r\nSide note: that special file is currently communicated as a temp file, but that could be better done with a pipe instead, similar to how the new `std.Progress` implementation works.\r\n\r\nThis issue is to further enhance this relationship to also have the build runner request its own file system inputs from the parent process, so that it can incorporate those when polling on file system changes. When it encounters those files being changed, it would signal to the parent process that it wants to be rerun, and then exit.\r\n\r\nAs a result, it means that `zig build --watch` becomes enhanced to also watch the `build.zig` script itself and any files it depends on, the build runner itself recompiled and rerun in response to any edits.\r\n\r\nRelated:\r\n* #20605",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-07-13T00:59:10Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ziglang/zig/issues/20602"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "standard module",
+      "arch-x86",
+      "arch-aarch64",
+      "arch-wasm",
+      "arch-riscv64",
+      "arch-mips64",
+      "arch-avr",
+      "zig cc",
+      "arch-sparc64",
+      "arch-powerpc64",
+      "backend-llvm",
+      "arch-amdgcn",
+      "arch-xtensa",
+      "os-hurd",
+      "arch-sparc",
+      "arch-mips",
+      "arch-powerpc",
+      "arch-riscv32"
+    ],
+    "item": {
+      "number": 24542,
+      "kind": "issue",
+      "title": "Tracking Issue: LLVM 22",
+      "body_excerpt": "* [x] https://github.com/ziglang/zig/issues/23674\n* [x] https://github.com/llvm/llvm-project/pull/152632\n* [x] https://github.com/llvm/llvm-project/pull/152783\n* [x] https://github.com/llvm/llvm-project/pull/152727\n* [x] https://github.com/llvm/llvm-project/pull/152833\n* [x] https://github.com/llvm/llvm-project/pull/146913\n* [x] https://github.com/llvm/llvm-project/pull/158454\n* [x] https://github.com/llvm/llvm-project/pull/160410\n* [x] https://github.com/llvm/llvm-project/pull/163011\n* [x] https://github.com/llvm/llvm-project/pull/149725\n* [x] https://github.com/llvm/llvm-project/pull/165345\n* [x] https://github.com/llvm/llvm-project/pull/165599\n* [x] https://github.com/llvm/llvm-project/pull/165531\n* [x] https://github.com/llvm/llvm-project/issues/179088\n* [x] https://github.com/llvm/llvm-project/issues/194256\n* [x] https://github.com/llvm/llvm-project/issues/195562\n* [x] https://github.com/ziglang/zig/blob/feb05a716d1ae105cf0e8f9966b6ade7f32dc680/lib/std/zig/system.zig#L441-L444\n* [x] https://github.com/ziglang/zig/blob/bb79c85cb7ad591e0d8d4fe94b3c32883173c5fa/test/llvm_targets.zig#L355-L356\n* [x] beb25b0430d96e2e87f6af189062bdd3a02b6e45 & 35d2b1e99a2bf57f76d3317061a1b74d145f3c5",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-22T15:54:29Z",
+      "comments": 7
+    },
+    "url": "https://github.com/ziglang/zig/issues/24542"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "linking"
+    ],
+    "item": {
+      "number": 25328,
+      "kind": "issue",
+      "title": "Support debug info in new ELF linker",
+      "body_excerpt": "```zig\n//! empty.zig\npub fn main() void {}\n```\nBuild with old and new self-hosted ELF linkers, and compare the section headers:\n```sh-session\n$ zig build-exe empty.zig -fno-new-linker\n$ readelf -WS empty\nThere are 28 section headers, starting at offset 0x2b0:\n\nSection Headers:\n  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al\n  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0\n  [ 1] .rodata           PROGBITS        0000000001001000 0c5000 003540 00   A  0   0 64\n  [ 2] .rodata.cst       PROGBITS        0000000001004540 0c8540 0007c0 04  AM  0   0 32\n  [ 3] .rodata.str       PROGBITS        0000000001004d00 0c8d00 000007 01 AMS  0   0  1\n  [ 4] .eh_frame         X86_64_UNWIND   0000000001004d08 0c8d08 014978 00   A  0   0  8\n  [ 5] .eh_frame_hdr     PROGBITS        0000000001019680 0dd680 000008 00   A  0   0  4\n  [ 6] .text             PROGBITS        000000000101a000 5fc000 1a123a 00  AX  0   0 16\n  [ 7] .tdata            PROGBITS        00000000011bc000 03a000 000008 00 WAT  0   0  4\n  [ 8] .tbss             NOBITS          00000000011bc008 000000 000008 00 WAT  0   0  8\n  [ 9] .data             PROGBIT",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-22T15:50:50Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ziglang/zig/issues/25328"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "standard module"
+    ],
+    "item": {
+      "number": 21553,
+      "kind": "issue",
+      "title": "Make testing.print functions public",
+      "body_excerpt": "I'm writing a custom variant of `testing.expectEqual()` in my own module. It would be helpful to have access to `testing.print()` and `printIndicatorLine()`.  Then should make `printWithVisibleNewlines()` and `printLine()` available too, for consistency.",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-09-30T09:52:51Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ziglang/zig/issues/21553"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 19862,
+      "kind": "issue",
+      "title": "zig does not error/silently ignores const refs passed to varargs",
+      "body_excerpt": "### Zig Version\r\n\r\n0.13.0-dev.46+3648d7df1\r\n\r\n### Steps to Reproduce and Observed Behavior\r\n\r\nreproed on linux aarch64\r\n\r\nwith these files\r\n\r\n```c\r\n// lib.c\r\n#include <stdarg.h>\r\nvoid init_int(...)\r\n{\r\n    va_list args;\r\n    va_start(args);\r\n    int *i = va_arg(args, int *);\r\n    *i = 12345;\r\n    va_end(args);\r\n}\r\n```\r\n\r\n```zig\r\n// main.zig\r\nconst std = @import(\"std\");\r\n\r\nextern fn init_int(...) void;\r\n\r\npub fn main() void {\r\n    const i: c_int = 5;\r\n    init_int(&i);\r\n    std.debug.print(\"i: {d}\\n\", .{i});\r\n}\r\n```\r\n\r\nrun `zig run main.zig lib.a`\r\n\r\nReceived output:\r\n```\r\ni: 5\r\n```\r\n\r\nAdditional information:\r\nIf I change `const i: c_int = 5` to `var i: c_int = 5` it will set `i` to 12345.\r\n\r\n### Expected Behavior\r\n\r\nI expect a compilation error like `expected type '*c_int', found '*const c_int'` or something similar. Or if this compiled successfully I would expect it to set `i` to 12345. Either way, I think the current behavior is a bug",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-05-05T01:30:33Z",
+      "comments": 3
+    },
+    "url": "https://github.com/ziglang/zig/issues/19862"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 22599,
+      "kind": "issue",
+      "title": "`std.json.fmt`: infinite recursion when stringifying DoublyLinkedList-like structure",
+      "body_excerpt": "### Zig Version\n\n0.14.0-dev.2851+b074fb7dd\n\n### Steps to Reproduce and Observed Behavior\n\n```zig\nconst std = @import(\"std\");\n\nconst Node = struct {\n    prev: ?*Node = null,\n    next: ?*Node = null,\n};\n\npub fn main() !void {\n    var one: Node = .{};\n    var two: Node = .{};\n    one.next = &two;\n    two.prev = &one;\n\n    // Doesn't explode\n    std.log.debug(\"{}\\n\", .{one});\n\n    // Explodes\n    std.log.debug(\"{}\\n\", .{std.json.fmt(one, .{})});\n}\n```\n\nThere is an infinite recursion until it's stopped by a bounds check panic:\n\n```\ndebug: test30.Node{ .prev = null, .next = test30.Node{ .prev = test30.Node{ .prev = null, .next = test30.Node{ ... } }, .next = null } }\n\nthread 163597 panic: index out of bounds: index 32, len 32\n/home/erez/.local/bin/zigup-internal/bin/0.14.0-dev.2851+b074fb7dd/files/lib/std/BitStack.zig:50:8: 0x10c4e00 in pushWithStateAssumeCapacity (test30)\n    buf[byte_index] &= ~(@as(u8, 1) << bit_index);\n       ^\n/home/erez/.local/bin/zigup-internal/bin/0.14.0-dev.2851+b074fb7dd/files/lib/std/json/stringify.zig:296:57: 0x10c4d16 in pushIndentation (test30)\n                    BitStack.pushWithStateAssumeCapacity(&self.nesting_stack, &self.indent_level, mode);\n         ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-24T19:44:44Z",
+      "comments": 6
+    },
+    "url": "https://github.com/ziglang/zig/issues/22599"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 24373,
+      "kind": "issue",
+      "title": "SinglyLinkedList remove function failes with signal 6 if removed node does not exist in the list",
+      "body_excerpt": "### Zig Version\n\n0.14.0\n\n### Steps to Reproduce and Observed Behavior\n\n\nSinglyLinkedList remove function does not check existance of removed node\n```zig\n        pub fn remove(list: *Self, node: *Node) void {\n            if (list.first == node) {\n                list.first = node.next;\n            } else {\n                var current_elm = list.first.?;\n                while (current_elm.next != node) {\n                    current_elm = current_elm.next.?;\n                }\n                current_elm.next = node.next;\n            }\n        }\n```\n\nTests\n```zig\ntest \"SinglyLinkedList test1\" {\n    const L = std.SinglyLinkedList(u32);\n    var list = L{};\n\n    try testing.expect(list.len() == 0);\n\n    var one = L.Node{ .data = 1 };\n\n    list.remove(&one); <==== Remove from empty list\n}\n\ntest \"SinglyLinkedList test2\" {\n    const L = std.SinglyLinkedList(u32);\n    var list = L{};\n\n    try testing.expect(list.len() == 0);\n\n    var one = L.Node{ .data = 1 };\n    list.prepend(&one);\n\n    var two = L.Node{ .data = 2 };\n    list.remove(&two); <==== Remove from non-empty list\n}\n```\nresult is \"following command terminated with signal 6\" for removing of non-existing in the list node\n\nI checked th",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-09T07:02:13Z",
+      "comments": 10
+    },
+    "url": "https://github.com/ziglang/zig/issues/24373"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 25508,
+      "kind": "issue",
+      "title": "Allow safe parallel assignment",
+      "body_excerpt": "I wish this program `not_what_you_expect.zig` would work as expected (allowing parallel assignments):\n```zig\nconst std = @import(\"std\");\n\npub fn main() void {\n    var x: u32 = 2;\n    var y: u32 = 3;\n\n    x, y = .{@max(x, y), @min(x, y)};\n    std.debug.print(\"x is {}, y is {}\\n\", .{x, y});\n}\n```\nOutput (I expected x to hold 3, y to hold 2):\n```\n\u276f zig run not_what_you_expect.zig\nx is 3, y is 3\n```\n\nThis may fall under duplicates because of issue #5973 .\n\nBuiltin functions `max` and `min` are _not_ at fault here, (I have tested)\n<details>\n<summary>alternative code</summary>\n\n```zig\nconst std = @import(\"std\");\n\npub fn main() void {\n    var x: u32 = 2;\n    var y: u32 = 3;\n\n    x, y = .{my_max(x, y), my_min(x, y)};\n    std.debug.print(\"x is {}, y is {}\\n\", .{x, y});\n}\n\nfn my_max(x: u32, y: u32) u32 {\n    return @max(x, y);\n}\n\nfn my_min(x: u32, y: u32) u32 {\n    return @min(x, y);\n}\n```\n</details>\n\nMy main reason, why I wish parallel assigning was more safe to use, is to reduce the need of using temporary values. Temporary values make a program more difficult to read and do not contribute in expressiveness. Defining a function that takes references of `x` and `y` to achieve the same thing",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-08T14:52:17Z",
+      "comments": 1
+    },
+    "url": "https://github.com/ziglang/zig/issues/25508"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 21915,
+      "kind": "issue",
+      "title": "Array/slice of undefined length compiles incorrectly",
+      "body_excerpt": "### Zig Version\n\n0.14.0-dev.2126+e27b4647d\n\n### Steps to Reproduce and Observed Behavior\n\nThe following code compiles and then segfaults when run\r\n\r\n```\r\npub fn main() void {\r\n    var aa: []u32 = undefined;\r\n    aa[1] = 1;\r\n\r\n    if (aa[1] == 2) {\r\n        @panic(\"Bleah.\");\r\n    }\r\n}\r\n```\r\n\r\nThis is quite surprising.  I fully expected the code to fail to compile with an error along the lines of \"Cannot infer length\". \r\n\r\nCan confirm that Zig 0.13.0 on godbolt exhibits same behavior.\r\n\n\n### Expected Behavior\n\nCode should fail to compile with an error.",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-11-05T03:46:33Z",
+      "comments": 8
+    },
+    "url": "https://github.com/ziglang/zig/issues/21915"
+  },
+  {
+    "repo": "ziglang/zig",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "item": {
+      "number": 25465,
+      "kind": "issue",
+      "title": "Zig FAQ improvement: qualify the statement \"Spaces are necessary; we can't ban spaces.\"",
+      "body_excerpt": "There are many programmers who have been programming for many years without using spaces at all for indentation, so I think it would be helpful to qualify why you believe it to be true that \"Spaces are necessary; we can't ban spaces.\".",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-04T17:35:27Z",
+      "comments": 2
+    },
+    "url": "https://github.com/ziglang/zig/issues/25465"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 1424,
+      "kind": "issue",
+      "title": "[FEATURE] Encrypting auth tokens stored in .npmrc file",
+      "body_excerpt": "# What / Why\r\n<!-- Describe the request in detail -->\r\n`.npmrc` files have auth tokens stored in plain text. These tokens can be used for impersonating the user. This is a risk especially for shared machines like build agents.\r\n\r\n## How\r\n\r\n### Current Behavior\r\n<!-- Describe how it currently works -->\r\nPlain text auth tokens in .npmrc files\r\n`\r\n//pkgs.dev.azure.com/Foo/_packaging/Bar/npm/registry/:_authToken=eyJ0...\r\n`\r\n\r\n### Expected Behavior\r\n<!-- Describe how it should work -->\r\nAllow auth tokens to be encrypted with user/machine context so that they cannot be used elsewhere. \r\n\r\n## References\r\n<!-- Examples\r\n  * Related to #0\r\n  * Depends on #0\r\n  * Blocked by #0\r\n-->\r\n* [Authentication for AzureDevOps feeds](https://docs.microsoft.com/en-us/azure/devops/artifacts/npm/npmrc?view=azure-devops&tabs=windows#set-up-authentication-on-your-dev-box)\r\n* [Nuget.config password encryption](https://docs.microsoft.com/en-us/nuget/reference/cli-reference/cli-ref-sources)\r\n* Related to #1092 \r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-06-12T18:36:58Z",
+      "comments": 4
+    },
+    "url": "https://github.com/npm/cli/issues/1424"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "needs discussion",
+      "release 8.x"
+    ],
+    "item": {
+      "number": 3940,
+      "kind": "issue",
+      "title": "[BUG] Pinned dependencies does not get packed up from workspace",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [X] I have searched the existing issues\n\n### Current Behavior\n\n```shell\r\n\u279c  npm-bump-version-etarget git:(master) \u2717 npm i\r\nnpm ERR! code ETARGET\r\nnpm ERR! notarget No matching version found for playwright-core@=1.20.1.\r\nnpm ERR! notarget In most cases you or one of your dependencies are requesting\r\nnpm ERR! notarget a package version that doesn't exist.\r\n\r\nnpm ERR! A complete log of this run can be found in:\r\nnpm ERR!     /Users/max/.npm/_logs/2021-10-25T14_07_42_079Z-debug.log\r\n```\n\n### Expected Behavior\n\nIt prioritises the package from the workspaces over the NPM registry\n\n### Steps To Reproduce\n\nSee here for a small repro https://github.com/mxschmitt/npm-bump-version-etarget and instructions.\r\n\r\nRelates https://github.com/npm/cli/issues/3403 but this one is only about updating, mine is about installing.\n\n### Environment\n\n- OS: MacOS 11.6\r\n- Node: 14\r\n- npm: 8.1.1\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-10-25T14:16:11Z",
+      "comments": 6
+    },
+    "url": "https://github.com/npm/cli/issues/3940"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 5437,
+      "kind": "issue",
+      "title": "npm audit vulnerabilities categories",
+      "body_excerpt": "A package can be either a webapp (javascript) running in a browser or a backend application (node) running on a server , or both, or a component lib / framework for frontend usage, or a lib for backend usage, or a build tool etc ...\r\n\r\nCurrently i have a webapp where the build shows vulnerabilities\r\n\r\n1. i do not suceeded to remove them all\r\n2. i don't feel like it is relevent issues\r\n\r\nI wish the npm audit could distinguish the vulnerabilities that can occur in the browser and the vulnerabilities that can occur in a server.",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-08-29T08:56:15Z",
+      "comments": 9
+    },
+    "url": "https://github.com/npm/cli/issues/5437"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 9323,
+      "kind": "issue",
+      "title": "[BUG] detect xdg file system standard is used",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### This issue exists in the latest npm version\n\n- [x] I am using the latest npm\n\n### Current Behavior\n\ngit has a very simple logic. one can create a config file in .config/git/config and it would take it. the same works not for npm. and with it standard backup strategies need special consideration for npm.\n\nplease do the same for npm. if .config/npm/config exists, switch to xdg standard. no need to do it by default. the same logic would apply for windows standard config location, and similar for macos.\n\n\n### Expected Behavior\n\nnpm looks in the 3 standard locations for config for linux, macos, and windows, which can be all mapped to XDG. only the config file location decides, no envirnoment variable necessary.\n\ndefault behavior: as is, no change.\n\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-05-07T06:53:41Z",
+      "comments": 2
+    },
+    "url": "https://github.com/npm/cli/issues/9323"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement"
+    ],
+    "item": {
+      "number": 5508,
+      "kind": "issue",
+      "title": "Feature: npm pkg get <value> --raw",
+      "body_excerpt": "**Problem**\r\nOne of the most popular use cases for `pkg get` command is getting values for other scripts as variables. However currently it's returning the value with quotes:\r\n```\r\nnpm pkg get version \r\n\"4.12.2\"\r\n```\r\nThe current solution is to use it in a pipe and remove quotes somehow with sed or jq. It's ok, but this solution si not cross-platform or requires additional packages installation.\r\n\r\n**Suggestion**\r\nTo introduce --raw/-r flag for npm pkg get command\r\nThus, for the following command we will expect the raw value:\r\n```\r\nnpm pkg get version --raw\r\n4.12.2\r\n```\r\n\r\nWhat do you think?  It's a simple case but you can see how much discussion about this topic:\r\nhttps://gist.github.com/DarrenN/8c6a5b969481725a4413\r\nhttps://stackoverflow.com/questions/9153571/is-there-a-way-to-get-version-from-package-json-in-nodejs-code\r\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-09-14T15:14:43Z",
+      "comments": 9
+    },
+    "url": "https://github.com/npm/cli/issues/5508"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "priority 2",
+      "ws:arborist"
+    ],
+    "item": {
+      "number": 4292,
+      "kind": "issue",
+      "title": "[FEATURE](arborist) add trackers for `audit`",
+      "body_excerpt": "Audits can take a while.  Let's put some tracker spinners in there so that the user has some idea what's going on.",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-09-17T17:57:00Z",
+      "comments": 1
+    },
+    "url": "https://github.com/npm/cli/issues/4292"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "needs triage",
+      "documentation"
+    ],
+    "item": {
+      "number": 9325,
+      "kind": "issue",
+      "title": "[DOCS] `optionalDependencies` lacks example",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### This is a CLI Docs Enhancement, not another kind of Docs Enhancement.\n\n- [x] This is a CLI Docs Enhancement.\n\n### Description of Problem\n\nThere's no example, one has to read the entire description to understand the shape and usage (e.g. don't list the dependency in `dependencies` as well)\n\n### Potential Solution\n\nA simple package.json example would remove any doubts about the usage\n\n### Docs URL\n\nhttps://docs.npmjs.com/cli/v11/configuring-npm/package-json#optionaldependencies",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-05-08T08:51:48Z",
+      "comments": 0
+    },
+    "url": "https://github.com/npm/cli/issues/9325"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "needs triage",
+      "documentation"
+    ],
+    "item": {
+      "number": 9211,
+      "kind": "issue",
+      "title": "[DOCS] Confusing hint for `Unknown user config \"send-metrics\".`",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### This is a CLI Docs Problem, not another kind of Docs Problem.\n\n- [x] This is a CLI Docs Problem.\n\n### Description of Problem\n\nTL;DR: If you came here from a search about that message, you're probably looking for [PR 2382](https://github.com/npm/cli/pull/2382).\n\nnpm v11, when used with an old npmrc, may show this hint:\n\n> npm warn Unknown user config \"send-metrics\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\nThe latter sentence had me properly confused, because recent versions of the npmrc help don't have anything about \"send-metrics\" anymore, and both my web search engine and GitHub search had nothing about that warning message. (In a search for `\"send-metrics\" \"This will stop working in the next major version of npm.\"`, GitHub did find some pull requests, but none of their preview texts matched the search.)\nMy web search for `npm changelog \"send-metrics\"` came up empty, too.\nI had to actually clone the npm cli repo so I could `git log --grep=metrics` to find commit 7539504e3abdec28039a7798e5ccb745b536cb6e \"remove the metrics sen",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-04-09T01:21:32Z",
+      "comments": 0
+    },
+    "url": "https://github.com/npm/cli/issues/9211"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "release 8.x",
+      "documentation"
+    ],
+    "item": {
+      "number": 4742,
+      "kind": "issue",
+      "title": "[Documentation] workspace dependencies",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [X] I have searched the existing issues\n\n### Current Behavior\n\nsorry if this is the wrong repo\r\n\r\nReading https://docs.npmjs.com/cli/v8/using-npm/workspaces#adding-dependencies-to-a-workspace\r\n\r\nthere's no real explanation of how to add a workspace as a dependency of another workspace\n\n### Expected Behavior\n\nDocumentation and examples of how to add regular and dev dependencies from one workspace to another, also a discussion of resolution order and wildcards.\n\n### Steps To Reproduce\n\nRead https://docs.npmjs.com/cli/v8/using-npm/workspaces#adding-dependencies-to-a-workspace\r\n\n\n### Environment\n\n\u276f node --version && npm --version\r\nv16.14.0\r\n8.3.1",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-03-23T19:39:32Z",
+      "comments": 1
+    },
+    "url": "https://github.com/npm/cli/issues/4742"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "needs triage",
+      "documentation"
+    ],
+    "item": {
+      "number": 8954,
+      "kind": "issue",
+      "title": "[DOCS] <title>",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### This is a CLI Docs Enhancement, not another kind of Docs Enhancement.\n\n- [x] #8955\n\n### Description of Problem\n\n\u062d\u0645\u0627\u064a\u0647 \u0647\u0627\u062a\u0641\u064a \u0648\u062a\u0637\u0628\u064a\u0642\u0627\u062a\u064a\n\n### Potential Solution\n\n_No response_\n\n### Docs URL\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-03T11:01:50Z",
+      "comments": 1
+    },
+    "url": "https://github.com/npm/cli/issues/8954"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "needs triage",
+      "documentation"
+    ],
+    "item": {
+      "number": 4866,
+      "kind": "issue",
+      "title": "[DOCS] Explain behavior of \"npm install\" w/r/t package versions in package-lock.json.",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [X] I have searched the existing issues\n\n### This is a CLI Docs Enhancement, not another kind of Docs Enhancement.\n\n- [X] This is a CLI Docs Enhancement.\n\n### Description of Problem\n\nThe [npm-install documentation for npm 8](https://docs.npmjs.com/cli/v8/commands/npm-install) doesn't explain the behavior of a no-argument \"npm install\" with respect to the package versions present in the package-lock.json file.\n\n### Potential Solution\n\nDescribe how a no-argument \"npm install\" decides which version of each package to install, when there is a package-lock.json file present. For example, [this description from Kat March\u00e1n](https://dev.to/zkat/comment/epbj):\r\n\r\n> The story about package.json vs package-lock.json is tricky: npm install does not ignore package.json versions, nor does it ignore the package-lock.json. What it does is verify that the package.json and package-lock.json correspond to each other. That is, if the semver versions described in package.json fit with the locked versions in package-lock.json, npm install will use the latter completely, just like npm ci would.\r\n\r\n> Now, ff you change package.json such that the versions in pac",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-05-06T21:32:41Z",
+      "comments": 1
+    },
+    "url": "https://github.com/npm/cli/issues/4866"
+  },
+  {
+    "repo": "npm/cli",
+    "truth": "docs",
+    "maintainer_labels": [
+      "release 8.x",
+      "priority 2",
+      "documentation"
+    ],
+    "item": {
+      "number": 4027,
+      "kind": "issue",
+      "title": "[BUG] `npm install --production` runs scripts",
+      "body_excerpt": "### Is there an existing issue for this?\n\n- [X] I have searched the existing issues\n\n### This issue exists in the latest npm version\n\n- [X] I am using the latest npm\n\n### Current Behavior\n\nWhen using `npm install --production` it executes the `prepare` scripts in version 7+. In version 6 it didn't execute them.\r\n\r\nWorkaround: `npm install --production --ignore-scripts`\r\n\r\n(Didn't see that the behaviour has changed in the changelog or in the docs, thats why I'm filing it. The workaround is working for us)\n\n### Expected Behavior\n\nThe `prepare` script does not get executed.\n\n### Steps To Reproduce\n\n1. Create this `package.json`\r\n\r\n```json\r\n{\r\n  \"name\": \"npm-install-production-prepare\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"\",\r\n  \"main\": \"index.js\",\r\n  \"scripts\": {\r\n    \"prepare\": \"echo \\\"PREPARE GETS EXECUTED\\\"\"\r\n  },\r\n  \"keywords\": [],\r\n  \"author\": \"\",\r\n  \"license\": \"ISC\"\r\n}\r\n```\r\n\r\n2. `npm install --production`\r\n3. Observe that the `prepare` script gets executed\n\n### Environment\n\n- npm: 7.0.0+\r\n- Node: 16\r\n- OS: macOS\r\n- platform: Macbook Pro",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-11-10T10:14:35Z",
+      "comments": 12
+    },
+    "url": "https://github.com/npm/cli/issues/4027"
+  }
+]

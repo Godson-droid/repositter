@@ -119,8 +119,9 @@ export function Gate() {
               “{pendingNote}”
             </blockquote>
             <p className="mt-4 text-small text-moon-500">
-              The stage is implemented and the policy behaviour verified; the held and resumed
-              artifact pair joins runs/ when the scheduled runs land.
+              Held and resumed approval is proven on SDK 0.1.27 in
+              runs/run-0127-propose-resume-proof: held with zero writes, approved, then exactly
+              one mock write executed and read back, with zero real GitHub writes.
             </p>
           </Card>
         </div>

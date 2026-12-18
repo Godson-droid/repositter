@@ -123,7 +123,7 @@ def main() -> int:
         print("seeded empty repo with README.md")
     push_branch(
         "main", PROJECT_DIR,
-        "RepoSitter: Cortensor Hackathon #5 entry, triage agent on OpenMinion 0.1.27 (102 tests, quorum chat, benchmark 90, scan classify record propose resume proof)",
+        "RepoSitter: Cortensor Hackathon #5 entry, triage agent on OpenMinion 0.1.27 (106 tests, verifier 23/23, findings matrix, F2 issue 1275, Classify live local endpoint, quorum chat, benchmark 90)",
         parents)
     status, gh_ref = github_api._request(
         "GET", f"/repos/{OWNER}/{REPO}/git/refs/heads/gh-pages")

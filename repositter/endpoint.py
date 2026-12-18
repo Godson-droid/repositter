@@ -28,9 +28,25 @@ def quorum_item(item, repo_slug="unknown/unknown"):
 def make_handler(classify_fn=classify_item, quorum_fn=quorum_item, chat_fn=chat_reply):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
+        def _cors_origin(self):
+            origin=self.headers.get("Origin","")
+            allowed={"https://godson-droid.github.io"}
+            if origin in allowed or origin.startswith(("http://127.0.0.1","http://localhost","https://127.0.0.1","https://localhost")):
+                return origin
+            return ""
         def _send(self,code,payload):
             raw=json.dumps(payload).encode(); self.send_response(code)
-            self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(raw))); self.end_headers(); self.wfile.write(raw)
+            self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(raw)))
+            origin=self._cors_origin()
+            if origin:
+                self.send_header("Access-Control-Allow-Origin",origin)
+                self.send_header("Access-Control-Allow-Methods","GET, POST, OPTIONS")
+                self.send_header("Access-Control-Allow-Headers","Content-Type")
+                self.send_header("Access-Control-Allow-Private-Network","true")
+                self.send_header("Vary","Origin")
+            self.end_headers(); self.wfile.write(raw)
+        def do_OPTIONS(self):
+            self._send(204,{})
         def do_GET(self):
             if self.path=="/health": self._send(200,{"ok":True,"service":"repositter-classify","portal_key_present":portal_key_present(),"routes":["/classify","/quorum","/chat"]})
             else: self._send(404,{"ok":False,"error":"not found"})

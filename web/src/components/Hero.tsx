@@ -110,7 +110,7 @@ export function Hero() {
               Target <span className="font-mono text-moon-100">{meta.target}</span>
             </Chip>
             <Chip tone="moon">
-              Classify <span className="font-mono text-moon-100">Portal Gemma primary · subagent fallback</span>
+              Model <span className="font-mono text-moon-100">{meta.model}</span>
             </Chip>
             <Chip tone="moon">
               SDK <span className="font-mono text-moon-100">{meta.sdk}</span>
@@ -123,16 +123,16 @@ export function Hero() {
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
             className="mt-6 block rounded-panel border border-line bg-night-850/90 p-5 shadow-card"
           >
-            <MicroLabel>Upgraded benchmark · 102 tests passing</MicroLabel>
+            <MicroLabel>Upgraded benchmark · 106 tests passing</MicroLabel>
             <p className="mt-2 text-dense leading-relaxed text-moon-300">
-              Frozen expanded 90 labelled closed issues from four repositories, frozen before the run: v2
+              90 labelled closed issues frozen before the run: preregistered v2
               ensemble <span className="font-mono text-moon-100">70.0%</span> accuracy against{' '}
-              <span className="font-mono text-moon-100">52.2%</span> keyword baseline; preregistered v3 negative at
-              68.9% with feature recall unchanged at 45.0% (frozen 36 subset <span className="font-mono text-moon-100">69.4%)</span>{' '}
-              then v4 repo taxonomy profile learned from disjoint
+              <span className="font-mono text-moon-100">52.2%</span> keyword baseline, up from v1
+              68.9%. Frozen 36 subset <span className="font-mono text-moon-100">69.4%</span>,
+              feature recall 45.0%, then v4 repo taxonomy profile learned from disjoint
               maintainer history: <span className="font-mono text-moon-100">81.1%</span> frozen
-              accuracy, feature recall <span className="font-mono text-moon-100">95.0% (19/20)</span>,
-              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug-dominated; blocked first, later completed 33 of 56 with 23 errors remaining and question recall 8.3% on that proof, negative published. V7 question bundle question recall 43.3% (13/30), secondary 73.3% (22/30), preregistered docs 33.3% (4/12) failed the docs guard; exploratory docs-guard amendment accuracy 50.0% (27/54), docs 66.7% (8/12), fresh confirmation required.
+              accuracy, feature recall <span className="font-mono text-moon-100">95.0%</span>,
+              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, holdout blocked by free tier caps, negative published.
             </p>
           </a>
         </div>

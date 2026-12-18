@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
@@ -139,3 +140,14 @@ def get_issue(owner: str, repo: str, number: int) -> dict:
     if status != 200 or not isinstance(payload, dict):
         raise RuntimeError(f"get_issue failed: {status} {payload}")
     return payload
+
+
+def remove_label(owner: str, repo: str, number: int, label: str) -> dict:
+    """Remove one label. Rollback only; never exposed as an agent tool."""
+    quoted = urllib.parse.quote(label, safe="")
+    status, payload = _request(
+        "DELETE", f"/repos/{owner}/{repo}/issues/{number}/labels/{quoted}"
+    )
+    if status not in (200, 204):
+        raise RuntimeError(f"remove_label failed: {status} {payload}")
+    return payload if isinstance(payload, dict) else {"labels": payload}
