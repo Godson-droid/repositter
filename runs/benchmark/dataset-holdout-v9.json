@@ -1,0 +1,392 @@
+[
+  {
+    "repo": "vitejs/vite",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "feat: css",
+      "p2-nice-to-have"
+    ],
+    "item": {
+      "number": 19109,
+      "kind": "issue",
+      "title": "Re-export PostCSS config type from `postcss-load-config`",
+      "body_excerpt": "### Description\n\nAs a developer using Vite I want to be able to write type-safe PostCSS configs using the same version of `postcss-load-config` Vite uses so that I do not accidentally write configs that Vite cannot load correctly.\n\n### Suggested solution\n\nIn Vite, we could re-export the type `postcssrc.Config` from `postcss-load-config` so that developers can use that type to write type-safe PostCSS configs.\n\n### Alternative\n\n- Not vendor `postcss-load-config` code (as suggested in https://github.com/vitejs/vite/issues/15869#issuecomment-1939414914)\r\n- Writing PostCSS config inside Vite config\r\n  - This only accepts the array format, and many examples use the object format; converting from the object format to the array format is not the most straightforward, especially if plugin options are involved\r\n  - On a more subjective note, I prefer having each tool's config in a separate file, as it helps me mentally separate the context I need to consider\r\n- Adding a devDependency on `postcss-load-config` per project to get access to the type in each project using PostCSS\r\n  - This requires that all projects using Vite keep track of the version of `postcss-load-config` used by Vite to not",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-12-31T11:48:27Z",
+      "comments": 2
+    },
+    "url": "https://github.com/vitejs/vite/issues/19109"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "p2-edge-case",
+      "feat: wasm"
+    ],
+    "item": {
+      "number": 4551,
+      "kind": "issue",
+      "title": "\"ESM Integration proposal for Wasm\" support",
+      "body_excerpt": "### Clear and concise description of the problem\r\n\r\nHey! This is a feature request to add support for [wasm-bindgen](https://github.com/rustwasm/wasm-bindgen), a library to facilitate high-level interactions between Wasm modules and JavaScript for Rust.\r\n\r\nwasm-bindgen has several output formats for generating Wasm <-> JS glue code, which most notably are `web` and `bundler`. I was hoping that the `bundler`targer would be compatible with Vitejs, but unfortunately it's not. The output for the `bundler` target roughly looks like this:\r\n\r\n```js\r\n// app.js\r\nimport * as wasm from \"./app_bg.wasm\";\r\nexport * from \"./app_bg.js\";\r\n```\r\n\r\n```js\r\n// app_bg.js\r\nimport * as wasm from './app_bg.wasm';\r\n// ...\r\nexport function myWasmFunction() {\r\n    wasm.myWasmFunction();\r\n}\r\n```\r\n\r\nfor this code:\r\n\r\n```js\r\nasync function main() {\r\n  const wasmModule = await import('./app');\r\n  wasmModule.myWasmFunction();\r\n```\r\n\r\n### Suggested solution\r\n\r\nThere should be an alternative way to bundle Wasm files, which also supports dynamic `import` function. Probably add this as an option to the `serve` and `build` command or if possible auto detect.\r\n\r\n### Alternative\r\n\r\n_No response_\r\n\r\n### Additional context\r",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-08-09T04:16:13Z",
+      "comments": 8
+    },
+    "url": "https://github.com/vitejs/vite/issues/4551"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "feat: html"
+    ],
+    "item": {
+      "number": 21182,
+      "kind": "issue",
+      "title": "Asset discovery for custom HTML elements and/or attributes",
+      "body_excerpt": "### Description\n\nAs a developer who makes extensive use of web components and ad hoc HTML attributes, I would like to see Vite support asset resolution/discovery for arbitrary elements and attributes. Some of my use cases:\n\n```html\n<!-- Web component refering to a static HTML file -->\n<html-import src=\"./some/other/file.html\"></html-import>\n\n<!-- data-* attributes refering to images -->\n<img src=\"/layout-default.png\" data-src-dark=\"/layout-dark.png\" data-src-light=\"/layout-light.png\" alt=\"\">\n```\n\nI've previously been using [Parcel](https://parceljs.org/), where I was able to add support for custom elements and attributes via a plugin. IMHO this deserves to be a built-in feature, as both web components and data-* attributes are well-established web standards.\n\nThis issue has come up before (eg. https://github.com/vitejs/vite/issues/5098), but never really got addressed, as far as I can tell. The list of elements and attributes that Vite takes in as asset sources got extended over time (eg. https://github.com/vitejs/vite/pull/11138), but has remained a non-configurable constant.\n\n### Suggested solution\n\nFrom skimming the code base, I get the impression that making [`DEFAULT_HTML_ASSE",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-01T12:25:34Z",
+      "comments": 3
+    },
+    "url": "https://github.com/vitejs/vite/issues/21182"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "contribution welcome",
+      "has workaround",
+      "feat: ssr",
+      "feat: wasm"
+    ],
+    "item": {
+      "number": 8882,
+      "kind": "issue",
+      "title": "Support wasm in SSR",
+      "body_excerpt": "### Description\r\n\r\nCurrently, the wasm plugin usually get the `.wasm` file using `fetch`. This approach doesn't work in SSR. Even if `fetch` were available, fetching a relative path would not work. This results in errors such as `ERR_INVALID_URL` when in SSR.\r\n\r\n### Suggested solution\r\n\r\nBy adding an extra if cause to the [wasm helper](https://github.com/vitejs/vite/blob/8970f16bfcd76606825551595f9b3a699517fd25/packages/vite/src/node/plugins/wasm.ts#L7), we could check the `import.meta.env.SSR` to see if we're in SSR mode. If we are, then we could load the file from disk instead of fetching it over the network. Something like this:\r\n\r\n```ts\r\nconst wasmHelper = async (opts = {}, url: string) => {\r\n  if (url.startsWith('data:')) {\r\n    // load from inline base64 string\r\n  } else if (import.meta.env.SSR) {\r\n    // load from disk\r\n  } else {\r\n    // fetch over the network\r\n  }\r\n}\r\n```\r\n\r\nHowever, there might be problems to using `import.meta` that I'm not aware of. It seems to work fine for me when I'm testing it, but I've only tested it with [SvelteKit](https://kit.svelte.dev/).\r\n\r\nIf using the SSR environment variable isn't an option, then we could of course use some `typeof window =",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-07-01T13:09:15Z",
+      "comments": 5
+    },
+    "url": "https://github.com/vitejs/vite/issues/8882"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "contribution welcome"
+    ],
+    "item": {
+      "number": 21112,
+      "kind": "issue",
+      "title": "Language switcher force-opens links to language subdomains in new tab",
+      "body_excerpt": "### Documentation is\n\n- [ ] Missing\n- [ ] Outdated\n- [x] Confusing\n- [ ] Not sure?\n\n### Explain in Detail\n\nClicking a link in the language switcher dropdown opens the link in a new tab. I'm guessing it's because the links to the per-language subdomains get detected as external.\n\n### Your Suggestion for Changes\n\nSelecting a language should change the location of the current tab.\n\n### Reproduction\n\nhttps://vite.dev/guide/\n\n### Steps to reproduce\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-12T21:42:14Z",
+      "comments": 8
+    },
+    "url": "https://github.com/vitejs/vite/issues/21112"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "bug: upstream",
+      "feat: css"
+    ],
+    "item": {
+      "number": 17900,
+      "kind": "issue",
+      "title": "currentcolor + oklch() values inside a selector triggers error when Vite builds with LightningCSS",
+      "body_excerpt": "### Describe the bug\r\n\r\nPreviously, an issue was reported in [Vite](https://github.com/vitejs/vite/issues/16461) and in [LightningCSS](https://github.com/parcel-bundler/lightningcss/issues/721) repositories about: LightningCSS **not** recognizing a combination of oklch and currentColor inside a selector.\r\n\r\nThat issue has been [solved](https://github.com/parcel-bundler/lightningcss/pull/722) by LightningCSS and released in version 1.25.\r\n\r\n> [!TIP]\r\n> Observe that issue in LightningCSS [Playground](https://lightningcss.dev/playground/#%7B%22minify%22%3Afalse%2C%22customMedia%22%3Afalse%2C%22cssModules%22%3Afalse%2C%22analyzeDependencies%22%3Afalse%2C%22targets%22%3A%7B%22chrome%22%3A6225920%7D%2C%22include%22%3A0%2C%22exclude%22%3A0%2C%22source%22%3A%22.baby-currentcolor-and-oklch%20%7B%5Cn%20%20box-shadow%3A%20oklch(100%25%200%200deg%20%2F%2050%25)%200%200.6rem%200.9rem%20-0.1rem%2C%5Cn%20%20%20%20currentColor%200%20-0.4rem%20-0.8rem%20-0.5rem%2C%5Cn%20%20%20%20oklch(100%25%200%20360deg%20%2F%20100%25)%200%200%200.4rem%20inset%3B%5Cn%7D%22%2C%22visitorEnabled%22%3Atrue%2C%22visitor%22%3A%22%7B%5Cn%20%20Color(color)%20%7B%5Cn%20%20%20%20if%20(color.type%20%3D%3D%3D%20'rgb')%20%7B%5",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-08-19T17:50:03Z",
+      "comments": 3
+    },
+    "url": "https://github.com/vitejs/vite/issues/17900"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "item": {
+      "number": 21144,
+      "kind": "issue",
+      "title": "Guide says \"at least 2.5 years ago\" but means \"at most 2.5 years ago\"",
+      "body_excerpt": "### Documentation is\n\n- [ ] Missing\n- [ ] Outdated\n- [x] Confusing\n- [ ] Not sure?\n\n### Explain in Detail\n\nhttps://github.com/vitejs/vite/blob/46d3077f2b63771cc50230bc907c48f5773c00fb/docs/guide/index.md?plain=1#L25\n\n> These are browsers that were released at least 2.5 years ago\n\nI think the \"at least\" is backwards. A browser released 5 years ago is not what we mean here.\n\n### Your Suggestion for Changes\n\nMaybe change it to \"That means it only uses features which have been available across browsers for at least 2.5 years.\"\n\n### Reproduction\n\n_No response_\n\n### Steps to reproduce\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-23T19:27:44Z",
+      "comments": 7
+    },
+    "url": "https://github.com/vitejs/vite/issues/21144"
+  },
+  {
+    "repo": "vitejs/vite",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "feat: wasm"
+    ],
+    "item": {
+      "number": 22772,
+      "kind": "issue",
+      "title": "Explanation regarding type errors in `WebAssembly ESM Integration` within a TypeScript project.",
+      "body_excerpt": "### Documentation is\n\n- [x] Missing\n- [ ] Outdated\n- [ ] Confusing\n- [ ] Not sure?\n\n### Explain in Detail\n\nhttps://vite.dev/guide/features#esm-integration \n\nWhen the examples in the documentation are placed in a TypeScript project, the error shown in the image will occur.\n\n<img width=\"1276\" height=\"188\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/34074464-d508-4d72-8dea-7e4d5f6f35cd\" />\n\n### Your Suggestion for Changes\n\nCould we bypass all errors by default when declaring `*.wasm` modules in `client.d.ts`? Or could we add a tip in the relevant section of the documentation explaining the specific situation and guiding users to declare the relevant types themselves?\n\n### Reproduction\n\n_No response_\n\n### Steps to reproduce\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-06-25T08:00:34Z",
+      "comments": 1
+    },
+    "url": "https://github.com/vitejs/vite/issues/22772"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "upstream"
+    ],
+    "item": {
+      "number": 16287,
+      "kind": "issue",
+      "title": "[v4] Source glob pattern `./**/*.{js,ts,jsx,tsx,mdx}` does not match Next.js-style catchall route segments like `[...slug]`.",
+      "body_excerpt": "<!-- Please provide all of the information requested below. We're a small team and without all of this information it's not possible for us to help and your bug report will be closed. -->\n\n**What version of Tailwind CSS are you using?**\n\nv4.0.3\n\n**What build tool (or framework if it abstracts the build tool) are you using?**\n\n- Next.js 15.1.6\n- PostCSS 8\n\n**What version of Node.js are you using?**\n\n23.5.0\n\n**What browser are you using?**\n\nChrome\n\n**What operating system are you using?**\n\nmacOS\n\n**Reproduction URL**\n\nhttps://github.com/nicksergeant/tailwind-v4-dynamic-params/\n\n**Describe your issue**\n\nIf you are [disabling automatic detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#disabling-automatic-detection) with:\n\n```\n@import 'tailwindcss' source(none);\n```\n\nand then configuring a glob pattern like [this](https://github.com/nicksergeant/tailwind-v4-dynamic-params/blob/main/app/globals.css#L1-L3):\n\n```\n@source './**/*.{js,ts,jsx,tsx,mdx}';\n```\n\nSource files in directories such as `[...slug]` will not be picked up: https://github.com/nicksergeant/tailwind-v4-dynamic-params/blob/main/app/%5B...slug%5D/page.tsx\n\nI'm not sure if this is a bug per se, and I ha",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-02-05T20:06:36Z",
+      "comments": 11
+    },
+    "url": "https://github.com/tailwindlabs/tailwindcss/issues/16287"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "upstream"
+    ],
+    "item": {
+      "number": 17114,
+      "kind": "issue",
+      "title": "tailwindcss cli leaves hidden files in /tmp",
+      "body_excerpt": "**What version of Tailwind CSS are you using?**\n\nv4.0.12.\n\n**What build tool (or framework if it abstracts the build tool) are you using?**\n\nOnly the tailwindcss cli.\n\n**What version of Node.js are you using?**\n\nNone\n\n**What browser are you using?**\n\nNot relevant\n\n**What operating system are you using?**\n\nUbuntu Linux 24.04\n\n**Reproduction URL**\n\nNot relevant\n\n**Describe your issue**\n\n```\n$ ls -a /tmp/.*.node\nls: cannot access '/tmp/.*.node': No such file or directory\n$ tailwindcss\n\u2248 tailwindcss v4.0.12\n\nUsage:\n[blah blah doc etc]\n$ ls /tmp/.*.node\n/tmp/.19abdddb78ffefff-00000001.node  /tmp/.5effdedebd9bdffd-00000000.node  /tmp/.dd2f9cfefaefccbe-00000002.node\n```\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-10T21:04:54Z",
+      "comments": 7
+    },
+    "url": "https://github.com/tailwindlabs/tailwindcss/issues/17114"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 19463,
+      "kind": "issue",
+      "title": "Nested color objects with mixed-case parent keys don't generate utilities in v4",
+      "body_excerpt": "**Tailwind CSS version** : v4.1.18\n\n**Build tool**: Next.js 15.5.7 with @tailwindcss/postcss\n\n **Node.js version** : v20.11.1\n\n**Browser**: Chrome (also tested in Safari - same behavior)\n\n**OS**: macOS 15.2\n\n**Issue**\n\nIn Tailwind CSS v4, nested color objects in `tailwind.config.ts` fail to generate utility classes when the parent key contains mixed-case or alphanumeric characters (e.g., `iosV3`, `myTheme`, `v3Landing`). However, lowercase-only parent keys (e.g., `iosv3`, `glass`, `electric`) work correctly.\n\nThis behavior is **undocumented** and creates confusion during migration from v3 to v4, as mixed-case keys worked fine in v3.\n\n## Steps to Reproduce\n\n### 1. Configuration Setup\n\n**globals.css:**\n\n```css\n@import \"tailwindcss\";\n@config \"./tailwind.config.ts\";\n```\n\n**tailwind.config.ts:**\n\n```typescript\nimport type { Config } from \"tailwindcss\";\n\nconst config: Config = {\n  content: [\"./src/**/*.{js,ts,jsx,tsx}\"],\n  theme: {\n    extend: {\n      colors: {\n        // \u274c This DOESN'T generate utilities\n        iosV3: {\n          \"glass-700\": \"rgba(26, 26, 27, 1)\",\n          \"glass-800\": \"rgba(17, 17, 18, 1)\",\n          \"electric-400\": \"rgba(34, 80, 225, 1)\",\n        },\n\n        // \u2705 T",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-12-18T21:35:23Z",
+      "comments": 2
+    },
+    "url": "https://github.com/tailwindlabs/tailwindcss/issues/19463"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "item": {
+      "number": 19345,
+      "kind": "issue",
+      "title": "Upgrade tool doesn't migrate `ringColor.DEFAULT` correctly",
+      "body_excerpt": "It should be migrated to `--default-ring-color` instead of `--ring-color`",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-20T21:47:52Z",
+      "comments": 0
+    },
+    "url": "https://github.com/tailwindlabs/tailwindcss/issues/19345"
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "truth": "docs",
+    "maintainer_labels": [
+      "kind/documentation",
+      "area/kubectl",
+      "sig/api-machinery",
+      "sig/cli",
+      "needs-triage"
+    ],
+    "item": {
+      "number": 141112,
+      "kind": "issue",
+      "title": "kubectl patch: 'map does not contain declared merge key' error lacks actionable context",
+      "body_excerpt": "## What happened\n\nWhen using `kubectl patch` with a strategic merge patch on a list field without providing the required merge key, users see the following error:\n\n```\nError from server: map: map[hostPath:map[path:/var/lib/kubelet/pods]] does not contain declared merge key: name\n```\n\n## What I expected\n\nThe error should explain:\n1. **Which field** requires the merge key\n2. **What** a merge key is and why it is required\n3. **How to fix it** \u2014 i.e. include the merge key field in each list item\n4. A short example of the correct format\n\n## Reproduction\n\n```bash\n# Attempt to patch a container list without providing the \"name\" merge key\nkubectl patch pod mypod --type=strategic -p '{\"spec\":{\"containers\":[{\"image\":\"nginx:1.25\"}]}}'\n```\n\nExpected: helpful error explaining that each list item needs `\"name\": \"<container-name>\"`\nActual: `map: map[...] does not contain declared merge key: name`\n\n## Root cause\n\nThe error originates from `staging/src/k8s.io/apimachinery/pkg/util/mergepatch/errors.go` line 36:\n\n```go\nfunc ErrNoMergeKey(m map[string]interface{}, k string) error {\n    return fmt.Errorf(\"map: %v does not contain declared merge key: %s\", m, k)\n}\n```\n\nThe message prints the full map co",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-02T06:34:11Z",
+      "comments": 3
+    },
+    "url": "https://github.com/kubernetes/kubernetes/issues/141112"
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "truth": "docs",
+    "maintainer_labels": [
+      "priority/backlog",
+      "sig/network",
+      "kind/documentation",
+      "lifecycle/rotten"
+    ],
+    "item": {
+      "number": 31813,
+      "kind": "issue",
+      "title": "Expand docs on dnsPolicy",
+      "body_excerpt": "ref http://stackoverflow.com/questions/38285676/kubernetes-connect-to-the-outside-world-from-pod/38752535?noredirect=1#comment65804352_38752535\n\nk8s.io doesn't seem to have anything and the swagger for podSpec.dnsPolicy just says \n\n```\ndnsPolicy (string, optional): Set DNS policy for containers within the pod. One of \n'ClusterFirst' or 'Default'. Defaults to \"ClusterFirst\". ,\n```\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-08-31T20:32:22Z",
+      "comments": 12
+    },
+    "url": "https://github.com/kubernetes/kubernetes/issues/31813"
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "truth": "docs",
+    "maintainer_labels": [
+      "kind/documentation",
+      "sig/node",
+      "lifecycle/rotten"
+    ],
+    "item": {
+      "number": 29572,
+      "kind": "issue",
+      "title": "Document per namespace sysctl and how to set them in pods",
+      "body_excerpt": "Source of major confusion in webserver tuning, but I'm sure that's just one victim.\n- lack of documentation (best i could find was https://github.com/docker/docker/blob/master/opts/opts.go#L257)\n- how do i set it on the host? (daemon set, probably)\n- how do i set it in container? (privileged sidecar for network sysctls)\n\n@kubernetes/sig-node \n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-07-25T20:55:50Z",
+      "comments": 11
+    },
+    "url": "https://github.com/kubernetes/kubernetes/issues/29572"
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "truth": "docs",
+    "maintainer_labels": [
+      "priority/backlog",
+      "sig/network",
+      "kind/documentation",
+      "sig/docs"
+    ],
+    "item": {
+      "number": 26447,
+      "kind": "issue",
+      "title": "Update ingress docs",
+      "body_excerpt": "With feedback from https://code.google.com/p/google-cloud-sdk/issues/detail?id=838\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-05-27T19:30:23Z",
+      "comments": 7
+    },
+    "url": "https://github.com/kubernetes/kubernetes/issues/26447"
+  },
+  {
+    "repo": "rails/rails",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "with reproduction steps",
+      "activestorage"
+    ],
+    "item": {
+      "number": 48915,
+      "kind": "issue",
+      "title": "Not obvious how to customize ActiveStorage routing, and undocumented in API docs and guide",
+      "body_excerpt": "While setting up ActiveStorage in an existing app, we found ourselves needing to make sure that it's only available on a specific subdomain. We use this snippet in `config/routes.rb` when we are applying this to our application code:\r\n\r\n```ruby\r\ndefaults(subdomain: app_subdomain) do\r\n  # routes here\r\nend\r\n```\r\n\r\nThe [ActiveStorage Overview guide](https://guides.rubyonrails.org/active_storage_overview.html) doesn't mention it at all.\r\n\r\nI dug around active_storage, and found this:\r\n\r\nhttps://github.com/rails/rails/blob/8ec27a4529e37cff77abe54573bb8923d9fe8e9a/activestorage/config/routes.rb#L4\r\n\r\nhttps://github.com/rails/rails/blob/8ec27a4529e37cff77abe54573bb8923d9fe8e9a/activestorage/lib/active_storage.rb#L359\r\n\r\nWhen I found that it was using `scope`, I realized we could pass in a Hash with options instead of a string to use as a prefix:\r\n\r\n```ruby\r\n# config/initializers/active_storage.rb\r\nRails.application.config.active_storage.routes_prefix = {path: 'rails/active_storage', subdomain: app_subdomain}\r\n```\r\n\r\nSeeing it written out this way, `routes_prefix` doesn't seem as an accurate a name for what it allows.\r\n\r\nThis might be a few tasks actually:\r\n\r\n- document `routes_prefix` in ",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-08-09T16:46:50Z",
+      "comments": 2
+    },
+    "url": "https://github.com/rails/rails/issues/48915"
+  },
+  {
+    "repo": "rails/rails",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "more-information-needed"
+    ],
+    "item": {
+      "number": 54124,
+      "kind": "issue",
+      "title": "Ruby on Rails Guides provides incorrect instructions for using ActiveStorage",
+      "body_excerpt": "### Steps to reproduce\r\n\r\nI've followed the Ruby on Rails guide step by step trying to prepare our company for a migration to Rails 8. The guide works as described until setting up [ActiveStorage](https://guides.rubyonrails.org/getting_started.html#file-uploads-with-active-storage).\r\n\r\nThe form to submit a `featured_image` for the `Product` works.\r\n\r\nHere's an example from the Rails console after submitting the form:\r\n\r\n```\r\nstore(dev)> product.featured_image\r\n=> \r\n#<ActiveStorage::Attached::One:0x00000001281f99c8\r\n @name=\"featured_image\",\r\n @record=#<Product:0x000000012b264e78 id: 2, name: \"Pants\", created_at: \"2025-01-03 18:04:15.170147000 +0000\", updated_at: \"2025-01-06 00:02:33.964130000 +0000\">>\r\n```\r\n\r\nCalling `attached?` on the instance returns `false`:\r\n\r\n```\r\nstore(dev)> product.featured_image.attached?\r\n  ActiveStorage::Attachment Load (0.1ms)  SELECT \"active_storage_attachments\".* FROM \"active_storage_attachments\" WHERE \"active_storage_attachments\".\"record_id\" = 2 AND \"active_storage_attachments\".\"record_type\" = 'Product' AND \"active_storage_attachments\".\"name\" = 'featured_image' LIMIT 1 /*application='Store'*/\r\n=> false\r\n```\r\n\r\nRemoving the `attached?` conditional from ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-06T01:17:55Z",
+      "comments": 2
+    },
+    "url": "https://github.com/rails/rails/issues/54124"
+  },
+  {
+    "repo": "rails/rails",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 56520,
+      "kind": "issue",
+      "title": "Potential Documentation Improvement: Migration default values behavior with existing records",
+      "body_excerpt": "Hello Rails team,\n\nFirst, thank you for the excellent guides! They've been incredibly helpful for learning Rails.\n\nI'm writing about a small issue I encountered while following the product inventory management section. When adding the inventory_count field to existing products, the migration with default: 0 didn't update my existing records - they remained as nil.\n\nHere's what I did:\n\nCreated Products without inventory_count\n\nAdded migration: add_column :products, :inventory_count, :integer, default: 0\n\nExisting products kept inventory_count: nil while new products correctly got 0\n\nThe example code product.inventory_count.positive? failed with NoMethodError for existing products\n\nThe code I used (from guide):\n\nerb\n<% if product.inventory_count.positive? %>\nI temporarily fixed it with:\n\nerb\n<% if product.inventory_count.to_i.positive? %>\nI might be missing something - perhaps there's a recommended way to handle this that I overlooked? If so, I'd appreciate guidance.\n\nSuggestion: Could the documentation either:\n\nMention that existing records need manual updates, or\n\nUse nil-safe approaches like &.positive? or .to_i.positive?\n\nThis might help other beginners who encounter the same sit",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-01-05T15:11:57Z",
+      "comments": 2
+    },
+    "url": "https://github.com/rails/rails/issues/56520"
+  },
+  {
+    "repo": "rails/rails",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs"
+    ],
+    "item": {
+      "number": 55754,
+      "kind": "issue",
+      "title": "`ActiveRecord::ConnectionAdapters::Mysql2Adapte#error_number` shows `HELPER METHODS`",
+      "body_excerpt": "### Steps to reproduce\nGo to the edge API site.\n\nhttps://edgeapi.rubyonrails.org/classes/ActiveRecord/ConnectionAdapters/Mysql2Adapter.html#method-i-error_number\n\n### Expected behavior\n\nIt should explain the documented / public behavior of the error_number method.\n\n### Actual behavior\nIt says \"HELPER METHODS ===========================================\" that does not make sense to users.\n\n### System configuration\n\n**Rails version**:  main branch\n\n**Ruby version**: Not depending on Ruby version\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-24T14:21:03Z",
+      "comments": 1
+    },
+    "url": "https://github.com/rails/rails/issues/55754"
+  }
+]

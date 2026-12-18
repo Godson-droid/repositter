@@ -1,0 +1,439 @@
+[
+  {
+    "repo": "storybookjs/storybook",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "triage:reviewed"
+    ],
+    "item": {
+      "number": 21752,
+      "kind": "issue",
+      "title": "[Documentation]: Introduce the CLI's \"add\" option as the default way to install addons.",
+      "body_excerpt": "### Describe the problem\n\nCurrently, the documentation only features how to install Storybook addons via the known package managers (i.e., `yarn`, `npm`, `pnpm`), and sometimes, when a user tries to add an addon, he forgets to suffix the package with `next` tag, and with that it inadvertedly the stable version is added instead and leads to the addon not being able to work as it should with the alpha/beta/rc versions of Storybook. To address this, we should instead reference installing addons with our CLI using the `add` option as a first option (e.g., npx sb@next add @storybook/addon-a11y) and relegate using the package managers as alternatives.\r\n\r\nFor context, see this [discussion](https://github.com/storybookjs/storybook/issues/12622#issuecomment-1294510722) where the issue presented itself.\r\n\r\n@shilman let me know when we're in the clear so I can make this change.\n\n### Additional context\n\nN/A",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-03-23T15:17:49Z",
+      "comments": 9
+    },
+    "url": "https://github.com/storybookjs/storybook/issues/21752"
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "triage:reviewed"
+    ],
+    "item": {
+      "number": 21120,
+      "kind": "issue",
+      "title": "Document upgrading to SB7 in monorepos",
+      "body_excerpt": "### Describe the bug\n\nUsers are having problems mixing SB6 and SB7 in monorepos. We should document that we don't support this:\r\n- [ ] Add to MIGRATION.md\r\n- [ ] Add to Migration guide\n\n### To Reproduce\n\n_No response_\n\n### System\n\n_No response_\n\n### Additional context\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-02-16T12:08:01Z",
+      "comments": 1
+    },
+    "url": "https://github.com/storybookjs/storybook/issues/21120"
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "triage:reviewed"
+    ],
+    "item": {
+      "number": 20830,
+      "kind": "issue",
+      "title": "Write into `migration.md` about the `use strict` by default, and how to run code in not strict-mode",
+      "body_excerpt": "See:\nhttps://github.com/storybookjs/storybook/issues/20198\n\nthe document should explain to users, that the only way to run non-strict code would be via preview-head.html",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-01-30T11:51:30Z",
+      "comments": 1
+    },
+    "url": "https://github.com/storybookjs/storybook/issues/20830"
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "truth": "docs",
+    "maintainer_labels": [
+      "api: addons",
+      "documentation",
+      "triage:reviewed"
+    ],
+    "item": {
+      "number": 20565,
+      "kind": "issue",
+      "title": "Document preview.js / manager.js improvements",
+      "body_excerpt": "### Is your feature request related to a problem? Please describe\n\n_No response_\n\n### Describe the solution you'd like\n\nIn 6.5 we added the ability to define a manager and preview entry points that can be used more conveniently than the managerEntries and previewEntries presets. \r\n\r\nThis needs:\r\n- [ ] An entry in MIGRATION.md since there's a [corner case where code gets executed twice](https://discord.com/channels/486522875931656193/1062539775929761813/1062571134194823188) \r\n- [ ] An update to the [Addons migration guide](https://chromatic-ui.notion.site/Addon-migration-for-Storybook-7-002f2f627c1d470298ca94894ab8a040)\r\n- [ ] Updates to the Addons docs\r\n- [ ] Updates to the addon-kit\n\n### Describe alternatives you've considered\n\n_No response_\n\n### Are you able to assist to bring the feature to reality?\n\nyes, I can\n\n### Additional context\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-01-11T03:31:04Z",
+      "comments": 1
+    },
+    "url": "https://github.com/storybookjs/storybook/issues/20565"
+  },
+  {
+    "repo": "mui/material-ui",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "scope: icons"
+    ],
+    "item": {
+      "number": 29212,
+      "kind": "issue",
+      "title": "[Doc] Add import Option 2 in the Material Icons page",
+      "body_excerpt": "<!-- Provide a general summary of the feature in the Title above -->\r\n\r\n<!--\r\n  Thank you very much for contributing to MUI by creating an issue! \u2764\ufe0f\r\n  To avoid duplicate issues we ask you to check off the following list.\r\n-->\r\n\r\n<!-- Checked checkbox should look like this: [x] -->\r\n\r\n- [x] I have searched the [issues](https://github.com/mui-org/material-ui/issues) of this repository and believe that this is not a duplicate.\r\n\r\n## Summary \ud83d\udca1\r\n\r\nhttps://mui.com/components/material-icons/\r\nRight now the following page allows you to 1-click copy the import. Which is very useful to search for an icon and import it immediately. However it only offers Option 1, which is not our prefer way of importing.\r\n\r\nCurrent click-to-copy dialog:\r\n![image](https://github.com/mui/material-ui/assets/84519004/7ca1a345-9cc9-4033-8a2a-4f7ec15e5040)\r\n\r\nOptions reference from the usage section: https://mui.com/material-ui/icons/#usage\r\n![image](https://github.com/mui/material-ui/assets/84519004/bc0ee5b5-2957-44f1-b54b-79ac7dfd8851)\r\n\r\n<!-- Describe how it should work. -->\r\n\r\n## Motivation \ud83d\udd26\r\n\r\n<!--\r\n  What are you trying to accomplish? How has the lack of this feature affected you?\r\n  Providing context help",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-10-21T21:13:10Z",
+      "comments": 4
+    },
+    "url": "https://github.com/mui/material-ui/issues/29212"
+  },
+  {
+    "repo": "mui/material-ui",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "support: docs-feedback",
+      "scope: all components"
+    ],
+    "item": {
+      "number": 43737,
+      "kind": "issue",
+      "title": "[docs] Outdated version entry should be cleaned up and removed from version table",
+      "body_excerpt": "### Related page\r\n\r\nhttps://mui.com/versions/\r\n\r\n### Kind of issue\r\n\r\nOther\r\n\r\n### Issue description\r\n\r\nWe should not have a random minor version 5.0.6 (that is not up to date with latest v5) showing up in the version table.\r\n\r\nThis will give reader a false feeling that the latest version of v5 is v5.0.6\r\n\r\n<img width=\"809\" alt=\"Screenshot 2024-09-12 at 11 49 08\u202fAM\" src=\"https://github.com/user-attachments/assets/edde43a7-0cba-49b9-a855-e5d0c567d37d\">\r\n\r\n\r\n### Context\r\n\r\nThe branch named v5.0.6 in https://github.com/mui/material-ui-docs/branches can probably be removed.\r\n\r\n**Search keywords**: released versions",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-09-12T18:52:12Z",
+      "comments": 2
+    },
+    "url": "https://github.com/mui/material-ui/issues/43737"
+  },
+  {
+    "repo": "mui/material-ui",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "scope: autocomplete"
+    ],
+    "item": {
+      "number": 47811,
+      "kind": "issue",
+      "title": "[autocomplete] regression in width behavior in v7.3.8",
+      "body_excerpt": "### Steps to reproduce\n\nSteps:\n\nSet the `<Autocomplete>`'s width via the `sx` prop while also explicitly setting `fullWidth` to `false`.  \n\nI tried using stackblitz as your documentation suggested, but that too is now bugged out for me. My will to recursively debug things just to report a bug is rapidly falling apart but I think this should illustrate the point here:\n\n```typescript\nimport Autocomplete from '@mui/material/Autocomplete';\nimport TextField from '@mui/material/TextField';\n\nexport const App: FC<{ name: string }> = ({ name }) => {\n  const opts = ['meep', 'beep', 'foo'];\n\n  return (\n    <div>\n      <div style={{ width: '300px', border: '1px solid #0000FF' }}>\n        {/* This should be full width inside the containing div */}\n        <Autocomplete\n          value=\"meep\"\n          options={opts}\n          fullWidth={false}\n          sx={{ width: '100%' }}\n          size=\"small\"\n          placeholder=\"should be wide enough\"\n          renderInput={(params)=><TextField {...params}/>}\n        />\n      </div>\n    </div>\n  );\n};\n\n```\n\n### Current behavior\n\nIn 7.3.7, the above JSX would work to create a _de facto_ full-width autocomplete element (e.g., expanding `sx={{ width: \"100",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-19T07:09:42Z",
+      "comments": 5
+    },
+    "url": "https://github.com/mui/material-ui/issues/47811"
+  },
+  {
+    "repo": "mui/material-ui",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "discussion",
+      "umbrella"
+    ],
+    "item": {
+      "number": 2586,
+      "kind": "issue",
+      "title": "[Doc] codegen improvements umbrella",
+      "body_excerpt": "This issue is to track improvements to documentation generation that we would like to have.\n- [x] Indicate which props are deprecated and information on the new appropriate/supported behavior \n- [x] Add ability to selectively hide props from documentation (like internal props)\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2015-12-18T18:01:57Z",
+      "comments": 5
+    },
+    "url": "https://github.com/mui/material-ui/issues/2586"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "feature",
+    "maintainer_labels": [
+      "investigate",
+      "feature request",
+      "feature",
+      "external"
+    ],
+    "item": {
+      "number": 30875,
+      "kind": "issue",
+      "title": "Standardize & Abstract Prompt/Context Caching",
+      "body_excerpt": "Hi, \n\nI noticed that Prompt/Context Caching is supported by both Gemini and Claude but both of the syntax is different\nIs it possible to abstract away this and allow a general purpose `cache_options` that caters to different LLM providers?\n\nLangChain is supposed to be the abstraction that performs all of this, and I was hoping this can be implemented\n\n\nFYI - @lkuligin @baskaryan @efriis ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-04-08T18:27:11Z",
+      "comments": 1
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/30875"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature",
+      "external"
+    ],
+    "item": {
+      "number": 36689,
+      "kind": "issue",
+      "title": "Show subagents with `graph.get_graph().draw_mermaid_png()`?",
+      "body_excerpt": "I use the following code snippet to show the graph of the agent:\n```\ndef show_graph(graph, title: str):\n    root = Tk()\n    root.title(title)\n    \n    # Get the image in memory buffer\n    img_bytes = graph.get_graph().draw_mermaid_png()\n    img_buffer = io.BytesIO()\n    img_buffer.write(img_bytes)\n    # graph.get_graph().draw_mermaid_png(img_buffer)\n\n    img_buffer.seek(0)\n    \n    img = PILImage.open(img_buffer)\n    #img.show() This does NOT block\n    img = ImageTk.PhotoImage(img)\n    panel = Label(root, image=img)\n    panel.pack(side=\"bottom\", fill=\"both\", expand=\"yes\")\n    # Save the PNG data to a file\n    with open(f\"/tmp/{title}.png\", \"wb\") as f:\n        f.write(img_bytes)\n    root.mainloop()# This blocks\n```\nHowever, it does not show the sub agents. This is what I get instead: \n<img width=\"379\" height=\"546\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/35ecfd00-0ce1-4d48-8d57-34f6d52531a1\" />",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-01-13T04:04:59Z",
+      "comments": 2
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/36689"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "external"
+    ],
+    "item": {
+      "number": 29400,
+      "kind": "issue",
+      "title": "update tutorials, how-to guides, and high traffic integrations to use init_chat_model",
+      "body_excerpt": "### Privileged issue\n\n- [x] I am a LangChain maintainer, or was asked directly by a LangChain maintainer to create an issue here.\n\n### Issue Content\n\nThese guides (including ones operating off of `ChatModelTabs`) should use `langchain.chat_models.init_chat_model`",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-01-24T00:01:35Z",
+      "comments": 4
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/29400"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "external"
+    ],
+    "item": {
+      "number": 32069,
+      "kind": "issue",
+      "title": "docs: Jupiter setup guide not relevant for JS docs",
+      "body_excerpt": "### URL\n\nhttps://js.langchain.com/docs/tutorials/chatbot\n\n### Checklist\n\n- [x] I added a very descriptive title to this issue.\n- [x] I included a link to the documentation page I am referring to (if applicable).\n\n### Issue with current documentation:\n\nGuide for setting up Jupiter notebook is not relevant for having hands on with Javascript code.\n\n### Idea or request for content:\n\n_No response_",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-16T20:15:35Z",
+      "comments": 0
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/32069"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "external"
+    ],
+    "item": {
+      "number": 32115,
+      "kind": "issue",
+      "title": "docs: how to pass custom payload to openai style API call?",
+      "body_excerpt": "### URL\n\n_No response_\n\n### Checklist\n\n- [x] I added a very descriptive title to this issue.\n- [x] I included a link to the documentation page I am referring to (if applicable).\n\n### Issue with current documentation:\n\nTrying to use local MLX models with LM studio. LM studio supports \"auto evicting\" models after a certain period of idleness \"ttl\". They support specifying the TTL parameter as part of the Json payload. The. ChatOpenAI object allows you to pass a custom base URL to support endpoints like lm studio. The stack trace says to put the ttl value in model_kwargs, but it throws an error when I try this also. How to pass the parameter? https://lmstudio.ai/docs/app/api/ttl-and-auto-evict \n\n```llm = ChatOpenAI(\n    base_url=\"http://localhost:1234/v1\",\n    temperature=0,\n    model=\"mlx-community/QwQ-32B-4bit\",\n    ttl=5,\n)```\n\nWARNING! ttl is not default parameter.\n                    ttl was transferred to model_kwargs.\n                    Please confirm that ttl is what you intended.\n\n```llm = ChatOpenAI(\n    base_url=\"http://localhost:1234/v1\",\n    temperature=0,\n    model=\"mlx-community/QwQ-32B-4bit\",\n    model_kwargs={\"ttl\": 5},\n)```\n------------------------------------------",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-19T21:26:18Z",
+      "comments": 0
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/32115"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "external"
+    ],
+    "item": {
+      "number": 32219,
+      "kind": "issue",
+      "title": "docs: AttributeError, 'dict' object has no attribute 'billed_units'",
+      "body_excerpt": "### URL\n\nhttps://github.com/langchain-ai/langchain/blob/master/docs/docs/integrations/chat/cohere.ipynb\n\n### Checklist\n\n- [x] I added a very descriptive title to this issue.\n- [x] I included a link to the documentation page I am referring to (if applicable).\n\n### Issue with current documentation:\n\nfor chunk in chat.stream(messages):\n    print(chunk.content, end=\"\", flush=True)\n\n**Error:**\n---------------------------------------------------------------------------\nAttributeError                            Traceback (most recent call last)\nCell In[16], [line 1](vscode-notebook-cell:?execution_count=16&line=1)\n----> [1](vscode-notebook-cell:?execution_count=16&line=1) for chunk in chat.stream(messages):\n      2     print(chunk.content, end=\"\", flush=True)\n\nFile ~/Desktop/.......chat_models.py:522, in BaseChatModel.stream(self, input, config, stop, **kwargs)\n    520 input_messages = _normalize_messages(messages)\n    521 run_id = \"-\".join((_LC_ID_PREFIX, str(run_manager.run_id)))\n--> [522](https://file+.vscode-resource.vscode-cdn.net/Users/......./.venv/lib/python3.13/site-packages/langchain_core/language_models/chat_models.py:522) for chunk in self._stream(input_messages, stop=stop, **",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-07-24T06:16:59Z",
+      "comments": 1
+    },
+    "url": "https://github.com/langchain-ai/langchain/issues/32219"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "bug",
+    "maintainer_labels": [
+      "area: migrations",
+      "p3",
+      "bug",
+      "cross-cutting: standalone"
+    ],
+    "item": {
+      "number": 50483,
+      "kind": "issue",
+      "title": "Standalone migration does not find any files because it uses tsconfig.spec.json",
+      "body_excerpt": "### Command\n\ngenerate\n\n### Is this a regression?\n\n- [ ] Yes, this behavior used to work in the previous version\n\n### The previous version in which this bug was not present was\n\n_No response_\n\n### Description\n\nThe standalone migration generator is using the tsconfig.spec.json and therefor does not find any files to migrate.\n\n### Minimal Reproduction\n\n1 Create a new project with the Angular cli\r\n2 add a new component and module and import it in app.module\r\n\r\n3 Run the command `ng g @angular/core:standalone`\r\nChoose the type of migration: (Use arrow keys)\r\n> Convert all components, directives and pipes to standalone\r\nWhich path in your project should be migrated? (./) ./\r\n\r\nResult\r\n \ufffd Automated migration step has finished! \ufffd\r\n    IMPORTANT! Please verify manually that your application builds and behaves as expected.\r\n    See https://angular.io/guide/standalone-migration for more information.\r\nUPDATE src/app/shouldremove/whatever/whatever.component.spec.ts (628 bytes)\r\n\r\nThe migration script only checks the files in the tsconfig.spec.json\r\n\r\nWhen I change (ofc not the way to do it)\r\n` \"include\": [\r\n    \"src/**/*.spec.ts\",\r\n    \"src/**/*.d.ts\"\r\n  ]`\r\n\r\n\r\nto \r\n` \"include\": [\r\n    \"src/**",
+      "labels": [],
+      "author": "",
+      "created_at": "2023-05-26T13:51:54Z",
+      "comments": 25
+    },
+    "url": "https://github.com/angular/angular/issues/50483"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "bug",
+    "maintainer_labels": [
+      "area: compiler",
+      "p3",
+      "bug"
+    ],
+    "item": {
+      "number": 54232,
+      "kind": "issue",
+      "title": "Css properties order matters",
+      "body_excerpt": "### Which @angular/* package(s) are the source of the bug?\n\nDon't known / other\n\n### Is this a regression?\n\nNo\n\n### Description\n\nI couldn't build my library after adding a font to it.\r\nI build with ```ng build look-n-play```.\r\nIt just leads to an infinite halt, where all I see is ```\u2834 Compiling with Angular sources in Ivy full compilation mode.```, even the ascii animation stops.\r\nI managed to trace the bug to @font-face css-rule. If I comment it out, the build proceeds.\r\nSo play-around led to discovery, that order-swap from font-family->src to src->font-family makes build proceed just fine. And more importantly it just works.\r\n\r\nThe file\r\nprojects/look-n-play/src/typography.scss\n\n### Please provide a link to a minimal reproduction of the bug\n\nhttps://github.com/EKashpersky/look-n-play\n\n### Please provide the exception or error you saw\n\n```true\nNo exceptions, blank halt\n```\n\n\n### Please provide the environment you discovered this bug in (run `ng version`)\n\n```true\nAngular CLI: 17.1.1\r\nNode: 20.3.0\r\nPackage Manager: npm 9.6.7\r\nOS: darwin arm64\r\n\r\nAngular: 17.1.1\r\n... animations, cli, common, compiler, compiler-cli, core, forms\r\n... platform-browser, platform-browser-dynamic, router\r",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-02-03T13:38:27Z",
+      "comments": 2
+    },
+    "url": "https://github.com/angular/angular/issues/54232"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "bug",
+    "maintainer_labels": [
+      "area: forms",
+      "p3",
+      "bug"
+    ],
+    "item": {
+      "number": 45719,
+      "kind": "issue",
+      "title": "Reactive Forms require both [name] and [attr.name] for radio buttons to work correctly with [formControl]",
+      "body_excerpt": "### Which @angular/* package(s) are the source of the bug?\r\n\r\nforms\r\n\r\n### Is this a regression?\r\n\r\nNo\r\n\r\n### Description\r\n\r\nI have three minimal example variations of two sets of radio buttons on one page, with each set having its own `[formControl]` provided. In this scenario both sets of radios have the same values.\r\n\r\n_Unideal Working Example:_\r\n\r\nhttps://stackblitz.com/edit/angular-ivy-qf7yke?file=src%2Fapp%2Fapp.component.html\r\nIn this example it works as intended, but both `[name]` and `[attr.name]` are required.\r\n\r\n_Failing Example 1:_\r\n\r\nhttps://stackblitz.com/edit/angular-ivy-f16c7a?file=src%2Fapp%2Fapp.component.html\r\nIf only `[attr.name]` is provided, both radio buttons end up mirroring each other's control. The underlying form model is correct, but the \"template model\" is displayed incorrectly due to this mirroring.\r\n\r\n_Failing Example 2:_\r\n\r\nhttps://stackblitz.com/edit/angular-ivy-oyycqj?file=src%2Fapp%2Fapp.component.html\r\nIf only `[name]` is provided, it seems to work as intended, but because no attribute is attached to the HTML, the browser can't group the radio buttons, and keyboard controls work incorrectly. Tabbing only goes to the first group, skipping the seco",
+      "labels": [],
+      "author": "",
+      "created_at": "2022-04-21T18:02:45Z",
+      "comments": 3
+    },
+    "url": "https://github.com/angular/angular/issues/45719"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "area: vscode-extension"
+    ],
+    "item": {
+      "number": 65501,
+      "kind": "issue",
+      "title": "New control flow missing command features",
+      "body_excerpt": "# \ud83d\udc1e bug report\r\n\r\n### Is this a regression?\r\n### Description\r\nI don't know if the issue is right here at all.\r\nBut since the new control flow syntax, three shortcuts/commands in the template are missing or not working properly.\r\n\r\n1. Go to Bracket -> Jumps to the corresponding bracket.\r\n- Behaviour still works with HTML tags. Unfortunately this does not work at all with the `@if` etc. brackets.\r\n\r\n2. Expand selection/Shrink selection -> SHIFT + ALT + Right/Left Arrow Key. \r\n- Unfortunately, the brackets/blocks are no longer respected as they were with HTML tags. Especially with nested if-conditions.\r\n\r\n3. Emmet Wrap with Abbreviation\r\n- No longer possible with the new syntax because they are not HTML tags. Is there an alternative?\r\n\r\n## Bug Type\r\nWhat does this bug affect\r\n\r\n<!-- Please check the one that applies to this bug report using \"x\". -->\r\n\r\n- [x] Angular Language Service VSCode extension\r\n- [ ] Angular Language Service server\r\n\r\n## Reproduction\r\n\r\nSteps to reproduce the behavior:\r\n**First Command - Go to Bracket**\r\n1. Go to an angular template with new control flow syntax\r\n2. Focus a `@if` or other new expression\r\n3. Use command `Go to Bracket` (CTRL+SHIFT+^)\r\n5. Nothing H",
+      "labels": [],
+      "author": "",
+      "created_at": "2024-08-02T08:44:23Z",
+      "comments": 0
+    },
+    "url": "https://github.com/angular/angular/issues/65501"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature",
+      "area: devtools"
+    ],
+    "item": {
+      "number": 60327,
+      "kind": "issue",
+      "title": "Feature Request - DevTools Properties Filtering",
+      "body_excerpt": "### Which @angular/* package(s) are relevant/related to the feature request?\n\nDevTools\n\n### Description\n\nAs a user of Angular DevTools, I would like a way to filter properties from string input, so that I might quickly find properties I'm searching for rather than having to scroll through the list.\n\n### Proposed solution\n\nAdd a filter field next to or below \"Properties\".\n\n<img width=\"779\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/136ea268-ece2-4501-a2ff-ad55ed9c234a\" />\n\n### Alternatives considered\n\nN/A",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-03-11T16:52:36Z",
+      "comments": 2
+    },
+    "url": "https://github.com/angular/angular/issues/60327"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature",
+      "state: needs design",
+      "freq2: medium",
+      "area: forms",
+      "accessibility",
+      "feature: under consideration"
+    ],
+    "item": {
+      "number": 11447,
+      "kind": "issue",
+      "title": "Add readonly to FormControl formstate",
+      "body_excerpt": "**I'm submitting a ...**  (check one with \"x\")\n\n```\n[ ] bug report => search github for a similar issue or PR before submitting\n[x] feature request\n[ ] support request => Please do not submit support request here, instead see https://github.com/angular/angular/blob/master/CONTRIBUTING.md#question\n```\n\nCurrently there is a \"disabled\" flag which will disable the control, and also disable the validator.\nBut there also should be a \"readonly\" flag which do not disable the validator.\n\n**Current behavior**\n- Does not exist -\n\n**Expected behavior**\n- Explained above -\n\n**What is the motivation / use case for changing the behavior?**\n\n**Please tell us about your environment:**\n- **Angular version:** 2.0.0-rc.6\n- **Browser:** [all] \n- **Language:** [all]\n- **Node (for AoT issues):** `node --version` =   6.5.0\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-09-08T16:46:32Z",
+      "comments": 117
+    },
+    "url": "https://github.com/angular/angular/issues/11447"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature",
+      "freq2: medium",
+      "area: router",
+      "router: lazy loading",
+      "feature: under consideration"
+    ],
+    "item": {
+      "number": 20912,
+      "kind": "issue",
+      "title": "Router \u2022 Allow to have a PreloadingStrategy in lazy loaded modules",
+      "body_excerpt": "<pre><code>\r\n[ ] Regression\r\n[ ] Bug report\r\n[x] Feature request\r\n[ ] Documentation issue or request\r\n[ ] Support reques\r\n</code></pre>\r\n\r\n## Current behavior\r\nCurrently, we can only set a `PreloadingStrategy` from `forRoot` by using `config` like in `RouterModule.forRoot(routes: Routes, config?: ExtraOptions)`.\r\n\r\nWhy can't this be done in `forChild` `RouterModule.forChild(routes: Routes)`?\r\n\r\nhttps://angular.io/api/router/RouterModule\r\n\r\n## Expected behavior\r\nBeing able to preload a module from another lazy loaded module.\r\n\r\n## What is the motivation / use case for changing the behavior?\r\nMy `registration` page is lazy loaded since only members subscribing need to load it.\r\nThe page right after could be lazy loaded.",
+      "labels": [],
+      "author": "",
+      "created_at": "2017-12-09T15:41:33Z",
+      "comments": 11
+    },
+    "url": "https://github.com/angular/angular/issues/20912"
+  },
+  {
+    "repo": "angular/angular",
+    "truth": "feature",
+    "maintainer_labels": [
+      "feature",
+      "area: core",
+      "core: binding & interpolation",
+      "core: change detection",
+      "feature: under consideration"
+    ],
+    "item": {
+      "number": 14033,
+      "kind": "issue",
+      "title": "Provide one time binding possibility for better performance",
+      "body_excerpt": "For many use cases we need to render elements according to first initial value without the need to observe any changes. It would be great if we would have the ability to make one time bindings.",
+      "labels": [],
+      "author": "",
+      "created_at": "2017-01-20T13:21:03Z",
+      "comments": 30
+    },
+    "url": "https://github.com/angular/angular/issues/14033"
+  }
+]
