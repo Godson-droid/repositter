@@ -298,13 +298,14 @@ the closed loop moat flow are live first, recorded replay is the labelled
 fallback. Portal Gemma is primary and Gemini is the configured fallback,
 with keys held only in the Render environment; Groq is not configured on
 the hosted service. Live smoke on 2026-12-18: health 200 live with
-portal-gemma and gemini present; classify 200 in 62.7s after Portal
-timed out at 60.8s and Gemini returned bug; quorum 200 in 75.0s with
-Portal timed out and Gemini vote preserved; chat 200 grounded;
-closed loop 200 in 75.0s. That latency is the honest cost of Portal
-timeouts before fallback, not a fast live claim. Proof state: 617
-collected tests, offline evidence verifier 28/28, live probes 108/108,
-CI green on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
+portal-gemma and gemini present; dashboard classify 200 in 20.8s.
+Portal Gemma started first, Gemini hedged in after 20s and won with
+bug, and the pending Portal attempt was recorded hedged out, not as
+Portal success or dissent. Quorum, chat and closed loop routes also
+returned 200 live in hosted smoke, with fallback attribution preserved
+where Gemini carried the verdict. Proof state: 617 collected tests,
+offline evidence verifier 28/28, live probes 108/108, CI 133 green
+on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
 Another upstream issue was filed:
 [openminion issue 1230](https://github.com/openminion/openminion/issues/1230),

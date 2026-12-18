@@ -11,12 +11,14 @@ plan, deployed 2026-12-18. The Pages dashboard defaults to this endpoint
 with no query parameter. Providers configured server side: Portal Gemma
 primary and Gemini fallback; Groq and OpenRouter are not configured.
 Live smoke 2026-12-18: `GET /health` 200 live, portal and gemini true;
-`POST /classify` 200 in 62.7s, Portal attempt timed out at 60.8s then
-Gemini returned bug; `POST /quorum` 200 in 75.0s, Portal timed out and
-the Gemini vote was preserved; `POST /chat` 200 grounded;
-`POST /demo/closed-loop` 200 in 75.0s. Portal inference success is not
-claimed from that smoke; live success came through Gemini fallback after
-Portal timeout, and the dashboard states that latency plainly. Local
+dashboard `POST /classify` 200 in 20.8s. Portal Gemma started first,
+Gemini hedged in after 20s and won with bug, and the pending Portal
+attempt was recorded hedged out, not as Portal success or dissent.
+`POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned
+200 live in hosted smoke, with fallback attribution preserved where
+Gemini carried the verdict. Portal inference success is not claimed
+from that smoke. Proof state: 617 collected tests, evidence verifier
+28/28, live probes 108/108, CI 133 green. Local
 proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
 ## What the service does
