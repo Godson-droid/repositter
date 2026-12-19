@@ -479,7 +479,7 @@ Measured with the relay log and a one-off capture of request bodies:
   unknown. They did not block the 200s and are recorded as an
   observation, not a conclusion.
 
-### F19. Groq's binding limit for this workload is tokens per day; a memory read-back by search is a ranked sample, not a census
+### F19. Compound finding: Groq daily token wall, invented tool mechanism, and memory search is a ranked sample, not a census
 
 Three observations from the 2026-11-17 finish pass on the paced
 Groq route, each evidenced first-hand:
@@ -946,7 +946,7 @@ maintainer endorsement of RepoSitter.
 
 ## Findings audit (2026-12-16, current status updated 2026-12-19)
 
-Current status update, 2026-12-19: F9 is the maintainer confirmed finding through merged PR 815. F1 duplicates existing issue 1157 and is not confirmed. F16 was filed as issue 1304 on 2026-12-19. The tool name leak is the F19 mechanism, filed as issue 1230.
+Current status update, 2026-12-19: F9 is the maintainer confirmed finding through merged PR 815. F1 duplicates existing issue 1157 and is not confirmed. F16 was filed as issue 1304 on 2026-12-19. The tool name leak is the invented tool mechanism component of compound F19, filed as issue 1230, not the whole F19 finding.
 
 Every numbered finding was rechecked against its artifacts. All
 `runs/` paths cited in this file exist. Status key: reproduced means
@@ -975,7 +975,7 @@ chronology and not presented as current.
 | F16 silent no-op success | reproduced, fixed, filed upstream | Store read back is the record verdict. Filed upstream as issue 1304 on 2026-12-19; no maintainer confirmation claimed. |
 | F17 Groq tokens per minute collision | historical local route, reproduced, fixed | Historical local Groq route, not hosted. F18 pacer. |
 | F18 relay pacing | reproduced, fixed | Zero 429 in paced probe; pacer unit tested. |
-| F19 daily token wall, search not census, invented tools | reproduced, fixed, filed upstream | Deterministic scan, census read, bounded tool 400 resend. The F19 tool name leak mechanism was filed upstream as issue 1230; no maintainer confirmation of the remaining claim. |
+| F19 daily token wall, search not census, and invented tool mechanism | reproduced, fixed, filed upstream | Deterministic scan, census read, bounded tool 400 resend. The tool name leak, the invented tool mechanism component of compound F19, was filed upstream as issue 1230, not the whole F19 finding; no maintainer confirmation of the remaining claim. |
 | F20 false ok in run summary | reproduced, fixed | Record ok now requires store verification. |
 | F21 Gemma reasoning floor | reproduced, fixed | Usable JSON at 512 and 1024; floor enforced in code. |
 | F22 Portal classify route failure shapes | reproduced, fixed | Live judge demo proof; stub labelled, no key claimed. |

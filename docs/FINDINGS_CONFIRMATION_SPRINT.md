@@ -23,7 +23,7 @@ that way.
 | ---: | --- | --- | --- |
 | 1 | F9 memctl fails without memory.yaml | Confirmed, fix merged | Maintainer release verification only |
 | 2 | F2 pending skill guidance | Filed 1275, narrowed, not confirmed | Verify accepted scope, then one remedy only |
-| 3 | F19 tool name leak mechanism | Filed 1230, engaged and narrowed, not confirmed | Maintainer investigation and smallest scope |
+| 3 | Tool name leak, invented tool mechanism component of compound F19 | Filed 1230, engaged and narrowed, not confirmed | Maintainer investigation and smallest scope |
 | 4 | F4 telemetry response shape | Filed 1281, not confirmed | Maintainer field and emit site decision |
 | 5 | F8 internal request multiplication | Measurement self reported, stats proposal filed 1281 | Maintainer purpose aggregation decision |
 | 6 | F7 memory key canonicalization | Filed 1280, not confirmed | Maintainer documentation wording decision |

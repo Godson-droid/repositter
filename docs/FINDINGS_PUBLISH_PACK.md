@@ -54,7 +54,7 @@ record is part of the evidence, not a deduction to hide.
 | F16 silent no op | Caught live twice, store read back is the verdict | Success judged by effect, never by absence of exception |
 | F17 Groq minute limit | Limit headers measured, pacer built from them | A free tier route shaped to its own published limits |
 | F18 relay pacing | Zero 429 in paced probe, pacer unit tested | Pacing with bounded retry absorption inside the relay |
-| F19 daily wall and invented tools | Mechanism filed as 1230, attribution narrowed with maintainer, redacted evidence, no reconstruction | An upstream investigation engaged without overstating attribution |
+| F19 compound: daily token wall, search not census, invented tool mechanism | Invented tool mechanism component filed as 1230, not the whole F19 finding, attribution narrowed with maintainer, redacted evidence, no reconstruction | An upstream investigation engaged without overstating attribution |
 | F20 false ok summary | Fixed by store verification, artifact kept | A run summary that cannot claim a write that never landed |
 | F21 Gemma reasoning floor | Empty at 128, usable JSON at 512 and 1024, floor enforced in code | Structured Gemma replies budgeted above the reasoning floor |
 | F22 Portal failure shapes | Three failure shapes separated, stub labelled, no key claimed | Empty reasoning retried, capacity fallen back, invalid JSON fallen back, never conflated |

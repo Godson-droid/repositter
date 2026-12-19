@@ -4,7 +4,7 @@ Three minutes, no author machine and no GitHub write.
 
 ## Decision evidence first
 
-RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 646 collected tests, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: no hosted Portal completion claimed, fresh holdout generalisation weak, zero external users, pricing untested.
+RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 646 collected tests passing, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: no hosted Portal completion claimed, fresh holdout generalisation weak, zero external users, pricing untested.
 
 ## Verify the evidence offline
 
@@ -71,7 +71,7 @@ Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved
-where Gemini carried the verdict. Proof state: 646 collected tests,
+where Gemini carried the verdict. Proof state: 646 collected tests passing,
 offline evidence verifier 28/28, live probes 108/108, CI green
 on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
@@ -97,7 +97,7 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 646 tests passing.
+plainly. 646 collected tests passing.
 
 Closed loop moat, one minute, no key and no GitHub write:
 `.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent

@@ -4,7 +4,7 @@ Images for the DoraHacks submission and README, all in `docs/assets/`.
 Two kinds, labelled honestly: real dashboard screenshots copied from
 `web/docs/screenshots/`, and summary cards generated from the recorded
 proof figures. The screenshots were recaptured 2026-12-19 from the
-current dashboard build (SDK openminion 0.1.27, 646 tests passing in
+current dashboard build (SDK openminion 0.1.27, 646 collected tests passing in
 the hero); the cards carry the same recorded numbers and are
 regenerated from scratch by `scripts/make_proof_visual.py`, never
 patched over an older image. Nothing here is a mockup of a result
@@ -45,7 +45,7 @@ recorded as hedged out, not Portal success or dissent. No hosted Portal completi
 
 ![Dashboard triage](assets/dashboard-triage.png)
 
-`assets/dashboard-triage.png` (1440 x 900) — triage reports view with 646 tests and V13 guard confirmed visible.
+`assets/dashboard-triage.png` (1440 x 900) — triage reports view with 646 collected tests passing and V13 guard confirmed visible.
 
 ![Dashboard approval gate](assets/dashboard-approval-gate.png)
 

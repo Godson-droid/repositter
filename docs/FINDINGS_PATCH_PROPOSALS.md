@@ -256,7 +256,7 @@ pausing on an undeclared write is the safe default.
 | F16 silent no op success | Artifact, needs a model run | Store read back stands |
 | F17 Groq minute limit | Provider artifact | Pacer stands |
 | F18 relay pacing | Measured live, unit tested | No upstream claim |
-| F19 daily wall, search census, invented tools | Invented tool mechanism filed as 1230, narrowed, maintainer side | No reconstruction, no paid rerun |
+| F19 compound: daily token wall, search not census, invented tool mechanism | Invented tool mechanism component filed as 1230, not the whole F19 finding, narrowed, maintainer side | No reconstruction, no paid rerun |
 | F20 false ok summary | Fixed RepoSitter side by store verification | No upstream claim |
 | F21 Gemma reasoning floor | Portal artifact, key gated | Floor enforced in code |
 | F22 Portal classify failure shapes | Stub labelled proof plus F21 evidence | No key claimed in this environment |
