@@ -2,7 +2,7 @@
 
 **For Cortensor builders:** RepoSitter is a maintainer triage agent built on the OpenMinion 0.1.27 Python SDK and Cortensor Portal Gemma. It turns an open GitHub queue into typed, remembered triage reports, preserves provider dissent, and holds every GitHub write behind explicit human approval with read back verification.
 
-[Hosted demo](https://repositter-classify.onrender.com) · [Dashboard](https://godson-droid.github.io/repositter/) · [Demo video](https://youtu.be/-1R9VBXWsZA) · [Judge guide](JUDGE.md) · [Findings](FINDINGS.md)
+[Hosted demo](https://repositter-classify.onrender.com) · [Dashboard](https://godson-droid.github.io/repositter/) · [Demo video](https://youtu.be/sZb9w1C5e04) · [Judge guide](JUDGE.md) · [Findings](FINDINGS.md)
 
 ## Judge decision evidence
 

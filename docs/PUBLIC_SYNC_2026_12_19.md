@@ -88,7 +88,7 @@ averaging 17.96 seconds in the full committed relay log, 15 Nov 2026 to
 - Hosted demo: https://repositter-classify.onrender.com
 - Dashboard: https://godson-droid.github.io/repositter/
 - Repository: https://github.com/Godson-droid/repositter
-- Demo video: https://youtu.be/-1R9VBXWsZA
+- Demo video: https://youtu.be/sZb9w1C5e04
 - Judge guide: https://github.com/Godson-droid/repositter/blob/main/JUDGE.md
 - Findings: https://github.com/Godson-droid/repositter/blob/main/FINDINGS.md
 
