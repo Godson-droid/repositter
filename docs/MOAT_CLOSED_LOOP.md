@@ -140,3 +140,5 @@ repo profiles.
 [1:25] Hash chain line. Voice: Every stage is hash chained. Edit a
 claim and the chain breaks. That is the moat: not one mechanism, the
 loop between them.
+
+Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.

@@ -103,3 +103,5 @@ runs/moat-closed-loop/proof.json; rival gaps, dashboard copy and the
 video script are in docs/MOAT_CLOSED_LOOP.md.
 
 Visuals: docs/VISUALS.md (proof at a glance, findings matrix, closed loop, hosted classify 9.965s hedge after 5s, dashboard screenshots). Market, proposed pricing and the 15 minute external maintainer pilot, zero external users stated: docs/MARKET_AND_PRICING.md. Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md.
+
+Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.
