@@ -3,9 +3,11 @@
 Images for the DoraHacks submission and README, all in `docs/assets/`.
 Two kinds, labelled honestly: real dashboard screenshots copied from
 `web/docs/screenshots/`, and summary cards generated from the recorded
-proof figures. The screenshots are earlier dashboard captures (the
-header still shows the SDK version of that capture); the cards carry
-the current recorded numbers. Nothing here is a mockup of a result
+proof figures. The screenshots were recaptured 2026-12-19 from the
+current dashboard build (SDK openminion 0.1.27, 634 tests passing in
+the hero); the cards carry the same recorded numbers and are
+regenerated from scratch by `scripts/make_proof_visual.py`, never
+patched over an older image. Nothing here is a mockup of a result
 that did not happen.
 
 ## Summary cards (generated from recorded facts, 1600 x 900)
