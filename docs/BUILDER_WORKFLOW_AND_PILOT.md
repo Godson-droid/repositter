@@ -1,11 +1,11 @@
 # Cortensor builder workflow, reusable parts and maintainer pilot
 
-RepoSitter has one external user run recorded on 19 Dec 2026: Pax,
+RepoSitter has two external user runs recorded on 19 Dec 2026, by Pax and Samuel. Pax,
 an outside user, ran the hosted demo with no sign in and no writes,
 classified five openminion issues in 5.7 to 6.3 seconds each, and ran
 quorum and closed loop calls, all seven Gemini carried after the
 5 second hedge with Portal not achieved in those calls. Full record:
-docs/EXTERNAL_USER_RUN_2026_12_19.md. Pricing is proposed and
+docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, ran seven classify plus quorum and maintainer chat and left feedback; Gemini carried all seven classify calls and the quorum, a Portal completion was not achieved in his session, and the retry that separately landed Portal completion records is not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Pricing is proposed and
 untested. No revenue, waitlist or maintainer pilot scorecard result
 is claimed, and Alex Chernysh is not counted as a user. This document
 states the builder workflow it proves, the parts another Cortensor
