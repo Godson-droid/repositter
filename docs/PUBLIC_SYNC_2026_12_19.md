@@ -22,7 +22,7 @@ reported with local artifacts, and 2 historical. F1 is a duplicate of
 existing issue 1157 and is not confirmed.
 
 Honest limits: A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. Those were earlier attempts; a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Findings confirmation depth trails the strongest rival builds, fresh holdout
-generalisation and question recall are weak, one external user run is
+generalisation and question recall are weak, two external user runs are
 recorded (Pax, 19 Dec 2026, no sign in, no writes, five openminion
 issues classified in 5.7 to 6.3 seconds each plus quorum and closed
 loop calls, all seven Gemini carried after the 5 second hedge with
@@ -80,7 +80,7 @@ negative result and does not test the model ensemble or Portal route.
 ## Pricing, grace and labels
 
 Proposed pricing is $9 per repository per month and $29 per team per
-month for up to five repositories. It is untested, one external user
+month for up to five repositories. It is untested, two external users
 run is recorded, and no revenue is claimed. Quorum grace is 15 seconds after the
 first answered vote inside a 90 second ceiling. Dated hosted classify
 calls and Portal completion wait attempts are stated together in the
@@ -109,4 +109,4 @@ If sidebar slots do not allow all four, link all five filed issues in
 the body: 1230, 1275, 1280, 1281 and 1304. Reupload
 docs/assets/dashboard-mobile.png into the unuploaded image slot.
 
-Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. One external user run by Pax remains recorded, pricing untested.
+Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. Two external user runs by Pax and Samuel remain recorded, pricing untested.

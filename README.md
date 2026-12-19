@@ -1,7 +1,7 @@
 # RepoSitter
 
 **For Cortensor builders:** RepoSitter is a maintainer triage agent built on the OpenMinion 0.1.27 Python SDK and Cortensor Portal Gemma. It turns an open GitHub queue into typed, remembered triage reports, preserves provider dissent, and holds every GitHub write behind explicit human approval with read back verification.
- · [Update clip](https://youtu.be/hotC7YjhW4I)
+
 [Hosted demo](https://repositter-classify.onrender.com) · [Dashboard](https://godson-droid.github.io/repositter/) · [Demo video](https://youtu.be/sZb9w1C5e04) · [Judge guide](JUDGE.md) · [Findings](FINDINGS.md)
 
 ## Judge decision evidence
@@ -14,7 +14,7 @@
 | What did building block testing find? | 22 numbered findings. **F9 is the maintainer confirmed finding through merged fix PR 815; 5 filed upstream including F16 as issue 1304, 14 self reported with local artifacts, 2 historical. F1 duplicates existing issue 1157 and is not confirmed.** See the [confirmation matrix](docs/FINDINGS_CONFIRMATION_MATRIX.md). | Confirmation depth is the main gap against the strongest rival builds. Filed and self reported findings are not presented as confirmed. |
 | Can a judge reproduce it? | 653 collected tests passing from 372 test functions, offline evidence verifier 28/28, live probes 108/108, one command offline verification and a one command own key setup in [JUDGE.md](JUDGE.md). | Live provider behaviour still depends on provider capacity and the judge key. |
 | Is classification quality proven? | A labelled benchmark publishes frozen set results, fresh holdouts, keyword baselines and negative versions beside the wins in [docs/BENCHMARK.md](docs/BENCHMARK.md). | Fresh holdout generalisation and question recall remain weak. The strongest frozen result is not a fresh holdout result. |
-| Is there market proof? | One external user run on 19 Dec 2026: Pax ran the hosted demo with no sign in and no writes, five openminion issues classified plus quorum and closed loop calls. See [docs/EXTERNAL_USER_RUN_2026_12_19.md](docs/EXTERNAL_USER_RUN_2026_12_19.md) and [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). | **One external user run, not a maintainer pilot scorecard. Pricing is untested. No revenue is claimed. Alex Chernysh is not counted as a user.** |
+| Is there market proof? | Two external user runs on 19 Dec 2026: Pax and Samuel ran the hosted demo with no sign in and no writes, five openminion issues classified plus quorum and closed loop calls. See [docs/EXTERNAL_USER_RUN_2026_12_19.md](docs/EXTERNAL_USER_RUN_2026_12_19.md) and [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). | **Two external user runs, not a maintainer pilot scorecard. Pricing is untested. No revenue is claimed. Alex Chernysh is not counted as a user.** |
 
 ![RepoSitter proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/main/docs/assets/proof-at-a-glance.png)
 
@@ -101,7 +101,7 @@ One flow joins repository label semantics, Portal and fallback quorum, secondary
 - [docs/BENCHMARK.md](docs/BENCHMARK.md): labelled benchmark, fresh holdouts and negatives.
 - [docs/HOSTED_JUDGE_PATH.md](docs/HOSTED_JUDGE_PATH.md): hosted routes, deadlines and attribution.
 - [docs/LIVE_PROBES.md](docs/LIVE_PROBES.md): 108 live and deterministic probes.
-- [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md): one external user run record, unit cost, proposed pricing and pilot.
+- [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md): two external user run records, unit cost, proposed pricing and pilot.
 - [docs/BUILDER_WORKFLOW_AND_PILOT.md](docs/BUILDER_WORKFLOW_AND_PILOT.md): reusable Cortensor builder pattern, pilot scorecard and approval gated outreach drafts.
 - [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md): detailed run chronology moved out of this README.
 - [docs/VISUALS.md](docs/VISUALS.md): nine visuals and dashboard screenshots.
@@ -112,7 +112,7 @@ One flow joins repository label semantics, Portal and fallback quorum, secondary
 - Portal latency and capacity remain variable.
 - Findings confirmation depth trails the strongest rival builds.
 - Fresh holdout classification generalisation and question recall are weak.
-- One external user run by Pax is recorded and pricing is untested.
+- Two external user runs by Pax and Samuel are recorded and pricing is untested.
 - Maintainer review of the community entry and several upstream items remains pending.
 - Free provider tiers impose rate, token and capacity limits that the relay, pacer, hedge and deadline logic bound but cannot remove.
 

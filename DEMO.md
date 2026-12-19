@@ -5,7 +5,7 @@ running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
 Current published demo (19 December 2026): https://youtu.be/sZb9w1C5e04
-Final demo video, current on every surface: https://youtu.be/sZb9w1C5e04 Update clip: https://youtu.be/hotC7YjhW4I
+Final demo video, current on every surface: https://youtu.be/sZb9w1C5e04
 (captioned). Current proof state shown by the
 repo: SDK `openminion==0.1.27`, 653 collected tests passing from 372 test functions, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
@@ -165,4 +165,4 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
   (`runs/run-00-shakedown/`, `runs/probe-scan/`, and the 0.1.27 proof
   runs under `runs/run-0127-*/`) and record segments against those.
 
-Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. One external user run by Pax remains recorded, pricing untested.
+Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. Two external user runs by Pax and Samuel remain recorded, pricing untested.

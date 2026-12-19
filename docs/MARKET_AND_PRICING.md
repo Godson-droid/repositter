@@ -1,6 +1,6 @@
 # Market, pricing and the maintainer pilot
 
-Stated plainly first: RepoSitter has one external user run recorded
+Stated plainly first: RepoSitter has two external user run recordsed
 on 19 Dec 2026. Pax, an outside user, ran the hosted demo with no
 sign in and no GitHub writes: five openminion issues classified in
 5.7 to 6.3 seconds each (requests b8d26adfad404be1 question on 1304,
@@ -142,7 +142,7 @@ whether the approval gate is the right trust model or friction you
 would remove. Negative answers are as useful as positive ones and
 will be recorded as pilot feedback, not edited into a testimonial.
 Until a maintainer completes this scorecard, the maintainer pilot
-count stays zero. The one external user run by Pax on 19 Dec 2026
+count stays zero. The two external user runs by Pax and Samuel on 19 Dec 2026
 stands separately in docs/EXTERNAL_USER_RUN_2026_12_19.md and is not
 converted into pilot agreement or willingness to pay.
 
