@@ -1,10 +1,16 @@
 # Cortensor builder workflow, reusable parts and maintainer pilot
 
-RepoSitter has zero external users today. Pricing is proposed and
-untested. No revenue, waitlist or pilot result is claimed. This document
+RepoSitter has one external user run recorded on 19 Dec 2026: Pax,
+an outside user, ran the hosted demo with no sign in and no writes,
+classified five openminion issues in 5.7 to 6.3 seconds each, and ran
+quorum and closed loop calls, all seven Gemini carried after the
+5 second hedge with Portal not achieved in those calls. Full record:
+docs/EXTERNAL_USER_RUN_2026_12_19.md. Pricing is proposed and
+untested. No revenue, waitlist or maintainer pilot scorecard result
+is claimed, and Alex Chernysh is not counted as a user. This document
 states the builder workflow it proves, the parts another Cortensor
-builder can reuse, and the exact pilot that could create the first real
-external evidence.
+builder can reuse, and the exact pilot that could create maintainer
+scorecard evidence.
 
 ## The builder workflow
 
@@ -74,8 +80,10 @@ Record only what the maintainer actually supplied:
 | Pricing response | Exact response to the proposed price |
 | Permission to quote | Yes or no |
 
-Until one maintainer completes this scorecard, external users remain
-zero. A clone, star, page view or compliment is not a pilot user.
+Until one maintainer completes this scorecard, maintainer pilot
+users remain zero. The Pax external user run is recorded separately
+and is not a pilot scorecard. A clone, star, page view or compliment
+is not a pilot user, and Alex Chernysh is not counted as a user.
 
 ## Pricing test, not pricing proof
 
@@ -100,8 +108,8 @@ named recipient and exact text before use.
 
 > I built RepoSitter, an OpenMinion and Cortensor Portal triage agent
 > that remembers prior triage, preserves provider dissent, and holds
-> every GitHub write behind human approval. It has zero external users
-> so far, and I am looking for one maintainer to run five read only
+> every GitHub write behind human approval. One external user run is
+> recorded, and I am looking for one maintainer to run five read only
 > items from their own queue and mark the reports right or wrong under
 > their taxonomy. No GitHub write happens in the pilot. Would you be
 > willing to spend fifteen minutes on that scorecard?
@@ -120,7 +128,7 @@ named recipient and exact text before use.
 
 > I am testing whether approval gated repository triage has a real
 > buyer before building billing. The proposed price is $9 per
-> repository per month, untested, with zero external users today. After
+> repository per month, untested, with one external user run recorded. After
 > seeing five reports on your own queue, would that price be obviously
 > cheap, about right, or too much, and what proof would you need before
 > paying it?

@@ -22,8 +22,13 @@ reported with local artifacts, and 2 historical. F1 is a duplicate of
 existing issue 1157 and is not confirmed.
 
 Honest limits: A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. Those were earlier attempts; a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Findings confirmation depth trails the strongest rival builds, fresh holdout
-generalisation and question recall are weak, external users are zero,
-and pricing is proposed and untested.
+generalisation and question recall are weak, one external user run is
+recorded (Pax, 19 Dec 2026, no sign in, no writes, five openminion
+issues classified in 5.7 to 6.3 seconds each plus quorum and closed
+loop calls, all seven Gemini carried after the 5 second hedge with
+Portal not achieved in those calls; docs/EXTERNAL_USER_RUN_2026_12_19.md),
+pricing is proposed and untested, no revenue is claimed, and Alex
+Chernysh is not counted as a user.
 
 ## How it works
 
@@ -54,7 +59,7 @@ corrections, and can never execute a GitHub write.
 ## Findings
 
 F9 is maintainer confirmed with merged fix PR 815. Filed upstream mapping: invented tool mechanism component of compound F19 issue 1230, F2 issue 1275, F7 issue 1280, F4 and F8 issue 1281, and F16 issue 1304 only, without maintainer confirmation of the remaining claims. Fourteen findings are self reported with local
-artifacts and two are historical. The confirmation matrix separates
+artifacts and two are historical. Findings arithmetic: 1 confirmed (F9) + 5 filed findings (F2, F4, F7, F8 and F16) + 14 self reported (including compound F19) + 2 historical = 22. The five filed findings sit across four issues because F4 and F8 share issue 1281; a fifth filed issue, 1230, covers only the invented tool mechanism component of compound F19, so five filed issues touch six finding labels without double counting F19. The confirmation matrix separates
 those states so no reader has to take the count on trust.
 
 ## Benchmarks and negatives
@@ -75,8 +80,8 @@ negative result and does not test the model ensemble or Portal route.
 ## Pricing, grace and labels
 
 Proposed pricing is $9 per repository per month and $29 per team per
-month for up to five repositories. It is untested, external users are
-zero, and no revenue is claimed. Quorum grace is 15 seconds after the
+month for up to five repositories. It is untested, one external user
+run is recorded, and no revenue is claimed. Quorum grace is 15 seconds after the
 first answered vote inside a 90 second ceiling. Dated hosted classify
 calls and Portal completion wait attempts are stated together in the
 honest limits paragraph above. Relay audit window: 624 chat completions

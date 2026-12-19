@@ -964,7 +964,7 @@ chronology and not presented as current.
 | F5 typed output fragility | reproduced, fixed | Salvage plus identity restamp on both classify routes. |
 | F6 memory.write confirmation default | reproduced, fixed | Declarative auto rule in config. |
 | F7 memory key rewriting | reproduced, fixed, filed upstream | Filed as issue 1280 for tool contract guidance; census matches content and slugified key. |
-| F8 internal request multiplication | reproduced | Relay log counts every request; related purpose stats aggregation filed in issue 1281; budget guidance stands. |
+| F8 internal request multiplication | reproduced, filed upstream | Relay log counts every request; purpose stats aggregation filed in issue 1281 with F4; budget guidance stands. |
 | F9 memctl memory.yaml | maintainer confirmed, merged | F9 is the maintainer confirmed finding. Issue 805 confirmed; fix PR 815 merged upstream. |
 | F10 hostile default timeouts | reproduced, fixed | Raised caps in config. |
 | F11 cwd-anchored config, absolute paths | reproduced | judge_setup regenerates per clone. |
@@ -975,7 +975,7 @@ chronology and not presented as current.
 | F16 silent no-op success | reproduced, fixed, filed upstream | Store read back is the record verdict. Filed upstream as issue 1304 on 2026-12-19; no maintainer confirmation claimed. |
 | F17 Groq tokens per minute collision | historical local route, reproduced, fixed | Historical local Groq route, not hosted. F18 pacer. |
 | F18 relay pacing | reproduced, fixed | Zero 429 in paced probe; pacer unit tested. |
-| F19 daily token wall, search not census, and invented tool mechanism | reproduced, fixed, filed upstream | Deterministic scan, census read, bounded tool 400 resend. The tool name leak, the invented tool mechanism component of compound F19, was filed upstream as issue 1230, not the whole F19 finding; no maintainer confirmation of the remaining claim. |
+| F19 daily token wall, search not census, and invented tool mechanism | reproduced, fixed, self reported as a whole, component filed upstream | Deterministic scan, census read, bounded tool 400 resend. The tool name leak, the invented tool mechanism component of compound F19, was filed upstream as issue 1230, not the whole F19 finding; no maintainer confirmation of the remaining claim. |
 | F20 false ok in run summary | reproduced, fixed | Record ok now requires store verification. |
 | F21 Gemma reasoning floor | reproduced, fixed | Usable JSON at 512 and 1024; floor enforced in code. |
 | F22 Portal classify route failure shapes | reproduced, fixed | Live judge demo proof; stub labelled, no key claimed. |

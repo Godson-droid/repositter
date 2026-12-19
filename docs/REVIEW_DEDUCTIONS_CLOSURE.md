@@ -6,7 +6,7 @@ transaction or on chain activity, and none is claimed. The current
 demo video on every current surface is https://youtu.be/sZb9w1C5e04.
 Proof state: 646 collected tests passing, evidence verifier 28/28, live
 probes 108/108, findings 1 maintainer confirmed merged, 5 filed
-upstream, 14 self reported, 2 historical. Zero external users, zero
+upstream, 14 self reported, 2 historical. One external user run recorded 19 Dec 2026 (Pax, docs/EXTERNAL_USER_RUN_2026_12_19.md), zero
 revenue and zero GitHub stars at the 2026-12-19 check.
 
 ## Closed or materially narrowed

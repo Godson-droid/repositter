@@ -52,13 +52,13 @@ confirmation and nothing there has been filed or published.
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | `runs/run-01-failed-chunked-relay/`, buffered relay in `repositter/relay.py` |
 | F5 typed output fragility | Salvage plus identity restamp; classify logs flag salvages |
 | F6 memory.write confirmation default | Declarative auto rule in config |
-| F8 internal request multiplication | `runs/relay.log` counts every request; related stats aggregation filed in issue 1281 |
 | F10 hostile default timeouts | Raised caps in config |
 | F11 cwd anchored config, absolute paths | `scripts/judge_setup.py` regenerates per clone |
 | F12 label vocabulary drift | Portal route filters labels; reports stay drafts |
 | F13 repeated batch guard | Isolated record agent avoids the shape |
 | F17 Groq tokens per minute collision | F18 pacer |
 | F18 relay pacing | Zero 429 in paced probe; pacer unit tested |
+| F19 compound daily token wall, search not census, invented tool mechanism | Counted self reported as a whole; only the invented tool mechanism component is filed as issue 1230 |
 | F20 false ok in run summary | Record ok requires store verification |
 | F21 Gemma reasoning floor at low max_tokens | Usable JSON at 512 and 1024, empty at 128; `runs/run-0127-portal-probe/proof.json` |
 | F22 Portal classify route failure shapes | `runs/run-live-judge-demo/proof.json`, stub labelled, no key claimed |
@@ -73,10 +73,9 @@ confirmation and nothing there has been filed or published.
 ## Honest summary
 
 22 numbered findings: 1 maintainer confirmed with merged fix, 5 filed
-upstream without maintainer confirmation (issues 1230, 1275, 1280,
-1281 and 1304; issue 1230 engaged and narrowed, F2 issue 1275 narrowed with
-broad list claim withdrawn), 14 self reported with local artifacts,
-2 historical. Any surface claiming more maintainer confirmation than
+findings without maintainer confirmation (F2, F4, F7, F8 and F16 across
+issues 1275, 1280, 1281 and 1304), 14 self reported with local artifacts
+including compound F19, and 2 historical. Findings arithmetic: 1 confirmed (F9) + 5 filed findings (F2, F4, F7, F8 and F16) + 14 self reported (including compound F19) + 2 historical = 22. The five filed findings sit across four issues because F4 and F8 share issue 1281; a fifth filed issue, 1230, covers only the invented tool mechanism component of compound F19, so five filed issues touch six finding labels without double counting F19. Any surface claiming more maintainer confirmation than
 this matrix is wrong. The F2 docs only PR pack is ready in
 `docs/F2_DOCS_PR_PACK.md` for the maintainer accepted scope; it is not
 yet a pull request and no maintainer confirmation is claimed. Other

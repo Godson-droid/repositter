@@ -14,7 +14,7 @@
 | What did building block testing find? | 22 numbered findings. **F9 is the maintainer confirmed finding through merged fix PR 815; 5 filed upstream including F16 as issue 1304, 14 self reported with local artifacts, 2 historical. F1 duplicates existing issue 1157 and is not confirmed.** See the [confirmation matrix](docs/FINDINGS_CONFIRMATION_MATRIX.md). | Confirmation depth is the main gap against the strongest rival builds. Filed and self reported findings are not presented as confirmed. |
 | Can a judge reproduce it? | 646 collected tests passing from 365 test functions, offline evidence verifier 28/28, live probes 108/108, one command offline verification and a one command own key setup in [JUDGE.md](JUDGE.md). | Live provider behaviour still depends on provider capacity and the judge key. |
 | Is classification quality proven? | A labelled benchmark publishes frozen set results, fresh holdouts, keyword baselines and negative versions beside the wins in [docs/BENCHMARK.md](docs/BENCHMARK.md). | Fresh holdout generalisation and question recall remain weak. The strongest frozen result is not a fresh holdout result. |
-| Is there market proof? | A 15 minute maintainer pilot, measured modelled unit cost and proposed pricing are in [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). | **Zero external users. Pricing is untested. No revenue is claimed.** |
+| Is there market proof? | One external user run on 19 Dec 2026: Pax ran the hosted demo with no sign in and no writes, five openminion issues classified plus quorum and closed loop calls. See [docs/EXTERNAL_USER_RUN_2026_12_19.md](docs/EXTERNAL_USER_RUN_2026_12_19.md) and [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). | **One external user run, not a maintainer pilot scorecard. Pricing is untested. No revenue is claimed. Alex Chernysh is not counted as a user.** |
 
 ![RepoSitter proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/main/docs/assets/proof-at-a-glance.png)
 
@@ -28,9 +28,9 @@ RepoSitter is a reusable pattern for agents that must act on a real queue withou
 4. **Writes require a human decision.** A dangerous GitHub write pauses in the SDK policy flow. Approval resumes the same thread, executes once, then reads the result back.
 5. **Failure becomes a finding.** Silent no op success, typed output fragility, memory key rewriting, skill admission visibility, telemetry gaps and Portal capacity shapes are reproduced, bounded and separated by confirmation status.
 
-The reusable parts are the Portal classify adapter, hedged provider ledger, quorum deadline and grace logic, approval gated write pattern, evidence verifier, benchmark harness and findings confirmation matrix. The builder workflow case and pilot scorecard are in [docs/BUILDER_WORKFLOW_AND_PILOT.md](docs/BUILDER_WORKFLOW_AND_PILOT.md).
+Reusable parts: Portal classify adapter, hedged provider ledger, quorum deadline logic, approval gated writes, evidence verifier, benchmark harness and findings matrix. See [docs/BUILDER_WORKFLOW_AND_PILOT.md](docs/BUILDER_WORKFLOW_AND_PILOT.md).
 
-Findings detail: F9 is confirmed through merged fix PR 815. Filed upstream mapping: invented tool mechanism component of compound F19 [issue 1230](https://github.com/openminion/openminion/issues/1230), F2 [issue 1275](https://github.com/openminion/openminion/issues/1275), F7 [issue 1280](https://github.com/openminion/openminion/issues/1280), F4 and F8 [issue 1281](https://github.com/openminion/openminion/issues/1281), and F16 silent no op success [issue 1304](https://github.com/openminion/openminion/issues/1304) only. Maintainer narrowing was accepted on 1230 and 1275 without claiming confirmation of the remaining gaps. For F2, related issue 329 is closed and 1159 is distinct; the broad list invisibility claim is withdrawn because a repository qualified skill list exposes the pending skill, while the narrow default lookup gap remains at https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403. The dashboard action is Classify live.
+Findings detail: F9 is confirmed through merged fix PR 815. Filed upstream mapping: invented tool mechanism component of compound F19 [issue 1230](https://github.com/openminion/openminion/issues/1230), F2 [issue 1275](https://github.com/openminion/openminion/issues/1275), F7 [issue 1280](https://github.com/openminion/openminion/issues/1280), F4 and F8 [issue 1281](https://github.com/openminion/openminion/issues/1281), and F16 silent no op success [issue 1304](https://github.com/openminion/openminion/issues/1304) only. Maintainer narrowing was accepted on 1230 and 1275 without claiming confirmation of the remaining gaps. Findings arithmetic: 1 confirmed (F9) + 5 filed findings (F2, F4, F7, F8 and F16) + 14 self reported (including compound F19) + 2 historical = 22. The five filed findings sit across four issues because F4 and F8 share issue 1281; a fifth filed issue, 1230, covers only the invented tool mechanism component of compound F19, so five filed issues touch six finding labels without double counting F19. For F2, the broad list invisibility claim is withdrawn; the narrow default lookup gap remains at https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403.
 
 ## Run it
 
@@ -65,18 +65,18 @@ Every run writes inspectable artifacts under `runs/<run-name>/`, including scan 
 
 The hosted service exposes health, classify, quorum, maintainer chat and the closed loop flow. Portal Gemma is configured first server side and Gemini is the configured hosted fallback. Groq is not hosted and OpenRouter code is not configured on the hosted service. Classify uses a 5 second hedge for judge latency and a 90 second ceiling. Quorum uses a 90 second ceiling with a 15 second grace after the first answered vote. Pending attempts are recorded as hedged out or grace exceeded, never as success or dissent.
 
-Earlier dated calls were Gemini carried: 9.965s classify on 18 Dec 2026, 5.68s classify and 15.933s quorum on 19 Dec, plus three wait attempts around 65.7 to 66.3s and a wait quorum grace exceeded after 70.848s. Then a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, gateway gw-5db51578-d85f-4410-a391-620155919fba, HTTP 200 finish stop, 313 characters at max_tokens 768, docs, medium, documentation, Gemini not started, fallback false, health counted true. See [docs/PORTAL_COMPLETION_LANDED.md](docs/PORTAL_COMPLETION_LANDED.md).
+Earlier dated calls were Gemini carried. Then a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, 71.753 seconds, completion chatcmpl-889, Gemini not started, fallback false. See [docs/PORTAL_COMPLETION_LANDED.md](docs/PORTAL_COMPLETION_LANDED.md).
 
-Relay audit window: 624 chat completions averaging 17.96 seconds in the full committed relay log, 15 Nov 2026 to 18 Dec 2026 UTC, failures preserved.
+Relay: 624 completions averaging 17.96 seconds, 15 Nov to 18 Dec 2026 UTC.
 
 ## Findings at their real strength
 
 - **Confirmed and merged:** F9, memctl failing without `memory.yaml`, issue 805 and fix PR 815 merged on 27 Nov 2026.
 - **Filed upstream, not maintainer confirmed:** invented tool mechanism component of compound F19 issue 1230 on tool names leaking into structured calls, F2 issue 1275 on pending skill visibility, F7 issue 1280 on memory key canonicalization guidance, F4 and F8 issue 1281 on telemetry response shape and internal call stats, and F16 issue 1304 only, on silent no op success.
-- **Self reported:** 14 findings with local reproductions, artifacts or provider evidence.
+- **Self reported:** 14 findings with local reproductions, artifacts or provider evidence, including compound F19; only its invented tool mechanism component is filed as issue 1230.
 - **Historical:** 2 dated findings kept as chronology.
 
-The full audit, repro packs, patch proposals and prepared maintainer decision asks are in [FINDINGS.md](FINDINGS.md), [docs/FINDINGS_CONFIRMATION_MATRIX.md](docs/FINDINGS_CONFIRMATION_MATRIX.md), [docs/FINDINGS_PATCH_PROPOSALS.md](docs/FINDINGS_PATCH_PROPOSALS.md) and [docs/FINDINGS_CONFIRMATION_SPRINT.md](docs/FINDINGS_CONFIRMATION_SPRINT.md). Prepared drafts are not filed or sent without explicit approval.
+Full audit and proposals: [FINDINGS.md](FINDINGS.md) and [confirmation matrix](docs/FINDINGS_CONFIRMATION_MATRIX.md).
 
 ## Benchmark negatives stay visible
 

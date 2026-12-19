@@ -1,8 +1,20 @@
 # Market, pricing and the maintainer pilot
 
-Stated plainly first: RepoSitter has zero external users today. No
-traction, revenue, waitlist or pilot result is claimed anywhere in
-this repository, and none should be read into this document. What
+Stated plainly first: RepoSitter has one external user run recorded
+on 19 Dec 2026. Pax, an outside user, ran the hosted demo with no
+sign in and no GitHub writes: five openminion issues classified in
+5.7 to 6.3 seconds each (requests b8d26adfad404be1 question on 1304,
+264d4ec16d7d48f4 bug on 1303, 614ab02382074ece bug on 1301,
+431955c0375443bd bug on 1299, 8a9b54d52c9c4cde bug on 1289 against
+the maintainer enhancement label), quorum bug in 16.062 seconds
+(request 6eceeb297f1645a6), and closed loop docs on 1304 in 5.691
+seconds (request aa22eceed6de4db5, differing from the standalone
+question verdict). All seven calls were Gemini carried after the
+5 second hedge, Portal not achieved in those calls; a hosted Portal
+completion landed separately the same day. Full record:
+docs/EXTERNAL_USER_RUN_2026_12_19.md. That is one external user run,
+not a maintainer pilot scorecard, not traction, not willingness to
+pay and not revenue. Alex Chernysh is not counted as a user. What
 follows is the buyer problem, the measured unit cost, a proposed
 price, and a concrete route for one external maintainer to try it.
 Pricing is a proposal to test, not a price anyone has paid.
@@ -70,7 +82,7 @@ one verified write in the current 19 Dec 2026 proof on approval, separate from t
 already triaged items, Portal Gemma configured first server side with Gemini carrying earlier dated hosted classify and quorum attempts and a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false, and a labelled benchmark whose weak fresh holdouts are
 published beside the frozen set result.
 
-Not proven: any external maintainer using it, any willingness to
+Not proven: any external maintainer pilot scorecard, any willingness to
 pay, accuracy on a repository whose taxonomy was not in the
 benchmark, and behaviour under a queue far larger than the
 25 item scans recorded so far. The findings record is also stated
@@ -129,7 +141,9 @@ label your taxonomy uses that the rubric vocabulary missed, and
 whether the approval gate is the right trust model or friction you
 would remove. Negative answers are as useful as positive ones and
 will be recorded as pilot feedback, not edited into a testimonial.
-Until a maintainer completes this, the external user count stays
-zero and will keep being stated as zero.
+Until a maintainer completes this scorecard, the maintainer pilot
+count stays zero. The one external user run by Pax on 19 Dec 2026
+stands separately in docs/EXTERNAL_USER_RUN_2026_12_19.md and is not
+converted into pilot agreement or willingness to pay.
 
 Visuals: docs/VISUALS.md. Judge path: JUDGE.md.

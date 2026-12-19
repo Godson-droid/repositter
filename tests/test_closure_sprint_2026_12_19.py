@@ -66,7 +66,7 @@ def test_readme_first_screen_carries_judge_decision_evidence():
         "14 self reported",
         "one approved real write landed",
         "chatcmpl-889",
-        "Zero external users",
+        "One external user run",
         "Pricing is untested",
         "646 collected tests passing",
         "verifier 28/28",
@@ -318,7 +318,8 @@ def test_external_drafts_stay_approval_gated_and_honest():
     assert "It sends nothing" in sprint
     assert "without Godson seeing the exact text" in sprint
     assert "Only F9 is confirmed and merged" in sprint
-    assert "zero external users" in pilot.lower()
+    assert "one external user run" in pilot.lower()
+    assert "Alex Chernysh is not counted as a user" in pilot
     assert "Nothing below has been sent" in pilot
     assert "Pricing is proposed and" in pilot
 
