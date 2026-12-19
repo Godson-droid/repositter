@@ -102,7 +102,7 @@ Rival gap: screenshots and prose cannot be recomputed.
 
 ## Dashboard copy
 
-Section heading: One loop, nine stages, zero real writes.
+Section heading: One loop, nine stages, one approved real write landed (separate from this recorded loop artifact).
 Lead: RepoSitter does not stop at a verdict. The repo profile shapes
 the quorum, the dissent becomes a held proposal, the maintainer
 correction teaches the profile, the write stays held until exact
@@ -116,7 +116,7 @@ one approved real write landed 19 Dec 2026 on scratch issue 1, event 39928911846
 ## Video script segment, about 90 seconds
 
 [0:00] Screen: terminal. Voice: Every triage tool shows a verdict.
-RepoSitter shows a loop. One command, nine stages, zero real writes.
+RepoSitter shows a loop. One command, nine stages, zero real writes inside this recorded loop artifact; one approved real write landed separately on 2026-12-19 (docs/REAL_WRITE_LANDED.md).
 [0:08] Run scripts/moat_proof.py. Voice: It starts from what this
 repo maintainers actually mean by question, learned from 142 labelled
 issues, not a generic taxonomy.

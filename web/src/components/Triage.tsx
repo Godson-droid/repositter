@@ -102,18 +102,18 @@ export function Triage() {
             without a report have not been classified yet — the ledger says so rather than
             guessing.
           </p>
-          <div className="mt-5 flex-1 overflow-hidden rounded-panel border border-line">
+          <div className="mt-5 flex-1 overflow-x-auto rounded-panel border border-line">
             <table className="w-full text-left text-dense">
               <thead>
                 <tr className="border-b border-line bg-night-900 text-[11px] uppercase tracking-[0.14em] text-moon-500">
-                  <th className="px-4 py-2.5 font-semibold">Item</th>
-                  <th className="px-4 py-2.5 font-semibold">Status</th>
+                  <th className="px-2 py-2.5 sm:px-4 font-semibold">Item</th>
+                  <th className="px-2 py-2.5 sm:px-4 font-semibold">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {items.map((item) => (
                   <tr key={item.number} className="border-b border-line/60 last:border-0 hover:bg-night-800/60">
-                    <td className="px-4 py-2.5">
+                    <td className="px-2 py-2.5 sm:px-4">
                       <span className="font-mono text-[12.5px] text-moon-200">#{item.number}</span>
                       {item.title ? (
                         <span className="mt-0.5 block max-w-[30ch] truncate text-small text-moon-400">
@@ -121,7 +121,7 @@ export function Triage() {
                         </span>
                       ) : null}
                     </td>
-                    <td className="px-4 py-2.5">{statusChip(item)}</td>
+                    <td className="px-2 py-2.5 sm:px-4">{statusChip(item)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -77,7 +77,7 @@ export function Moat() {
     <section id="moat" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="The closed loop moat"
-        title="One loop, nine stages, zero real writes."
+        title="One loop, nine stages, one approved real write landed."
         lede="RepoSitter does not stop at a verdict. The repo profile shapes the quorum, the dissent becomes a held proposal, the maintainer correction teaches the profile, the write stays held until exact approval, and every stage is hash chained so a judge can recompute the evidence offline."
       />
       <Card className="mt-8 p-5 sm:p-7">

@@ -79,7 +79,7 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide ${toneClasses[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full text-center border px-2.5 py-1 text-[11px] font-semibold tracking-wide ${toneClasses[tone]}`}
     >
       {dot ? <span className="h-1.5 w-1.5 rounded-full bg-current" /> : null}
       {children}
@@ -110,7 +110,7 @@ export function ExtLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-iris-300 ${className}`}
+      className={`inline-flex max-w-full items-center gap-1 break-words transition-colors [overflow-wrap:anywhere] hover:text-iris-300 ${className}`}
     >
       {children}
       <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="opacity-70">

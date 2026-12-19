@@ -76,15 +76,15 @@ export function InteractiveClassify() {
   }, [step, done])
 
   return (
-    <section id="interactive" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
+    <section id="interactive" className="mx-auto w-full max-w-7xl scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Live classify, replay as fallback"
         title="Classify a real item live, or paste your own"
         lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal starts first; Gemini hedges in after 5 seconds if Portal is still pending, first success wins inside 90 seconds, and pending Portal is recorded as hedged out, not success. No key lives in this page. Recorded replay stays available if the service is unreachable."
       />
-      <Card className="mt-10 p-6 sm:p-8">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div>
+      <Card className="mt-10 max-w-full overflow-x-clip p-4 sm:p-8">
+        <div className="grid min-w-0 gap-8 lg:grid-cols-2">
+          <div className="min-w-0 max-w-full">
             <MicroLabel>Recorded live items</MicroLabel>
             <div className="mt-4 space-y-3">
               {reports.map((r, i) => (
@@ -113,29 +113,29 @@ export function InteractiveClassify() {
                 aria-label="Custom issue body" rows={3}
                 className="w-full rounded-panel border border-line bg-night-900 px-4 py-3 text-dense text-moon-100" />
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button onClick={runLive} disabled={liveBusy} className="rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <button onClick={runLive} disabled={liveBusy} className="w-full rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50 sm:w-auto">
                 {liveBusy ? 'Classifying live...' : 'Classify live'}
               </button>
-              <button onClick={() => setStep(0)} className="rounded-full border border-line px-6 py-3 font-semibold text-moon-100">
+              <button onClick={() => setStep(0)} className="w-full rounded-full border border-line px-6 py-3 font-semibold text-moon-100 sm:w-auto">
                 Run classify route replay
               </button>
             </div>
             <div className="mt-8">
               <MicroLabel>Live endpoint</MicroLabel>
-              <p className="mt-2 text-small text-moon-500">Default endpoint is the hosted service. No key lives in this page; provider keys stay in the service environment. You can point this field at a local endpoint instead, for example http://127.0.0.1:8765 from python3 scripts/classify_server.py --port 8765. The replay above remains the recorded fallback.</p>
-              <div className="mt-3 flex flex-wrap gap-3">
+              <p className="mt-2 break-words text-small text-moon-500 [overflow-wrap:anywhere]">Default endpoint is the hosted service. No key lives in this page; provider keys stay in the service environment. You can point this field at a local endpoint instead, for example http://127.0.0.1:8765 from python3 scripts/classify_server.py --port 8765. The replay above remains the recorded fallback.</p>
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} aria-label="Classify endpoint base URL"
-                  className="min-w-56 flex-1 rounded-full border border-line bg-night-900 px-4 py-2 font-mono text-[12.5px] text-moon-100" />
-                <button onClick={runLive} disabled={liveBusy} className="rounded-full border border-teal-300 px-5 py-2 font-semibold text-teal-200 disabled:opacity-50">
+                  className="w-full min-w-0 flex-1 rounded-full border border-line bg-night-900 px-4 py-2 font-mono text-[12.5px] text-moon-100" />
+                <button onClick={runLive} disabled={liveBusy} className="w-full rounded-full border border-teal-300 px-5 py-2 font-semibold text-teal-200 disabled:opacity-50 sm:w-auto">
                   {liveBusy ? 'Classifying live...' : 'Classify live'}
                 </button>
               </div>
               {liveMode ? <p className="mt-4 text-small text-teal-200">{liveMode}</p> : null}
-              {live ? <pre className="mt-4 max-h-80 overflow-auto rounded-panel bg-night-950 p-5 font-mono text-[12px] leading-relaxed text-teal-200">{live}</pre> : null}
+              {live ? <pre className="mt-4 max-h-80 max-w-full overflow-auto whitespace-pre-wrap break-all rounded-panel bg-night-950 p-4 font-mono text-[12px] leading-relaxed text-teal-200 sm:p-5">{live}</pre> : null}
             </div>
           </div>
-          <div>
+          <div className="min-w-0 max-w-full">
             <MicroLabel>Route replay</MicroLabel>
             <ol className="mt-4 space-y-3">
               {STEPS.map((s, i) => (
@@ -147,7 +147,7 @@ export function InteractiveClassify() {
             {done ? (
               <div className="mt-6">
                 <div className="flex gap-2"><Chip tone="iris">{report.category}</Chip><Chip tone="amber">{report.priority} priority</Chip></div>
-                <pre className="mt-4 overflow-auto rounded-panel bg-night-950 p-5 font-mono text-[12.5px] leading-relaxed text-teal-200">{verdict}</pre>
+                <pre className="mt-4 max-w-full overflow-auto whitespace-pre-wrap break-all rounded-panel bg-night-950 p-4 font-mono text-[12.5px] leading-relaxed text-teal-200 sm:p-5">{verdict}</pre>
                 <p className="mt-4 text-dense text-moon-300">{report.suggested_next_action}</p>
                 <p className="mt-3 text-small text-moon-500">Recorded verdict replay. Portal proof: Gemma usable JSON at 512 tokens, bug confidence 0.95 on a real pipeline item. No GitHub write happens without approval.</p>
               </div>

@@ -5,13 +5,47 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-night-950 text-moon-100 font-sans antialiased;
+    max-width: 100%;
+    overflow-x: clip;
     font-feature-settings:
       'ss01' on,
       'cv11' on;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  .grid > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   ::selection {

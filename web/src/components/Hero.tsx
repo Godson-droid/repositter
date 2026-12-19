@@ -110,7 +110,7 @@ export function Hero() {
               Target <span className="font-mono text-moon-100">{meta.target}</span>
             </Chip>
             <Chip tone="moon">
-              Model <span className="font-mono text-moon-100">{meta.model}</span>
+              Recorded run model <span className="font-mono text-moon-100">{meta.model}</span>
             </Chip>
             <Chip tone="moon">
               SDK <span className="font-mono text-moon-100">{meta.sdk}</span>
@@ -118,6 +118,7 @@ export function Hero() {
             <Chip tone="mint" dot>
               Free tier only · no paid fallback
             </Chip>
+            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify is Portal Gemma first with Gemini hedge fallback.</span>
           </div>
           <a
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
