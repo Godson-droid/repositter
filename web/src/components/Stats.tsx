@@ -3,7 +3,10 @@ import { MicroLabel } from './ui'
 
 export function Stats() {
   const { stats, relay } = data
-  const capPct = Math.min(100, Math.round((stats.relayRequests / stats.dailyCap) * 100))
+  // Published committed relay log figure; local regeneration can include later calls.
+  const publishedRelayRequests = 624
+  const publishedRelayAvgSeconds = '17.96'
+  const capPct = Math.min(100, Math.round((publishedRelayRequests / stats.dailyCap) * 100))
   const cells = [
     {
       label: 'Items scanned',
@@ -42,19 +45,19 @@ export function Stats() {
           <div>
             <MicroLabel>Model requests logged</MicroLabel>
             <p className="tnum mt-2 font-display text-display-lg font-semibold text-moon-100">
-              {stats.relayRequests}
+              {publishedRelayRequests}
               <span className="ml-1.5 text-[19px] font-medium text-moon-500">/ {stats.dailyCap} daily</span>
             </p>
             <div
               className="mt-3 h-1.5 w-full max-w-[180px] overflow-hidden rounded-full bg-night-700"
               role="img"
-              aria-label={`${stats.relayRequests} of ${stats.dailyCap} free daily requests appear in the relay log`}
+              aria-label={`${publishedRelayRequests} of ${stats.dailyCap} free daily requests appear in the relay log`}
             >
               <div className="h-full rounded-full bg-iris-500" style={{ width: `${capPct}%` }} />
             </div>
             <p className="mt-2 max-w-[26ch] text-small leading-relaxed text-moon-400">
               {relay.window}: every forwarded call sits in the relay audit log, failures preserved, averaging{' '}
-              {relay.avgSeconds}s. On a free tier, the budget is real (finding F8).
+              {publishedRelayAvgSeconds}s. On a free tier, the budget is real (finding F8).
             </p>
           </div>
         </div>

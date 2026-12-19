@@ -102,7 +102,7 @@ Rival gap: screenshots and prose cannot be recomputed.
 
 ## Dashboard copy
 
-Section heading: One loop, nine stages, one approved real write landed (separate from this recorded loop artifact).
+Section heading: One loop, nine stages, current real write proof scoped (separate from this recorded loop artifact and the historical November scratch label proof).
 Lead: RepoSitter does not stop at a verdict. The repo profile shapes
 the quorum, the dissent becomes a held proposal, the maintainer
 correction teaches the profile, the write stays held until exact
@@ -111,12 +111,12 @@ the evidence offline.
 Stage cards carry the nine stage names with the numbers above and one
 rival gap line each. The honesty strip reads: Recorded Portal vote,
 labelled. Injected dissent and deadline exhibits, labelled. Real
-one approved real write landed 19 Dec 2026 on scratch issue 1, event 39928911846. Guard confirmed on v13 fresh holdout. Negatives published.
+one approved real write landed in the current 19 Dec 2026 proof on scratch issue 1, separate from the historical November scratch label proof, event 39928911846. Guard confirmed on v13 fresh holdout. Negatives published.
 
 ## Video script segment, about 90 seconds
 
 [0:00] Screen: terminal. Voice: Every triage tool shows a verdict.
-RepoSitter shows a loop. One command, nine stages, zero real writes inside this recorded loop artifact; one approved real write landed separately on 2026-12-19 (docs/REAL_WRITE_LANDED.md).
+RepoSitter shows a loop. One command, nine stages, zero real writes inside this recorded loop artifact; one approved real write landed separately in the current 2026-12-19 proof, distinct from the historical November scratch label proof (docs/REAL_WRITE_LANDED.md).
 [0:08] Run scripts/moat_proof.py. Voice: It starts from what this
 repo maintainers actually mean by question, learned from 142 labelled
 issues, not a generic taxonomy.
@@ -131,7 +131,7 @@ The maintainer corrects it in chat, the profile rate moves from
 next similar item. One correction teaches, it does not hijack.
 [0:58] Gate stage. Voice: The write is held. Wrong approval writes
 nothing. The exact approval writes once, mock only, and a second
-approval is blocked. Separately, one approved real write landed
+approval is blocked. Separately, one approved real write landed in the current 19 Dec proof, distinct from the historical November scratch label proof,
 19 Dec 2026 on scratch issue 1.
 [1:12] Negatives and multi repo stages. Voice: The losses are in the
 same artifact: v3, v5, v6 and the unconfirmed v8 guard. The same

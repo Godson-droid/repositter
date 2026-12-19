@@ -30,7 +30,7 @@ agent tooling; the SDK pipeline remains the repository proof.
 | Route | Behaviour |
 | --- | --- |
 | `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
-| `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Default hedge 5 seconds. `prefer_portal_completion: true` delays the hedge to 65 seconds inside the same 90 second ceiling. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
+| `POST /classify` | Portal Gemma configured first server side when `CORTENSOR_API_KEY` is set, with Gemini as the hosted hedge fallback. Groq is not hosted and OpenRouter code is not configured on the hosted service. Default hedge 5 seconds. `prefer_portal_completion: true` delays the hedge to 65 seconds inside the same 90 second ceiling. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
 | `POST /quorum` | Configured routers vote concurrently under a 90 second ceiling with a 15 second grace after the first answered vote. Dissent, failures, grace exceeded pending votes and latency kept; pending votes are not success or dissent. |
 | `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
 | `POST /demo/closed-loop` | Integrated moat flow, below. |

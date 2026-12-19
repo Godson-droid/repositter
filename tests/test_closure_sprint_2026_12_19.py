@@ -63,7 +63,7 @@ def test_readme_first_screen_carries_judge_decision_evidence():
         "Portal Gemma",
         "1 maintainer confirmed with merged fix, 5 filed upstream",
         "14 self reported",
-        "One approved real write landed",
+        "one approved real write landed",
         "No hosted Portal completion is claimed",
         "Zero external users",
         "Pricing is untested",

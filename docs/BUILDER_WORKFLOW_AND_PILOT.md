@@ -16,7 +16,7 @@ five recurring problems:
 | The agent repeats work every run | Persistent memory diff before classification | Cross run skip artifacts and store read back |
 | A model route fails or returns empty content | Portal token floor, bounded retry, fallback with attribution | F21, F22, Portal attempt ledger |
 | Providers disagree | Quorum with dissent, failed votes, deadline and grace preserved | Quorum proof and hosted route |
-| The agent could write publicly by mistake | Dangerous tool held by policy, approval resume, read back | Approval artifacts and one approved real write |
+| The agent could write publicly by mistake | Dangerous tool held by policy, approval resume, read back | Approval artifacts and one approved real write in the current 19 Dec proof, separate from the historical November scratch label proof |
 | Success is claimed without effect | Tool call and store effect verification | F16 and F20 artifacts, record proof |
 
 The relevance claim is therefore not only issue triage. RepoSitter is a
@@ -109,7 +109,7 @@ named recipient and exact text before use.
 ### Cortensor builder draft
 
 > RepoSitter is a worked OpenMinion pattern for accountable queue
-> agents: persistent memory diff, Portal Gemma primary classify with
+> agents: persistent memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, no hosted Portal completion claimed with
 > fallback attribution, quorum dissent, approval gated writes and
 > effect verification. The findings matrix separates one confirmed
 > merged fix from filed and self reported items. I would value a

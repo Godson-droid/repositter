@@ -8,9 +8,9 @@ than guessed.
 | Step | RepoSitter | Quorum | Camit |
 | --- | --- | --- | --- |
 | See what is new | Deterministic scan diffs the open queue against agent memory, so already triaged items are not reclassified | Not shown as a queue diff | Not shown as a queue diff |
-| Classify | Portal Gemma first, Groq subagent fallback, typed TriageReport, label vocabulary enforced | Gemma votes across three routers, dissent preserved | Conversational triage |
+| Classify | Portal Gemma configured first server side, Gemini hosted hedge fallback; Groq local route only, typed TriageReport, label vocabulary enforced | Gemma votes across three routers, dissent preserved | Conversational triage |
 | Trust the verdict | Labelled benchmark with accuracy, latency and cost per issue, keyword baseline beside it | Archived vote timings, no labelled accuracy set shown | No labelled accuracy set shown |
-| Approve a write | Dangerous tool held by policy, zero writes at hold, approved resume lands exactly one write, read back verified | Not shown | Not shown |
+| Approve a write | Dangerous tool held by policy, zero writes at hold, approved resume lands one write in that proof, read back verified | Not shown | Not shown |
 | Remember | Memory store census read back, silent refusal caught by read back and retried | Not shown | Not shown |
 | Run it yourself | One command verify, offline evidence checks, own key setup, live classify endpoint | Archived proof | Hosted surface |
 | SDK currency | openminion 0.1.27 | 0.1.26 in swept proof | 0.1.26 in swept proof |

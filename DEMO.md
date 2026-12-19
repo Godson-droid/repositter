@@ -10,7 +10,7 @@ Final demo video, current on every surface: https://youtu.be/-1R9VBXWsZA
 repo: SDK `openminion==0.1.27`, 646 collected tests from 365 test functions passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write in that artifact
-(`runs/run-0127-propose-resume-proof/`), plus one approved real write landed 19 Dec 2026 on scratch issue 1 (docs/REAL_WRITE_LANDED.md), offline evidence verifier with
+(`runs/run-0127-propose-resume-proof/`), plus one approved real write landed in the current 19 Dec 2026 proof on scratch issue 1, separate from the historical November documentation label write on scratch issue 3 (docs/REAL_WRITE_LANDED.md), offline evidence verifier with
 28/28 checks, live probes 108/108 (docs/LIVE_PROBES.md), CI green, findings confirmation matrix in
 docs/FINDINGS_CONFIRMATION_MATRIX.md, F2 filed as openminion issue
 1275 after duplicate search (related 329 closed, 1159 distinct;
@@ -20,8 +20,8 @@ on 0.1.27, remaining narrow gap is default list and versionless lookup
 returning no skills or `NOT_FOUND` without pointing to that view or
 admission, evidence
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
-no maintainer confirmation of the remaining gap claimed) Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either., dashboard live first against the hosted service
-https://repositter-classify.onrender.com (Portal Gemma primary, Gemini
+no maintainer confirmation of the remaining gap claimed) Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either. F16 silent no op success was filed as issue 1304 on 2026-12-19, making 5 filed upstream and 14 self reported., dashboard live first against the hosted service
+https://repositter-classify.onrender.com (Portal Gemma configured first server side, Gemini
 fallback, dashboard classify smoke 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with Portal Gemma
 started first, Gemini hedged in after 5s and winning bug, and the
 pending Portal attempt recorded hedged out rather than Portal success
@@ -158,7 +158,7 @@ that, plus twenty two findings with reproductions, is in FINDINGS.md."
 - Scan validation error in the summary: the salvage path usually
   recovers the JSON; the artifacts still land in `runs/<name>/`.
   Narrate it honestly; it is finding F5 in FINDINGS.md.
-- Rate limited by the active provider route (Portal Gemma primary for
+- Rate limited by the active provider route (Portal Gemma configured first server side for
   classify when keyed, with Groq, Gemini and OpenRouter wired for
   agent, quorum and fallback paths): switch to the committed artifacts
   (`runs/run-00-shakedown/`, `runs/probe-scan/`, and the 0.1.27 proof

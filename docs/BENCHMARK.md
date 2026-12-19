@@ -16,7 +16,7 @@ table. Weak holdouts are listed here, not buried.
 | V5 fresh holdout | 75 issues, six new repositories | 53.3% (40 of 75), docs recall 61.5%, question recall 9.5% | mixed negative |
 | V6 fresh holdout | 56 issues, new repositories | 35.7% (20 of 56), 23 errors counted wrong | infrastructure blocked negative |
 | V7 fresh holdout | 54 issues, new repositories, deterministic base | 42.6% preregistered, 50.0% (27 of 54) with exploratory docs guard, question recall 43.3% (13 of 30) | guard exploratory |
-| V8 guard confirmation | 66 plus 37 issues, 16 fresh repositories, deterministic base | 42.4% (28 of 66) and 40.5% (15 of 37), guard never fired | neutral, guard unconfirmed |
+| V8 guard confirmation | 66 plus 37 issues, 16 fresh repositories, deterministic base | 42.4% (28 of 66) and 40.5% (15 of 37), guard never fired | neutral, guard unconfirmed at that time, superseded by V13 confirmation |
 | V9 learned profile classifier | 20 issues, 8 fresh repositories, deterministic naive Bayes | 55.0% (11 of 20) against 80.0% current on identical rows, no question support | negative, published |
 | V10 docs and question repair | 22 plus 34 issues, 16 fresh repositories, deterministic signals plus two route promotion | attempt 1 77.3% (17 of 22) against 59.1% current, no question support; attempt 2 32.4% (11 of 34) against 29.4% current, docs recall 75.0%, question recall 50.0%, feature recall 0.0% | mixed, attempt 2 negative |
 | V11 two model ensemble | 43 issues, fresh repositories, Gemini plus Groq | 27.9% (12 of 43) against 58.1% deterministic signal on identical rows, caps collapsed | infrastructure blocked negative |

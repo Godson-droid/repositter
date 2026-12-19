@@ -20,7 +20,7 @@ const STAGES: Stage[] = [
     n: '02',
     name: 'Classify',
     tool: 'subagent() · typed TriageReport',
-    body: 'Each new item goes to Portal Gemma first when a key is set, with a bounded classifier subagent as fallback. Either route returns a Pydantic-validated report: category, priority, summary, labels, next action.',
+    body: 'Hosted classify configures Portal Gemma first server side with Gemini hedge fallback; local runs can use a bounded classifier subagent. No hosted Portal completion is claimed. Either route returns a Pydantic-validated report: category, priority, summary, labels, next action.',
   },
   {
     n: '03',
@@ -101,7 +101,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-moon-300">
             RepoSitter watches a GitHub repository so its maintainers don’t have to. It scans the
-            open issues and pull requests, classifies the new ones through Portal Gemma first with subagent fallback,
+            open issues and pull requests, classifies the new ones with Portal Gemma configured first server side and Gemini as hosted hedge fallback,
             remembers every verdict in persistent memory — and never writes to GitHub without a
             human saying yes.
           </p>
@@ -118,7 +118,7 @@ export function Hero() {
             <Chip tone="mint" dot>
               Free tier only · no paid fallback
             </Chip>
-            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify is Portal Gemma first with Gemini hedge fallback after 5 seconds. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
+            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify configures Portal Gemma first server side with Gemini hedge fallback after 5 seconds; Groq is not hosted and OpenRouter code is not configured. No hosted Portal completion is claimed. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
           </div>
           <a
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"
@@ -133,7 +133,7 @@ export function Hero() {
               feature recall 45.0%, then v4 repo taxonomy profile learned from disjoint
               maintainer history: <span className="font-mono text-moon-100">81.1%</span> frozen
               accuracy, feature recall <span className="font-mono text-moon-100">95.0%</span>,
-              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, blocked first, later completed 33 of 56 with 23 errors remaining, negative published.
+              fresh holdout 48.5% with question and docs stated weak. V5 larger holdout docs recall 61.5%, question 9.5%, latency improved, mixed negative. V6 symptom question profiles bug dominated, blocked first, later completed 33 of 56 with 23 errors remaining, negative published. V13 guard confirmation: 89 of 160 fresh rows, guard confirmed.
             </p>
           </a>
         </div>

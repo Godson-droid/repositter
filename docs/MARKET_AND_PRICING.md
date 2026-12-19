@@ -66,9 +66,8 @@ they remain hypotheses until a maintainer pays one. Nobody has.
 Proven, with artifacts in this repo: 646 collected tests passing,
 offline evidence verifier 28/28, live probes 108/108 across
 9 clusters, the approval gate holding with zero writes and landing
-exactly one verified write on approval, cross run memory skipping
-already triaged items, Portal Gemma primary classify with a hedged
-fallback, and a labelled benchmark whose weak fresh holdouts are
+one verified write in the current 19 Dec 2026 proof on approval, separate from the historical November scratch label proof, cross run memory skipping
+already triaged items, Portal Gemma configured first server side with Gemini carrying the dated hosted classify and quorum attempts and no hosted Portal completion claimed, and a labelled benchmark whose weak fresh holdouts are
 published beside the frozen set result.
 
 Not proven: any external maintainer using it, any willingness to

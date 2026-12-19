@@ -11,13 +11,13 @@ const STAGES = [
   {
     name: 'Quorum dissent',
     metric: 'majority bug · confidence 0.667',
-    body: 'Portal, Gemini and Groq vote independently. Portal dissents question and the dissent is preserved as data that drives the next stage.',
+    body: 'Recorded local proof: Portal, Gemini and Groq voted independently. Portal dissented question and the dissent is preserved. Current hosted quorum is Portal Gemma configured first server side with Gemini fallback; Groq is not hosted.',
     gap: 'A single model verdict hides disagreement.',
   },
   {
     name: 'Quorum deadline',
     metric: '0.25s deadline · tie broken stated',
-    body: 'Delay the Groq leg past the deadline and the vote is recorded as deadline exceeded. The answered votes tie and the result says tie broken.',
+    body: 'Recorded local proof: delay the Groq leg past the deadline and the vote is recorded as deadline exceeded. The answered votes tie and the result says tie broken.',
     gap: 'A slow router stalls or silently vanishes in a naive fan out.',
   },
   {
@@ -77,7 +77,7 @@ export function Moat() {
     <section id="moat" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="The closed loop moat"
-        title="One loop, nine stages, one approved real write landed."
+        title="One loop, nine stages, current real write proof scoped."
         lede="RepoSitter does not stop at a verdict. The repo profile shapes the quorum, the dissent becomes a held proposal, the maintainer correction teaches the profile, the write stays held until exact approval, and every stage is hash chained so a judge can recompute the evidence offline."
       />
       <Card className="mt-8 p-5 sm:p-7">
@@ -141,7 +141,7 @@ export function Moat() {
           </div>
         </div>
         <p className="mt-6 border-t border-line pt-4 text-sm text-moon-400">
-          Honesty strip: one approved real write landed 19 Dec 2026 on scratch issue 1. Guard confirmed on the v13 fresh holdout. Negatives published. Edit any stage claim and
+          Honesty strip: one approved real write landed in the current 19 Dec 2026 proof on scratch issue 1, separate from the historical November scratch label proof. Guard confirmed on the v13 fresh holdout. Negatives published. Edit any stage claim and
           the evidence hash chain breaks.
         </p>
       </Card>

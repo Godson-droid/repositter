@@ -33,9 +33,9 @@ approval gate with zero writes at hold, then read back verification.
 ![Hosted classify hedge](assets/hosted-classify-hedge.png)
 
 `assets/hosted-classify-hedge.png` — hosted classify timeline from the
-2026-12-18 live smoke: Portal Gemma starts first, Gemini hedges in
-after 5s, HTTP 200 at 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with verdict bug, pending Portal attempt
-recorded as hedged out, not Portal success or dissent.
+2026-12-18 live smoke: Portal Gemma configured first server side, Gemini hedges in
+after 5s and carries the verdict, HTTP 200 at 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls), pending Portal attempt
+recorded as hedged out, not Portal success or dissent. No hosted Portal completion claimed; Portal wait quorum grace exceeded after 70.848s.
 
 ## Dashboard screenshots (real captures, copied from web/docs/screenshots/)
 
@@ -45,7 +45,7 @@ recorded as hedged out, not Portal success or dissent.
 
 ![Dashboard triage](assets/dashboard-triage.png)
 
-`assets/dashboard-triage.png` (1440 x 900) — triage reports view.
+`assets/dashboard-triage.png` (1440 x 900) — triage reports view with 646 tests and V13 guard confirmed visible.
 
 ![Dashboard approval gate](assets/dashboard-approval-gate.png)
 

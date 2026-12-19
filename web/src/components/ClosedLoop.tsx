@@ -4,7 +4,7 @@ import { liveModeLabel, postLive, resolveLiveEndpoint } from '../lib/liveEndpoin
 
 const GAPS: [string, string][] = [
   ['Repo label semantics profile', 'Verdicts conditioned on how this repository maintainers label each surface cell. A generic classifier has no repo memory.'],
-  ['Portal, Gemini, Groq quorum', 'Three routers vote concurrently under one deadline; dissent and failures stay visible instead of one model answer.'],
+  ['Hosted Portal and Gemini quorum', 'Portal Gemma is configured first server side and Gemini is the hosted fallback under one deadline; dissent and failures stay visible. Groq votes in the recorded local proof are historical and Groq is not hosted.'],
   ['Secondary taxonomy', 'Boundary issues carry a second category, so docs titled enhancements are not forced into one wrong label.'],
   ['Correction learning', 'A maintainer correction updates the profile cell in the open, before and after counts shown. Static demos learn nothing.'],
   ['Approval gate', 'Proposed labels are held with zero GitHub writes until a human approves. Chat cannot execute a write.'],
@@ -41,7 +41,7 @@ export function ClosedLoop() {
       <SectionHeading
         eyebrow="Closed loop moat demo"
         title="Profile, quorum, correction, gate and hash in one run"
-        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. The live quorum leg is capped at 90 seconds with a 15 second grace after the first answered vote."
+        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal Gemma configured first server side and Gemini fallback quorum, with no hosted Portal completion claimed with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. The live quorum leg is capped at 90 seconds with a 15 second grace after the first answered vote."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
