@@ -8,9 +8,9 @@ Nothing in this update has been published by this edit.
 - BUIDL 51339: https://dorahacks.io/build/51339
 - Repo: https://github.com/Godson-droid/repositter
 - Dashboard: https://godson-droid.github.io/repositter/
-- Current demo video: https://youtu.be/sZb9w1C5e04 (1 minute 41 seconds, captioned, published 2026-12-19)
-  
-- Community projects PR: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
+- Current demo video: https://youtu.be/-1R9VBXWsZA (2 minutes
+  31 seconds, captioned, published 2026-12-18)
+- Community projects PR: https://github.com/cortensor/community-projects/pull/224
   (open, awaiting code owner review at last check)
 - SDK pinned `openminion==0.1.27`; 646 tests passing; 22 numbered
   findings, F1 to F22.
@@ -50,8 +50,8 @@ Benchmark: 90 labelled closed issues frozen before the run, maintainer label as 
 Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
-Demo video: https://youtu.be/sZb9w1C5e04
-Community projects pull request: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
+Demo video: https://youtu.be/-1R9VBXWsZA
+Community projects pull request: https://github.com/cortensor/community-projects/pull/224
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815
 Second upstream issue: https://github.com/openminion/openminion/issues/1230
@@ -92,4 +92,4 @@ Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, 
 
 Update 19 Dec 2026: one approved real GitHub write landed on SDK 0.1.27, bug label on Godson-droid/repositter-scratch issue 1 after the exact approval at the policy hold, labeled event 39928911846 at 2026-12-19T05:52:13Z, labels before empty and after bug. Proof: docs/REAL_WRITE_LANDED.md and runs/run-0127-real-write-proof/landed.json.
 
-Presentation sync 2026-12-19: quorum grace 15 seconds after first answered vote inside 90 second ceiling. Classify times are dated separate calls: 9.965s smoke 2026-12-18, 5.68s classify and 15.933s quorum 2026-12-19. Proposed pricing untested, zero external users: $9 per repository per month, $29 team. One approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof. Hosted Portal completion not claimed; Gemini carried dated hosted attempts and Portal capacity failures are preserved.
+Presentation sync 2026-12-19: quorum grace 15 seconds after first answered vote inside 90 second ceiling. Classify times are dated separate calls: 9.965s smoke 2026-12-18, 5.68s classify and 15.933s quorum 2026-12-19. Proposed pricing untested, one external user run by Pax recorded: $9 per repository per month, $29 team. One approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof. Hosted Portal completion landed 19 Dec 2026 request 585f82e266c04223, 71.753 seconds, completion chatcmpl-889, Gemini not started; earlier Gemini carried attempts remain dated history.

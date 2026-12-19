@@ -101,7 +101,7 @@ One flow joins repository label semantics, Portal and fallback quorum, secondary
 - [docs/BENCHMARK.md](docs/BENCHMARK.md): labelled benchmark, fresh holdouts and negatives.
 - [docs/HOSTED_JUDGE_PATH.md](docs/HOSTED_JUDGE_PATH.md): hosted routes, deadlines and attribution.
 - [docs/LIVE_PROBES.md](docs/LIVE_PROBES.md): 108 live and deterministic probes.
-- [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md): zero user statement, unit cost, proposed pricing and pilot.
+- [docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md): one external user run record, unit cost, proposed pricing and pilot.
 - [docs/BUILDER_WORKFLOW_AND_PILOT.md](docs/BUILDER_WORKFLOW_AND_PILOT.md): reusable Cortensor builder pattern, pilot scorecard and approval gated outreach drafts.
 - [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md): detailed run chronology moved out of this README.
 - [docs/VISUALS.md](docs/VISUALS.md): nine visuals and dashboard screenshots.
@@ -112,6 +112,6 @@ One flow joins repository label semantics, Portal and fallback quorum, secondary
 - Portal latency and capacity remain variable.
 - Findings confirmation depth trails the strongest rival builds.
 - Fresh holdout classification generalisation and question recall are weak.
-- External users are zero and pricing is untested.
+- One external user run by Pax is recorded and pricing is untested.
 - Maintainer review of the community entry and several upstream items remains pending.
 - Free provider tiers impose rate, token and capacity limits that the relay, pacer, hedge and deadline logic bound but cannot remove.
