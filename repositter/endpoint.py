@@ -143,8 +143,9 @@ class EndpointConfig:
     allow_localhost_origins: bool = True
     provider_timeout_seconds: float = 75.0
     classify_hedge_delay_seconds: float = 5.0
-    portal_completion_hedge_delay_seconds: float = 65.0
-    portal_completion_max_tokens: int = RETRY_MAX_TOKENS
+    portal_completion_hedge_delay_seconds: float = 80.0
+    portal_completion_max_tokens: int = 768
+    portal_completion_provider_timeout_seconds: float = 88.0
     portal_queue_wait_seconds: float = 20.0
     model_queue_wait_seconds: float = 2.0
     demo_fallback: bool = True
@@ -212,10 +213,14 @@ class EndpointConfig:
                 env, "REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS", 5, 0, 60),
             portal_completion_hedge_delay_seconds=_env_float(
                 env, "REPOSSITTER_PORTAL_COMPLETION_HEDGE_DELAY_SECONDS",
-                65, 0, 80),
+                80, 0, 85),
             portal_completion_max_tokens=_env_int(
                 env, "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS",
-                RETRY_MAX_TOKENS, 512, 2048),
+                768, 512, 2048),
+            portal_completion_provider_timeout_seconds=_env_float(
+                env,
+                "REPOSSITTER_PORTAL_COMPLETION_PROVIDER_TIMEOUT_SECONDS",
+                88, 5, 89),
             portal_queue_wait_seconds=_env_float(
                 env, "REPOSSITTER_PORTAL_QUEUE_WAIT_SECONDS", 20, 0, 80),
             model_queue_wait_seconds=_env_float(
@@ -285,8 +290,12 @@ def _safe_error(exc: Exception, env=None) -> str:
 
 
 PORTAL_COMPLETION_INSTRUCTIONS = (
-    INSTRUCTIONS + " Keep summary and suggested_next_action each under "
-    "25 words. Return the JSON object only, with no reasoning text."
+    "Classify the GitHub issue. Reply with one JSON object only, keys: "
+    "category (bug|feature|question|docs|other), priority "
+    "(critical|high|medium|low), summary, suggested_labels, "
+    "suggested_next_action. bug=broken behaviour, feature=new capability, "
+    "question=asking how, docs=documentation problem. Keep summary under "
+    "12 words and suggested_next_action under 8 words. No reasoning text."
 )
 
 
@@ -313,6 +322,11 @@ def _run_provider(name, classifier, item, repo_slug, env,
     attempt_started = time.monotonic()
     try:
         if name == "portal-gemma":
+            if prefer_portal_completion:
+                item = {**item,
+                        "title": str(item.get("title", ""))[:200],
+                        "body_excerpt": str(
+                            item.get("body_excerpt", ""))[:1200]}
             result = classifier.classify(
                 instructions=(PORTAL_COMPLETION_INSTRUCTIONS
                               if prefer_portal_completion else INSTRUCTIONS),
@@ -453,7 +467,7 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
         # Recorded Portal legs took 17 to 64 seconds. Completion mode
         # waits long enough for that range, while reserving the final
         # slice of the 90 second ceiling for a fallback verdict.
-        completion_hedge = min(65.0, deadline - 10.0) if deadline > 20 else deadline * 0.75
+        completion_hedge = min(80.0, deadline - 10.0) if deadline > 20 else deadline * 0.75
         hedge_delay = max(hedge_delay, max(0.0, completion_hedge))
     portal_queue_wait = max(0.0, float(
         20.0 if portal_queue_wait_seconds is None
@@ -461,7 +475,7 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
     portal_max_tokens = (
         config.portal_completion_max_tokens
         if prefer_portal_completion and config is not None
-        else RETRY_MAX_TOKENS if prefer_portal_completion else 512)
+        else 768 if prefer_portal_completion else 512)
     started = time.monotonic()
     if providers is not None:
         chain = list(providers)
@@ -529,7 +543,12 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 clf = classifier or _provider_classifier(
                     name, max(0.1, remaining),
                     provider_timeout_seconds=float(
-                        provider_timeout_seconds or 75.0),
+                        (config.portal_completion_provider_timeout_seconds
+                         if prefer_portal_completion and config is not None
+                         else 88.0)
+                        if prefer_portal_completion
+                        and name == "portal-gemma"
+                        else provider_timeout_seconds or 75.0),
                     portal_max_tokens=portal_max_tokens)
                 payload, attempt = _run_provider(
                     name, clf, item, repo_slug, env,
@@ -718,7 +737,7 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
             portal_max_tokens=(
                 config.portal_completion_max_tokens
                 if prefer_portal_completion and config is not None
-                else RETRY_MAX_TOKENS if prefer_portal_completion else 512),
+                else 768 if prefer_portal_completion else 512),
             prefer_portal_completion=prefer_portal_completion)
     if not routers:
         if demo_fallback:
@@ -732,7 +751,7 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
     try:
         result = quorum_classify(
             item, repo_slug, routers=routers, deadline_seconds=deadline,
-            grace_seconds=(70.0 if prefer_portal_completion else
+            grace_seconds=(80.0 if prefer_portal_completion else
                            config.quorum_grace_seconds
                            if config is not None else None))
     except RuntimeError as exc:
@@ -747,7 +766,7 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
             "route": "quorum",
             "deadline_seconds": deadline,
             "portal_completion_requested": bool(prefer_portal_completion),
-            "quorum_grace_seconds": (70.0 if prefer_portal_completion else
+            "quorum_grace_seconds": (80.0 if prefer_portal_completion else
                                      config.quorum_grace_seconds
                                      if config is not None else 15.0),
             "routers_configured": [name for name, _ in routers],
@@ -1016,6 +1035,8 @@ def health_payload(config: EndpointConfig) -> dict:
                 config.portal_completion_hedge_delay_seconds,
             "portal_completion_max_tokens":
                 config.portal_completion_max_tokens,
+            "portal_completion_provider_timeout_seconds":
+                config.portal_completion_provider_timeout_seconds,
             "portal_queue_wait_seconds": config.portal_queue_wait_seconds,
             "portal_max_concurrent": 1,
             "model_queue_wait_seconds": config.model_queue_wait_seconds,

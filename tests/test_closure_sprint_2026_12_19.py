@@ -82,7 +82,7 @@ def test_portal_completion_mode_waits_before_fallback_hedge():
     assert endpoint._provider_classifier("portal-gemma", 90).max_tokens == 512
     assert endpoint._provider_classifier(
         "portal-gemma", 90, portal_max_tokens=1024).max_tokens == 1024
-    assert "under 25 words" in endpoint.PORTAL_COMPLETION_INSTRUCTIONS
+    assert "under 12 words" in endpoint.PORTAL_COMPLETION_INSTRUCTIONS
     seen_instructions = {}
 
     class SlowPortal:
@@ -291,13 +291,14 @@ def test_health_exposes_portal_completion_shape_without_secrets():
     payload = health_payload(config)
     assert payload["limits"]["portal_completion_hedge_delay_seconds"] == 65
     assert payload["limits"]["portal_max_concurrent"] == 1
-    assert payload["limits"]["portal_completion_max_tokens"] == 1024
+    assert payload["limits"]["portal_completion_max_tokens"] == 768
+    assert payload["limits"]["portal_completion_provider_timeout_seconds"] == 88
     assert EndpointConfig.from_env({
         "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS": "128"
     }).portal_completion_max_tokens == 512
     render = (ROOT / "render.yaml").read_text()
     assert "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS" in render
-    assert 'value: "1024"' in render
+    assert 'value: "768"' in render
     assert "secret-value" not in json.dumps(payload)
 
 
@@ -343,7 +344,7 @@ def test_quorum_portal_wait_uses_long_grace():
         routers=[("portal-gemma", slow_portal), ("gemini", fast_gemini)],
         prefer_portal_completion=True)
     assert out["portal_completion_requested"] is True
-    assert out["quorum_grace_seconds"] == 70.0
+    assert out["quorum_grace_seconds"] == 80.0
     portal_vote = [v for v in out["votes"] if v["router"] == "portal-gemma"][0]
     assert portal_vote["ok"] is True
     assert portal_vote["completion_id"] == "chatcmpl-q"
@@ -375,7 +376,8 @@ def test_quorum_portal_wait_uses_long_grace():
         quorum.PortalGemmaClassifier = original
     assert vote.ok is True
     assert seen["kwargs"]["max_tokens"] == 1024
-    assert "under 25 words" in seen["instructions"]
+    assert "under 12 words" in seen["instructions"]
+    assert seen["kwargs"]["timeout_seconds"] == 88.0
 
 
 def test_portal_retry_gate_needs_useful_budget():

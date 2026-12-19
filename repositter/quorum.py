@@ -100,8 +100,8 @@ class QuorumResult:
 
 
 PORTAL_COMPLETION_SUFFIX = (
-    " Keep summary and suggested_next_action each under 25 words. "
-    "Return the JSON object only, with no reasoning text."
+    " Keep summary under 12 words and suggested_next_action under "
+    "8 words. Return the JSON object only, with no reasoning text."
 )
 
 
@@ -116,8 +116,13 @@ def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None,
         overall = timeout_seconds or 180.0
         clf = classifier or PortalGemmaClassifier(
             max_tokens=portal_max_tokens,
-            timeout_seconds=min(75.0, overall),
+            timeout_seconds=min(
+                88.0 if prefer_portal_completion else 75.0, overall),
             deadline_seconds=overall)
+        if prefer_portal_completion:
+            item = {**item,
+                    "title": str(item.get("title", ""))[:200],
+                    "body_excerpt": str(item.get("body_excerpt", ""))[:1200]}
         result = clf.classify(
             instructions=(CALIBRATED_INSTRUCTIONS + PORTAL_COMPLETION_SUFFIX
                           if prefer_portal_completion

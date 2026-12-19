@@ -211,7 +211,7 @@ class PortalGemmaClassifier:
             "model": MODEL_ALIAS,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": max_tokens,
-            "temperature": 0.2,
+            "temperature": 0,
         }).encode()
         request = urllib.request.Request(
             f"{self.base_url}/v1/chat/completions",
