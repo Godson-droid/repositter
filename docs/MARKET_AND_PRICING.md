@@ -12,7 +12,7 @@ seconds (request aa22eceed6de4db5, differing from the standalone
 question verdict). All seven calls were Gemini carried after the
 5 second hedge, Portal not achieved in those calls; a hosted Portal
 completion landed separately the same day. Full record:
-docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, ran seven classify plus quorum and maintainer chat and left feedback; Gemini carried all seven classify calls and the quorum, a Portal completion was not achieved in his session, and the retry that separately landed Portal completion records is not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Those are two external user runs,
+docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, made seven live submissions on 19 Dec 2026, all Gemini carried: five classify submissions (issues 1295, 1294, 1293, 1292 and 1290) all returned bug in about six seconds each; issue 1290 rerun with wait for Portal completion returned bug in 80.782 seconds, Portal completion not achieved; and closed loop issue 1295 returned consensus bug in 15.918 seconds, Gemini vote counted and Portal vote not counted. Earlier landed Portal completion records remain separate dated records and are not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Those are two external user runs,
 not a maintainer pilot scorecard, not traction, not willingness to
 pay and not revenue. Alex Chernysh is not counted as a user. What
 follows is the buyer problem, the measured unit cost, a proposed
