@@ -12,7 +12,7 @@ that did not happen.
 
 ## Summary cards (generated from recorded facts, 1600 x 900)
 
-![Proof at a glance](assets/proof-at-a-glance.png)
+![Proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/d5c428b/docs/assets/proof-at-a-glance.png)
 
 `assets/proof-at-a-glance.png` — 634 collected tests passing, offline
 evidence verifier 28/28, live probes 108/108 across 9 clusters, hosted
