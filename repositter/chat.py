@@ -34,7 +34,7 @@ FACTS = {
         "mixed negative, prior default stands. "
         "V6 symptom stated question preregistered, larger disjoint "
         "profiles bug dominated, fresh holdout 56 blocked by free "
-        "tier caps at 16 completed, 40 errors counted wrong, "
+        "later completion pass 33 of 56 completed, 23 errors counted wrong, accuracy 35.7 percent, "
         "infrastructure blocked negative, question not fixed. "
         "V7 repo label semantics: conditional cells over all "
         "labelled history, secondary question proposal reported "

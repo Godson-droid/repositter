@@ -1298,6 +1298,14 @@ def test_quorum_deadline_bounds_slow_router_and_records_it():
     assert r.consensus_category=="bug" and r.agreement=="unanimous"
     late=[v for v in r.votes if v.router=="portal-gemma"][0]
     assert late.ok is False and "deadline exceeded" in late.error
+    started=time.time()
+    r=quorum_classify({"number":1,"kind":"issue","title":"t"},
+        routers=[("gemini",fast("bug")),("portal-gemma",slow)],
+        deadline_seconds=5,grace_seconds=0.1)
+    assert time.time()-started<0.8
+    assert r.consensus_category=="bug" and r.agreement=="single"
+    late=[v for v in r.votes if v.router=="portal-gemma"][0]
+    assert late.ok is False and "grace exceeded" in late.error
 
 def test_secondary_category_captures_docs_enhancement_boundary():
     from repositter.benchmark import secondary_category

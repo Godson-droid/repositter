@@ -113,11 +113,10 @@ repository after the GitHub 1000 result pagination cap) and a
 symptom uncertainty adjudication gate, fresh holdout 56 issues in
 eight new repositories, two yielding zero rows under the label
 map. Profiles showed symptom stated history is bug dominated
-(celery uncertainty surface 49 bug of 51), one promotion fired and
-hurt a question row, and free tier caps across Gemini, Groq both
-models and OpenRouter free routes blocked completion at 16 of 56
-rows, 40 errors counted wrong, question recall 8.3 percent on that
-blocked proof. Published as infrastructure blocked negative in
+(celery uncertainty surface 49 bug of 51), four promotions fired, one helped and three hurt, and free tier caps across Gemini, Groq both
+models and OpenRouter free routes left the later completion pass at
+33 of 56 rows completed, 23 errors counted wrong, accuracy 35.7
+percent and question recall 8.3 percent on that proof. Published as infrastructure blocked negative in
 docs/BENCHMARK.md; rerun resumes error rows only. Docs recall
 61.5 percent and latency mean 5.957s p95 15.71s from the completed
 v5 holdout stand. No gate tuning on holdout titles was done.

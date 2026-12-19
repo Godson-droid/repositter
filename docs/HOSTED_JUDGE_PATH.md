@@ -31,7 +31,7 @@ agent tooling; the SDK pipeline remains the repository proof.
 | --- | --- |
 | `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
 | `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
-| `POST /quorum` | Configured routers vote concurrently under a 90 second deadline. Dissent, failures and latency kept. |
+| `POST /quorum` | Configured routers vote concurrently under a 90 second ceiling with a 15 second grace after the first answered vote. Dissent, failures, grace exceeded pending votes and latency kept; pending votes are not success or dissent. |
 | `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
 | `POST /demo/closed-loop` | Integrated moat flow, below. |
 | `GET /` | Built dashboard when `web/dist` is present beside the service, else health JSON. |
@@ -64,7 +64,7 @@ speed and separately asserts the production default is 5 seconds.
 Hardening: per client rate limits (20 model, 60 chat per minute by
 default), global model cap, concurrency cap of 4 with 503 busy,
 64 KiB body cap, strict field validation, per route deadlines
-(classify, quorum and chat 90s ceilings, per attempt provider cap 75s; Portal starts first and fallback hedges in after 5s or immediate Portal failure, first success wins, pending attempts recorded as hedged out rather than Portal success or dissent), exact CORS
+(classify, quorum and chat 90s ceilings, quorum 15s grace after first answered vote, per attempt provider cap 75s; Portal starts first and fallback hedges in after 5s or immediate Portal failure, first success wins, pending attempts recorded as hedged out rather than Portal success or dissent), exact CORS
 allowlist (dashboard origin plus localhost unless disabled), security
 headers, request ids, secret and bearer scrubbing of every response,
 and logs with method, path, status and latency only.

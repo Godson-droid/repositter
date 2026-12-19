@@ -123,6 +123,7 @@ class EndpointConfig:
     cors_origins: tuple = DEFAULT_CORS_ORIGINS
     classify_deadline_seconds: float = 90.0
     quorum_deadline_seconds: float = 90.0
+    quorum_grace_seconds: float = 15.0
     chat_deadline_seconds: float = 90.0
     rate_limit_per_minute: int = 20
     chat_rate_limit_per_minute: int = 60
@@ -172,6 +173,8 @@ class EndpointConfig:
                 env, "REPOSSITTER_CLASSIFY_DEADLINE_SECONDS", 90, 5, 90),
             quorum_deadline_seconds=_env_float(
                 env, "REPOSSITTER_QUORUM_DEADLINE_SECONDS", 90, 5, 90),
+            quorum_grace_seconds=_env_float(
+                env, "REPOSSITTER_QUORUM_GRACE_SECONDS", 15, 0, 90),
             chat_deadline_seconds=_env_float(
                 env, "REPOSSITTER_CHAT_DEADLINE_SECONDS", 90, 5, 90),
             rate_limit_per_minute=_env_int(
@@ -596,8 +599,10 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
             "server environment.")
     started = time.time()
     try:
-        result = quorum_classify(item, repo_slug, routers=routers,
-                                 deadline_seconds=deadline)
+        result = quorum_classify(
+            item, repo_slug, routers=routers, deadline_seconds=deadline,
+            grace_seconds=(config.quorum_grace_seconds
+                           if config is not None else None))
     except RuntimeError as exc:
         raise EndpointError(
             502, "all_routers_failed",
@@ -867,6 +872,7 @@ def health_payload(config: EndpointConfig) -> dict:
         "limits": {
             "classify_deadline_seconds": config.classify_deadline_seconds,
             "quorum_deadline_seconds": config.quorum_deadline_seconds,
+            "quorum_grace_seconds": config.quorum_grace_seconds,
             "chat_deadline_seconds": config.chat_deadline_seconds,
             "classify_hedge_delay_seconds":
                 config.classify_hedge_delay_seconds,

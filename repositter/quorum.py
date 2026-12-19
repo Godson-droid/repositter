@@ -229,7 +229,7 @@ def tally(votes: list[RouterVote]) -> QuorumResult:
 
 
 def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
-                    deadline_seconds=None) -> QuorumResult:
+                    deadline_seconds=None, grace_seconds=None) -> QuorumResult:
     """Run every router concurrently and tally. Latency is wall clock.
 
     Optional deadline bounds wall clock when one router is slow, the
@@ -279,8 +279,14 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
             votes_by_name[name] = vote
     else:
         deadline_at = started + max(0.0, float(deadline_seconds))
+        grace_at = None
         while len(votes_by_name) < len(routers):
-            remaining = deadline_at - time.monotonic()
+            now = time.monotonic()
+            if grace_at is not None and now >= grace_at:
+                break
+            remaining = deadline_at - now
+            if grace_at is not None:
+                remaining = min(remaining, grace_at - now)
             if remaining <= 0:
                 break
             try:
@@ -288,6 +294,9 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
             except queue.Empty:
                 break
             votes_by_name[name] = vote
+            if (grace_seconds is not None and grace_at is None
+                    and vote.ok and vote.category):
+                grace_at = time.monotonic() + max(0.0, float(grace_seconds))
     votes = []
     for name, _fn in routers:
         vote = votes_by_name.get(name)
@@ -295,7 +304,12 @@ def quorum_classify(item, repo_slug="unknown/unknown", routers=None,
             vote = RouterVote(
                 router=name, model="", ok=False,
                 seconds=round(time.monotonic() - started, 3),
-                error=(f"deadline exceeded after "
+                error=(f"grace exceeded after first answered vote; "
+                       f"vote not counted, not success or dissent"
+                       if grace_seconds is not None and any(
+                           v.ok and v.category
+                           for v in votes_by_name.values())
+                       else f"deadline exceeded after "
                        f"{deadline_seconds}s; vote not counted"))
         votes.append(vote)
     result = tally(votes)

@@ -366,7 +366,8 @@ percent, all dominated by the 23 counted errors and not
 comparable with v5 Gemini numbers. Latency mean 11.059s and
 p95 44.121s include zero second error rows, so they are not a
 latency claim. An earlier interim proof read 19.6 percent with
-40 errors; the numbers here match the current proof file.
+40 errors and is superseded; the current proof is 33 of 56
+completed with 23 errors, and the numbers here match it.
 Decision
 rule failed on accuracy, question recall and bug recall. V6 is
 therefore an infrastructure blocked negative result, question
