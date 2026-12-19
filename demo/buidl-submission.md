@@ -10,7 +10,7 @@ Nothing in this update has been published by this edit.
 - Dashboard: https://godson-droid.github.io/repositter/
 - Current demo video: https://youtu.be/sZb9w1C5e04 (1 minute 41 seconds, captioned, published 2026-12-19)
   
-- Community projects PR: https://github.com/cortensor/community-projects/pull/224
+- Community projects PR: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
   (open, awaiting code owner review at last check)
 - SDK pinned `openminion==0.1.27`; 646 tests passing; 22 numbered
   findings, F1 to F22.
@@ -51,7 +51,7 @@ Links
 Repo: https://github.com/Godson-droid/repositter
 Dashboard: https://godson-droid.github.io/repositter/
 Demo video: https://youtu.be/sZb9w1C5e04
-Community projects pull request: https://github.com/cortensor/community-projects/pull/224
+Community projects pull request: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
 Bug report filed from this build: https://github.com/openminion/openminion/issues/805
 Fix pull request merged: https://github.com/openminion/openminion/pull/815
 Second upstream issue: https://github.com/openminion/openminion/issues/1230
