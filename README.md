@@ -21,7 +21,7 @@ human approval on the paused run thread.
 Visuals index: [docs/VISUALS.md](docs/VISUALS.md) (dashboard screenshots,
 findings matrix, hosted classify hedge). Market, proposed pricing and the
 15 minute maintainer pilot, with zero external users stated plainly:
-[docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). Review deductions, closed and unclosable: [docs/REVIEW_DEDUCTIONS_CLOSURE.md](docs/REVIEW_DEDUCTIONS_CLOSURE.md).
+[docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). Review deductions, closed and unclosable: [docs/REVIEW_DEDUCTIONS_CLOSURE.md](docs/REVIEW_DEDUCTIONS_CLOSURE.md). CKB testnet anchor (testnet only, not mainnet, not Aevum): tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, [docs/TESTNET_ANCHOR.md](docs/TESTNET_ANCHOR.md).
 
 ## How a run works
 
@@ -343,8 +343,8 @@ Which number means what, stated before the detail: the
 exploratory after its amendment, not a fresh holdout.
 Fresh holdouts are weaker and published beside it: v4
 48.5 percent (16 of 33), v5 53.3 percent (40 of 75) with
-question recall 9.5 percent, v6 infrastructure blocked
-negative, v7 deterministic 50.0 percent (27 of 54) with an
+question recall 9.5 percent, v6 blocked first then completed
+33 of 56 with 23 errors counted wrong, infrastructure blocked negative, v7 deterministic 50.0 percent (27 of 54) with an
 exploratory docs guard, and v8 fresh guard confirmation
 neutral across 103 rows in 16 fresh repositories because
 the guard never fired, so the guard remains unconfirmed.
@@ -365,8 +365,10 @@ maintainer workflow comparison in docs/MAINTAINER_WORKFLOW.md.
 ## Multi router quorum and maintainer chat
 
 Quorum classify votes Portal Gemma, Gemini and Groq independently and
-concurrently, preserves dissent and router failures, and reports per
-router latency. Maintainer chat answers grounded questions and can
+concurrently under a 90 second ceiling with a 15 second quorum grace
+after the first answered vote (pending votes past grace are recorded
+grace exceeded, not success or dissent), preserves dissent and router
+failures, and reports per router latency. Maintainer chat answers grounded questions and can
 classify a pasted issue through the quorum, compare and reference
 verdicts across turns, record maintainer corrections and notes, and
 recall them; it can never execute a GitHub write. Recorded run: four items, three unanimous, one Gemini
