@@ -1,6 +1,6 @@
 # Market, pricing and the maintainer pilot
 
-Stated plainly first: RepoSitter has two external user run recordsed
+Stated plainly first: RepoSitter has two external user runs recorded, by Pax and Samuel,
 on 19 Dec 2026. Pax, an outside user, ran the hosted demo with no
 sign in and no GitHub writes: five openminion issues classified in
 5.7 to 6.3 seconds each (requests b8d26adfad404be1 question on 1304,
@@ -12,11 +12,11 @@ seconds (request aa22eceed6de4db5, differing from the standalone
 question verdict). All seven calls were Gemini carried after the
 5 second hedge, Portal not achieved in those calls; a hosted Portal
 completion landed separately the same day. Full record:
-docs/EXTERNAL_USER_RUN_2026_12_19.md. That is one external user run,
+docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, ran seven classify plus quorum and maintainer chat and left feedback; Gemini carried all seven classify calls and the quorum, a Portal completion was not achieved in his session, and the retry that separately landed Portal completion records is not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Those are two external user runs,
 not a maintainer pilot scorecard, not traction, not willingness to
 pay and not revenue. Alex Chernysh is not counted as a user. What
 follows is the buyer problem, the measured unit cost, a proposed
-price, and a concrete route for one external maintainer to try it.
+price, and a concrete route for an external maintainer to try it.
 Pricing is a proposal to test, not a price anyone has paid.
 
 ## The buyer and the pain
