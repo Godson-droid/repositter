@@ -30,7 +30,7 @@ RepoSitter is a reusable pattern for agents that must act on a real queue withou
 
 The reusable parts are the Portal classify adapter, hedged provider ledger, quorum deadline and grace logic, approval gated write pattern, evidence verifier, benchmark harness and findings confirmation matrix. The builder workflow case and pilot scorecard are in [docs/BUILDER_WORKFLOW_AND_PILOT.md](docs/BUILDER_WORKFLOW_AND_PILOT.md).
 
-Findings detail: F9 is confirmed through merged fix PR 815. Filed upstream issues are [1230](https://github.com/openminion/openminion/issues/1230), [1275](https://github.com/openminion/openminion/issues/1275), [1280](https://github.com/openminion/openminion/issues/1280), [1281](https://github.com/openminion/openminion/issues/1281) and [1304](https://github.com/openminion/openminion/issues/1304) for F16 silent no op success. Maintainer narrowing was accepted on 1230 and 1275 without claiming confirmation of the remaining gaps. For F2, related issue 329 is closed and 1159 is distinct; the broad list invisibility claim is withdrawn because a repository qualified skill list exposes the pending skill, while the narrow default lookup gap remains at https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403. The dashboard action is Classify live.
+Findings detail: F9 is confirmed through merged fix PR 815. Filed upstream mapping: F19 mechanism [issue 1230](https://github.com/openminion/openminion/issues/1230), F2 [issue 1275](https://github.com/openminion/openminion/issues/1275), F7 [issue 1280](https://github.com/openminion/openminion/issues/1280), F4 and F8 [issue 1281](https://github.com/openminion/openminion/issues/1281), and F16 silent no op success [issue 1304](https://github.com/openminion/openminion/issues/1304) only. Maintainer narrowing was accepted on 1230 and 1275 without claiming confirmation of the remaining gaps. For F2, related issue 329 is closed and 1159 is distinct; the broad list invisibility claim is withdrawn because a repository qualified skill list exposes the pending skill, while the narrow default lookup gap remains at https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403. The dashboard action is Classify live.
 
 ## Run it
 
@@ -72,7 +72,7 @@ Relay audit window: 624 chat completions averaging 17.96 seconds in the full com
 ## Findings at their real strength
 
 - **Confirmed and merged:** F9, memctl failing without `memory.yaml`, issue 805 and fix PR 815 merged on 27 Nov 2026.
-- **Filed upstream, not maintainer confirmed:** issue 1230 on tool names leaking into structured calls, issue 1275 on pending skill visibility, issue 1280 on memory key canonicalization guidance, issue 1281 on telemetry response shape and internal call stats, and issue 1304 on F16 silent no op success.
+- **Filed upstream, not maintainer confirmed:** F19 mechanism issue 1230 on tool names leaking into structured calls, F2 issue 1275 on pending skill visibility, F7 issue 1280 on memory key canonicalization guidance, F4 and F8 issue 1281 on telemetry response shape and internal call stats, and F16 issue 1304 only, on silent no op success.
 - **Self reported:** 14 findings with local reproductions, artifacts or provider evidence.
 - **Historical:** 2 dated findings kept as chronology.
 

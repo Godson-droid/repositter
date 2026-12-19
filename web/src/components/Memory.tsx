@@ -2,7 +2,7 @@ import { data, shortId } from '../lib/data'
 import { Card, Chip, MicroLabel, SectionHeading } from './ui'
 
 export function Memory() {
-  const { memory, doctor, relay, meta } = data
+  const { memory, doctor, relay } = data
   // Published committed relay window; local data regeneration includes later calls.
   const publishedRelay = { requests: 624, avgSeconds: '17.96', window: 'Full committed relay log, 15 Nov 2026 to 18 Dec 2026 UTC' }
   return (
@@ -11,7 +11,7 @@ export function Memory() {
         <SectionHeading
           eyebrow="Memory registry"
           title="What the sitter remembers"
-          lede="RepoSitter’s cross-run state lives in the SDK’s persistent memory — not in a session, not in a file the agent rereads by hand. This is the actual memory store dump from the shakedown run, queried on 15 Nov 2026."
+          lede="RepoSitter’s cross-run state lives in the SDK’s persistent memory — not in a session, not in a file the agent rereads by hand. Two separate records: run 00 recorded issue 759 on 15 Nov 2026 and a later probe scan skipped it as already triaged; the store dump below was queried on 16 Dec 2026 and holds the later PR 1202 record, the November records having been soft deleted by confidence decay."
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-5">
@@ -28,11 +28,14 @@ export function Memory() {
                 <p className="mt-4 font-mono text-[13px] leading-relaxed text-moon-100">{rec.key}</p>
                 <p className="mt-2 text-dense leading-relaxed text-moon-300">{rec.content}</p>
                 <p className="mt-4 border-t border-line pt-3 text-small leading-relaxed text-moon-500">
-                  Written by run 00’s record stage. The probe scan then found this record in a fresh
-                  session and skipped issue #759 — the round trip is the proof. One quirk: the SDK
-                  silently slugified the requested key (
+                  This PR 1202 record was written on 16 Dec 2026 (record proof run) and read back
+                  in the store dump queried the same day. It is a different record from run 00’s
+                  15 Nov 2026 issue 759 record (key{' '}
+                  <span className="font-mono">fact:triaged_openminion_openminion_759</span>), which a
+                  later probe scan found in a fresh session and skipped as already triaged. One
+                  quirk from that November write: the SDK silently slugified the requested key (
                   <span className="font-mono">triaged:openminion/openminion#759</span> became the
-                  stored key above). That is finding F7.
+                  stored 759 key). That is finding F7.
                 </p>
               </Card>
             ))}
@@ -94,11 +97,14 @@ export function Memory() {
                 </div>
               </dl>
               <p className="mt-4 text-small leading-relaxed text-moon-500">
-                {publishedRelay.window}. Historical local shakedown route, not hosted: OpenMinion never saw a real API key; a loopback relay forwarded each request to
-                OpenRouter and attached the credential at the boundary, logging every call. This is not the current hosted route, which configures Portal Gemma first server side with Gemini fallback; Groq is not hosted and OpenRouter code is not configured there (model{' '}
-                <span className="font-mono text-moon-300">{meta.model}</span>, {relay.minSeconds}–
-                {relay.maxSeconds}s per request). The log is the audit trail behind finding F8’s
-                request economics.
+                {publishedRelay.window}: 624 is the full window total, not a daily count. Historical
+                local routes, not hosted: the November shakedown forwarded through a loopback relay
+                to OpenRouter running cohere/north-mini-code:free, attaching the credential at the
+                boundary; later local runs used Groq running openai/gpt-oss-120b. OpenRouter never
+                ran gpt-oss here and Groq never ran cohere. This is not the current hosted route,
+                which configures Portal Gemma first server side with Gemini fallback; Groq is not
+                hosted and OpenRouter code is not configured there. The log is the audit trail
+                behind finding F8’s request economics.
               </p>
             </Card>
           </div>

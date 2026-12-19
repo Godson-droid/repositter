@@ -7,7 +7,6 @@ export function Stats() {
   const publishedRelayRequests = 624
   const publishedRelayAvgSeconds = '17.96'
   const publishedRelayWindow = 'Full committed relay log, 15 Nov 2026 to 18 Dec 2026 UTC'
-  const capPct = Math.min(100, Math.round((publishedRelayRequests / stats.dailyCap) * 100))
   const cells = [
     {
       label: 'Items scanned',
@@ -44,21 +43,16 @@ export function Stats() {
             </div>
           ))}
           <div>
-            <MicroLabel>Model requests logged</MicroLabel>
+            <MicroLabel>Model requests logged, full window</MicroLabel>
             <p className="tnum mt-2 font-display text-display-lg font-semibold text-moon-100">
               {publishedRelayRequests}
-              <span className="ml-1.5 text-[19px] font-medium text-moon-500">/ {stats.dailyCap} daily</span>
+              <span className="ml-1.5 text-[19px] font-medium text-moon-500">total</span>
             </p>
-            <div
-              className="mt-3 h-1.5 w-full max-w-[180px] overflow-hidden rounded-full bg-night-700"
-              role="img"
-              aria-label={`${publishedRelayRequests} of ${stats.dailyCap} free daily requests appear in the relay log`}
-            >
-              <div className="h-full rounded-full bg-iris-500" style={{ width: `${capPct}%` }} />
-            </div>
             <p className="mt-2 max-w-[26ch] text-small leading-relaxed text-moon-400">
-              {publishedRelayWindow}: every forwarded call sits in the relay audit log, failures preserved, averaging{' '}
-              {publishedRelayAvgSeconds}s. On a free tier, the budget is real (finding F8).
+              {publishedRelayWindow}: 624 chat completions across the whole window, averaging{' '}
+              {publishedRelayAvgSeconds}s, failures preserved. Separately, the historical
+              OpenRouter free tier cap was {stats.dailyCap} requests per day. On a free tier, the
+              budget is real (finding F8).
             </p>
           </div>
         </div>

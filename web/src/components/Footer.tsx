@@ -46,8 +46,10 @@ export function Footer() {
               </p>
               <ul className="mt-3 space-y-2.5 text-moon-300">
                 <li>{meta.sdk} (Python)</li>
+                <li>Portal Gemma plus Gemini — current hosted route</li>
                 <li>
-                  <span className="font-mono text-[12.5px]">{meta.model}</span> via {meta.provider}
+                  <span className="font-mono text-[12.5px]">{meta.model}</span> via {meta.provider}{' '}
+                  — historical local route, not hosted
                 </li>
                 <li>React · Vite · Tailwind — this page</li>
               </ul>

@@ -58,7 +58,7 @@ export function Findings() {
       <SectionHeading
         eyebrow="Findings"
         title="Twenty two things the SDK taught us, the hard way"
-        lede="22 numbered findings: F9 is the maintainer confirmed finding through merged fix PR 815; 5 filed upstream (issues 1230, 1275, 1280, 1281 and 1304), 14 self reported, 2 historical. F1 duplicates existing issue 1157 and is not confirmed. F16 silent no op success is filed as issue 1304; the F19 tool name leak mechanism is filed as issue 1230. Every finding below was reproduced or observed first-hand during this build, and each carries its reproduction in FINDINGS.md."
+        lede="22 numbered findings: F9 is the maintainer confirmed finding through merged fix PR 815; 5 filed upstream (F19 mechanism issue 1230, F2 issue 1275, F7 issue 1280, F4 and F8 issue 1281, and F16 issue 1304 only), 14 self reported, 2 historical. F1 duplicates existing issue 1157 and is not confirmed. Every finding below was reproduced or observed first-hand during this build, and each carries its reproduction in FINDINGS.md."
       />
       <div className="mt-8 rounded-panel border border-iris-500/40 bg-iris-500/[0.06] p-5 text-dense leading-relaxed text-moon-200">
         Current status update, 19 Dec 2026, superseding the embedded 16 Dec audit where it differs: F9 is the maintainer confirmed finding through merged PR 815. F1 duplicates existing issue 1157 and is not confirmed. F16 silent no op success was filed upstream as issue 1304 on 19 Dec 2026. The tool name leak is the F19 mechanism, filed upstream as issue 1230.

@@ -53,7 +53,7 @@ corrections, and can never execute a GitHub write.
 
 ## Findings
 
-F9 is maintainer confirmed with merged fix PR 815. Issues 1230, 1275, 1280, 1281 and 1304 are filed upstream without maintainer confirmation of the remaining claims. Fourteen findings are self reported with local
+F9 is maintainer confirmed with merged fix PR 815. Filed upstream mapping: F19 mechanism issue 1230, F2 issue 1275, F7 issue 1280, F4 and F8 issue 1281, and F16 issue 1304 only, without maintainer confirmation of the remaining claims. Fourteen findings are self reported with local
 artifacts and two are historical. The confirmation matrix separates
 those states so no reader has to take the count on trust.
 
