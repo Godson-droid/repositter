@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "network_touched": false,
+  "scenarios": [
+    {
+      "scenario": "record agent silently refuses; stale docs category record from an earlier run is in store",
+      "ok": false,
+      "missing_from_store": [
+        805
+      ],
+      "error": "record stage did not write [805] to memory after two attempts",
+      "caught": true
+    },
+    {
+      "scenario": "approved label write silently does not land; resumed run still reports applied",
+      "ok": false,
+      "label_landed": false,
+      "error": "approved write did not land: label 'bug' absent on read-back of openminion/openminion#805 (labels after: [])",
+      "caught": true
+    },
+    {
+      "scenario": "write tool API returns no labels for the applied label",
+      "tool_result": "error: add_label not verified in write response for owner/repo#42: label 'bug' absent from returned labels []",
+      "caught": true
+    },
+    {
+      "scenario": "example config inline api_key check",
+      "providers_with_inline_api_key": [],
+      "caught": true
+    }
+  ],
+  "all_caught": true
+}

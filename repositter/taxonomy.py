@@ -197,7 +197,23 @@ def promote_v7(item,primary,secondary,profile,docs_guard=True):
     if not cell: return primary,secondary,None
     qrate=cell["rates"].get("question",0); plurality=max(cell["rates"].values()) if cell["rates"] else 0
     prior_q=(profile.get("prior") or {}).get("question",0)
-    fire=(cell["n"]>=12 and qrate>=0.35 and qrate>=plurality-0.10) or (prior_q>=0.15 and cell["n"]>=12 and qrate>=0.30)
+    # Docs plurality guard applies to both branches. The prior
+    # branch previously bypassed plurality, so a docs majority cell
+    # (docs 0.667, question 0.333 in the v7 ruff profile) promoted
+    # docs items to question on repo prior alone: five of the ten
+    # v7 promotions hurt, all of them that shape, and docs recall
+    # fell to 33.3 percent unguarded. A high repo question prior
+    # may lower the cell rate bar, never override a cell that is
+    # mostly docs, where the remedy is concrete. Bug majority
+    # symptom cells stay promotable: question is the routing
+    # alternative there and maintainer correction learning must be
+    # able to flip them.
+    plurality_category=max(cell["rates"],key=cell["rates"].get) if cell["rates"] else None
+    docs_plurality_block=(plurality_category=="docs"
+      and qrate<plurality-0.10)
+    fire=(cell["n"]>=12 and not docs_plurality_block
+      and ((qrate>=0.35 and qrate>=plurality-0.10)
+           or (prior_q>=0.15 and qrate>=0.30)))
     if not fire: return primary,secondary,None
     record={"from":primary,"to":"question","repo":profile["repo"],"cell":cell_name,
       "cell_n":cell["n"],"cell_counts":cell["counts"],"question_rate":qrate,

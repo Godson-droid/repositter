@@ -1,9 +1,12 @@
 """Loopback relay that lets OpenMinion use a registered local connector
 credential without the key ever entering the agent process.
 
-OpenMinion is configured with base_url http://127.0.0.1:<port>/v1 and a
-dummy placeholder api_key. Every request it sends lands here; the relay
-forwards it to the provider's OpenAI-compatible endpoint and attaches
+OpenMinion is configured with base_url http://127.0.0.1:<port>/v1 and
+api_key_env only, never an inline api_key, so doctor
+security.secrets.redaction_posture stays clean. Every request it sends
+lands here with whatever Authorization header the environment key
+produced; the relay builds a fresh upstream request, discards that
+header, forwards to the provider's OpenAI-compatible endpoint and attaches
 the real credential through the local dynamic-credential surrogate
 (the same mechanism as the connector helpers in
 ~/workspace/custom-connectors/custom.openrouter/bin/openrouter.py and

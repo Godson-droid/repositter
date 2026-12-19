@@ -1,0 +1,389 @@
+{
+  "proof": "portal-fallback-proof",
+  "date": "2026-12-19",
+  "deterministic": true,
+  "network": false,
+  "real_keys_used": false,
+  "method": "opener injection into PortalGemmaClassifier plus provider stubs into hedged classify_item; production hedge 5s scaled to 0.05s only in the pending case",
+  "production_defaults": {
+    "classify_hedge_delay_seconds": 5.0,
+    "classify_deadline_seconds": 90.0,
+    "portal_max_tokens_floor": 512,
+    "portal_retry_max_tokens": 1024
+  },
+  "cases": [
+    {
+      "case": "portal_pending_timeout_gemini_hedged_win",
+      "ok": true,
+      "checks": {
+        "production_hedge_default_5s": true,
+        "winner_is_gemini": true,
+        "fallback_used": true,
+        "hedged": true,
+        "portal_hedged_out": true,
+        "portal_not_success": true,
+        "portal_not_dissent": true,
+        "gemini_started_after_portal": true,
+        "live_not_demo": true
+      },
+      "evidence": {
+        "winner_route": "gemini",
+        "hedge_delay_seconds_scaled": 0.05,
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": false,
+            "status": null,
+            "seconds": 0.051,
+            "error": "still pending when a hedged provider succeeded; not counted as success or dissent",
+            "hedged_out": true
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-stub",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": null,
+            "attempts": [
+              {
+                "status": 200,
+                "stub": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "portal_transport_timeout_exhausted_fallback",
+      "ok": true,
+      "checks": {
+        "winner_is_gemini": true,
+        "portal_attempted_twice": true,
+        "both_timeouts_recorded": true,
+        "transient_retry_marked": true,
+        "portal_not_success": true,
+        "fallback_from_portal": true
+      },
+      "evidence": {
+        "winner_route": "gemini",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "PortalClassifyError: Portal classify transport failure: timeout",
+            "status": null,
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": null,
+                "error_code": "timeout",
+                "transient_retry": true
+              },
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": null,
+                "error_code": "timeout"
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-stub",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": null,
+            "attempts": [
+              {
+                "status": 200,
+                "stub": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "portal_http_429_gemini_fallback",
+      "ok": true,
+      "checks": {
+        "winner_is_gemini": true,
+        "fallback_used": true,
+        "portal_status_preserved": true,
+        "both_attempts_recorded": true,
+        "retry_same_512_budget": true,
+        "transient_retry_marked": true,
+        "portal_not_success": true
+      },
+      "evidence": {
+        "winner_route": "gemini",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "PortalClassifyError: Portal classify HTTP 429",
+            "status": 429,
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 429,
+                "request_id": null,
+                "error_code": "blocked_by_gateway",
+                "transient_retry": true
+              },
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 429,
+                "request_id": null,
+                "error_code": "blocked_by_gateway"
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-stub",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": null,
+            "attempts": [
+              {
+                "status": 200,
+                "stub": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "portal_http_503_gemini_fallback",
+      "ok": true,
+      "checks": {
+        "winner_is_gemini": true,
+        "fallback_used": true,
+        "portal_status_preserved": true,
+        "both_attempts_recorded": true,
+        "retry_same_512_budget": true,
+        "transient_retry_marked": true,
+        "portal_not_success": true
+      },
+      "evidence": {
+        "winner_route": "gemini",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "PortalClassifyError: Portal classify HTTP 503",
+            "status": 503,
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 503,
+                "request_id": null,
+                "error_code": "blocked_by_gateway",
+                "transient_retry": true
+              },
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 503,
+                "request_id": null,
+                "error_code": "blocked_by_gateway"
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-stub",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": null,
+            "attempts": [
+              {
+                "status": 200,
+                "stub": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "portal_empty_reasoning_retry_1024",
+      "ok": true,
+      "checks": {
+        "winner_is_portal": true,
+        "budgets_512_then_1024": true,
+        "first_finish_reason_length": true,
+        "first_content_empty": true,
+        "completion_id_from_retry": true,
+        "gemini_never_called": true,
+        "fallback_not_used": true
+      },
+      "evidence": {
+        "winner_route": "portal-gemma",
+        "completion_id": "chatcmpl-1024",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": "chatcmpl-1024",
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 200,
+                "request_id": "stub-request",
+                "completion_id": "chatcmpl-empty",
+                "finish_reason": "length",
+                "content_chars": 0
+              },
+              {
+                "max_tokens": 1024,
+                "model": "gemma4",
+                "status": 200,
+                "request_id": "stub-request",
+                "completion_id": "chatcmpl-1024",
+                "finish_reason": "stop",
+                "content_chars": 213
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "ok": false,
+            "status": null,
+            "seconds": 0.0,
+            "error": "not started before hedged winner",
+            "hedged_out": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "all_providers_fail_provider_unavailable",
+      "ok": true,
+      "checks": {
+        "raised": true,
+        "status_502": true,
+        "code_provider_unavailable": true,
+        "no_demo_substitute_in_message": true,
+        "no_report_or_demo_route": true,
+        "all_attempts_recorded": true
+      },
+      "evidence": {
+        "status": 502,
+        "code": "provider_unavailable",
+        "message": "Every configured classify provider failed or exceeded the 5s deadline after 0.0s. No demo verdict was substituted.",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "PortalClassifyError: Portal classify HTTP 503",
+            "status": 503,
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 503,
+                "request_id": null,
+                "error_code": "blocked_by_gateway",
+                "transient_retry": true
+              },
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 503,
+                "request_id": null,
+                "error_code": "blocked_by_gateway"
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "RuntimeError: gemini HTTP 503",
+            "status": null
+          },
+          {
+            "route": "groq",
+            "model": "openai/gpt-oss-120b",
+            "ok": false,
+            "seconds": 0.0,
+            "error": "RuntimeError: groq HTTP 429",
+            "status": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "portal_success_path",
+      "ok": true,
+      "checks": {
+        "winner_is_portal": true,
+        "model_gemma4": true,
+        "completion_id_preserved": true,
+        "single_512_attempt": true,
+        "fallback_not_used": true,
+        "gemini_never_called": true,
+        "gemini_not_started_hedged_out": true,
+        "live_not_demo": true
+      },
+      "evidence": {
+        "winner_route": "portal-gemma",
+        "completion_id": "chatcmpl-portal",
+        "route_attempts": [
+          {
+            "route": "portal-gemma",
+            "model": "gemma4",
+            "ok": true,
+            "seconds": 0.0,
+            "completion_id": "chatcmpl-portal",
+            "attempts": [
+              {
+                "max_tokens": 512,
+                "model": "gemma4",
+                "status": 200,
+                "request_id": "stub-request",
+                "completion_id": "chatcmpl-portal",
+                "finish_reason": "stop",
+                "content_chars": 213
+              }
+            ]
+          },
+          {
+            "route": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "ok": false,
+            "status": null,
+            "seconds": 0.0,
+            "error": "not started before hedged winner",
+            "hedged_out": true
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "ok": true
+}

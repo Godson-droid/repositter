@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-19",
+  "fresh_holdout_run": false,
+  "limit": "Existing labelled sets only; they informed the guard design, so pooled gains are in sample mechanism evidence, not a fresh generalisation claim.",
+  "v7_recorded": {
+    "question_recall_primary": 0.4333,
+    "question_recall_secondary": 0.7333,
+    "base_question_recall": 0.2667,
+    "promotions": 10,
+    "promotions_helped": 5,
+    "promotions_hurt": 5
+  },
+  "per_set": {
+    "v4": {
+      "legacy_v10": {
+        "n": 33,
+        "correct": 15,
+        "accuracy": 0.4545,
+        "question_support": 10,
+        "question_hits": 3,
+        "question_recall": 0.3,
+        "question_secondary_recall": 0.9,
+        "question_false_positives": 1
+      },
+      "intent_guard": {
+        "n": 33,
+        "correct": 14,
+        "accuracy": 0.4242,
+        "question_support": 10,
+        "question_hits": 2,
+        "question_recall": 0.2,
+        "question_secondary_recall": 0.9,
+        "question_false_positives": 0
+      }
+    },
+    "v5": {
+      "legacy_v10": {
+        "n": 75,
+        "correct": 40,
+        "accuracy": 0.5333,
+        "question_support": 21,
+        "question_hits": 5,
+        "question_recall": 0.2381,
+        "question_secondary_recall": 0.7143,
+        "question_false_positives": 3
+      },
+      "intent_guard": {
+        "n": 75,
+        "correct": 40,
+        "accuracy": 0.5333,
+        "question_support": 21,
+        "question_hits": 2,
+        "question_recall": 0.0952,
+        "question_secondary_recall": 0.7143,
+        "question_false_positives": 0
+      }
+    },
+    "v6": {
+      "legacy_v10": {
+        "n": 56,
+        "correct": 24,
+        "accuracy": 0.4286,
+        "question_support": 12,
+        "question_hits": 0,
+        "question_recall": 0.0,
+        "question_secondary_recall": 0.5833,
+        "question_false_positives": 7
+      },
+      "intent_guard": {
+        "n": 56,
+        "correct": 27,
+        "accuracy": 0.4821,
+        "question_support": 12,
+        "question_hits": 1,
+        "question_recall": 0.0833,
+        "question_secondary_recall": 0.5833,
+        "question_false_positives": 5
+      }
+    },
+    "v7": {
+      "legacy_v10": {
+        "n": 54,
+        "correct": 31,
+        "accuracy": 0.5741,
+        "question_support": 30,
+        "question_hits": 16,
+        "question_recall": 0.5333,
+        "question_secondary_recall": 0.7333,
+        "question_false_positives": 3
+      },
+      "intent_guard": {
+        "n": 54,
+        "correct": 33,
+        "accuracy": 0.6111,
+        "question_support": 30,
+        "question_hits": 18,
+        "question_recall": 0.6,
+        "question_secondary_recall": 0.7333,
+        "question_false_positives": 3
+      }
+    },
+    "v8": {
+      "legacy_v10": {
+        "n": 66,
+        "correct": 36,
+        "accuracy": 0.5455,
+        "question_support": 18,
+        "question_hits": 5,
+        "question_recall": 0.2778,
+        "question_secondary_recall": 0.9444,
+        "question_false_positives": 5
+      },
+      "intent_guard": {
+        "n": 66,
+        "correct": 37,
+        "accuracy": 0.5606,
+        "question_support": 18,
+        "question_hits": 8,
+        "question_recall": 0.4444,
+        "question_secondary_recall": 0.9444,
+        "question_false_positives": 11
+      }
+    },
+    "v8_attempt2": {
+      "legacy_v10": {
+        "n": 37,
+        "correct": 20,
+        "accuracy": 0.5405,
+        "question_support": 12,
+        "question_hits": 9,
+        "question_recall": 0.75,
+        "question_secondary_recall": 0.8333,
+        "question_false_positives": 5
+      },
+      "intent_guard": {
+        "n": 37,
+        "correct": 19,
+        "accuracy": 0.5135,
+        "question_support": 12,
+        "question_hits": 8,
+        "question_recall": 0.6667,
+        "question_secondary_recall": 0.8333,
+        "question_false_positives": 2
+      }
+    },
+    "v9": {
+      "legacy_v10": {
+        "n": 20,
+        "correct": 14,
+        "accuracy": 0.7,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 1
+      },
+      "intent_guard": {
+        "n": 20,
+        "correct": 15,
+        "accuracy": 0.75,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 0
+      }
+    },
+    "v10": {
+      "legacy_v10": {
+        "n": 22,
+        "correct": 17,
+        "accuracy": 0.7727,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 2
+      },
+      "intent_guard": {
+        "n": 22,
+        "correct": 17,
+        "accuracy": 0.7727,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 2
+      }
+    },
+    "v10_attempt2": {
+      "legacy_v10": {
+        "n": 34,
+        "correct": 11,
+        "accuracy": 0.3235,
+        "question_support": 14,
+        "question_hits": 7,
+        "question_recall": 0.5,
+        "question_secondary_recall": 0.6429,
+        "question_false_positives": 7
+      },
+      "intent_guard": {
+        "n": 34,
+        "correct": 12,
+        "accuracy": 0.3529,
+        "question_support": 14,
+        "question_hits": 8,
+        "question_recall": 0.5714,
+        "question_secondary_recall": 0.6429,
+        "question_false_positives": 6
+      }
+    },
+    "v11": {
+      "legacy_v10": {
+        "n": 43,
+        "correct": 27,
+        "accuracy": 0.6279,
+        "question_support": 9,
+        "question_hits": 3,
+        "question_recall": 0.3333,
+        "question_secondary_recall": 0.6667,
+        "question_false_positives": 1
+      },
+      "intent_guard": {
+        "n": 43,
+        "correct": 27,
+        "accuracy": 0.6279,
+        "question_support": 9,
+        "question_hits": 3,
+        "question_recall": 0.3333,
+        "question_secondary_recall": 0.6667,
+        "question_false_positives": 1
+      }
+    },
+    "expanded90": {
+      "legacy_v10": {
+        "n": 90,
+        "correct": 38,
+        "accuracy": 0.4222,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 12
+      },
+      "intent_guard": {
+        "n": 90,
+        "correct": 42,
+        "accuracy": 0.4667,
+        "question_support": 0,
+        "question_hits": 0,
+        "question_recall": null,
+        "question_secondary_recall": null,
+        "question_false_positives": 6
+      }
+    }
+  },
+  "pooled": {
+    "legacy_v10": {
+      "n": 530,
+      "correct": 273,
+      "accuracy": 0.5151,
+      "question_support": 126,
+      "question_hits": 48,
+      "question_recall": 0.381,
+      "question_secondary_recall": 0.754,
+      "question_false_positives": 47
+    },
+    "intent_guard": {
+      "n": 530,
+      "correct": 283,
+      "accuracy": 0.534,
+      "question_support": 126,
+      "question_hits": 50,
+      "question_recall": 0.3968,
+      "question_secondary_recall": 0.754,
+      "question_false_positives": 36
+    }
+  }
+}

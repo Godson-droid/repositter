@@ -85,12 +85,26 @@ def propose_github_write(item_number: int, action: str, label: str = "", comment
             if not label or len(label) > 50 \
                     or any(ch in label for ch in "\r\n"):
                 return "error: add_label needs one label name"
-            github_api.add_labels(owner, repo, item_number, [label])
+            applied = github_api.add_labels(owner, repo, item_number, [label])
+            # Read back the write result, never claim success on
+            # absence of an exception: the labels endpoint returns
+            # the issue label list, and a silent no op (empty or
+            # label free payload) must surface as an error string.
+            names = [entry.get("name") if isinstance(entry, dict) else entry
+                     for entry in applied] if isinstance(applied, list) else []
+            if label not in names:
+                return (f"error: add_label not verified in write response "
+                        f"for {owner}/{repo}#{item_number}: label '{label}' "
+                        f"absent from returned labels {names!r}")
             return f"applied label '{label}' to {owner}/{repo}#{item_number}"
         if action == "post_comment":
             if not comment:
                 return "error: post_comment needs a comment"
             created = github_api.add_comment(owner, repo, item_number, comment)
+            if not isinstance(created, dict) or not (
+                    created.get("html_url") or created.get("id")):
+                return (f"error: post_comment not verified in write response "
+                        f"for {owner}/{repo}#{item_number}: no comment id or url returned")
             return f"posted comment on {owner}/{repo}#{item_number}: {created.get('html_url', '')}"
     except github_api.GitHubAPIError as exc:
         # Return the upstream failure as the tool result instead of

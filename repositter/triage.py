@@ -184,23 +184,25 @@ def _extract_json_object(text: str) -> dict | None:
     return None
 
 
-def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int]:
-    """Census of already-triaged item numbers from the memory store.
+def _memory_record_contents(project_dir: Path, owner: str, repo: str) -> dict[int, list[str]]:
+    """Alive triage record contents by item number, read from the store.
 
     Reads the store directly (read-only) instead of memory.search:
     FINDINGS F19 proved a single search is a ranked, capped recall
     set, not a census, so it can omit a record that exists. The
-    store read is the deciding evidence.
+    store read is the deciding evidence. Contents are returned, not
+    just numbers, so the record stage can tell a fresh correct
+    record from a stale one left by an earlier run.
     """
     db_path = project_dir / ".openminion" / "memory" / "memory.db"
     if not db_path.exists():
-        return set()
+        return {}
     slug = re.sub(r"[^A-Za-z0-9]+", "_", f"{owner}_{repo}")
     key_re = re.compile(rf"^fact:triaged_{re.escape(slug)}_(\d+)$")
     content_re = re.compile(
         rf"Triaged {re.escape(owner)}/{re.escape(repo)} (?:issue|pull_request) #(\d+)"
     )
-    numbers: set[int] = set()
+    contents: dict[int, list[str]] = {}
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
         # Soft-deleted records (confidence decay) must not count as
@@ -235,12 +237,17 @@ def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int
             named = any_repo_re.search(content)
             if named and named.group(1) != f"{owner}/{repo}":
                 continue
-            numbers.add(int(match.group(1)))
+            contents.setdefault(int(match.group(1)), []).append(content)
             continue
         match = content_re.search(content)
         if match:
-            numbers.add(int(match.group(1)))
-    return numbers
+            contents.setdefault(int(match.group(1)), []).append(content)
+    return contents
+
+
+def _memory_triaged_numbers(project_dir: Path, owner: str, repo: str) -> set[int]:
+    """Census of already-triaged item numbers from the memory store."""
+    return set(_memory_record_contents(project_dir, owner, repo))
 
 
 def _deterministic_scan(cfg: ProjectConfig, project_dir: Path) -> ScanReport:
@@ -302,8 +309,19 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
     return with zero tool calls on SDK 0.1.27 (run-0127-retest8).
     Two attempts; attempt two restates task and conditions in a
     fresh session, the recovery the refusal itself asks for. The
-    store read-back is the verdict either way (F20).
+    store read-back is the verdict either way (F20). Read-back is
+    content aware: a report counts as recorded only when the store
+    holds a record naming this repo and item with the report
+    category, or a record that appeared after the pre-stage
+    snapshot. A stale record from an earlier run with a different
+    or absent category cannot mask a silent no op refusal in this
+    run, and any shortfall after two attempts returns ok False
+    with the missing items named, never a quiet success.
     """
+    if not reports:
+        return {"ok": False, "attempts": [], "verified_in_store": [],
+                "missing_from_store": [],
+                "error": "record stage called with no reports"}
     today = time.strftime("%Y-%m-%d", time.gmtime())
     lines = []
     for r in reports:
@@ -315,6 +333,25 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
             f'labels={", ".join(_safe_labels(r))} on {today}"'
         )
     records_block = "\n".join(lines)
+    try:
+        before = _memory_record_contents(project_dir, cfg.owner, cfg.repo)
+    except Exception as exc:
+        return {"ok": False, "attempts": [], "verified_in_store": [],
+                "missing_from_store": [r.item_number for r in reports],
+                "error": f"record stage could not read memory store before writing: {type(exc).__name__}: {exc}"}
+
+    def verified(contents: dict[int, list[str]]) -> list[int]:
+        done = []
+        for r in reports:
+            held = contents.get(r.item_number, [])
+            fresh = [c for c in held
+                     if c not in before.get(r.item_number, [])
+                     and ("category=" not in c
+                          or f"category={r.category}" in c)]
+            if fresh or any(f"category={r.category}" in c for c in held):
+                done.append(r.item_number)
+        return done
+
     attempts = []
     for attempt in (1, 2):
         agent = Agent(
@@ -341,25 +378,34 @@ def _record_reports(cfg, runtime, project_dir, run_dir, reports, session_id):
         try:
             result = agent.run(prompt, timeout_seconds=900)
             _dump(run_dir / f"record_result_attempt{attempt}.json", _result_payload(result))
-            recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
-            missing = [r.item_number for r in reports if r.item_number not in recorded]
+            done = verified(_memory_record_contents(project_dir, cfg.owner, cfg.repo))
+            missing = [r.item_number for r in reports if r.item_number not in done]
             attempts.append({"attempt": attempt, "run_id": result.run_id, "missing_from_store": missing})
             if not missing:
                 return {
                     "ok": True,
                     "run_id": result.run_id,
                     "attempts": attempts,
-                    "verified_in_store": [r.item_number for r in reports],
+                    "verified_in_store": done,
                     "missing_from_store": [],
                 }
         except Exception as exc:
             attempts.append({"attempt": attempt, "error": f"{type(exc).__name__}: {exc}"})
-    recorded = _memory_triaged_numbers(project_dir, cfg.owner, cfg.repo)
-    missing = [r.item_number for r in reports if r.item_number not in recorded]
+    try:
+        done = verified(_memory_record_contents(project_dir, cfg.owner, cfg.repo))
+    except Exception as exc:
+        return {
+            "ok": False,
+            "attempts": attempts,
+            "verified_in_store": [],
+            "missing_from_store": [r.item_number for r in reports],
+            "error": f"record stage could not read memory store back after two attempts: {type(exc).__name__}: {exc}",
+        }
+    missing = [r.item_number for r in reports if r.item_number not in done]
     return {
         "ok": not missing,
         "attempts": attempts,
-        "verified_in_store": [r.item_number for r in reports if r.item_number in recorded],
+        "verified_in_store": done,
         "missing_from_store": missing,
         "error": f"record stage did not write {missing} to memory after two attempts",
     }
@@ -463,7 +509,24 @@ def _propose_write(
                         )
                     )
                     get_issue = verify_issue or github_api.get_issue
-                    issue = get_issue(cfg.owner, cfg.repo, top.item_number)
+                    try:
+                        issue = get_issue(cfg.owner, cfg.repo, top.item_number)
+                    except Exception as exc:
+                        # An approved write whose read-back cannot be
+                        # performed is a stated failure, never ok:
+                        # the write may or may not have landed and
+                        # only a human recheck can say which.
+                        result.update({
+                            "ok": False, "approved": True,
+                            "resumed_run_id": resumed.run_id,
+                            "resumed_text": resumed.text,
+                            "second_policy_prompt": second_prompt,
+                            "labels_after": [], "label_landed": False,
+                            "error": (f"approved write read-back failed for "
+                                      f"{cfg.owner}/{cfg.repo}#{top.item_number}: "
+                                      f"{type(exc).__name__}: {exc}"),
+                        })
+                        return result
                     raw_labels = issue.get("labels", []) \
                         if isinstance(issue, dict) else []
                     landed = [
@@ -484,12 +547,22 @@ def _propose_write(
                             "label_landed": label in landed,
                         }
                     )
-                    if second_prompt and label not in landed:
+                    if label not in landed:
+                        # Approved but not landed is a failure however
+                        # the resumed run ended: silent refusal, tool
+                        # error, or a second policy prompt. The
+                        # read-back decides, not the resumed text.
                         result["ok"] = False
                         result["error"] = (
-                            "resumed run re-emitted the policy confirmation prompt "
-                            "and the label did not land; the second prompt was not "
-                            "answered (one approval covers one execution)"
+                            "approved write did not land: label "
+                            f"'{label}' absent on read-back of "
+                            f"{cfg.owner}/{cfg.repo}#{top.item_number} "
+                            f"(labels after: {landed})"
+                            + ("; resumed run re-emitted the policy "
+                               "confirmation prompt and the second prompt "
+                               "was not answered (one approval covers one "
+                               "execution)"
+                               if second_prompt else "")
                         )
                 return result
         except Exception as exc:

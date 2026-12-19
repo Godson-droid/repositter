@@ -1,0 +1,10 @@
+openminion doctor from repo .venv, stripped copy of generated config (api_key removed, api_key_env kept), provider key exported as a dummy value for the check only, 2026-12-19
+doctor: OK (ok=23 warn=3 fail=0)
+[OK] provider.groq.key: Groq API key is configured via env:GROQ_API_KEY
+[OK] security.secrets.redaction_posture: No inline provider API secrets detected in config.
+[WARN] security.validate.summary: Security validate summary: critical=0, warn=1, info=14
+--- same config, env key not exported
+doctor: FAIL (ok=21 warn=3 fail=2)
+[FAIL] provider.groq.key: Groq provider is configured but API key is missing
+[OK] security.secrets.redaction_posture: No inline provider API secrets detected in config.
+[WARN] security.validate.summary: Security validate summary: critical=0, warn=1, info=14

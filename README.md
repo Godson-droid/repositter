@@ -14,6 +14,15 @@ human approval on the paused run thread.
 
 **Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command. Demo video: https://youtu.be/-1R9VBXWsZA
 
+![RepoSitter proof at a glance](docs/assets/proof-at-a-glance.png)
+
+![The closed loop](docs/assets/closed-loop.png)
+
+Visuals index: [docs/VISUALS.md](docs/VISUALS.md) (dashboard screenshots,
+findings matrix, hosted classify hedge). Market, proposed pricing and the
+15 minute maintainer pilot, with zero external users stated plainly:
+[docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md).
+
 ## How a run works
 
 1. **Scan** (deterministic by default since the 0.1.27 retest). The
@@ -183,7 +192,7 @@ OPENMINION_HOME=$PWD .venv/bin/openminion doctor   # config/storage/provider hea
 
 Pinned to `openminion==0.1.27`. Verified on 0.1.27: all modules
 import, runtime config loads, approval gate declarations intact, unit
-617 collected tests from 337 tests functions passing (`tests/`, no network, model or
+634 collected tests from 353 test functions passing (`tests/`, no network, model or
 GitHub write), offline evidence verifier 28/28, live probes 108/108 across 9 clusters (multi repo GitHub scan and closed loop on live items, classify routes, Portal health shape, quorum dissent and deadline, secondary and correction, chat, endpoint security, recorded verifier; docs/LIVE_PROBES.md, runs/live-probes/proof.json), live deterministic scan fetched 25 open items from
 openminion/openminion (`runs/run-0127-retest7/`), and live classify
 returned a typed TriageReport for PR #1202
@@ -304,7 +313,7 @@ Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved
-where Gemini carried the verdict. Proof state: 617 collected tests,
+where Gemini carried the verdict. Proof state: 634 collected tests,
 offline evidence verifier 28/28, live probes 108/108, CI green
 on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.

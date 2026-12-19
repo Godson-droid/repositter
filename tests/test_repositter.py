@@ -190,7 +190,9 @@ def test_propose_write_guards_reject_incomplete_actions(monkeypatch):
 
 def test_propose_write_add_label_calls_api_once(monkeypatch):
     calls = []
-    monkeypatch.setattr(tools.github_api, "add_labels", lambda o, r, n, labels: calls.append((o, r, n, labels)))
+    monkeypatch.setattr(tools.github_api, "add_labels",
+                        lambda o, r, n, labels: calls.append((o, r, n, labels))
+                        or [{"name": label} for label in labels])
     tools.configure("owner", "repo")
     out = tools.propose_github_write(42, "add_label", label="bug")
     assert out == "applied label 'bug' to owner/repo#42"

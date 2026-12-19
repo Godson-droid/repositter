@@ -41,11 +41,18 @@ def test_zero_signal_defaults_to_bug_and_is_recorded():
 
 
 def test_route_a_explicit_uncertainty_on_bug_surface_promotes():
+    # Legacy preregistered v10 route: body explicit uncertainty alone.
     rec = classify_v10(item("Export fails silently",
-                            "The export produces nothing. Is this intended?"))
+                            "The export produces nothing. Is this intended?"),
+                       intent_guard=False)
     assert rec["base_predicted"] == "bug"
     assert rec["predicted"] == "question"
     assert rec["promotion"]["route"] == "explicit_uncertainty_bug_surface"
+    # Intent guard: body only uncertainty is template boilerplate
+    # without repo question evidence, so it no longer promotes.
+    guarded = classify_v10(item("Export fails silently",
+                                "The export produces nothing. Is this intended?"))
+    assert guarded["predicted"] == "bug" and guarded["promotion"] is None
 
 
 def test_no_promotion_without_explicit_uncertainty_or_cell_history():

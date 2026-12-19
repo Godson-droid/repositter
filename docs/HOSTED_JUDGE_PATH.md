@@ -17,7 +17,7 @@ attempt was recorded hedged out, not as Portal success or dissent.
 `POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned
 200 live in hosted smoke, with fallback attribution preserved where
 Gemini carried the verdict. Portal inference success is not claimed
-from that smoke. Proof state: 617 collected tests, evidence verifier
+from that smoke. Proof state: 634 collected tests, evidence verifier
 28/28, live probes 108/108, CI green. Local
 proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
@@ -40,6 +40,26 @@ Demo mode: with no provider key configured, classify, quorum and chat
 classify answer from the deterministic signal heuristic, labelled
 demo in the payload, the model field and the dashboard. Forced demo
 mode (`REPOSSITTER_DEMO_MODE=1`) overrides configured keys.
+
+## Portal fragility fallback matrix
+
+Classify starts Portal Gemma first and hedges the next provider in
+after 5 seconds, or immediately when Portal fails. First success wins
+inside the 90 second ceiling. Deterministic proof with opener
+injection and provider stubs, no keys and no network:
+`scripts/portal_fallback_proof.py`, artifact
+`runs/review-closure-2026-12-19/portal-fallback-proof.json`, 7 of 7
+cases passed. The pending case scales the hedge to 0.05 seconds for
+speed and separately asserts the production default is 5 seconds.
+
+| Portal outcome | Behaviour | Recorded result |
+| --- | --- | --- |
+| Still pending when the hedge fires (timeout shaped hang) | Gemini starts at the hedge delay and can win first | Winner route gemini, fallback used, Portal attempt `hedged_out` and not counted as success or dissent; never presented as Portal success |
+| Transport timeout | One transient retry at the same 512 token budget, then Portal raises and fallback starts at once | Both timeout attempts preserved with `transient_retry` on the first; Gemini winner, Portal in `fallback_from` |
+| HTTP 429 or 503 capacity answer | One transient retry at the same 512 token budget, then Portal raises and fallback starts at once | Both attempts preserved with their status and error code; Gemini winner |
+| Empty reasoning, finish reason length at 512 | One retry at 1024 tokens | Budgets 512 then 1024 recorded; Portal wins on the retry and Gemini never starts |
+| Valid Portal reply at 512 | Portal wins before the hedge | Winner route portal-gemma with completion id; fallback not used, Gemini recorded not started |
+| Every configured provider fails | No further route is invented | 502 `provider_unavailable` with every attempt recorded and no demo verdict substituted, even when demo fallback is enabled. Demo labelling applies only when no provider key is configured or demo mode is forced |
 
 Hardening: per client rate limits (20 model, 60 chat per minute by
 default), global model cap, concurrency cap of 4 with 503 busy,

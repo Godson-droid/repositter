@@ -66,7 +66,7 @@ Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved
-where Gemini carried the verdict. Proof state: 617 collected tests,
+where Gemini carried the verdict. Proof state: 634 collected tests,
 offline evidence verifier 28/28, live probes 108/108, CI green
 on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
@@ -92,7 +92,7 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 617 tests passing.
+plainly. 634 tests passing.
 
 Closed loop moat, one minute, no key and no GitHub write:
 `.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent
@@ -101,3 +101,5 @@ gate hold, benchmark negatives and multi repo probes as one hash
 chained loop. Recorded and injected legs are labelled in
 runs/moat-closed-loop/proof.json; rival gaps, dashboard copy and the
 video script are in docs/MOAT_CLOSED_LOOP.md.
+
+Visuals: docs/VISUALS.md (proof at a glance, findings matrix, closed loop, hosted classify 9.965s hedge after 5s, dashboard screenshots). Market, proposed pricing and the 15 minute external maintainer pilot, zero external users stated: docs/MARKET_AND_PRICING.md.
