@@ -36,10 +36,13 @@ services:
       - key: REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS
         value: "5"
       # Explicit Portal completion mode waits 65 seconds before the
-      # fallback hedge, inside the same 90 second ceiling. One Portal
+      # fallback hedge and starts Portal at 1024 tokens, inside the
+      # same 90 second ceiling. One Portal
       # classify runs at a time; queued callers wait at most 20 seconds.
       - key: REPOSSITTER_PORTAL_COMPLETION_HEDGE_DELAY_SECONDS
         value: "65"
+      - key: REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS
+        value: "1024"
       - key: REPOSSITTER_PORTAL_QUEUE_WAIT_SECONDS
         value: "20"
       - key: REPOSSITTER_MODEL_QUEUE_WAIT_SECONDS

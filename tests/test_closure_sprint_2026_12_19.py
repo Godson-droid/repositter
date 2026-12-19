@@ -78,8 +78,16 @@ def test_readme_first_screen_carries_judge_decision_evidence():
 
 
 def test_portal_completion_mode_waits_before_fallback_hedge():
+    from repositter import endpoint
+    assert endpoint._provider_classifier("portal-gemma", 90).max_tokens == 512
+    assert endpoint._provider_classifier(
+        "portal-gemma", 90, portal_max_tokens=1024).max_tokens == 1024
+    assert "under 25 words" in endpoint.PORTAL_COMPLETION_INSTRUCTIONS
+    seen_instructions = {}
+
     class SlowPortal:
         def classify(self, *, instructions, item, repo_slug):
+            seen_instructions["value"] = instructions
             time.sleep(0.35)
             return PortalResult(
                 report=report(),
@@ -106,6 +114,7 @@ def test_portal_completion_mode_waits_before_fallback_hedge():
     assert out["route_attempts"][0]["started_after_seconds"] <= 0.05
     assert out["route_attempts"][0]["finished_after_seconds"] >= 0.35
     assert "not started" in out["route_attempts"][1]["error"]
+    assert seen_instructions["value"] == endpoint.PORTAL_COMPLETION_INSTRUCTIONS
 
 
 def test_default_hedge_still_records_portal_not_achieved():
@@ -282,6 +291,13 @@ def test_health_exposes_portal_completion_shape_without_secrets():
     payload = health_payload(config)
     assert payload["limits"]["portal_completion_hedge_delay_seconds"] == 65
     assert payload["limits"]["portal_max_concurrent"] == 1
+    assert payload["limits"]["portal_completion_max_tokens"] == 1024
+    assert EndpointConfig.from_env({
+        "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS": "128"
+    }).portal_completion_max_tokens == 512
+    render = (ROOT / "render.yaml").read_text()
+    assert "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS" in render
+    assert 'value: "1024"' in render
     assert "secret-value" not in json.dumps(payload)
 
 
@@ -333,6 +349,34 @@ def test_quorum_portal_wait_uses_long_grace():
     assert portal_vote["completion_id"] == "chatcmpl-q"
     assert portal_vote["attempts"][0]["request_id"] == "req-q"
 
+    from repositter import quorum
+    seen = {}
+
+    class FakePortal:
+        def __init__(self, **kwargs):
+            seen["kwargs"] = kwargs
+
+        def classify(self, *, instructions, item, repo_slug):
+            seen["instructions"] = instructions
+            return PortalResult(
+                report=report(), model="gemma4",
+                completion_id="chatcmpl-q2",
+                attempts=[{"status": 200, "max_tokens": 1024,
+                           "request_id": "req-q2"}])
+
+    original = quorum.PortalGemmaClassifier
+    quorum.PortalGemmaClassifier = FakePortal
+    try:
+        routers = quorum.env_routers(
+            providers=["portal-gemma"], timeout_seconds=90,
+            portal_max_tokens=1024, prefer_portal_completion=True)
+        vote = routers[0][1](ITEM, "o/r")
+    finally:
+        quorum.PortalGemmaClassifier = original
+    assert vote.ok is True
+    assert seen["kwargs"]["max_tokens"] == 1024
+    assert "under 25 words" in seen["instructions"]
+
 
 def test_portal_retry_gate_needs_useful_budget():
     calls = {"n": 0}
@@ -355,3 +399,4 @@ def test_health_exposes_portal_evidence_registry():
     health = health_payload(EndpointConfig.from_env({}))
     assert "last_portal_outcome" in health
     assert "in memory" in health["portal_evidence_registry"]
+

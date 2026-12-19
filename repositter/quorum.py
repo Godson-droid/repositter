@@ -99,7 +99,15 @@ class QuorumResult:
         }
 
 
-def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> RouterVote:
+PORTAL_COMPLETION_SUFFIX = (
+    " Keep summary and suggested_next_action each under 25 words. "
+    "Return the JSON object only, with no reasoning text."
+)
+
+
+def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None,
+                 portal_max_tokens=512,
+                 prefer_portal_completion=False) -> RouterVote:
     started = time.monotonic()
     try:
         # timeout_seconds is the overall quorum deadline. Cap one
@@ -107,10 +115,14 @@ def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> Rout
         # transient retry can use the remaining deadline window.
         overall = timeout_seconds or 180.0
         clf = classifier or PortalGemmaClassifier(
+            max_tokens=portal_max_tokens,
             timeout_seconds=min(75.0, overall),
             deadline_seconds=overall)
         result = clf.classify(
-            instructions=CALIBRATED_INSTRUCTIONS, item=item, repo_slug=repo_slug)
+            instructions=(CALIBRATED_INSTRUCTIONS + PORTAL_COMPLETION_SUFFIX
+                          if prefer_portal_completion
+                          else CALIBRATED_INSTRUCTIONS),
+            item=item, repo_slug=repo_slug)
         return RouterVote(
             router="portal-gemma", model=result.model, ok=True,
             category=result.report.category, priority=result.report.priority,
@@ -171,7 +183,9 @@ def default_routers(include_portal: bool | None = None) -> list:
     return routers
 
 
-def env_routers(providers=None, env=None, timeout_seconds=None) -> list:
+def env_routers(providers=None, env=None, timeout_seconds=None,
+                portal_max_tokens=512,
+                prefer_portal_completion=False) -> list:
     """Hosted router list: only providers whose env key is configured.
 
     providers, when given, is an iterable of provider names already
@@ -191,7 +205,9 @@ def env_routers(providers=None, env=None, timeout_seconds=None) -> list:
     routers = []
     if "portal-gemma" in wanted:
         routers.append(("portal-gemma", lambda item, slug: _portal_vote(
-            item, slug, timeout_seconds=timeout_seconds)))
+            item, slug, timeout_seconds=timeout_seconds,
+            portal_max_tokens=portal_max_tokens,
+            prefer_portal_completion=prefer_portal_completion)))
     if "gemini" in wanted:
         routers.append(("gemini", lambda item, slug: _provider_vote(
             "gemini", "gemini", "gemini-3.5-flash-lite", item, slug,

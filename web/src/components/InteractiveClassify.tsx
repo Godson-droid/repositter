@@ -117,7 +117,7 @@ export function InteractiveClassify() {
             </div>
             <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-panel border border-line bg-night-900 p-4 text-small text-moon-300">
               <input type="checkbox" checked={preferPortalCompletion} onChange={(e) => setPreferPortalCompletion(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-teal-300" />
-              <span><strong className="text-moon-100">Wait for Portal completion.</strong> Delays the Gemini hedge to 65 seconds inside the 90 second ceiling. This can take longer and still does not guarantee Portal capacity; the attempt ledger records the actual winner.</span>
+              <span><strong className="text-moon-100">Wait for Portal completion.</strong> Delays the Gemini hedge to 65 seconds and starts Portal at 1024 tokens inside the 90 second ceiling. This can take longer and still does not guarantee Portal capacity; the attempt ledger records the actual winner.</span>
             </label>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button onClick={runLive} disabled={liveBusy} className="w-full rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50 sm:w-auto">

@@ -30,7 +30,7 @@ agent tooling; the SDK pipeline remains the repository proof.
 | Route | Behaviour |
 | --- | --- |
 | `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
-| `POST /classify` | Portal Gemma configured first server side when `CORTENSOR_API_KEY` is set, with Gemini as the hosted hedge fallback. Groq is not hosted and OpenRouter code is not configured on the hosted service. Default hedge 5 seconds. `prefer_portal_completion: true` delays the hedge to 65 seconds inside the same 90 second ceiling. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
+| `POST /classify` | Portal Gemma configured first server side when `CORTENSOR_API_KEY` is set, with Gemini as the hosted hedge fallback. Groq is not hosted and OpenRouter code is not configured on the hosted service. Default hedge 5 seconds. `prefer_portal_completion: true` delays the hedge to 65 seconds, starts Portal at max_tokens 1024 with a concise JSON only instruction, and keeps the same 90 second ceiling. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
 | `POST /quorum` | Configured routers vote concurrently under a 90 second ceiling with a 15 second grace after the first answered vote. Dissent, failures, grace exceeded pending votes and latency kept; pending votes are not success or dissent. |
 | `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
 | `POST /demo/closed-loop` | Integrated moat flow, below. |
@@ -174,7 +174,12 @@ without weakening attribution:
 
 - Dashboard checkbox or `prefer_portal_completion: true` delays the
   fallback hedge to 65 seconds, reserving the final slice of the
-  90 second ceiling for fallback.
+  90 second ceiling for fallback. Portal starts at max_tokens 1024 in
+  this mode, rather than spending most of the ceiling at 512 and then
+  having too little time left for the empty reasoning retry. The
+  Portal instruction also caps summary and next action at 25 words
+  each and asks for JSON only; schema, deadline and attribution are
+  unchanged. Default classify still starts Portal at 512.
 - One Portal classify runs at a time per process. Queued callers wait
   at most 20 seconds by default, and queue wait is recorded. A queue
   timeout is a recorded 503 attempt, not a hidden failure.
@@ -195,7 +200,8 @@ ledger that can be read back.
 
 
 Quorum Portal wait mode uses the same `prefer_portal_completion: true`
-flag on `POST /quorum`: grace becomes 70 seconds after the first
+flag on `POST /quorum`: Portal starts at max_tokens 1024 with the same
+concise output instruction, and grace becomes 70 seconds after the first
 answered vote inside the 90 second ceiling, while chat keeps the
 15 second grace. Portal quorum votes now carry attempts, status and
 request identifier. Classify Portal finishes are recorded in a bounded

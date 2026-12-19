@@ -44,7 +44,7 @@ from urllib.parse import unquote, urlsplit
 
 from .benchmark import GroqClassifier, INSTRUCTIONS, signal_category, signal_scores
 from .chat import chat_reply
-from .portal import PortalGemmaClassifier, portal_key_present
+from .portal import PortalGemmaClassifier, RETRY_MAX_TOKENS, portal_key_present
 from .quorum import env_routers, quorum_classify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,6 +144,7 @@ class EndpointConfig:
     provider_timeout_seconds: float = 75.0
     classify_hedge_delay_seconds: float = 5.0
     portal_completion_hedge_delay_seconds: float = 65.0
+    portal_completion_max_tokens: int = RETRY_MAX_TOKENS
     portal_queue_wait_seconds: float = 20.0
     model_queue_wait_seconds: float = 2.0
     demo_fallback: bool = True
@@ -212,6 +213,9 @@ class EndpointConfig:
             portal_completion_hedge_delay_seconds=_env_float(
                 env, "REPOSSITTER_PORTAL_COMPLETION_HEDGE_DELAY_SECONDS",
                 65, 0, 80),
+            portal_completion_max_tokens=_env_int(
+                env, "REPOSSITTER_PORTAL_COMPLETION_MAX_TOKENS",
+                RETRY_MAX_TOKENS, 512, 2048),
             portal_queue_wait_seconds=_env_float(
                 env, "REPOSSITTER_PORTAL_QUEUE_WAIT_SECONDS", 20, 0, 80),
             model_queue_wait_seconds=_env_float(
@@ -280,13 +284,21 @@ def _safe_error(exc: Exception, env=None) -> str:
     return scrub_secrets(f"{type(exc).__name__}: {exc}", env)[:300]
 
 
+PORTAL_COMPLETION_INSTRUCTIONS = (
+    INSTRUCTIONS + " Keep summary and suggested_next_action each under "
+    "25 words. Return the JSON object only, with no reasoning text."
+)
+
+
 def _provider_classifier(name: str, budget_seconds: float,
-                         provider_timeout_seconds: float = 75.0):
+                         provider_timeout_seconds: float = 75.0,
+                         portal_max_tokens: int = 512):
     if name == "portal-gemma":
         # Recorded Portal legs took 17 to 64 seconds. The per attempt
         # cap is 75 seconds inside the 90 second classify ceiling;
         # hedging starts fallback sooner instead of waiting serially.
         return PortalGemmaClassifier(
+            max_tokens=portal_max_tokens,
             timeout_seconds=max(1.0, min(provider_timeout_seconds,
                                          budget_seconds)),
             deadline_seconds=max(1.0, budget_seconds))
@@ -296,12 +308,15 @@ def _provider_classifier(name: str, budget_seconds: float,
         timeout=max(1.0, budget_seconds), retry_wait=0)
 
 
-def _run_provider(name, classifier, item, repo_slug, env):
+def _run_provider(name, classifier, item, repo_slug, env,
+                  prefer_portal_completion=False):
     attempt_started = time.monotonic()
     try:
         if name == "portal-gemma":
             result = classifier.classify(
-                instructions=INSTRUCTIONS, item=item, repo_slug=repo_slug)
+                instructions=(PORTAL_COMPLETION_INSTRUCTIONS
+                              if prefer_portal_completion else INSTRUCTIONS),
+                item=item, repo_slug=repo_slug)
             payload = {
                 "route": name, "model": result.model,
                 "completion_id": result.completion_id,
@@ -443,6 +458,10 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
     portal_queue_wait = max(0.0, float(
         20.0 if portal_queue_wait_seconds is None
         else portal_queue_wait_seconds))
+    portal_max_tokens = (
+        config.portal_completion_max_tokens
+        if prefer_portal_completion and config is not None
+        else RETRY_MAX_TOKENS if prefer_portal_completion else 512)
     started = time.monotonic()
     if providers is not None:
         chain = list(providers)
@@ -510,9 +529,11 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 clf = classifier or _provider_classifier(
                     name, max(0.1, remaining),
                     provider_timeout_seconds=float(
-                        provider_timeout_seconds or 75.0))
+                        provider_timeout_seconds or 75.0),
+                    portal_max_tokens=portal_max_tokens)
                 payload, attempt = _run_provider(
-                    name, clf, item, repo_slug, env)
+                    name, clf, item, repo_slug, env,
+                    prefer_portal_completion=prefer_portal_completion)
                 if name == "portal-gemma":
                     attempt["queue_wait_seconds"] = round(queue_waited, 3)
             except Exception as exc:  # construction failure is an attempt
@@ -692,7 +713,13 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
     env = os.environ if env is None else env
     deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
     if routers is None:
-        routers = env_routers(env=env, timeout_seconds=deadline)
+        routers = env_routers(
+            env=env, timeout_seconds=deadline,
+            portal_max_tokens=(
+                config.portal_completion_max_tokens
+                if prefer_portal_completion and config is not None
+                else RETRY_MAX_TOKENS if prefer_portal_completion else 512),
+            prefer_portal_completion=prefer_portal_completion)
     if not routers:
         if demo_fallback:
             return demo_quorum(item, repo_slug)
@@ -987,6 +1014,8 @@ def health_payload(config: EndpointConfig) -> dict:
                 config.classify_hedge_delay_seconds,
             "portal_completion_hedge_delay_seconds":
                 config.portal_completion_hedge_delay_seconds,
+            "portal_completion_max_tokens":
+                config.portal_completion_max_tokens,
             "portal_queue_wait_seconds": config.portal_queue_wait_seconds,
             "portal_max_concurrent": 1,
             "model_queue_wait_seconds": config.model_queue_wait_seconds,
