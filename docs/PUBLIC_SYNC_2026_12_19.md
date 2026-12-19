@@ -1,11 +1,9 @@
 # Public sync copy for RepoSitter closure sprint
 
 Prepared 2026-12-19 for DoraHacks BUIDL 51339 and community PR 224.
-Godson approved publishing verified fixes across repo, dashboards, Dora
-and PR 224. This file is the exact sync source. Update the test count
-and v12 benchmark line from the final verified local run before using
-it. Do not add maintainer confirmation, hosted Portal success, users or
-revenue without new external evidence.
+This file is the exact sync source for the closure sprint. Do not add
+maintainer confirmation, hosted Portal success, users or revenue
+without new external evidence.
 
 ## Closure state
 
