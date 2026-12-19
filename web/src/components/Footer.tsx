@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-small text-moon-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>Reads are free. Writes wait for a human. Proposed pricing, untested, two external user run recordsed 19 Dec 2026, no revenue: $9 per repository per month, $29 team. Quorum grace 15 seconds after first answered vote.</p>
+          <p>Reads are free. Writes wait for a human. Proposed pricing, untested, two external user runs recorded (Pax and Samuel) 19 Dec 2026, no revenue: $9 per repository per month, $29 team. Quorum grace 15 seconds after first answered vote.</p>
           <p className="font-mono text-[11.5px]">
             dashboard data: runs/ artifacts · no mock data · no tracking
           </p>
