@@ -91,3 +91,5 @@ Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md
 Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.
 
 Update 19 Dec 2026: one approved real GitHub write landed on SDK 0.1.27, bug label on Godson-droid/repositter-scratch issue 1 after the exact approval at the policy hold, labeled event 39928911846 at 2026-12-19T05:52:13Z, labels before empty and after bug. Proof: docs/REAL_WRITE_LANDED.md and runs/run-0127-real-write-proof/landed.json.
+
+Presentation sync 2026-12-19: quorum grace 15 seconds after first answered vote inside 90 second ceiling. Classify times are dated separate calls: 9.965s smoke 2026-12-18, 5.68s classify and 15.933s quorum 2026-12-19. Proposed pricing untested, zero external users: $9 per repository per month, $29 team. One approved real write landed. Hosted Portal clean success not claimed; Portal capacity failures preserved.
