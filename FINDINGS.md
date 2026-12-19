@@ -20,7 +20,7 @@ first-hand during this project; request counts come from the relay log
 | Block | How RepoSitter uses it | Result | Evidence |
 | --- | --- | --- | --- |
 | Agent execution | `Agent` facade with instructions, tools, `forced_tools`, typed `output_type`, per-run sessions | Works. Runs return run IDs, state, stats and metadata. | `runs/run-00-shakedown/scan_result.json`, `record_result.json` |
-| Real model | OpenRouter free model `cohere/north-mini-code:free` through a loopback relay that attaches the credential | Works. Native tool calls are reliable; 1.4 to 5.6 s per request. | `runs/relay.log` (all HTTP 200) |
+| Real model | OpenRouter free model `cohere/north-mini-code:free` through a loopback relay that attaches the credential | Works. Native tool calls are reliable; 1.4 to 5.6 s per request. | `runs/relay.log` full committed window 15 Nov to 18 Dec 2026 UTC, failures preserved |
 | Custom tools | `@tool` functions `fetch_open_items` (READ_ONLY, idempotent) and `propose_github_write` (dangerous) | Works. Risk class is derived from the decorator flags as documented. | `repositter/tools.py` |
 | Built-in tools | `skill.get`, `memory.search`, `memory.write` | Work, with the lifecycle and policy caveats in F2 and F6. | Run artifacts below |
 | Skills | Ingested `skills/triage-rubric/SKILL.md`, admitted it, loaded it in the scan stage with `skill.get` | Works only after the full ingest, verify, admit path (F2). The rubric also travels in the classifier's instructions so classification is consistent. | Skill listed as `verified`, active version `5684b201...` |

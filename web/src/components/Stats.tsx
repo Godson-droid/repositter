@@ -53,7 +53,7 @@ export function Stats() {
               <div className="h-full rounded-full bg-iris-500" style={{ width: `${capPct}%` }} />
             </div>
             <p className="mt-2 max-w-[26ch] text-small leading-relaxed text-moon-400">
-              Every forwarded call sits in the relay audit log — all HTTP 200, averaging{' '}
+              {relay.window}: every forwarded call sits in the relay audit log, failures preserved, averaging{' '}
               {relay.avgSeconds}s. On a free tier, the budget is real (finding F8).
             </p>
           </div>

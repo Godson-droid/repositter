@@ -759,6 +759,8 @@
       }
     ],
     "allOk": false,
+    "window": "Full committed relay log, 15 Nov 2026 to 18 Dec 2026 UTC",
+    "windowNote": "624 chat completions in runs/relay.log; failures preserved, not all HTTP 200",
     "models": [
       "cohere/north-mini-code:free",
       "gemini-3.6-flash",
@@ -1269,7 +1271,7 @@
       "block": "Real model",
       "usage": "OpenRouter free model cohere/north-mini-code:free through a loopback relay that attaches the credential",
       "result": "Works. Native tool calls are reliable; 1.4 to 5.6 s per request.",
-      "evidence": "runs/relay.log (all HTTP 200)"
+      "evidence": "runs/relay.log full committed window 15 Nov to 18 Dec 2026 UTC, failures preserved"
     },
     {
       "block": "Custom tools",

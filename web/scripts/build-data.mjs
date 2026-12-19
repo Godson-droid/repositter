@@ -348,6 +348,8 @@ const relay = (() => {
       .filter((e) => e.path !== '/v1/chat/completions')
       .map((e) => ({ method: e.method, path: e.path, status: e.status })),
     allOk: entries.every((e) => e.status === 200),
+    window: (() => { const ts = entries.map((e) => e.ts).filter((n) => typeof n === 'number'); if (!ts.length) return 'Full committed relay log'; const fmt = (t) => new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); return `Full committed relay log, ${fmt(Math.min(...ts))} to ${fmt(Math.max(...ts))} UTC` })(),
+    windowNote: `${chat.length} chat completions in runs/relay.log; failures preserved, not all HTTP 200`,
     models: [...new Set(chat.map((e) => e.model))],
     avgSeconds: secs.length ? Math.round((secs.reduce((a, b) => a + b, 0) / secs.length) * 100) / 100 : null,
     minSeconds: secs.length ? Math.min(...secs) : null,

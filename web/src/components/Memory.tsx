@@ -92,7 +92,7 @@ export function Memory() {
                 </div>
               </dl>
               <p className="mt-4 text-small leading-relaxed text-moon-500">
-                OpenMinion never sees a real API key: a loopback relay forwards each request to
+                {relay.window}. OpenMinion never sees a real API key: a loopback relay forwards each request to
                 OpenRouter and attaches the credential at the boundary, logging every call (model{' '}
                 <span className="font-mono text-moon-300">{meta.model}</span>, {relay.minSeconds}–
                 {relay.maxSeconds}s per request). The log is the audit trail behind finding F8’s

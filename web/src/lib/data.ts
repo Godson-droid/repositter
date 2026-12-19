@@ -143,6 +143,8 @@ export interface SiteData {
     chatCompletions: number
     other: { method: string; path: string; status: number }[]
     allOk: boolean
+    window?: string
+    windowNote?: string
     models: string[]
     avgSeconds: number | null
     minSeconds: number | null
