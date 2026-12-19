@@ -41,7 +41,7 @@ export function ClosedLoop() {
       <SectionHeading
         eyebrow="Closed loop moat demo"
         title="Profile, quorum, correction, gate and hash in one run"
-        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. The live quorum leg is capped at 90 seconds."
+        lede="One live flow rivals do not close, running by default on https://repositter-classify.onrender.com: repo label semantics profile, Portal primary and Gemini fallback quorum with dissent and deadline, secondary taxonomy, correction learning that updates the profile, approval gate with zero writes, verifier hashes, and chat memory that recalls the correction. The live quorum leg is capped at 90 seconds with a 15 second grace after the first answered vote."
       />
       <Card className="mt-10 p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">

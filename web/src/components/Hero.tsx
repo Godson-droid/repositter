@@ -118,7 +118,7 @@ export function Hero() {
             <Chip tone="mint" dot>
               Free tier only · no paid fallback
             </Chip>
-            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify is Portal Gemma first with Gemini hedge fallback.</span>
+            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify is Portal Gemma first with Gemini hedge fallback after 5 seconds. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
           </div>
           <a
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"

@@ -12,9 +12,9 @@ Any write back to GitHub (applying a label, posting a comment) is gated
 behind the SDK's permissions flow and only executes after an explicit
 human approval on the paused run thread.
 
-**Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command. Demo video: https://youtu.be/-1R9VBXWsZA
+**Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command. Demo video: https://youtu.be/-1R9VBXWsZA. Hosted classify dated calls: 9.965s smoke 18 Dec 2026, 5.68s classify and 15.933s quorum 19 Dec 2026, different calls, Portal hedged out each time, no hosted Portal success claimed. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.
 
-![RepoSitter proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/d5c428b/docs/assets/proof-at-a-glance.png)
+![RepoSitter proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/329e4c011ed91d4ed16dfa76e7c2cba925a06516/docs/assets/proof-at-a-glance.png)
 
 ![The closed loop](docs/assets/closed-loop.png)
 
