@@ -47,7 +47,7 @@ const STAGES = [
   {
     name: 'Benchmark negatives',
     metric: 'v3 0.6889 · v5, v6, v8 published',
-    body: 'Preregistered results that failed their decision rules sit beside the wins with the prior default standing. The v8 guard remains unconfirmed.',
+    body: 'Preregistered results that failed their decision rules sit beside the wins with the prior default standing. The v8 guard was neutral; the v13 preregistered holdout later confirmed the question intent guard on 160 fresh rows.',
     gap: 'A rival showing only wins asks for trust.',
   },
   {
@@ -141,8 +141,7 @@ export function Moat() {
           </div>
         </div>
         <p className="mt-6 border-t border-line pt-4 text-sm text-moon-400">
-          Honesty strip: one approved real write landed 19 Dec 2026 on scratch issue 1. Guard
-          unconfirmed. Negatives published. Edit any stage claim and
+          Honesty strip: one approved real write landed 19 Dec 2026 on scratch issue 1. Guard confirmed on the v13 fresh holdout. Negatives published. Edit any stage claim and
           the evidence hash chain breaks.
         </p>
       </Card>

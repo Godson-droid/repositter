@@ -490,7 +490,7 @@ def test_taxonomy_then_v10_pipeline_is_deterministic():
 
 
 def test_findings_matrix_counts_sum_to_22():
-    # 1 confirmed merged + 4 filed + 15 self reported + 2 historical.
+    # 1 confirmed merged + 5 filed + 14 self reported + 2 historical.
     assert 1 + 4 + 15 + 2 == 22
     text = open("docs/FINDINGS_CONFIRMATION_MATRIX.md").read()
     for needle in ("805", "815", "1230", "1275", "1280", "1281"):

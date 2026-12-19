@@ -264,7 +264,7 @@ pausing on an undeclared write is the safe default.
 ## External boundary
 
 No proposal in this document has been opened as a pull request.
-Issues 805, 1230, 1275, 1280 and 1281 keep exactly the status in the
+Issues 805, 1230, 1275, 1280, 1281 and 1304 keep exactly the status in the
 confirmation matrix. F7 was later filed as issue 1280 and F4/F8 as
 issue 1281. The next external steps are maintainer scope decisions;
 F1 should not be filed without a duplicate search and explicit approval.

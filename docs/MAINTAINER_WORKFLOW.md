@@ -14,7 +14,7 @@ than guessed.
 | Remember | Memory store census read back, silent refusal caught by read back and retried | Not shown | Not shown |
 | Run it yourself | One command verify, offline evidence checks, own key setup, live classify endpoint | Archived proof | Hosted surface |
 | SDK currency | openminion 0.1.27 | 0.1.26 in swept proof | 0.1.26 in swept proof |
-| Upstream feedback | 22 findings: 1 confirmed merged, 4 filed upstream, 15 self reported, 2 historical | Portal capacity finding | Findings published |
+| Upstream feedback | 22 findings: 1 confirmed merged, 5 filed upstream, 14 self reported, 2 historical | Portal capacity finding | Findings published |
 
 Honest limits: Quorum multi router voting is a real strength RepoSitter
 does not copy; a single Gemma route plus fallback is the trade for a held

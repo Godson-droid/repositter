@@ -21,6 +21,7 @@ table. Weak holdouts are listed here, not buried.
 | V10 docs and question repair | 22 plus 34 issues, 16 fresh repositories, deterministic signals plus two route promotion | attempt 1 77.3% (17 of 22) against 59.1% current, no question support; attempt 2 32.4% (11 of 34) against 29.4% current, docs recall 75.0%, question recall 50.0%, feature recall 0.0% | mixed, attempt 2 negative |
 | V11 two model ensemble | 43 issues, fresh repositories, Gemini plus Groq | 27.9% (12 of 43) against 58.1% deterministic signal on identical rows, caps collapsed | infrastructure blocked negative |
 | V12 deterministic fresh holdout | 21 issues yielded from 8 preregistered fresh repositories | signal v5 38.1% (8 of 21), keyword 42.9% (9 of 21), question recall 0.0% primary and 66.7% secondary | negative, yield and decision rule failed |
+| V13 guard confirmation | 160 issues, 16 fresh repositories, no organisation overlap, deterministic arms | guard on 55.6% (89 of 160), guard off 53.8% (86 of 160), prior default 51.9% (83 of 160), keyword 51.3% (82 of 160), question recall 55.0% (11 of 20) | guard confirmed by preregistered rule |
 
 Closed issues from pytest-dev/pytest, pallets/flask, psf/requests and
 vercel/next.js. Ground truth is a single unambiguous maintainer category
@@ -719,3 +720,47 @@ threshold was tuned on these rows.
 Proof: `runs/benchmark/proof-v12.json`. Dataset:
 `runs/benchmark/dataset-holdout-v12.json`. Rerun scoring from the saved
 dataset with `.venv/bin/python scripts/benchmark_v12.py`.
+
+
+## V13 guard confirmation holdout, preregistered, guard confirmed
+
+V13 guard confirmation, preregistered before fetch, ran 160 fresh rows across 16 repositories with no organisation overlap: current v10 with the question intent guard scored 89 of 160 (55.6 percent) against legacy guard off 86 of 160, prior default 83 of 160 and keyword 82 of 160. Question hits held at 11 of 20 while question false positives fell from 22 to 17, paired discordant 3 to 0, so the preregistered decision rule confirms the guard. Absolute accuracy stays modest and feature recall is 41.8 percent, stated plainly.
+
+Sampling followed `docs/BENCHMARK_V13_PREREGISTRATION.md` exactly:
+16 primary repositories fixed before fetch, at most five closed issues
+per category per repository, every canonical label variant queried
+including kind and type prefixed variants and feature request, support
+and type support removed from question truth, exactly one mapped
+category required, labels stripped before scoring, profile scan
+disjoint by issue number, zero yield repositories stated (discourse
+and caddyserver yielded no rows under the canonical map). Support
+gates passed on primary fetch alone at 160 rows and 20 question rows,
+so no reserve repository was fetched. No repository was substituted,
+no threshold was tuned, and scoring ran once after dataset freeze.
+
+Arms on identical rows: A current v10 with intent guard on and repo
+profile, B legacy v10 guard off, C signal v5 plus secondary proposal
+plus v7 promotion with docs guard, D keyword baseline. Per category
+recall for A: bug 60.0 percent (33 of 55), feature 41.8 percent
+(23 of 55), docs 73.3 percent (22 of 30), question 55.0 percent
+(11 of 20). Question false positives fell from 22 in B to 17 in A at
+equal question hits. Promotions in A: repo cell question history fired
+15 times, helped 4, hurt 7; explicit uncertainty bug surface fired
+once, hurt once. In B the explicit uncertainty route fired 6 times and
+hurt 4, which is the boilerplate failure the guard removes. Paired
+discordant counts are A correct B wrong 3, B correct A wrong 0, and
+A correct C wrong 21 against C correct A wrong 15. Wilson intervals
+are recorded descriptively in the proof; no significance claim is made.
+
+Decision rule outcome: support gates met, every guard check passed,
+guard confirmed against legacy, and adoptable against the prior
+default at A minus C equals plus 6 correct. Absolute accuracy remains
+modest, feature recall is the weak category, and several repositories
+had empty or question free profiles, so the taxonomy layer was inert
+there. The guard is confirmed; generalisation is still bounded.
+
+Proof: `runs/benchmark/proof-v13.json`. Dataset:
+`runs/benchmark/dataset-holdout-v13.json`. Profiles:
+`runs/benchmark/taxonomy-profiles-v13.json`. Fetch log:
+`runs/benchmark/fetch-log-v13.json`. Rerun scoring from the saved
+dataset with `.venv/bin/python scripts/benchmark_v13.py`.

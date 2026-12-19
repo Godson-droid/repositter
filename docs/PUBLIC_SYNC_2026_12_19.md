@@ -16,11 +16,10 @@ with read back verification.
 Evidence: 646 collected tests, offline evidence verifier 28/28, live
 probes 108/108, nine visuals, hosted dashboard live, and one approved
 real write landed on 19 Dec 2026 on scratch issue 1. Findings remain
-22 numbered findings: 1 maintainer confirmed with merged fix, 4 filed
-upstream, 15 self reported with local artifacts, and 2 historical.
+22 numbered findings: 1 maintainer confirmed with merged fix, 5 filed
+upstream including F16 as issue 1304, 14 self reported with local artifacts, and 2 historical. F1 duplicates existing issue 1157 and was not filed again.
 
-Honest limits: no hosted Portal completion is claimed, findings
-confirmation depth trails the strongest rival builds, fresh holdout
+Honest limits: no hosted Portal completion is claimed. Three Portal completion classify attempts on 19 Dec 2026 were Gemini hedged wins with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. No hosted Portal success is claimed. Findings confirmation depth trails the strongest rival builds, fresh holdout
 generalisation and question recall are weak, external users are zero,
 and pricing is proposed and untested.
 
@@ -52,9 +51,7 @@ corrections, and can never execute a GitHub write.
 
 ## Findings
 
-F9 is maintainer confirmed with merged fix PR 815. Issues 1230, 1275,
-1280 and 1281 are filed upstream without maintainer confirmation of the
-remaining claims. Fifteen findings are self reported with local
+F9 is maintainer confirmed with merged fix PR 815. Issues 1230, 1275, 1280, 1281 and 1304 are filed upstream without maintainer confirmation of the remaining claims. Fourteen findings are self reported with local
 artifacts and two are historical. The confirmation matrix separates
 those states so no reader has to take the count on trust.
 
@@ -65,6 +62,8 @@ interchangeably. V2 reached 70.0 percent on the frozen expanded 90.
 V4 taxonomy reached 81.1 percent on that frozen set after amendment,
 while its fresh holdout was 48.5 percent. Later fresh holdouts and
 negative versions remain published, including weak question recall.
+V13 guard confirmation, preregistered before fetch, ran 160 fresh rows across 16 repositories with no organisation overlap: current v10 with the question intent guard scored 89 of 160 (55.6 percent) against legacy guard off 86 of 160, prior default 83 of 160 and keyword 82 of 160. Question hits held at 11 of 20 while question false positives fell from 22 to 17, paired discordant 3 to 0, so the preregistered decision rule confirms the guard. Absolute accuracy stays modest and feature recall is 41.8 percent, stated plainly.
+
 The v12 fresh repository deterministic holdout was preregistered before
 fetch and failed its decision rule: 21 rows yielded, signal accuracy
 38.1 percent against 42.9 percent keyword, primary question recall

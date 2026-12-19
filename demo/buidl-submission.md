@@ -84,7 +84,7 @@ Headline findings
 What I learned
 I learned that an agent real cost is the runtime hidden calls, not the tool calls I can see, so I log every model request. I learned that a success signal means nothing without a read back. And I learned that useful SDK feedback comes from building something real and writing down every surprise with a reproduction.
 
-V8 fresh guard confirmation neutral across 103 rows in 16 fresh repositories, guard never fired and remains unconfirmed.
+V8 fresh guard confirmation neutral across 103 rows in 16 fresh repositories, guard never fired and remained unconfirmed at that time. V13 guard confirmation, preregistered before fetch, ran 160 fresh rows across 16 repositories with no organisation overlap: current v10 with the question intent guard scored 89 of 160 (55.6 percent) against legacy guard off 86 of 160, prior default 83 of 160 and keyword 82 of 160. Question hits held at 11 of 20 while question false positives fell from 22 to 17, paired discordant 3 to 0, so the preregistered decision rule confirms the guard. Absolute accuracy stays modest and feature recall is 41.8 percent, stated plainly.
 
 Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md
 

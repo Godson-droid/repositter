@@ -32,7 +32,7 @@ behaviour. The two probe items are constructed and labelled
 constructed. The only write in the loop is a counted mock behind an
 exact approval string; real GitHub write calls are zero, and the real
 write pack is a dry run plan. A landed real write remains an open
-deduction, not a claim. The v8 guard remains unconfirmed. Nothing in
+deduction, not a claim. The v8 guard was neutral; v13 later confirmed the question intent guard. Nothing in
 this loop changes those two facts.
 
 ## The loop, stage by stage
@@ -111,7 +111,7 @@ the evidence offline.
 Stage cards carry the nine stage names with the numbers above and one
 rival gap line each. The honesty strip reads: Recorded Portal vote,
 labelled. Injected dissent and deadline exhibits, labelled. Real
-one approved real write landed 19 Dec 2026 on scratch issue 1, event 39928911846. Guard unconfirmed. Negatives published.
+one approved real write landed 19 Dec 2026 on scratch issue 1, event 39928911846. Guard confirmed on v13 fresh holdout. Negatives published.
 
 ## Video script segment, about 90 seconds
 

@@ -21,8 +21,8 @@ classify HTTP 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls
 ![Findings confirmation matrix](assets/findings-matrix.png)
 
 `assets/findings-matrix.png` — 22 numbered findings: 1 maintainer
-confirmed with merged fix, 4 filed upstream without maintainer
-confirmation (issues 1230, 1275, 1280, 1281), 15 self reported,
+confirmed with merged fix, 5 filed upstream without maintainer
+confirmation (issues 1230, 1275, 1280, 1281, 1304), 14 self reported,
 2 historical. Detail: docs/FINDINGS_CONFIRMATION_MATRIX.md.
 
 ![The closed loop](assets/closed-loop.png)

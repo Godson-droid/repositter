@@ -5,8 +5,8 @@ Hackathon #5 entry on the OpenMinion SDK. It has no Aevum contract,
 transaction or on chain activity, and none is claimed. The current
 demo video on every current surface is https://youtu.be/-1R9VBXWsZA.
 Proof state: 646 collected tests, evidence verifier 28/28, live
-probes 108/108, findings 1 maintainer confirmed merged, 4 filed
-upstream, 15 self reported, 2 historical. Zero external users, zero
+probes 108/108, findings 1 maintainer confirmed merged, 5 filed
+upstream, 14 self reported, 2 historical. Zero external users, zero
 revenue and zero GitHub stars at the 2026-12-19 check.
 
 ## Closed or materially narrowed
@@ -74,6 +74,6 @@ revenue and zero GitHub stars at the 2026-12-19 check.
 - Benchmark generalisation remains weak. The question guard has no
   fresh holdout confirmation.
 - Confirmed findings remain 1 maintainer confirmed merged against
-  4 filed, 15 self reported and 2 historical. Maintainer confirmation
+  5 filed, 14 self reported and 2 historical. Maintainer confirmation
   is external and cannot be closed locally.
 - Pricing is a hypothesis until a maintainer pays. Nobody has.

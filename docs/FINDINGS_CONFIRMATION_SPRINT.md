@@ -8,8 +8,8 @@ drafts without Godson seeing the exact text and approving that action.
 
 ## Status that must not move without external evidence
 
-22 numbered findings: 1 maintainer confirmed with merged fix, 4 filed
-upstream without maintainer confirmation of the remaining claims, 15 self
+22 numbered findings: 1 maintainer confirmed with merged fix, 5 filed
+upstream without maintainer confirmation of the remaining claims, 14 self
 reported with local artifacts, and 2 historical.
 
 Only F9 is confirmed and merged. Maintainer engagement, narrowing,
@@ -27,8 +27,8 @@ that way.
 | 4 | F4 telemetry response shape | Filed 1281, not confirmed | Maintainer field and emit site decision |
 | 5 | F8 internal request multiplication | Measurement self reported, stats proposal filed 1281 | Maintainer purpose aggregation decision |
 | 6 | F7 memory key canonicalization | Filed 1280, not confirmed | Maintainer documentation wording decision |
-| 7 | F1 bracketed IPv6 NO_PROXY | Self reported, not filed | Duplicate search, approval, then issue |
-| 8 | F16 silent no op success | Self reported | Design guidance ask only if approved |
+| 7 | F1 bracketed IPv6 NO_PROXY | Self reported, duplicate of issue 1157, not filed | No duplicate filing |
+| 8 | F16 silent no op success | Filed as issue 1304, not maintainer confirmed | Await maintainer review |
 | 9 | F20 false ok summary | Self reported, fixed RepoSitter side | No upstream defect claim without reframing |
 | 10 | F3 chunked relay empty response | Self reported | Isolate framing interaction before filing |
 | 11 | F5 typed output fragility | Self reported, narrowed | Maintainer appetite on retry semantics |

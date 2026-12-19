@@ -17,8 +17,8 @@ checked facts.
 RepoSitter position, exactly as evidenced in
 `docs/FINDINGS_CONFIRMATION_MATRIX.md`: 22 numbered findings, 1
 maintainer confirmed with merged fix (F9, issue 805, pull request
-815), 4 filed upstream without maintainer confirmation of the remaining
-claims (issues 1230, 1275, 1280 and 1281), 15 self reported with local
+815), 5 filed upstream without maintainer confirmation of the remaining
+claims (issues 1230, 1275, 1280, 1281 and 1304), 14 self reported with local
 artifacts, 2 historical.
 
 On confirmed count alone RepoSitter trails Quorum. The moat is not

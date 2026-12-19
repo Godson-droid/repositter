@@ -115,8 +115,8 @@ verified by mock read back. Raw GitHub request calls stayed zero,
 FINDINGS.md; issue 805 was filed upstream, maintainer confirmed, and fix PR 815 merged 2026-11-27 (488cfff), with a maintainer confirmed table in FINDINGS.md.
 Findings confirmation is separated in
 `docs/FINDINGS_CONFIRMATION_MATRIX.md`: 1 maintainer confirmed with
-merged fix, 4 filed upstream without maintainer confirmation
-(issues 1230, 1275, 1280 and 1281), 15 self reported with local
+merged fix, 5 filed upstream without maintainer confirmation
+(issues 1230, 1275, 1280, 1281 and 1304), 14 self reported with local
 artifacts, and 2 historical. Portal and Gemma proof attempts (F21,
 `runs/run-0127-portal-probe/proof.json`; the unauthenticated part is
 reproducible with `scripts/portal_probe.py`): public health returned

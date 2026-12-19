@@ -76,8 +76,8 @@ pay, accuracy on a repository whose taxonomy was not in the
 benchmark, and behaviour under a queue far larger than the
 25 item scans recorded so far. The findings record is also stated
 at its real strength: 22 numbered findings, 1 maintainer confirmed
-with merged fix, 4 filed upstream without maintainer confirmation,
-15 self reported, 2 historical
+with merged fix, 5 filed upstream without maintainer confirmation,
+14 self reported, 2 historical
 (docs/FINDINGS_CONFIRMATION_MATRIX.md).
 
 ## External maintainer pilot: 15 minute trial
