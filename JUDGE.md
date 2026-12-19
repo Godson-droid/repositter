@@ -1,6 +1,6 @@
 # Judge quickstart
 
-Three minutes, no author machine and no GitHub write.
+Three minutes, no author machine and no GitHub write. Update clip: https://youtu.be/hotC7YjhW4I
 
 ## Decision evidence first
 
