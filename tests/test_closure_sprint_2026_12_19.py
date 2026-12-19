@@ -318,7 +318,7 @@ def test_external_drafts_stay_approval_gated_and_honest():
     assert "It sends nothing" in sprint
     assert "without Godson seeing the exact text" in sprint
     assert "Only F9 is confirmed and merged" in sprint
-    assert "Two external user runs" in pilot.lower()
+    assert "two external user runs" in pilot.lower()
     assert "Alex Chernysh is not counted as a user" in pilot
     assert "Nothing below has been sent" in pilot
     assert "Pricing is proposed and" in pilot
