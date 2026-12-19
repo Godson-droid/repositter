@@ -7,7 +7,7 @@ approval gate holding a GitHub write. Target length about 3 minutes.
 Current published demo (18 December 2026): https://youtu.be/-1R9VBXWsZA
 Final demo video, current on every surface: https://youtu.be/-1R9VBXWsZA
 (2 minutes 31 seconds, captioned). Current proof state shown by the
-repo: SDK `openminion==0.1.27`, 643 collected tests from 362 test functions passing, 22 numbered findings
+repo: SDK `openminion==0.1.27`, 646 collected tests from 365 test functions passing, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write in that artifact
 (`runs/run-0127-propose-resume-proof/`), plus one approved real write landed 19 Dec 2026 on scratch issue 1 (docs/REAL_WRITE_LANDED.md), offline evidence verifier with

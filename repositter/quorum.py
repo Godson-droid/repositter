@@ -55,9 +55,12 @@ class RouterVote:
     completion_tokens: int = 0
     error: str | None = None
     report: dict | None = None
+    attempts: list = field(default_factory=list)
+    status: int | None = None
+    request_id: str | None = None
 
     def public(self) -> dict:
-        return {
+        out = {
             "router": self.router, "model": self.model, "ok": self.ok,
             "category": self.category, "priority": self.priority,
             "seconds": self.seconds, "completion_id": self.completion_id,
@@ -65,6 +68,13 @@ class RouterVote:
             "completion_tokens": self.completion_tokens,
             "error": self.error,
         }
+        if self.attempts:
+            out["attempts"] = self.attempts
+        if self.status is not None:
+            out["status"] = self.status
+        if self.request_id is not None:
+            out["request_id"] = self.request_id
+        return out
 
 
 @dataclass
@@ -106,12 +116,19 @@ def _portal_vote(item, repo_slug, classifier=None, timeout_seconds=None) -> Rout
             category=result.report.category, priority=result.report.priority,
             seconds=round(time.monotonic() - started, 3),
             completion_id=result.completion_id,
-            report=result.report.model_dump())
+            report=result.report.model_dump(),
+            attempts=result.attempts,
+            status=200,
+            request_id=(result.attempts[-1].get("request_id")
+                        if result.attempts else None))
     except Exception as exc:
         return RouterVote(
             router="portal-gemma", model="gemma4", ok=False,
             seconds=round(time.monotonic() - started, 3),
-            error=f"{type(exc).__name__}: {exc}"[:200])
+            error=f"{type(exc).__name__}: {exc}"[:200],
+            attempts=getattr(exc, "attempts", []) or [],
+            status=getattr(exc, "status", None),
+            request_id=getattr(exc, "request_id", None))
 
 
 def _provider_vote(router, provider, model, item, repo_slug, classifier=None,

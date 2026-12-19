@@ -67,7 +67,7 @@ def test_readme_first_screen_carries_judge_decision_evidence():
         "No hosted Portal completion is claimed",
         "Zero external users",
         "Pricing is untested",
-        "643 collected tests",
+        "646 collected tests",
         "verifier 28/28",
         "live probes 108/108",
     ):
@@ -268,7 +268,7 @@ def test_portal_retry_skips_when_retry_after_consumes_budget():
             repo_slug="o/r",
         )
     assert calls["n"] == 1
-    assert "Retry-After leaves less than 10 seconds" in (
+    assert "Retry-After leaves less than 25 seconds" in (
         caught.value.attempts[0]["retry_skipped_reason"]
     )
 
@@ -303,3 +303,54 @@ def test_external_drafts_stay_approval_gated_and_honest():
     assert "zero external users" in pilot.lower()
     assert "Nothing below has been sent" in pilot
     assert "Pricing is proposed and" in pilot
+
+
+def test_quorum_portal_wait_uses_long_grace():
+    from repositter.endpoint import quorum_item
+    from repositter.quorum import RouterVote
+
+    def slow_portal(item, repo_slug, timeout_seconds=None):
+        time.sleep(0.3)
+        return RouterVote(router="portal-gemma", model="gemma4", ok=True,
+                          category="bug", seconds=0.3,
+                          completion_id="chatcmpl-q",
+                          attempts=[{"status": 200, "request_id": "req-q"}],
+                          status=200, request_id="req-q")
+
+    def fast_gemini(item, repo_slug, timeout_seconds=None):
+        return RouterVote(router="gemini", model="gemini", ok=True,
+                          category="bug", seconds=0.01)
+
+    out = quorum_item(
+        ITEM, "o/r", deadline_seconds=2, env={},
+        routers=[("portal-gemma", slow_portal), ("gemini", fast_gemini)],
+        prefer_portal_completion=True)
+    assert out["portal_completion_requested"] is True
+    assert out["quorum_grace_seconds"] == 70.0
+    portal_vote = [v for v in out["votes"] if v["router"] == "portal-gemma"][0]
+    assert portal_vote["ok"] is True
+    assert portal_vote["completion_id"] == "chatcmpl-q"
+    assert portal_vote["attempts"][0]["request_id"] == "req-q"
+
+
+def test_portal_retry_gate_needs_useful_budget():
+    calls = {"n": 0}
+
+    def opener(request, timeout):
+        calls["n"] += 1
+        raise urllib.error.HTTPError(
+            request.full_url, 503, "capacity", {"Retry-After": "7"},
+            io.BytesIO(b'{"error":{"code":"router_capacity_full"}}'))
+
+    classifier = PortalGemmaClassifier(
+        api_key="test-key", opener=opener, sleep=lambda s: None,
+        deadline_seconds=20)
+    with pytest.raises(Exception):
+        classifier.classify(instructions="Classify", item=ITEM, repo_slug="o/r")
+    assert calls["n"] == 1
+
+
+def test_health_exposes_portal_evidence_registry():
+    health = health_payload(EndpointConfig.from_env({}))
+    assert "last_portal_outcome" in health
+    assert "in memory" in health["portal_evidence_registry"]

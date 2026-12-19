@@ -338,7 +338,7 @@ class PortalGemmaClassifier:
                 if (transient and not transient_retried
                         and len(attempts) < 3
                         and (remaining is None
-                             or remaining > retry_wait + 10.0)):
+                             or remaining > retry_wait + 25.0)):
                     transient_retried = True
                     attempt["transient_retry"] = True
                     attempt["retry_wait_seconds"] = round(retry_wait, 3)
@@ -348,7 +348,7 @@ class PortalGemmaClassifier:
                     continue
                 if transient and isinstance(retry_after, (int, float)):
                     attempt["retry_skipped_reason"] = (
-                        "Retry-After leaves less than 10 seconds of "
+                        "Retry-After leaves less than 25 seconds of "
                         "useful Portal budget inside the caller deadline")
                 raise
             content, finish_reason = _content_of(payload)
@@ -378,8 +378,15 @@ class PortalGemmaClassifier:
                 "Portal reply had no usable JSON "
                 f"(finish_reason={finish_reason}, content_chars={len(content)})",
                 attempts=attempts)
-            if not budget_raised and len(attempts) < 3:
+            remaining = (self._deadline_at - time.time()
+                         if self._deadline_at is not None else None)
+            if (not budget_raised and len(attempts) < 3
+                    and (remaining is None or remaining >= 30.0)):
                 budget_raised = True
                 queue.append(RETRY_MAX_TOKENS)
+            elif not budget_raised:
+                attempt["retry_skipped_reason"] = (
+                    "empty reasoning retry needs at least 30 seconds "
+                    "of caller deadline remaining")
         assert last_error is not None
         raise last_error

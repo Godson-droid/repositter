@@ -17,14 +17,14 @@
     },
     "evidence_verifier_x3": {
       "ok": true,
-      "seconds": 2.64,
+      "seconds": 2.76,
       "runs": 3,
       "identical": true,
       "last_line": "28/28 evidence checks passed"
     },
     "scenario_matrix": {
       "ok": true,
-      "seconds": 0.51,
+      "seconds": 0.32,
       "command": "scripts/scenario_matrix.py",
       "tail": [
         "PASS schema_invalid_fallback -> fallback",
@@ -44,15 +44,15 @@
     },
     "pytest": {
       "ok": true,
-      "seconds": 37.33,
+      "seconds": 37.7,
       "command": "-m pytest -q",
       "tail": [
         "........................................................................ [ 89%]",
-        "...................................................................      [100%]",
-        "643 passed in 35.18s"
+        "......................................................................   [100%]",
+        "646 passed in 35.99s"
       ]
     }
   },
   "ok": true,
-  "total_seconds": 40.55
+  "total_seconds": 40.86
 }

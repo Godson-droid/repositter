@@ -73,6 +73,9 @@ SECRET_ENV_NAMES = tuple(PROVIDER_ENV.values())
 # the same gateway capacity; queued callers get a bounded wait and the
 # wait is recorded in the attempt ledger.
 _PORTAL_CLASSIFY_SEMAPHORE = threading.BoundedSemaphore(1)
+_PORTAL_EVIDENCE_LOCK = threading.Lock()
+_PORTAL_EVIDENCE = []
+_PORTAL_IN_FLIGHT = 0
 
 
 class EndpointError(RuntimeError):
@@ -368,6 +371,33 @@ def _portal_key_present(env):
         return portal_key_present()
 
 
+def _record_portal_outcome(attempt, payload):
+    """Bounded in memory evidence registry for Portal finishes.
+
+    A late Portal finish after a hedged winner is recorded here and
+    exposed through health as last_portal_outcome. It is never
+    rewritten into the verdict that already returned.
+    """
+    global _PORTAL_IN_FLIGHT
+    entry = {
+        "route": "portal-gemma",
+        "ok": bool(attempt.get("ok")),
+        "status": attempt.get("status"),
+        "error_code": attempt.get("error_code"),
+        "seconds": attempt.get("seconds"),
+        "queue_wait_seconds": attempt.get("queue_wait_seconds"),
+        "completion_id": (payload or {}).get("completion_id")
+        or attempt.get("completion_id"),
+        "category": ((payload or {}).get("report") or {}).get("category"),
+        "attempts": attempt.get("attempts", []),
+        "recorded_at": round(time.time(), 3),
+        "counted_in_verdict": bool(attempt.get("ok")),
+    }
+    with _PORTAL_EVIDENCE_LOCK:
+        _PORTAL_EVIDENCE.append(entry)
+        del _PORTAL_EVIDENCE[:-50]
+
+
 def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                   deadline_seconds=None, env=None, providers=None,
                   provider_timeout_seconds=None, demo_fallback=True,
@@ -503,6 +533,8 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 started_at[index] - started, 3)
             attempt["finished_after_seconds"] = round(
                 time.monotonic() - started, 3)
+            if name == "portal-gemma":
+                _record_portal_outcome(attempt, payload)
             results.put((index, payload, attempt))
 
         threading.Thread(
@@ -644,7 +676,8 @@ def demo_quorum(item, repo_slug="unknown/unknown"):
 
 
 def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
-                env=None, routers=None, demo_fallback=True, config=None):
+                env=None, routers=None, demo_fallback=True, config=None,
+                prefer_portal_completion=False):
     """Quorum over configured routers only, bounded by a deadline.
 
     With no router key configured, returns the clearly labelled demo
@@ -672,7 +705,8 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
     try:
         result = quorum_classify(
             item, repo_slug, routers=routers, deadline_seconds=deadline,
-            grace_seconds=(config.quorum_grace_seconds
+            grace_seconds=(70.0 if prefer_portal_completion else
+                           config.quorum_grace_seconds
                            if config is not None else None))
     except RuntimeError as exc:
         raise EndpointError(
@@ -685,6 +719,10 @@ def quorum_item(item, repo_slug="unknown/unknown", deadline_seconds=None,
     return {"ok": True, "live": True, "demo": False, "mode": "live",
             "route": "quorum",
             "deadline_seconds": deadline,
+            "portal_completion_requested": bool(prefer_portal_completion),
+            "quorum_grace_seconds": (70.0 if prefer_portal_completion else
+                                     config.quorum_grace_seconds
+                                     if config is not None else 15.0),
             "routers_configured": [name for name, _ in routers],
             **scrub_secrets(result.public(), env)}
 
@@ -957,6 +995,9 @@ def health_payload(config: EndpointConfig) -> dict:
             "max_concurrent": config.max_concurrent,
             "max_body_bytes": config.max_body_bytes,
         },
+        "last_portal_outcome": (_PORTAL_EVIDENCE[-1]
+                                if _PORTAL_EVIDENCE else None),
+        "portal_evidence_registry": "in memory, last 50, lost on restart",
         "demo_fallback": config.demo_fallback,
         "keys_in_browser": False,
         "github_writes": "never from this endpoint; approval gate only",
@@ -1117,11 +1158,12 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
             demo_fallback=config.demo_fallback, config=config,
             prefer_portal_completion=prefer_portal_completion)
 
-    def default_quorum(item, repo):
+    def default_quorum(item, repo, prefer_portal_completion=False):
         return quorum_item(
             item, repo, deadline_seconds=config.quorum_deadline_seconds,
             env=config.env, demo_fallback=config.demo_fallback,
-            config=config)
+            config=config,
+            prefer_portal_completion=prefer_portal_completion)
 
     def default_chat(message, history):
         return hosted_chat(message, history, config=config)
@@ -1409,16 +1451,18 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                     if not isinstance(prefer_portal_completion, bool):
                         raise _invalid(
                             "Field prefer_portal_completion must be a boolean.")
-                    if path == "/quorum" and prefer_portal_completion:
-                        raise _invalid(
-                            "Field prefer_portal_completion is only valid "
-                            "for /classify.")
                     route_deadline = (
                         config.quorum_deadline_seconds
                         if path == "/quorum"
                         else config.classify_deadline_seconds)
                     if path == "/quorum":
-                        call = lambda: quorum_fn(item, repo)
+                        if "prefer_portal_completion" in inspect.signature(
+                                quorum_fn).parameters:
+                            call = lambda: quorum_fn(
+                                item, repo,
+                                prefer_portal_completion=prefer_portal_completion)
+                        else:
+                            call = lambda: quorum_fn(item, repo)
                     elif "prefer_portal_completion" in inspect.signature(
                             classify_fn).parameters:
                         call = lambda: classify_fn(

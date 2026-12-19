@@ -13,7 +13,7 @@ memory, classifies new items into typed reports, preserves provider
 dissent, and holds every GitHub write behind explicit human approval
 with read back verification.
 
-Evidence: 643 collected tests, offline evidence verifier 28/28, live
+Evidence: 646 collected tests, offline evidence verifier 28/28, live
 probes 108/108, nine visuals, hosted dashboard live, and one approved
 real write landed on 19 Dec 2026 on scratch issue 1. Findings remain
 22 numbered findings: 1 maintainer confirmed with merged fix, 4 filed

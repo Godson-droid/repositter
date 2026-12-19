@@ -17,7 +17,7 @@ attempt was recorded hedged out, not as Portal success or dissent.
 `POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned
 200 live in hosted smoke, with fallback attribution preserved where
 Gemini carried the verdict. Portal inference success is not claimed
-from that smoke. Proof state: 643 collected tests, evidence verifier
+from that smoke. Proof state: 646 collected tests, evidence verifier
 28/28, live probes 108/108, CI green. Local
 proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
@@ -192,3 +192,16 @@ No hosted Portal completion is claimed by this code change. The claim
 changes only after a live deployed completion mode call returns
 `winner_route: portal-gemma` with a completion identifier and attempt
 ledger that can be read back.
+
+
+Quorum Portal wait mode uses the same `prefer_portal_completion: true`
+flag on `POST /quorum`: grace becomes 70 seconds after the first
+answered vote inside the 90 second ceiling, while chat keeps the
+15 second grace. Portal quorum votes now carry attempts, status and
+request identifier. Classify Portal finishes are recorded in a bounded
+in memory evidence registry exposed through health as
+`last_portal_outcome`; a late finish is evidence, never a rewritten
+verdict. Transient Portal retry now needs more than Retry-After plus
+25 seconds of caller budget, and empty reasoning retry needs at least
+30 seconds remaining, so doomed orphan retries do not consume Portal
+capacity.
