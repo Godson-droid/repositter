@@ -32,8 +32,8 @@ def font(path: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 CARDS = [
-    ("634", TEAL, "collected tests passing",
-     ["from 353 test functions, tests/",
+    ("643", TEAL, "collected tests passing",
+     ["from 362 test functions, tests/",
       "no network, model or GitHub write"]),
     ("28 / 28", TEAL, "offline evidence verifier",
      ["headline claims checked offline",

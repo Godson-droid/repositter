@@ -1,0 +1,310 @@
+[
+  {
+    "repo": "encode/starlette",
+    "truth": "bug",
+    "label": "bug",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "truth": "feature",
+    "label": "feature",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "truth": "docs",
+    "label": "docs",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "truth": "question",
+    "label": "question",
+    "status": 422,
+    "returned": 0
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "docs",
+    "label": "docs",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "docs",
+    "label": "docs",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 50
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "docs",
+    "label": "docs",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "kubernetes/minikube",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "docs",
+    "label": "docs",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "grafana/loki",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 7
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "bug",
+    "label": "bug",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "feature",
+    "label": "enhancement",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "feature",
+    "label": "feature",
+    "status": 200,
+    "returned": 0
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "docs",
+    "label": "documentation",
+    "status": 200,
+    "returned": 10
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "question",
+    "label": "question",
+    "status": 200,
+    "returned": 0
+  }
+]

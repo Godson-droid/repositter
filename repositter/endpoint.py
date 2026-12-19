@@ -27,6 +27,7 @@ surrogate can never be used by a hosted deployment.
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import mimetypes
 import os
@@ -67,6 +68,11 @@ QUORUM_ORDER = ["portal-gemma", "gemini", "groq"]
 DEFAULT_CORS_ORIGINS = ("https://godson-droid.github.io",)
 API_ROUTES = ("/classify", "/quorum", "/chat", "/demo/closed-loop")
 SECRET_ENV_NAMES = tuple(PROVIDER_ENV.values())
+# Portal capacity is the scarce resource. One in flight Portal classify
+# per process prevents judge clicks from competing with each other for
+# the same gateway capacity; queued callers get a bounded wait and the
+# wait is recorded in the attempt ledger.
+_PORTAL_CLASSIFY_SEMAPHORE = threading.BoundedSemaphore(1)
 
 
 class EndpointError(RuntimeError):
@@ -134,6 +140,9 @@ class EndpointConfig:
     allow_localhost_origins: bool = True
     provider_timeout_seconds: float = 75.0
     classify_hedge_delay_seconds: float = 5.0
+    portal_completion_hedge_delay_seconds: float = 65.0
+    portal_queue_wait_seconds: float = 20.0
+    model_queue_wait_seconds: float = 2.0
     demo_fallback: bool = True
     providers: tuple | None = None
     demo_mode: bool = False
@@ -197,6 +206,13 @@ class EndpointConfig:
                 env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 75, 5, 90),
             classify_hedge_delay_seconds=_env_float(
                 env, "REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS", 5, 0, 60),
+            portal_completion_hedge_delay_seconds=_env_float(
+                env, "REPOSSITTER_PORTAL_COMPLETION_HEDGE_DELAY_SECONDS",
+                65, 0, 80),
+            portal_queue_wait_seconds=_env_float(
+                env, "REPOSSITTER_PORTAL_QUEUE_WAIT_SECONDS", 20, 0, 80),
+            model_queue_wait_seconds=_env_float(
+                env, "REPOSSITTER_MODEL_QUEUE_WAIT_SECONDS", 2, 0, 30),
             demo_fallback=str(_env_get(
                 env, "REPOSSITTER_DEMO_FALLBACK")).strip().lower()
             not in ("0", "false", "no"),
@@ -355,7 +371,9 @@ def _portal_key_present(env):
 def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                   deadline_seconds=None, env=None, providers=None,
                   provider_timeout_seconds=None, demo_fallback=True,
-                  config=None, hedge_delay_seconds=None):
+                  config=None, hedge_delay_seconds=None,
+                  prefer_portal_completion=False,
+                  portal_queue_wait_seconds=None):
     """Hedged classify: Portal first, fallback staggered, first win.
 
     Portal starts at once. Each later provider starts after the hedge
@@ -372,6 +390,10 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
         hedge_delay_seconds = (config.classify_hedge_delay_seconds
                                if hedge_delay_seconds is None
                                else hedge_delay_seconds)
+        if prefer_portal_completion and hedge_delay_seconds == config.classify_hedge_delay_seconds:
+            hedge_delay_seconds = config.portal_completion_hedge_delay_seconds
+        if portal_queue_wait_seconds is None:
+            portal_queue_wait_seconds = config.portal_queue_wait_seconds
         demo_fallback = demo_fallback and config.demo_fallback
         if (config.demo and portal is None and groq is None
                 and providers is None):
@@ -382,6 +404,15 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
     deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
     hedge_delay = max(0.0, float(
         5.0 if hedge_delay_seconds is None else hedge_delay_seconds))
+    if prefer_portal_completion:
+        # Recorded Portal legs took 17 to 64 seconds. Completion mode
+        # waits long enough for that range, while reserving the final
+        # slice of the 90 second ceiling for a fallback verdict.
+        completion_hedge = min(65.0, deadline - 10.0) if deadline > 20 else deadline * 0.75
+        hedge_delay = max(hedge_delay, max(0.0, completion_hedge))
+    portal_queue_wait = max(0.0, float(
+        20.0 if portal_queue_wait_seconds is None
+        else portal_queue_wait_seconds))
     started = time.monotonic()
     if providers is not None:
         chain = list(providers)
@@ -420,7 +451,31 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
         pending.add(index)
 
         def worker():
+            portal_slot = False
+            queue_waited = 0.0
             try:
+                if name == "portal-gemma":
+                    queue_started = time.monotonic()
+                    remaining = deadline - (queue_started - started)
+                    wait_budget = max(0.0, min(
+                        portal_queue_wait, remaining - 1.0))
+                    portal_slot = _PORTAL_CLASSIFY_SEMAPHORE.acquire(
+                        timeout=wait_budget)
+                    queue_waited = time.monotonic() - queue_started
+                    if not portal_slot:
+                        payload = None
+                        attempt = {
+                            "route": name,
+                            "model": PROVIDER_MODELS.get(name, ""),
+                            "ok": False, "status": 503,
+                            "error_code": "portal_queue_timeout",
+                            "queue_wait_seconds": round(queue_waited, 3),
+                            "seconds": round(queue_waited, 3),
+                            "error": ("Portal classify queue wait exceeded; "
+                                      "another Portal request was already "
+                                      "in flight")}
+                        results.put((index, payload, attempt))
+                        return
                 remaining = deadline - (time.monotonic() - started)
                 clf = classifier or _provider_classifier(
                     name, max(0.1, remaining),
@@ -428,6 +483,8 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                         provider_timeout_seconds or 75.0))
                 payload, attempt = _run_provider(
                     name, clf, item, repo_slug, env)
+                if name == "portal-gemma":
+                    attempt["queue_wait_seconds"] = round(queue_waited, 3)
             except Exception as exc:  # construction failure is an attempt
                 payload = None
                 attempt = {
@@ -437,6 +494,15 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                     "seconds": round(
                         time.monotonic() - started_at[index], 3),
                     "error": _safe_error(exc, env)}
+                if name == "portal-gemma":
+                    attempt["queue_wait_seconds"] = round(queue_waited, 3)
+            finally:
+                if portal_slot:
+                    _PORTAL_CLASSIFY_SEMAPHORE.release()
+            attempt["started_after_seconds"] = round(
+                started_at[index] - started, 3)
+            attempt["finished_after_seconds"] = round(
+                time.monotonic() - started, 3)
             results.put((index, payload, attempt))
 
         threading.Thread(
@@ -448,6 +514,8 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
         return {"route": name, "model": PROVIDER_MODELS.get(name, ""),
                 "ok": False, "status": None,
                 "seconds": round(time.monotonic() - started_at[index], 3),
+                "started_after_seconds": round(started_at[index] - started, 3),
+                "finished_after_seconds": round(time.monotonic() - started, 3),
                 "error": reason, "hedged_out": True}
 
     launch(0)
@@ -496,6 +564,9 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
                 "hedged": len(chain) > 1,
                 "hedge_delay_seconds": hedge_delay,
                 "winner_route": chain[index][0],
+                "portal_completion_requested": bool(prefer_portal_completion),
+                "portal_completion_achieved": chain[index][0] == "portal-gemma",
+                "attempt_ledger_version": 2,
                 "fallback_used": index > 0,
                 "fallback_from": [a for a in attempts[:index]
                                   if a and not a["ok"]],
@@ -876,6 +947,11 @@ def health_payload(config: EndpointConfig) -> dict:
             "chat_deadline_seconds": config.chat_deadline_seconds,
             "classify_hedge_delay_seconds":
                 config.classify_hedge_delay_seconds,
+            "portal_completion_hedge_delay_seconds":
+                config.portal_completion_hedge_delay_seconds,
+            "portal_queue_wait_seconds": config.portal_queue_wait_seconds,
+            "portal_max_concurrent": 1,
+            "model_queue_wait_seconds": config.model_queue_wait_seconds,
             "rate_limit_per_minute": config.rate_limit_per_minute,
             "chat_rate_limit_per_minute": config.chat_rate_limit_per_minute,
             "max_concurrent": config.max_concurrent,
@@ -1033,12 +1109,13 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
     limiter = RateLimiter()
     semaphore = threading.BoundedSemaphore(config.max_concurrent)
 
-    def default_classify(item, repo):
+    def default_classify(item, repo, prefer_portal_completion=False):
         return classify_item(
             item, repo, deadline_seconds=config.classify_deadline_seconds,
             env=config.env,
             provider_timeout_seconds=config.provider_timeout_seconds,
-            demo_fallback=config.demo_fallback, config=config)
+            demo_fallback=config.demo_fallback, config=config,
+            prefer_portal_completion=prefer_portal_completion)
 
     def default_quorum(item, repo):
         return quorum_item(
@@ -1172,7 +1249,7 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
             self._rate_limit("model-global",
                              config.global_rate_limit_per_minute,
                              client="all")
-            if not semaphore.acquire(timeout=0.25):
+            if not semaphore.acquire(timeout=config.model_queue_wait_seconds):
                 raise EndpointError(
                     503, "busy",
                     "All live classify slots are busy. Retry shortly; "
@@ -1327,13 +1404,30 @@ def make_handler(classify_fn=None, quorum_fn=None, chat_fn=None, config=None):
                             95.0, config.quorum_deadline_seconds + 5),
                         route="closed-loop")
                 else:
-                    fn = quorum_fn if path == "/quorum" else classify_fn
+                    prefer_portal_completion = payload.get(
+                        "prefer_portal_completion", False)
+                    if not isinstance(prefer_portal_completion, bool):
+                        raise _invalid(
+                            "Field prefer_portal_completion must be a boolean.")
+                    if path == "/quorum" and prefer_portal_completion:
+                        raise _invalid(
+                            "Field prefer_portal_completion is only valid "
+                            "for /classify.")
                     route_deadline = (
                         config.quorum_deadline_seconds
                         if path == "/quorum"
                         else config.classify_deadline_seconds)
+                    if path == "/quorum":
+                        call = lambda: quorum_fn(item, repo)
+                    elif "prefer_portal_completion" in inspect.signature(
+                            classify_fn).parameters:
+                        call = lambda: classify_fn(
+                            item, repo,
+                            prefer_portal_completion=prefer_portal_completion)
+                    else:
+                        call = lambda: classify_fn(item, repo)
                     result = self._model_work(
-                        lambda: fn(item, repo),
+                        call,
                         hard_deadline_seconds=min(
                             91.0, route_deadline + 1),
                         route=path.lstrip("/"))

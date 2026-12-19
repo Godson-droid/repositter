@@ -7,8 +7,8 @@ Usage:
 
 Environment note: this sandbox exports NO_PROXY entries with bracketed
 IPv6 addresses that break httpx proxy parsing inside OpenMinion, so the
-proxy bypass list is normalized to a clean value before anything imports
-the SDK. Outbound traffic still goes through the proxy variables; only
+only bracketed entries are removed before anything imports
+the SDK, preserving other operator supplied bypass entries. Outbound traffic still goes through the proxy variables; only
 the bypass list is cleaned, and localhost must be on it so the agent can
 reach the loopback relay.
 """
@@ -17,8 +17,9 @@ from __future__ import annotations
 
 import os
 
-os.environ["NO_PROXY"] = "localhost,127.0.0.1"
-os.environ["no_proxy"] = "localhost,127.0.0.1"
+from repositter.proxy_env import normalize_proxy_environment
+
+normalize_proxy_environment(os.environ)
 
 import argparse  # noqa: E402
 import json  # noqa: E402

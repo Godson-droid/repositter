@@ -1,0 +1,409 @@
+[
+  {
+    "repo": "pallets/click",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "prompt"
+    ],
+    "url": "https://github.com/pallets/click/issues/3886",
+    "item": {
+      "number": 3886,
+      "kind": "issue",
+      "title": "Prevent Click from terminating when less is interrupted",
+      "body_excerpt": "Today, if I stream output to `less` from Click, I can enter follow mode (`F`):\n> ```\n>        F      Scroll  forward,  and  keep  trying to read when the end of file is reached.  Normally this command would be used when already at the end of the file.  It is a way to monitor the\n>               tail of a file which is growing while it is being viewed.  (The behavior is similar to the \"tail -f\" command.)  To stop waiting for more data, enter the interrupt character (usu\u2010\n>               ally ^C).  On some systems you can also use ^X.\n> ```\n\nAs described, SIGINT is used to exit that mode... That kills Click, though (i.e. no more output is produced)!\nThis behavior appears to be intentional, but there does not appear to be a way to have output continue.\nIf we were to suppress background interrupts, I could still get Click to terminate by exiting the pager.\n\nIs this something the project would entertain (i.e. adding SIGINT isolation during paging), perhaps behind a flag if both behaviors are desirable?",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-14T21:10:41Z",
+      "comments": 4
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "shell completion"
+    ],
+    "url": "https://github.com/pallets/click/issues/3135",
+    "item": {
+      "number": 3135,
+      "kind": "issue",
+      "title": "Add support for partial shell completion options like in Path",
+      "body_excerpt": "When tab completing a path on the shell, the options only display a part and ommit the prefix path, making it much easier to read. I.e. completing \"/home/user\" will offer\n\n`Documents    Downloads    Pictures`\n\nrather than\n\n`/home/user/Documents    /home/user/Downloads    /home/user/Pictures`\n\nWhile click already supports this for paths, it would be nice if a similar feature would be implemented for custom parameters (i.e. comma separated values).\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-11-04T10:56:19Z",
+      "comments": 5
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "truth": "docs",
+    "maintainer_labels": [
+      "docs",
+      "tests",
+      "rejected ai"
+    ],
+    "url": "https://github.com/pallets/click/issues/3766",
+    "item": {
+      "number": 3766,
+      "kind": "issue",
+      "title": "docs/contributing.md describes .github/workflows/test-flask.yaml, which was removed in 97b300c",
+      "body_excerpt": "`docs/contributing.md` (line 28) tells contributors:\r\n\r\n> -   A CI workflow (`.github/workflows/test-flask.yaml`) runs Flask's test suite to catch downstream regressions.\r\n\r\nThat workflow no longer exists. It was removed in 97b300c (\"add zizmor to scan workflows\", 2026-04-03); the same commit modified `lock.yaml`, `pre-commit.yaml`, `publish.yaml` and `tests.yaml` and added `zizmor.yaml`, but `test-flask.yaml` was deleted rather than updated, and the commit message doesn't mention it. The current workflow set is `lock`, `nightly`, `pre-commit`, `publish`, `tests`, `zizmor`, and none of them run Flask's suite as far as I can see.\r\n\r\nSo the docs describe a downstream safety net that isn't running. Two different fixes depending on intent, which is why I'm asking rather than sending a patch:\r\n\r\n- **If dropping it was deliberate**: happy to open a PR removing that bullet from `docs/contributing.md`.\r\n- **If it was collateral** in the zizmor pass, then the Flask downstream regression check has been off since April and the docs are the only thing that noticed.\r\n\r\nFound this with a tool I'm building that verifies documentation claims against the repository and its git history; the \"documen",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-08-14T20:30:37Z",
+      "comments": 5
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/39577",
+    "item": {
+      "number": 39577,
+      "kind": "issue",
+      "title": "one() marks the entire returned value as sensitive when only a nested attribute is sensitive",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform v1.17.2\non darwin_arm64\n```\n\n### Terraform Configuration Files\n\n```terraform\nlocals {\n  items = [{\n    secret = sensitive(\"shh\")\n    public = \"hello\"\n  }]\n}\n\noutput \"via_one\" {\n  value = one(local.items).public\n}\n\noutput \"via_index\" {\n  value = local.items[0].public\n}\n```\n\n### Debug Output\n\nNot applicable: the error is deterministic and shown in \"Actual Behavior\".\n\n\n### Expected Behavior\n\n`one(list)` should return the same value as `list[0] `(or `null` for an empty list), with the same marks. Only `secret` is sensitive, so `one(local.items).public` should be usable in a non-sensitive output, exactly like `local.items[0].public`.\n\n### Actual Behavior\n\n`one() `marks the whole returned object as sensitive, so `.public` is sensitive too. The `via_one` output is rejected, while `via_index` is accepted:\n```\nError: Output refers to sensitive values\n\n  on main.tf line 8:\n   8: output \"via_one\" {\n\nTo reduce the risk of accidentally exporting sensitive data that was intended\nto be only internal, Terraform requires that any root module output\ncontaining sensitive data be explicitly marked as sensitive, to confirm your\nintent.\n```\n\n### Steps to Reprodu",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-23T16:55:29Z",
+      "comments": 0
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/39589",
+    "item": {
+      "number": 39589,
+      "kind": "issue",
+      "title": "state migrate: panic (unsupported view type: none) on invalid CLI flag",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform v1.18.0-dev\non darwin_arm64\n(built with -ldflags=\"-X 'main.experimentsAllowed=yes'\")\n```\n\n### Terraform Configuration Files\n\n```terraform\n# No configuration files required\n```\n\n### Debug Output\n\n```text\n!!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nTerraform crashed! This is always indicative of a bug within Terraform.\nPlease report the crash with Terraform[1] so that we can fix this.\n\nWhen reporting bugs, please include your terraform version, the stack trace\nshown below, and any additional information which may help replicate the issue.\n\n[1]: https://github.com/hashicorp/terraform/issues\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\npanic: unsupported view type: none\ngoroutine 1 [running]:\nruntime/debug.Stack()\n\t.../runtime/debug/stack.go:26 +0x64\ngithub.com/hashicorp/terraform/internal/logging.PanicHandler()\n\t.../internal/logging/panic.go:84 +0x164\npanic(...)\n\t.../runtime/panic.go:859 +0x120\ngithub.com/hashicorp/terraform/internal/command/views.NewStateMigrate(0x0?, 0x1?)\n\t.../internal/command/views/state_migrate.go:105 +0x11c\ngithub.com/hashicorp/terraform/internal/command.(*State",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-29T06:25:31Z",
+      "comments": 3
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "bug",
+    "maintainer_labels": [
+      "bug",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/39468",
+    "item": {
+      "number": 39468,
+      "kind": "issue",
+      "title": "terraform show of a saved plan fails with \"Module source has changed\" when a const variable comes from a var-file",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform v1.16.7\non darwin_arm64\n```\n\n### Terraform Configuration Files\n\n```terraform\n# main.tf\nvariable \"ref\" {\n  type    = string\n  const   = true\n  default = \"a\"\n}\n\nmodule \"m\" {\n  source = \"./mod_${var.ref}\"\n}\n\noutput \"n\" {\n  value = module.m.n\n}\n```\n\n```terraform\n# mod_a/main.tf\noutput \"n\" { value = \"a\" }\n\n# mod_b/main.tf\noutput \"n\" { value = \"b\" }\n```\n\n```terraform\n# dev.tfvars\nref = \"b\"\n```\n\n\n\n### Debug Output\n\n```\n2026-10-28T13:13:26.360-0400 [INFO]  Terraform version: 1.16.7\n2026-10-28T13:13:26.360-0400 [DEBUG] using github.com/hashicorp/go-tfe v1.110.0\n2026-10-28T13:13:26.360-0400 [DEBUG] using github.com/hashicorp/hcl/v2 v2.24.0\n2026-10-28T13:13:26.360-0400 [DEBUG] using github.com/hashicorp/terraform-svchost v0.2.1\n2026-10-28T13:13:26.360-0400 [DEBUG] using github.com/zclconf/go-cty v1.18.1\n2026-10-28T13:13:26.360-0400 [INFO]  Go runtime version: go1.26.10\n2026-10-28T13:13:26.360-0400 [INFO]  CLI args: []string{\"terraform\", \"show\", \"-json\", \"p.bin\"}\n2026-10-28T13:13:26.360-0400 [TRACE] Stdout is not a terminal\n2026-10-28T13:13:26.360-0400 [TRACE] Stderr is not a terminal\n2026-10-28T13:13:26.360-0400 [TRACE] Stdin is not a terminal\n2026-10",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-10-28T17:16:40Z",
+      "comments": 7
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/39629",
+    "item": {
+      "number": 39629,
+      "kind": "issue",
+      "title": "aws_msk_topic - decreasing partition_count should force replacement instead of failing on update",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform 1.12, AWS provider 6.73.0\n```\n\n### Use Cases\n\nWe manage all Kafka topics of an Amazon MSK cluster with aws_msk_topic from a CI pipeline (one topic per entry of a map variable, created with for_each). The number of partitions of each topic is a variable. When we need fewer partitions for a topic (for example in a non production environment), we change the value in the variable and expect the pipeline to apply it.\nKafka cannot decrease the number of partitions of an existing topic, so the only way to reach the new value is to delete and create the topic again. Today the provider plans this as an in-place update and the apply fails. The pipeline then needs a manual intervention that we cannot do because nobody runs terraform by hand.\n\n### Attempted Solutions\n\n1. Changing partition_count in place. The plan shows an update in place and the apply fails, because the provider only calls UpdateTopic and Kafka does not allow fewer partitions.\n\n  ```\n  resource \"aws_msk_topic\" \"stage\" {\n    for_each = var.topics\n  \n    name               = \"${var.prefix}-${each.key}\"\n    cluster_arn        = aws_msk_cluster.this.arn\n    partition_count    = each.value",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-12-15T09:31:36Z",
+      "comments": 1
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "build",
+      "breaking-change"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/23331",
+    "item": {
+      "number": 23331,
+      "kind": "issue",
+      "title": "End support for MacOS X 10.10 (Yosemite) and FreeBSD prior to 11.2",
+      "body_excerpt": "Go 1.13 has ended runtime support for MacOS X 10.10 and prior (Yosemite and earlier) and for FreeBSD prior to 11.2. Once we switch to building Terraform with Go 1.13 we will therefore also end support for those operating systems.\r\n\r\nThis issue is here just as a placeholder to mark the impending breaking change such that we can plan to include it in a particular future release.",
+      "labels": [],
+      "author": "",
+      "created_at": "2019-11-09T00:15:13Z",
+      "comments": 2
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "feature",
+    "maintainer_labels": [
+      "enhancement",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/39576",
+    "item": {
+      "number": 39576,
+      "kind": "issue",
+      "title": "Publish Fedora 45 repository at rpm.releases.hashicorp.com/fedora/45",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform v1.17.2\non linux_amd64\n```\n\n### Use Cases\n\nI run Fedora 45 on my development workstation and install Terraform from the\nofficial HashiCorp RPM repository, as described in the Official Packaging Guide,\nso that I get GPG-verified packages and can update with the system package\nmanager.\n\nFedora 45 was released in early November 2026, but\nhttps://rpm.releases.hashicorp.com/fedora/45/ does not exist. The repo file from\nthe guide uses $releasever, so dnf requests /fedora/45/... and gets a 404.\nAs a result:\n\n- The documented install steps no longer work on a current, supported Fedora\n  release. Terraform can't be installed or updated through the normal dnf\n  workflow.\n- Each user has to find a workaround on their own, such as overriding\n  --releasever=44 on every command or editing baseurl in the repo file. These\n  are easy to get wrong, and a baseurl pinned to an old release can be forgotten\n  and break later.\n- The alternative is downloading the binary manually from releases.hashicorp.com.\n  That loses repository GPG verification and dnf update tracking, which is the\n  reason for using the package repository in the first place.\n\nThe goal is to i",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-11-22T14:24:21Z",
+      "comments": 5
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/37568",
+    "item": {
+      "number": 37568,
+      "kind": "issue",
+      "title": "Security: address authentication bypass flags and credential handling in backend configurations",
+      "body_excerpt": "Hi HashiCorp Terraform team,\n\nThank you for maintaining the cornerstone of infrastructure-as-code \u2014 Terraform's impact on secure infrastructure management is immeasurable.\n\nWhile reviewing backend security configurations, we identified several settings that could compromise security in production environments:\n\n## 1) Authentication bypass flags in S3 backend (P1)\n**Location**: `/internal/backend/remote-state/s3/backend.go` lines 193-207\n```go\n\"skip_credentials_validation\": {\n    Description: \"Skip the credentials validation via STS API...\"\n},\n\"skip_requesting_account_id\": {...},\n\"skip_metadata_api_check\": {...}\n```\n**Risk**: These flags allow bypassing critical AWS security validations, potentially enabling unauthorized access to resources and circumventing IAM controls.\n\n## 2) TLS certificate verification bypass (P1) \n**Location**: `/internal/backend/remote-state/http/backend.go` lines 73-77\n```go\n\"skip_cert_verification\": {\n    Description: \"Whether to skip TLS verification\"\n}\n```\n**Risk**: Enables man-in-the-middle attacks on state file transfers, compromising state integrity.\n\n## 3) Hardcoded credentials in test examples (P2)\n**Locations**: Multiple test files including:\n- `/in",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-06T01:50:26Z",
+      "comments": 4
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "build",
+      "new",
+      "providers/protocol"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/29568",
+    "item": {
+      "number": 29568,
+      "kind": "issue",
+      "title": "Add documentation on RPC invariants",
+      "body_excerpt": "As we implement more and more providers that are more closely aligned with the protocol, the order of operations of Terraform in calling the protocol has become more and more important. It decides where things can be unknown, it decides when providers may have been configured or not, etc. It would be helpful to have some documentation about this.\r\n\r\nIt's understandable that Terraform requires some flexibility, however, to adapt how it calls these interfaces in the future as future development calls for.\r\n\r\nI think a healthy middle ground may be to document the constraints or invariants of the protocol that Terraform expects to be true, especially with regards to where values can be unknown, which calls may be called multiple times per Terraform command, and which calls may happen before a provider is configured.",
+      "labels": [],
+      "author": "",
+      "created_at": "2021-09-11T23:34:00Z",
+      "comments": 3
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation",
+      "cli"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/25541",
+    "item": {
+      "number": 25541,
+      "kind": "issue",
+      "title": "Terrafrom apply <plan-file> applies without confirmation",
+      "body_excerpt": "<!--\r\nHi there,\r\n\r\nThank you for opening an issue. Please note that we try to keep the Terraform issue tracker reserved for bug reports and feature requests. For general usage questions, please see: https://www.terraform.io/community.html.\r\n\r\nIf your issue relates to a specific Terraform provider, please open it in the provider's own repository. The index of providers is at https://github.com/terraform-providers .\r\n-->\r\n\r\n### Terraform Version\r\n<!---\r\nRun `terraform version` to show the version, and paste the result between the ``` marks below.\r\n\r\nIf you are not running the latest version of Terraform, please try upgrading because your issue may have already been fixed.\r\n-->\r\n\r\n```\r\n$ terraform version\r\nTerraform v0.12.28\r\n+ provider.aws v2.69.0\r\n```\r\n\r\n### Terraform Configuration Files\r\n<!--\r\nPaste the relevant parts of your Terraform configuration between the ``` marks below.\r\n\r\nFor large Terraform configs, please use a service like Dropbox and share a link to the ZIP file. For security, you can also encrypt the files using our GPG public key.\r\n-->\r\n\r\n```terraform\r\nprovider \"aws\" {\r\n  region  = \"us-west-1\"\r\n}\r\n\r\nresource \"aws_ssm_parameter\" \"json_parameter\" {\r\n  name        = \"te",
+      "labels": [],
+      "author": "",
+      "created_at": "2020-07-10T11:18:47Z",
+      "comments": 3
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "waiting-response",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/38527",
+    "item": {
+      "number": 38527,
+      "kind": "issue",
+      "title": "Data objects seem to produce very inconsistent behaviors",
+      "body_excerpt": "### Terraform Version\n\n```shell\nTerraform v1.14.8\non darwin_arm64\n```\n\n### Terraform Configuration Files\n\n```terraform\n...terraform config...\n```\n\n\n### Debug Output\n\n```terraform\n <= data \"aws_iam_policy_document\" \"this\" {\n      + id            = (known after apply)\n      + json          = (known after apply)\n      + minified_json = (known after apply)\n      + version       = \"2012-10-17\"\n      + statement {\n          + actions   = [\n              + \"dynamodb:BatchGetItem\",\n              + \"dynamodb:BatchWriteItem\",\n              + \"dynamodb:DeleteItem\",\n              + \"dynamodb:Describe*\",\n              + \"dynamodb:Get*\",\n              + \"dynamodb:List*\",\n              + \"dynamodb:PutItem\",\n              + \"dynamodb:Query\",\n              + \"dynamodb:Scan\",\n              + \"dynamodb:UpdateItem\",\n            ]\n          + effect    = \"Allow\"\n          + resources = [\n              + \"arn:aws:dynamodb:us-west-2:REDACTED:table/REDACTED\",\n              + \"arn:aws:dynamodb:us-west-2:REDACTED:table/REDACTED/*\",\n              + \"arn:aws:dynamodb:us-west-2:REDACTED:table/REDACTED\",\n              + \"arn:aws:dynamodb:us-west-2:REDACTED:table/REDACTED/*\",\n              + \"arn:aws:dynamodb:us",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-05-05T21:04:32Z",
+      "comments": 6
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "question",
+    "maintainer_labels": [
+      "question",
+      "new"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/38286",
+    "item": {
+      "number": 38286,
+      "kind": "issue",
+      "title": "RPM repo returns 404 for RHEL 10 / AlmaLinux 10 ($releasever=10) despite #36804 resolution",
+      "body_excerpt": "The HashiCorp RPM repository at `https://rpm.releases.hashicorp.com/RHEL/10/x86_64/stable/` returns HTTP 404.\n\nThis affects AlmaLinux 10.1 (and presumably RHEL 10) where `$releasever` resolves to `10`.\n\n## Steps to reproduce\n\nOn an AlmaLinux 10.1 system:\n\n```bash\nrpm -E %rhel\n# Output: 10\n\nsudo dnf config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo\nsudo dnf install terraform\n# Error: Failed to synchronize cache for repo 'hashicorp'\n```\n\nDirect URL check:\n```bash\ncurl -I https://rpm.releases.hashicorp.com/RHEL/10/x86_64/stable/\n# HTTP/2 404\n```\n\nFor comparison, RHEL 9 also returns 404:\n```bash\ncurl -I https://rpm.releases.hashicorp.com/RHEL/9/x86_64/stable/\n# HTTP/2 404\n```\n\n## Expected behavior\n\nThe RPM repository should serve packages for RHEL 10 (and ideally RHEL 9) at the documented URL path.\n\n## Context\n\nIssue #36804 (CentOS 10 repo support) was closed as completed on 2026-02-06, but the RHEL 10 path is still not available as of 2026-03-18.\n\n## Environment\n\n- OS: AlmaLinux 10.1 (Heliotrope Lion)\n- Architecture: x86_64 (GCP Compute Engine)\n- `rpm -E %rhel` = 10\n- Terraform version needed: 1.14.7\n\n## Workaround\n\nBinary download from `https://releases",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-03-18T02:42:12Z",
+      "comments": 2
+    }
+  },
+  {
+    "repo": "hashicorp/terraform",
+    "truth": "question",
+    "maintainer_labels": [
+      "question"
+    ],
+    "url": "https://github.com/hashicorp/terraform/issues/38273",
+    "item": {
+      "number": 38273,
+      "kind": "issue",
+      "title": "PGP key refresh broke signature verification for tools using go-crypto/openpgp/v2",
+      "body_excerpt": "## Summary\n\nHashiCorp's recent PGP key refresh (around 2026-02-18) extended subkey expiry dates from 2026 to 2030 on key `C874011F0AB405110D02105534365D9472D7468F`. However, the updated key export at `https://www.hashicorp.com/.well-known/pgp-key.txt` only contains the **new** UID self-certification (dated 2026-02-18) \u2014 the previous self-certification was not preserved.\n\nThis breaks any tool that uses ProtonMail's `go-crypto/openpgp/v2` (or `gopenpgp/v3`) to verify Terraform release signatures. These libraries perform temporal validation: they require a UID self-certification that **predates** the signature being verified. Since the only self-certification is now from 2026-02-18, any release signed before that date fails with:\n\n```\nno valid self signature found\n```\n\n## Impact\n\n| Terraform version | Signed | Verification |\n|---|---|---|\n| 1.9.8 | 2024-10-16 | \u274c FAIL |\n| 1.11.2 | 2025-03-12 | \u274c FAIL |\n| 1.14.5 | 2026-02-11 | \u274c FAIL |\n| 1.14.7 | 2026-03-11 | \u2705 PASS |\n\nThis is actively impacting users of `terraform-switcher` ([warrensbox/terraform-switcher#722](https://github.com/warrensbox/terraform-switcher/issues/722)) and likely any other Go-based tooling that verifies Terraform re",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-03-12T21:39:04Z",
+      "comments": 6
+    }
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/redis/redis/issues/3015",
+    "item": {
+      "number": 3015,
+      "kind": "issue",
+      "title": "Documentation / Issue on BLPOP Performance with Multiple Keys",
+      "body_excerpt": "I recently did an experiment with REDIS to test it out as a queuing system.  I modeled each queue as a list and setup a single sender to push a 2 KB message into a queue.  I also setup receivers using BLOP.  I monitored the CPU usage for various number of keys and I saw a linear relationship between number of keys on the BLPOP and the amount of CPU used.  Effectively each addition of 25 keys in the BLPOP command resulted in another 6% increase in CPU on the redis server.  For example, 100 keys added about 25% to REDIS CPU.  However, adding 4 clients that perform BLPOP of only 25 keys results in only a 6% increase in CPU.   In both cases the number of keys that are blocked are 100 but one is blocked using only one connection and the other set of 100 is blocked on 4 connections.  This behavior is either a bug or should be documented since the BLPOP is currently listed as O(1).\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2016-01-15T15:25:06Z",
+      "comments": 4
+    }
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "docs",
+    "maintainer_labels": [
+      "non critical bug",
+      "documentation"
+    ],
+    "url": "https://github.com/redis/redis/issues/210",
+    "item": {
+      "number": 210,
+      "kind": "issue",
+      "title": "Binary string as value max size",
+      "body_excerpt": "The page about **data types**\n\nhttp://redis.io/topics/data-types\n\nmentions that _A String value can be at max 512 Megabytes in length._, but on the page **A fifteen minute introduction to Redis data types**\n\nhttp://redis.io/topics/data-types-intro\n\nsays:\n\n_Values can be strings (including binary data) of every kind, for instance you can store a jpeg image inside a key. A value can't be bigger than 1 Gigabyte._\n\nwhich one is correct?\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2011-11-25T14:58:36Z",
+      "comments": 3
+    }
+  },
+  {
+    "repo": "redis/redis",
+    "truth": "docs",
+    "maintainer_labels": [
+      "documentation"
+    ],
+    "url": "https://github.com/redis/redis/issues/1407",
+    "item": {
+      "number": 1407,
+      "kind": "issue",
+      "title": "Update the cluster specification with the UPDATE message.",
+      "body_excerpt": "The UPDATE message implemented in Redis Cluster is currently not documented.\nIt does not add much to the semantics of the cluster itself but shows how nodes\nreturning from a netsplit can update their configuration even if there is no longer a\nmaster serving its hash slots.\n",
+      "labels": [],
+      "author": "",
+      "created_at": "2013-11-27T14:37:47Z",
+      "comments": 1
+    }
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "docs",
+    "maintainer_labels": [
+      ">docs",
+      ":distributed/ingest node",
+      "team:distributed",
+      "team:docs",
+      "low-risk",
+      "documentation"
+    ],
+    "url": "https://github.com/elastic/elasticsearch/issues/137305",
+    "item": {
+      "number": 137305,
+      "kind": "issue",
+      "title": "Document behavior when both `pipeline` query is passed in bulk request and default pipeline for an index is set",
+      "body_excerpt": "This documentation here https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk#operation-bulk-pipeline only describes the behavior when `default_pipeline` for an index is set and `?pipeline=_none` is set  in query parameters.\n\nThis documentation could be improved to explain what happens when `default_pipeline` for an index is defined as well as `pipeline` in query is used. Is `pipeline` (in query) ignored? overridden or are both of them executed.\n\nElasticsearch also allows `pipeline` parameter in action line of `_bulk` API. [Reference of how beats uses it](https://github.com/elastic/beats/blob/main/libbeat/outputs/elasticsearch/client.go#L404) but I couldn't find the documentation for this. Which takes precedence in this case? The pipeline defined as query param, the pipeline defined inside the body of `_bulk` request or the default_pipeline. This information is going to be very helpful ",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-10-29T06:06:38Z",
+      "comments": 6
+    }
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "docs",
+    "maintainer_labels": [
+      ">docs",
+      "team:docs",
+      "documentation",
+      ":docs/admin"
+    ],
+    "url": "https://github.com/elastic/elasticsearch/issues/143234",
+    "item": {
+      "number": 143234,
+      "kind": "issue",
+      "title": "[docs] Explain that the /_migration/deprecations API explicitly only affects the next major version",
+      "body_excerpt": "### Elasticsearch Version\n\n9.x\n\n### Installed Plugins\n\n_No response_\n\n### Java Version\n\n_bundled_\n\n### OS Version\n\nall\n\n### Problem Description\n\nAs internally discussed with @DaveCTurner , we may need some further clarification for https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-migration-deprecations.\n\nFor example, when we execute `GET /_migration/deprecations` **after** the upgrade to version 9, we might see errors similar to:\n```\n  \"index_settings\": {\n    \".internal.alerts-transform.health.alerts-default-000001\": [\n      {\n        \"level\": \"critical\",\n        \"message\": \"Old index with a compatibility version < 9.0\",\n        \"url\": \"https://ela.st/es-deprecation-9-index-version\",\n        \"details\": \"This index has version: 8.15.0-8.15.5\",\n        \"resolve_during_rolling_upgrade\": false,\n        \"_meta\": {\n          \"reindex_required\": true\n        }\n      }\n    ],\n```\n\nUsers could think that this is `critical` and could interpret that 8.x indices are no longer supported under version 9. However, this message only plays a role when we would upgrade to version 10 (which does not exist at this point). We have tried to document this in our KB at https://support",
+      "labels": [],
+      "author": "",
+      "created_at": "2026-02-27T12:22:52Z",
+      "comments": 6
+    }
+  },
+  {
+    "repo": "elastic/elasticsearch",
+    "truth": "docs",
+    "maintainer_labels": [
+      ">non-issue",
+      ":ml/transform",
+      "team:ml",
+      "documentation"
+    ],
+    "url": "https://github.com/elastic/elasticsearch/issues/134841",
+    "item": {
+      "number": 134841,
+      "kind": "issue",
+      "title": "[Transform] Show \"use_point_in_time\" in the docs",
+      "body_excerpt": "Users can create a transform and/or update a transform with `settings.use_point_in_time` to enable or disable PIT during the search phase of the transform (defaults to true).",
+      "labels": [],
+      "author": "",
+      "created_at": "2025-09-16T20:21:14Z",
+      "comments": 3
+    }
+  }
+]

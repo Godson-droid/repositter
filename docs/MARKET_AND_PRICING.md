@@ -63,7 +63,7 @@ they remain hypotheses until a maintainer pays one. Nobody has.
 
 ## What is proven and what is not
 
-Proven, with artifacts in this repo: 634 collected tests passing,
+Proven, with artifacts in this repo: 643 collected tests passing,
 offline evidence verifier 28/28, live probes 108/108 across
 9 clusters, the approval gate holding with zero writes and landing
 exactly one verified write on approval, cross run memory skipping

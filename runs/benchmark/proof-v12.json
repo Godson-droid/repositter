@@ -1,0 +1,1001 @@
+{
+  "benchmark": "v12-fresh-repository-deterministic-holdout",
+  "preregistration": "docs/BENCHMARK_V12_PREREGISTRATION.md",
+  "fresh_repos": [
+    "encode/starlette",
+    "pallets/click",
+    "python-poetry/poetry",
+    "hashicorp/terraform",
+    "kubernetes/minikube",
+    "grafana/loki",
+    "redis/redis",
+    "elastic/elasticsearch"
+  ],
+  "prior_artifact_slug_hits": [],
+  "route": "deterministic signal v5, no model call",
+  "fetch_log": [
+    {
+      "repo": "encode/starlette",
+      "truth": "bug",
+      "label": "bug",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "encode/starlette",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "encode/starlette",
+      "truth": "feature",
+      "label": "feature",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "encode/starlette",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "encode/starlette",
+      "truth": "docs",
+      "label": "docs",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "encode/starlette",
+      "truth": "question",
+      "label": "question",
+      "status": 422,
+      "returned": 0
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "docs",
+      "label": "docs",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "pallets/click",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "docs",
+      "label": "docs",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 50
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "docs",
+      "label": "docs",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "kubernetes/minikube",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "docs",
+      "label": "docs",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "grafana/loki",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "redis/redis",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "redis/redis",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "redis/redis",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "redis/redis",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 7
+    },
+    {
+      "repo": "redis/redis",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "truth": "bug",
+      "label": "bug",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "truth": "feature",
+      "label": "enhancement",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "truth": "feature",
+      "label": "feature",
+      "status": 200,
+      "returned": 0
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "truth": "docs",
+      "label": "documentation",
+      "status": 200,
+      "returned": 10
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "truth": "question",
+      "label": "question",
+      "status": 200,
+      "returned": 0
+    }
+  ],
+  "holdout": {
+    "repos": [
+      "encode/starlette",
+      "pallets/click",
+      "python-poetry/poetry",
+      "hashicorp/terraform",
+      "kubernetes/minikube",
+      "grafana/loki",
+      "redis/redis",
+      "elastic/elasticsearch"
+    ],
+    "n": 21,
+    "yield_by_repo": {
+      "encode/starlette": {
+        "n": 0,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 0,
+          "question": 0
+        }
+      },
+      "pallets/click": {
+        "n": 3,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 3,
+          "question": 0
+        }
+      },
+      "python-poetry/poetry": {
+        "n": 0,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 0,
+          "question": 0
+        }
+      },
+      "hashicorp/terraform": {
+        "n": 12,
+        "by_truth": {
+          "bug": 3,
+          "feature": 3,
+          "docs": 3,
+          "question": 3
+        }
+      },
+      "kubernetes/minikube": {
+        "n": 0,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 0,
+          "question": 0
+        }
+      },
+      "grafana/loki": {
+        "n": 0,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 0,
+          "question": 0
+        }
+      },
+      "redis/redis": {
+        "n": 3,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 3,
+          "question": 0
+        }
+      },
+      "elastic/elasticsearch": {
+        "n": 3,
+        "by_truth": {
+          "bug": 0,
+          "feature": 0,
+          "docs": 3,
+          "question": 0
+        }
+      }
+    },
+    "signal_v5": {
+      "n": 21,
+      "accuracy": 0.381,
+      "correct": 8,
+      "per_category": {
+        "bug": {
+          "support": 3,
+          "precision": 0.5,
+          "recall": 0.6667
+        },
+        "feature": {
+          "support": 3,
+          "precision": 0.1667,
+          "recall": 0.3333
+        },
+        "docs": {
+          "support": 12,
+          "precision": 0.625,
+          "recall": 0.4167
+        },
+        "question": {
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "latency_seconds": {
+        "mean": 0.007,
+        "p50": 0.007,
+        "p95": 0.011,
+        "max": 0.014
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "signal_v2": {
+      "n": 21,
+      "accuracy": 0.4286,
+      "correct": 9,
+      "per_category": {
+        "bug": {
+          "support": 3,
+          "precision": 0.4286,
+          "recall": 1.0
+        },
+        "feature": {
+          "support": 3,
+          "precision": 0.1667,
+          "recall": 0.3333
+        },
+        "docs": {
+          "support": 12,
+          "precision": 0.625,
+          "recall": 0.4167
+        },
+        "question": {
+          "support": 3,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "latency_seconds": {
+        "mean": 0.007,
+        "p50": 0.007,
+        "p95": 0.011,
+        "max": 0.014
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "keyword_baseline": {
+      "n": 21,
+      "accuracy": 0.4286,
+      "correct": 9,
+      "per_category": {
+        "bug": {
+          "support": 3,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "feature": {
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "docs": {
+          "support": 12,
+          "precision": 0.8571,
+          "recall": 0.5
+        },
+        "question": {
+          "support": 3,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "latency_seconds": {
+        "mean": 0.007,
+        "p50": 0.007,
+        "p95": 0.011,
+        "max": 0.014
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "secondary_question_recall": 0.6667,
+    "rows": [
+      {
+        "repo": "pallets/click",
+        "number": 3886,
+        "url": "https://github.com/pallets/click/issues/3886",
+        "title": "Prevent Click from terminating when less is interrupted",
+        "truth": "docs",
+        "maintainer_labels": [
+          "docs",
+          "prompt"
+        ],
+        "predicted": "question",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 1
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.014203
+      },
+      {
+        "repo": "pallets/click",
+        "number": 3135,
+        "url": "https://github.com/pallets/click/issues/3135",
+        "title": "Add support for partial shell completion options like in Path",
+        "truth": "docs",
+        "maintainer_labels": [
+          "docs",
+          "shell completion"
+        ],
+        "predicted": "feature",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 5,
+          "bug": 0,
+          "question": 1
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "feature",
+        "seconds": 0.003315
+      },
+      {
+        "repo": "pallets/click",
+        "number": 3766,
+        "url": "https://github.com/pallets/click/issues/3766",
+        "title": "docs/contributing.md describes .github/workflows/test-flask.yaml, which was removed in 97b300c",
+        "truth": "docs",
+        "maintainer_labels": [
+          "docs",
+          "tests",
+          "rejected ai"
+        ],
+        "predicted": "docs",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 4,
+          "feature": 0,
+          "bug": 1,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "docs",
+        "seconds": 0.006977
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 39577,
+        "url": "https://github.com/hashicorp/terraform/issues/39577",
+        "title": "one() marks the entire returned value as sensitive when only a nested attribute is sensitive",
+        "truth": "bug",
+        "maintainer_labels": [
+          "bug",
+          "new"
+        ],
+        "predicted": "question",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 1
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.005338
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 39589,
+        "url": "https://github.com/hashicorp/terraform/issues/39589",
+        "title": "state migrate: panic (unsupported view type: none) on invalid CLI flag",
+        "truth": "bug",
+        "maintainer_labels": [
+          "bug"
+        ],
+        "predicted": "bug",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 4,
+          "question": 0
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.006812
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 39468,
+        "url": "https://github.com/hashicorp/terraform/issues/39468",
+        "title": "terraform show of a saved plan fails with \"Module source has changed\" when a const variable comes from a var-file",
+        "truth": "bug",
+        "maintainer_labels": [
+          "bug",
+          "new"
+        ],
+        "predicted": "bug",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.007032
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 39629,
+        "url": "https://github.com/hashicorp/terraform/issues/39629",
+        "title": "aws_msk_topic - decreasing partition_count should force replacement instead of failing on update",
+        "truth": "feature",
+        "maintainer_labels": [
+          "enhancement",
+          "new"
+        ],
+        "predicted": "docs",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 1,
+          "feature": 1,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "bug",
+        "seconds": 0.008034
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 23331,
+        "url": "https://github.com/hashicorp/terraform/issues/23331",
+        "title": "End support for MacOS X 10.10 (Yosemite) and FreeBSD prior to 11.2",
+        "truth": "feature",
+        "maintainer_labels": [
+          "enhancement",
+          "build",
+          "breaking-change"
+        ],
+        "predicted": "feature",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 4,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "bug",
+        "seconds": 0.002
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 39576,
+        "url": "https://github.com/hashicorp/terraform/issues/39576",
+        "title": "Publish Fedora 45 repository at rpm.releases.hashicorp.com/fedora/45",
+        "truth": "feature",
+        "maintainer_labels": [
+          "enhancement",
+          "new"
+        ],
+        "predicted": "docs",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 3,
+          "feature": 0,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "docs",
+        "seconds": 0.007236
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 37568,
+        "url": "https://github.com/hashicorp/terraform/issues/37568",
+        "title": "Security: address authentication bypass flags and credential handling in backend configurations",
+        "truth": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ],
+        "predicted": "feature",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 2,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "feature",
+        "seconds": 0.010594
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 29568,
+        "url": "https://github.com/hashicorp/terraform/issues/29568",
+        "title": "Add documentation on RPC invariants",
+        "truth": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "build",
+          "new",
+          "providers/protocol"
+        ],
+        "predicted": "docs",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 7,
+          "feature": 1,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "docs",
+        "seconds": 0.004966
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 25541,
+        "url": "https://github.com/hashicorp/terraform/issues/25541",
+        "title": "Terrafrom apply <plan-file> applies without confirmation",
+        "truth": "docs",
+        "maintainer_labels": [
+          "documentation",
+          "cli"
+        ],
+        "predicted": "bug",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.007433
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 38527,
+        "url": "https://github.com/hashicorp/terraform/issues/38527",
+        "title": "Data objects seem to produce very inconsistent behaviors",
+        "truth": "question",
+        "maintainer_labels": [
+          "question",
+          "waiting-response",
+          "new"
+        ],
+        "predicted": "feature",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 1,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "bug",
+        "seconds": 0.008899
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 38286,
+        "url": "https://github.com/hashicorp/terraform/issues/38286",
+        "title": "RPM repo returns 404 for RHEL 10 / AlmaLinux 10 ($releasever=10) despite #36804 resolution",
+        "truth": "question",
+        "maintainer_labels": [
+          "question",
+          "new"
+        ],
+        "predicted": "docs",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 1,
+          "feature": 0,
+          "bug": 0,
+          "question": 1
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "bug",
+        "seconds": 0.009166
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "number": 38273,
+        "url": "https://github.com/hashicorp/terraform/issues/38273",
+        "title": "PGP key refresh broke signature verification for tools using go-crypto/openpgp/v2",
+        "truth": "question",
+        "maintainer_labels": [
+          "question"
+        ],
+        "predicted": "bug",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.010509
+      },
+      {
+        "repo": "redis/redis",
+        "number": 3015,
+        "url": "https://github.com/redis/redis/issues/3015",
+        "title": "Documentation / Issue on BLPOP Performance with Multiple Keys",
+        "truth": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ],
+        "predicted": "docs",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 6,
+          "feature": 2,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "docs",
+        "seconds": 0.006486
+      },
+      {
+        "repo": "redis/redis",
+        "number": 210,
+        "url": "https://github.com/redis/redis/issues/210",
+        "title": "Binary string as value max size",
+        "truth": "docs",
+        "maintainer_labels": [
+          "non critical bug",
+          "documentation"
+        ],
+        "predicted": "question",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 0,
+          "feature": 0,
+          "bug": 0,
+          "question": 1
+        },
+        "signal_v2_predicted": "bug",
+        "keyword_predicted": "bug",
+        "seconds": 0.003121
+      },
+      {
+        "repo": "redis/redis",
+        "number": 1407,
+        "url": "https://github.com/redis/redis/issues/1407",
+        "title": "Update the cluster specification with the UPDATE message.",
+        "truth": "docs",
+        "maintainer_labels": [
+          "documentation"
+        ],
+        "predicted": "docs",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 1,
+          "feature": 0,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "bug",
+        "seconds": 0.002346
+      },
+      {
+        "repo": "elastic/elasticsearch",
+        "number": 137305,
+        "url": "https://github.com/elastic/elasticsearch/issues/137305",
+        "title": "Document behavior when both `pipeline` query is passed in bulk request and default pipeline for an index is set",
+        "truth": "docs",
+        "maintainer_labels": [
+          ">docs",
+          ":distributed/ingest node",
+          "team:distributed",
+          "team:docs",
+          "low-risk",
+          "documentation"
+        ],
+        "predicted": "docs",
+        "secondary_question": null,
+        "signal_scores": {
+          "docs": 8,
+          "feature": 1,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "docs",
+        "keyword_predicted": "docs",
+        "seconds": 0.007346
+      },
+      {
+        "repo": "elastic/elasticsearch",
+        "number": 143234,
+        "url": "https://github.com/elastic/elasticsearch/issues/143234",
+        "title": "[docs] Explain that the /_migration/deprecations API explicitly only affects the next major version",
+        "truth": "docs",
+        "maintainer_labels": [
+          ">docs",
+          "team:docs",
+          "documentation",
+          ":docs/admin"
+        ],
+        "predicted": "feature",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 3,
+          "feature": 5,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "docs",
+        "seconds": 0.009539
+      },
+      {
+        "repo": "elastic/elasticsearch",
+        "number": 134841,
+        "url": "https://github.com/elastic/elasticsearch/issues/134841",
+        "title": "[Transform] Show \"use_point_in_time\" in the docs",
+        "truth": "docs",
+        "maintainer_labels": [
+          ">non-issue",
+          ":ml/transform",
+          "team:ml",
+          "documentation"
+        ],
+        "predicted": "feature",
+        "secondary_question": "question",
+        "signal_scores": {
+          "docs": 0,
+          "feature": 1,
+          "bug": 0,
+          "question": 0
+        },
+        "signal_v2_predicted": "feature",
+        "keyword_predicted": "docs",
+        "seconds": 0.001863
+      }
+    ]
+  },
+  "decision": {
+    "at_least_64_rows": false,
+    "question_support_at_least_12": false,
+    "accuracy_at_least_55_percent": false,
+    "accuracy_10_points_above_keyword": false,
+    "question_recall_at_least_30_percent": false,
+    "docs_recall_at_least_40_percent": true,
+    "bug_recall_at_least_50_percent": true,
+    "v12_positive": false
+  }
+}

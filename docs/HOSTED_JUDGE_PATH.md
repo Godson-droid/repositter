@@ -17,7 +17,7 @@ attempt was recorded hedged out, not as Portal success or dissent.
 `POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned
 200 live in hosted smoke, with fallback attribution preserved where
 Gemini carried the verdict. Portal inference success is not claimed
-from that smoke. Proof state: 634 collected tests, evidence verifier
+from that smoke. Proof state: 643 collected tests, evidence verifier
 28/28, live probes 108/108, CI green. Local
 proof remains `runs/hosted-live/proof.json`, 15 of 15 checks.
 
@@ -30,7 +30,7 @@ agent tooling; the SDK pipeline remains the repository proof.
 | Route | Behaviour |
 | --- | --- |
 | `GET /health` | Mode live or demo, provider presence only, fallback order, quorum routers, limits. Never a key value. |
-| `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
+| `POST /classify` | Portal Gemma primary when `CORTENSOR_API_KEY` is set, then Gemini, Groq, OpenRouter fallbacks. Default hedge 5 seconds. `prefer_portal_completion: true` delays the hedge to 65 seconds inside the same 90 second ceiling. Every attempt recorded. All live routes failing is a 502 with attempts, never a demo substitute. |
 | `POST /quorum` | Configured routers vote concurrently under a 90 second ceiling with a 15 second grace after the first answered vote. Dissent, failures, grace exceeded pending votes and latency kept; pending votes are not success or dissent. |
 | `POST /chat` | Grounded maintainer chat with multi turn memory. Classify turns use the hosted quorum. Chat never executes a write. |
 | `POST /demo/closed-loop` | Integrated moat flow, below. |
@@ -162,3 +162,33 @@ live; keys stay in that process environment only.
 
 
 Hard wall deadline: classify, quorum and chat return by 91 seconds even if a provider thread hangs. Provider and route workers are daemon threads; at the deadline the handler returns 504 with attempts recorded, releases its concurrency slot, and discards any late worker result. No demo verdict is substituted; the dashboard recorded replay remains the fallback.
+
+
+## Portal completion closure, 2026-12-19
+
+The default 5 second hedge optimises judge latency, but recorded Portal
+legs took 17 to 64 seconds, so Gemini normally wins before Portal can
+complete. That made a genuine hosted Portal completion unlikely even
+when Portal was healthy. Completion mode fixes the measurement shape
+without weakening attribution:
+
+- Dashboard checkbox or `prefer_portal_completion: true` delays the
+  fallback hedge to 65 seconds, reserving the final slice of the
+  90 second ceiling for fallback.
+- One Portal classify runs at a time per process. Queued callers wait
+  at most 20 seconds by default, and queue wait is recorded. A queue
+  timeout is a recorded 503 attempt, not a hidden failure.
+- Capacity retry honours `Retry-After` when the wait leaves at least
+  10 seconds of useful Portal budget. If it does not, the retry is
+  skipped and the reason is recorded instead of hammering the gateway.
+- Attempt ledger version 2 records route, model, status, error code,
+  request identifier, completion identifier, queue wait, start offset,
+  finish offset and nested Portal attempt seconds.
+- Response fields `portal_completion_requested` and
+  `portal_completion_achieved` separate intent from evidence. Achieved
+  is true only when the winner route is `portal-gemma`.
+
+No hosted Portal completion is claimed by this code change. The claim
+changes only after a live deployed completion mode call returns
+`winner_route: portal-gemma` with a completion identifier and attempt
+ledger that can be read back.

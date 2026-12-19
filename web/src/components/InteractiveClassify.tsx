@@ -30,6 +30,7 @@ export function InteractiveClassify() {
   const [live, setLive] = useState<string>('')
   const [liveMode, setLiveMode] = useState<string>('')
   const [liveBusy, setLiveBusy] = useState(false)
+  const [preferPortalCompletion, setPreferPortalCompletion] = useState(false)
   const report = reports[selected]
   const done = step >= STEPS.length
   const verdict = useMemo(() => JSON.stringify({
@@ -48,6 +49,7 @@ export function InteractiveClassify() {
         kind: report.item_kind,
         title: customTitle.trim() || report.title,
         body: customBody.trim() || report.summary,
+        prefer_portal_completion: preferPortalCompletion,
       }, 120000)
       setLiveMode(liveModeLabel(payload))
       setLive(JSON.stringify(payload, null, 2))
@@ -80,7 +82,7 @@ export function InteractiveClassify() {
       <SectionHeading
         eyebrow="Live classify, replay as fallback"
         title="Classify a real item live, or paste your own"
-        lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal starts first; Gemini hedges in after 5 seconds if Portal is still pending, first success wins inside 90 seconds, and pending Portal is recorded as hedged out, not success. No key lives in this page. Dated calls: 9.965s smoke 2026-12-18, later 5.68s classify and 15.933s quorum 2026-12-19, different calls. Recorded replay stays available if the service is unreachable."
+        lede="Live first through https://repositter-classify.onrender.com: Portal Gemma is primary, Gemini is the configured fallback, and every attempt is recorded. Portal starts first; Gemini hedges in after 5 seconds if Portal is still pending, first success wins inside 90 seconds, and pending Portal is recorded as hedged out, not success. Portal completion mode instead waits 65 seconds before hedging so a genuine Portal verdict can finish; attribution stays explicit either way. No key lives in this page. Dated calls: 9.965s smoke 2026-12-18, later 5.68s classify and 15.933s quorum 2026-12-19, different calls. Recorded replay stays available if the service is unreachable."
       />
       <Card className="mt-10 max-w-full overflow-x-clip p-4 sm:p-8">
         <div className="grid min-w-0 gap-8 lg:grid-cols-2">
@@ -113,6 +115,10 @@ export function InteractiveClassify() {
                 aria-label="Custom issue body" rows={3}
                 className="w-full rounded-panel border border-line bg-night-900 px-4 py-3 text-dense text-moon-100" />
             </div>
+            <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-panel border border-line bg-night-900 p-4 text-small text-moon-300">
+              <input type="checkbox" checked={preferPortalCompletion} onChange={(e) => setPreferPortalCompletion(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-teal-300" />
+              <span><strong className="text-moon-100">Wait for Portal completion.</strong> Delays the Gemini hedge to 65 seconds inside the 90 second ceiling. This can take longer and still does not guarantee Portal capacity; the attempt ledger records the actual winner.</span>
+            </label>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button onClick={runLive} disabled={liveBusy} className="w-full rounded-full bg-teal-300 px-6 py-3 font-semibold text-night-950 disabled:opacity-50 sm:w-auto">
                 {liveBusy ? 'Classifying live...' : 'Classify live'}

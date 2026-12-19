@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from email.utils import parsedate_to_datetime
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -155,6 +156,35 @@ def _validate_report(parsed: dict, item: dict) -> TriageReport:
     return TriageReport.model_validate(parsed)
 
 
+
+def _retry_after_seconds(headers) -> float | None:
+    """Parse a numeric or HTTP date Retry-After header, bounded.
+
+    Capacity responses are evidence, not a reason to hammer the gateway.
+    The caller still applies its overall deadline before sleeping.
+    """
+    if not headers:
+        return None
+    raw = None
+    try:
+        raw = headers.get("Retry-After") or headers.get("retry-after")
+    except Exception:
+        raw = None
+    if raw is None:
+        return None
+    try:
+        return max(0.0, min(60.0, float(str(raw).strip())))
+    except (TypeError, ValueError):
+        pass
+    try:
+        when = parsedate_to_datetime(str(raw))
+        if when is None:
+            return None
+        return max(0.0, min(60.0, when.timestamp() - time.time()))
+    except Exception:
+        return None
+
+
 class PortalGemmaClassifier:
     """One-item classifier against the Portal chat completions route."""
 
@@ -194,6 +224,7 @@ class PortalGemmaClassifier:
             method="POST",
         )
         attempt = {"max_tokens": max_tokens, "model": MODEL_ALIAS}
+        attempt_started = time.monotonic()
         timeout = self.timeout_seconds
         if self._deadline_at is not None:
             timeout = min(timeout, self._deadline_at - time.time())
@@ -209,6 +240,7 @@ class PortalGemmaClassifier:
                 attempt["status"] = getattr(resp, "status", 200)
                 headers = getattr(resp, "headers", None) or {}
                 attempt["request_id"] = headers.get("x-request-id")
+                attempt["retry_after_seconds"] = _retry_after_seconds(headers)
                 try:
                     payload = json.loads(raw_body.decode() or "{}")
                 except (ValueError, UnicodeDecodeError):
@@ -224,6 +256,8 @@ class PortalGemmaClassifier:
                 raw = ""
             attempt["status"] = exc.code
             attempt["request_id"] = (exc.headers or {}).get("x-request-id")
+            attempt["retry_after_seconds"] = _retry_after_seconds(exc.headers)
+            attempt["seconds"] = round(time.monotonic() - attempt_started, 3)
             try:
                 err = (json.loads(raw).get("error") or {})
                 attempt["error_code"] = str(err.get("code", ""))[:80] or None
@@ -246,6 +280,7 @@ class PortalGemmaClassifier:
                 "timed out" in str(reason).lower())
             attempt["error_code"] = ("timeout" if timed_out
                                      else type(exc).__name__)
+            attempt["seconds"] = round(time.monotonic() - attempt_started, 3)
             raise PortalClassifyError(
                 f"Portal classify transport failure: {attempt['error_code']}",
                 attempt=attempt,
@@ -257,6 +292,7 @@ class PortalGemmaClassifier:
             payload = {}
             attempt["error_code"] = "non_object_json_body"
         attempt["completion_id"] = payload.get("id")
+        attempt["seconds"] = round(time.monotonic() - attempt_started, 3)
         return payload, attempt
 
     def classify(self, *, instructions: str, item: dict, repo_slug: str) -> PortalResult:
@@ -295,16 +331,25 @@ class PortalGemmaClassifier:
                     attempt.get("error_code") == "timeout")
                 remaining = (self._deadline_at - time.time()
                              if self._deadline_at is not None else None)
+                retry_after = attempt.get("retry_after_seconds")
+                retry_wait = 2.0
+                if isinstance(retry_after, (int, float)):
+                    retry_wait = max(2.0, float(retry_after))
                 if (transient and not transient_retried
                         and len(attempts) < 3
-                        and (remaining is None or remaining > 12.0)):
+                        and (remaining is None
+                             or remaining > retry_wait + 10.0)):
                     transient_retried = True
                     attempt["transient_retry"] = True
-                    self.sleep(2.0 if remaining is None
-                               else min(2.0, max(0.0, remaining - 10.0)))
+                    attempt["retry_wait_seconds"] = round(retry_wait, 3)
+                    self.sleep(retry_wait)
                     queue.insert(0, budget)
                     last_error = exc
                     continue
+                if transient and isinstance(retry_after, (int, float)):
+                    attempt["retry_skipped_reason"] = (
+                        "Retry-After leaves less than 10 seconds of "
+                        "useful Portal budget inside the caller deadline")
                 raise
             content, finish_reason = _content_of(payload)
             attempt["finish_reason"] = finish_reason

@@ -20,6 +20,7 @@ table. Weak holdouts are listed here, not buried.
 | V9 learned profile classifier | 20 issues, 8 fresh repositories, deterministic naive Bayes | 55.0% (11 of 20) against 80.0% current on identical rows, no question support | negative, published |
 | V10 docs and question repair | 22 plus 34 issues, 16 fresh repositories, deterministic signals plus two route promotion | attempt 1 77.3% (17 of 22) against 59.1% current, no question support; attempt 2 32.4% (11 of 34) against 29.4% current, docs recall 75.0%, question recall 50.0%, feature recall 0.0% | mixed, attempt 2 negative |
 | V11 two model ensemble | 43 issues, fresh repositories, Gemini plus Groq | 27.9% (12 of 43) against 58.1% deterministic signal on identical rows, caps collapsed | infrastructure blocked negative |
+| V12 deterministic fresh holdout | 21 issues yielded from 8 preregistered fresh repositories | signal v5 38.1% (8 of 21), keyword 42.9% (9 of 21), question recall 0.0% primary and 66.7% secondary | negative, yield and decision rule failed |
 
 Closed issues from pytest-dev/pytest, pallets/flask, psf/requests and
 vercel/next.js. Ground truth is a single unambiguous maintainer category
@@ -682,3 +683,39 @@ Rerun v10:
 
     python scripts/benchmark_v10.py --per-class 4 --attempt 1
     python scripts/benchmark_v10.py --per-class 4 --attempt 2
+
+
+## V12 fresh repository deterministic holdout, preregistered, negative
+
+V12 was preregistered in `docs/BENCHMARK_V12_PREREGISTRATION.md` before
+fetch. Eight repositories not scored or profiled in earlier benchmark
+artifacts were fixed in advance: encode/starlette, pallets/click,
+python-poetry/poetry, hashicorp/terraform, kubernetes/minikube,
+grafana/loki, redis/redis and elastic/elasticsearch. The sampling rule
+took at most three closed issues per category per repository using exact
+label queries and a frozen label map. No repository was replaced after
+seeing yield.
+
+Yield failed before accuracy could carry the claim: only 21 rows were
+scored. Terraform yielded 12 balanced rows. Click, Redis and
+Elasticsearch yielded three docs rows each. Starlette search returned
+422 for every label query, consistent with a renamed repository route,
+and Poetry, Minikube and Loki yielded no rows under the exact label map.
+That is a label taxonomy and sampling failure, recorded in
+`runs/benchmark/fetch-log-v12.json`, not hidden by substitution.
+
+On the 21 scored rows, deterministic signal v5 accuracy was 38.1
+percent (8 of 21), below keyword at 42.9 percent (9 of 21) and signal
+v2 at 42.9 percent. Bug recall was 66.7 percent, docs recall 41.7
+percent, feature recall 33.3 percent, and primary question recall was
+0.0 percent on three question rows. Secondary question capture was
+66.7 percent, which supports keeping question as a held secondary
+proposal rather than trusting the deterministic primary. The
+preregistered decision rule failed on row count, question support,
+accuracy, keyword lift and question recall. V12 is therefore a negative
+result. It does not test the model ensemble or Portal route, and no
+threshold was tuned on these rows.
+
+Proof: `runs/benchmark/proof-v12.json`. Dataset:
+`runs/benchmark/dataset-holdout-v12.json`. Rerun scoring from the saved
+dataset with `.venv/bin/python scripts/benchmark_v12.py`.

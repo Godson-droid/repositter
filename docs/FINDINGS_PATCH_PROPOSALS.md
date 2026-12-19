@@ -1,8 +1,9 @@
-# Findings patch proposals, maintainer ready, nothing filed
+# Findings patch proposals, maintainer ready
 
-Prepared 2026-12-18 against openminion 0.1.27 as installed in `.venv`.
-This document proposes patches. It files nothing, publishes nothing and
-claims no maintainer confirmation beyond
+Prepared 2026-12-18 against openminion 0.1.27 as installed in `.venv`,
+corrected 2026-12-19 for later filings. This document proposes patches.
+The proposals themselves were not filed as pull requests, and it claims
+no maintainer confirmation beyond
 `docs/FINDINGS_CONFIRMATION_MATRIX.md`. Per the contribution flow
 recorded for issue 1230, a focused pull request should only be offered
 after a maintainer confirms the smallest accepted scope. File paths
@@ -262,8 +263,8 @@ pausing on an undeclared write is the safe default.
 
 ## External boundary
 
-Nothing in this document has been filed, commented, pushed or
-published. Issues 805, 1230 and 1275 keep exactly the status in the
-confirmation matrix. The next external step, if any, is a maintainer
-scope decision on 1275 first; F1 and F7 proposals should not be filed
-as new issues without a duplicate search and explicit approval.
+No proposal in this document has been opened as a pull request.
+Issues 805, 1230, 1275, 1280 and 1281 keep exactly the status in the
+confirmation matrix. F7 was later filed as issue 1280 and F4/F8 as
+issue 1281. The next external steps are maintainer scope decisions;
+F1 should not be filed without a duplicate search and explicit approval.

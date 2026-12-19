@@ -1,7 +1,6 @@
 # Findings publish pack: exact texts, order and gates
 
-Prepared 2026-12-18. Nothing in this pack has been filed, commented,
-pushed or published. Every external step below needs explicit approval
+Prepared 2026-12-18 and corrected 2026-12-19. The F7 and F4/F8 texts below were later filed as issues 1280 and 1281; they are retained as history and must not be reused as unfiled proposals. Current status lives in docs/FINDINGS_CONFIRMATION_MATRIX.md and exact approval gated drafts live in docs/FINDINGS_CONFIRMATION_SPRINT.md. Every external step below needs explicit approval
 for that step, a duplicate search first where it opens a new issue,
 and the maintainer scope rule recorded for issue 1230: maintainers
 validate first and describe the smallest accepted scope, and a focused
@@ -18,9 +17,9 @@ checked facts.
 RepoSitter position, exactly as evidenced in
 `docs/FINDINGS_CONFIRMATION_MATRIX.md`: 22 numbered findings, 1
 maintainer confirmed with merged fix (F9, issue 805, pull request
-815), 2 filed upstream and engaged with narrowed attribution and no
-maintainer confirmation of the remaining claim (issue 1230 and F2
-issue 1275), 17 self reported with local artifacts, 2 historical.
+815), 4 filed upstream without maintainer confirmation of the remaining
+claims (issues 1230, 1275, 1280 and 1281), 15 self reported with local
+artifacts, 2 historical.
 
 On confirmed count alone RepoSitter trails Quorum. The moat is not
 count. It is the closed loop each finding carries and a rival would
@@ -106,7 +105,7 @@ environment. A doctor check for bracketed NO_PROXY entries would
 help as a second step. Happy to send a focused patch once you
 confirm the smallest accepted scope.
 
-### Step 3, F7 documentation issue or comment, only after duplicate search and approval
+### Historical step 3, F7 text later filed as issue 1280
 
 Duplicate search first for: memory key normalized, memory.write key,
 canonical key. Prefer commenting on an existing thread.
@@ -130,7 +129,7 @@ match on.
 Suggested fix. One sentence in the key description. No behaviour
 change. Happy to send it as a focused patch if that scope suits.
 
-### Step 4, F4 and F8 combined suggestion, only after duplicate search and approval
+### Historical step 4, F4 and F8 text later filed as issue 1281
 
 Duplicate search first for: llm.response telemetry, llm.call.completed,
 result stats internal calls, finish reason telemetry.
@@ -172,7 +171,7 @@ request for any proposal before maintainer scope.
 
 Findings criterion, out of 25, unaffiliated estimate for this pack
 alone: before this pass the evidenced position was 1 merged, 2 filed
-and narrowed, and the rest self reported with artifacts but no
+and narrowed at that date, and the rest self reported with artifacts but no
 patch ready surface beyond F2. This pass adds offline reprobes for
 F1, F2, F4, F5, F6, F7 and F10, narrows F4 and F5 honestly, and
 makes F1, F4 with F8, and F7 file ready with exact texts. Expected
