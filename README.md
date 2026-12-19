@@ -14,7 +14,7 @@ human approval on the paused run thread.
 
 **Judges start here:** [JUDGE.md](JUDGE.md) verifies every headline claim offline, then runs RepoSitter with your own Groq key in one setup command. Demo video: https://youtu.be/-1R9VBXWsZA
 
-![RepoSitter proof at a glance](docs/assets/proof-at-a-glance.png)
+![RepoSitter proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/d5c428b/docs/assets/proof-at-a-glance.png)
 
 ![The closed loop](docs/assets/closed-loop.png)
 
