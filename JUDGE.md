@@ -16,7 +16,7 @@ runs the evidence verifier three times for identical output, the
 Portal scenario matrix, approval artifact hashes, and the test suite.
 The verifier checks the SDK pin, 25 item scan, PR 1202 classify report,
 record retry read back, propose hold with zero writes, approved resume with
-one mock write and zero real writes, Portal Gemma usable JSON at max_tokens 512 and 1024 (128 empty, earlier 429/503),
+one mock write and zero real writes in that artifact, plus one approved real write landed 19 Dec 2026 on scratch issue 1 (docs/REAL_WRITE_LANDED.md), Portal Gemma usable JSON at max_tokens 512 and 1024 (128 empty, earlier 429/503),
 22 findings, test count, current video, Portal classify route,
   live judge demo proof, and the record proof artifact.
 

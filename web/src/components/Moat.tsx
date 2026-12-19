@@ -40,8 +40,8 @@ const STAGES = [
   },
   {
     name: 'Approval gate',
-    metric: '2 blocked · 1 mock write · 0 real',
-    body: 'Missing and bare approval write nothing. The exact approval string writes once, mock only, and a second approval is blocked. The real write pack is ready, labelled not landed.',
+    metric: '2 blocked · 1 mock · 1 real landed',
+    body: 'Missing and bare approval write nothing. The exact approval string writes once and a second approval is blocked. Separately, one approved real bug label landed on scratch issue 1 on 19 Dec 2026, event 39928911846.',
     gap: 'Autonomy without the hold is a liability.',
   },
   {
@@ -141,7 +141,7 @@ export function Moat() {
           </div>
         </div>
         <p className="mt-6 border-t border-line pt-4 text-sm text-moon-400">
-          Honesty strip: real write pack ready, not landed. Guard
+          Honesty strip: one approved real write landed 19 Dec 2026 on scratch issue 1. Guard
           unconfirmed. Negatives published. Edit any stage claim and
           the evidence hash chain breaks.
         </p>

@@ -111,7 +111,7 @@ the evidence offline.
 Stage cards carry the nine stage names with the numbers above and one
 rival gap line each. The honesty strip reads: Recorded Portal vote,
 labelled. Injected dissent and deadline exhibits, labelled. Real
-write pack ready, not landed. Guard unconfirmed. Negatives published.
+one approved real write landed 19 Dec 2026 on scratch issue 1, event 39928911846. Guard unconfirmed. Negatives published.
 
 ## Video script segment, about 90 seconds
 
@@ -131,8 +131,8 @@ The maintainer corrects it in chat, the profile rate moves from
 next similar item. One correction teaches, it does not hijack.
 [0:58] Gate stage. Voice: The write is held. Wrong approval writes
 nothing. The exact approval writes once, mock only, and a second
-approval is blocked. The real write pack is ready and honestly
-labelled not landed.
+approval is blocked. Separately, one approved real write landed
+19 Dec 2026 on scratch issue 1.
 [1:12] Negatives and multi repo stages. Voice: The losses are in the
 same artifact: v3, v5, v6 and the unconfirmed v8 guard. The same
 item promotes under the ruff profile and is held under seven other

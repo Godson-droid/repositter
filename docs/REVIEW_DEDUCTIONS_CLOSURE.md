@@ -67,9 +67,10 @@ revenue and zero GitHub stars at the 2026-12-19 check.
   user, and no traction is manufactured.
 - No hosted Portal completion is claimed. Verified hosted classify
   wins were Gemini hedge wins with Portal hedged out.
-- No real GitHub write on SDK 0.1.27 has landed. Approval hold and
-  resumed mock write are proven; the real write attempt failed on
-  stale credentials and the judge reproducible route is documented.
+- Real GitHub write closed 19 Dec 2026: approved `bug` label landed
+  on scratch issue 1 after the policy hold, event 39928911846.
+  See docs/REAL_WRITE_LANDED.md. Earlier stale credential failure
+  remains published.
 - Benchmark generalisation remains weak. The question guard has no
   fresh holdout confirmation.
 - Confirmed findings remain 1 maintainer confirmed merged against

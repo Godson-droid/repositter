@@ -121,7 +121,7 @@ export function Gate() {
             <p className="mt-4 text-small text-moon-500">
               Held and resumed approval is proven on SDK 0.1.27 in
               runs/run-0127-propose-resume-proof: held with zero writes, approved, then exactly
-              one mock write executed and read back, with zero real GitHub writes.
+              one mock write executed and read back. Separately, one approved real bug label landed on scratch issue 1 on 19 Dec 2026, event 39928911846.
             </p>
           </Card>
         </div>

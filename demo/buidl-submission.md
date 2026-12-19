@@ -89,3 +89,5 @@ V8 fresh guard confirmation neutral across 103 rows in 16 fresh repositories, gu
 Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md
 
 Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.
+
+Update 19 Dec 2026: one approved real GitHub write landed on SDK 0.1.27, bug label on Godson-droid/repositter-scratch issue 1 after the exact approval at the policy hold, labeled event 39928911846 at 2026-12-19T05:52:13Z, labels before empty and after bug. Proof: docs/REAL_WRITE_LANDED.md and runs/run-0127-real-write-proof/landed.json.

@@ -21,7 +21,7 @@ human approval on the paused run thread.
 Visuals index: [docs/VISUALS.md](docs/VISUALS.md) (dashboard screenshots,
 findings matrix, hosted classify hedge). Market, proposed pricing and the
 15 minute maintainer pilot, with zero external users stated plainly:
-[docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). Review deductions, closed and unclosable: [docs/REVIEW_DEDUCTIONS_CLOSURE.md](docs/REVIEW_DEDUCTIONS_CLOSURE.md). CKB testnet anchor (testnet only, not mainnet, not Aevum): tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, [docs/TESTNET_ANCHOR.md](docs/TESTNET_ANCHOR.md).
+[docs/MARKET_AND_PRICING.md](docs/MARKET_AND_PRICING.md). Review deductions, closed and unclosable: [docs/REVIEW_DEDUCTIONS_CLOSURE.md](docs/REVIEW_DEDUCTIONS_CLOSURE.md). Real write landed 19 Dec 2026: approved `bug` label on [scratch issue 1](https://github.com/Godson-droid/repositter-scratch/issues/1) after the policy hold, event 39928911846, [docs/REAL_WRITE_LANDED.md](docs/REAL_WRITE_LANDED.md). CKB testnet anchor (testnet only, not mainnet, not Aevum): tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, [docs/TESTNET_ANCHOR.md](docs/TESTNET_ANCHOR.md).
 
 ## How a run works
 
@@ -385,8 +385,9 @@ deadline exhibit, to a held secondary taxonomy proposal, to a
 maintainer correction in chat that updates the profile (question rate
 0.2308 to 0.2593, three consistent corrections flip promotion), to an
 approval gated write hold (two blocked attempts, one mock write,
-second approval blocked, zero real writes, real write pack dry run
-and labelled not landed), to benchmark negatives v3, v5, v6 and v8
+second approval blocked, zero real writes inside that loop artifact;
+separately, one approved real write landed 19 Dec 2026, see
+[docs/REAL_WRITE_LANDED.md](docs/REAL_WRITE_LANDED.md)), to benchmark negatives v3, v5, v6 and v8
 published beside the wins, to multi repo probes where the same item
 promotes under one of eight recorded profiles, with every stage hash
 chained for offline recomputation. Without provider keys the Portal

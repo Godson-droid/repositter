@@ -1,0 +1,21 @@
+{
+  "target": "Godson-droid/repositter-scratch#1",
+  "issue_url": "https://github.com/Godson-droid/repositter-scratch/issues/1",
+  "label": "bug",
+  "labels_before": [],
+  "labels_after": [
+    "bug"
+  ],
+  "label_landed": true,
+  "approval_hold": "exact approval typed at OpenMinion policy hold before write",
+  "sdk_version": "0.1.27",
+  "event": {
+    "id": 39928911846,
+    "event": "labeled",
+    "actor": "Godson-droid",
+    "created_at": "2026-12-19T05:52:13Z",
+    "label": "bug"
+  },
+  "verified": "public GitHub API issue labels and events read back 2026-12-19",
+  "credential": "own token supplied through environment only, never stored in repo or proof"
+}
