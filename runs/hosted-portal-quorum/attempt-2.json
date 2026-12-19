@@ -1,0 +1,57 @@
+{
+  "called_at_utc": "2026-12-19T18:30:30.249383+00:00",
+  "http_status": 502,
+  "client_elapsed_seconds": 88.795,
+  "request_payload": {
+    "number": 1304,
+    "kind": "issue",
+    "repo": "openminion/openminion",
+    "title": "Document acceptance checks before reporting run success",
+    "body": "Guidance should explain that zero tool calls is not always failure, and durable success needs an artifact or store effect check plus read back. Please add a concise documentation example.",
+    "labels": [],
+    "prefer_portal_completion": true
+  },
+  "response": {
+    "request_id": "a98fcfc9b2604856",
+    "ok": false,
+    "error": "all_routers_failed",
+    "message": "no router answered: portal-gemma: PortalClassifyError: Portal classify transport failure: timeout; gemini: HTTPError: HTTP Error 503: Service Unavailable",
+    "seconds": 88.118,
+    "deadline_seconds": 90.0,
+    "votes": [
+      {
+        "router": "portal-gemma",
+        "model": "gemma4",
+        "ok": false,
+        "category": null,
+        "priority": null,
+        "seconds": 88.117,
+        "completion_id": null,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "error": "PortalClassifyError: Portal classify transport failure: timeout",
+        "attempts": [
+          {
+            "max_tokens": 768,
+            "model": "gemma4",
+            "status": null,
+            "error_code": "timeout",
+            "seconds": 88.117
+          }
+        ]
+      },
+      {
+        "router": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "ok": false,
+        "category": null,
+        "priority": null,
+        "seconds": 0.729,
+        "completion_id": null,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable"
+      }
+    ]
+  }
+}

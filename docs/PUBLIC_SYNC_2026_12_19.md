@@ -13,7 +13,7 @@ memory, classifies new items into typed reports, preserves provider
 dissent, and holds every GitHub write behind explicit human approval
 with read back verification.
 
-Evidence: 646 collected tests passing, offline evidence verifier 28/28, live
+Evidence: 653 collected tests passing, offline evidence verifier 28/28, live
 probes 108/108, nine visuals, hosted dashboard live, and one approved
 real write landed on 19 Dec 2026 on scratch issue 1. Findings remain
 22 numbered findings: F9 is the maintainer confirmed finding through
@@ -108,3 +108,5 @@ PR 815, PR 224, issue 1230 and hosted demo. Add if the editor allows:
 If sidebar slots do not allow all four, link all five filed issues in
 the body: 1230, 1275, 1280, 1281 and 1304. Reupload
 docs/assets/dashboard-mobile.png into the unuploaded image slot.
+
+Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. One external user run by Pax remains recorded, pricing untested.

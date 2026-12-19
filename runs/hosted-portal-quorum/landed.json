@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-19",
+  "called_at_utc": "2026-12-19T18:29:18.058423+00:00",
+  "endpoint": "https://repositter-classify.onrender.com/quorum",
+  "request_id": "2c141e3a7e234115",
+  "http_status": 200,
+  "client_elapsed_seconds": 65.617,
+  "portal_completion_requested": true,
+  "quorum_grace_seconds": 80.0,
+  "deadline_seconds": 90.0,
+  "consensus_category": "docs",
+  "agreement": "single",
+  "confidence": 1.0,
+  "seconds": 64.891,
+  "portal_vote_counted": true,
+  "portal_vote": {
+    "router": "portal-gemma",
+    "model": "gemma4",
+    "ok": true,
+    "category": "docs",
+    "priority": "medium",
+    "seconds": 64.888,
+    "completion_id": "chatcmpl-946",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "error": null,
+    "attempts": [
+      {
+        "max_tokens": 768,
+        "model": "gemma4",
+        "status": 200,
+        "request_id": "gw-fba32aad-ce84-4e46-b386-fd5a31f7f096",
+        "retry_after_seconds": null,
+        "completion_id": "chatcmpl-946",
+        "seconds": 64.881,
+        "finish_reason": "stop",
+        "content_chars": 418
+      }
+    ],
+    "status": 200,
+    "request_id": "gw-fba32aad-ce84-4e46-b386-fd5a31f7f096"
+  },
+  "gemini_vote": {
+    "router": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "ok": false,
+    "category": null,
+    "priority": null,
+    "seconds": 0.638,
+    "completion_id": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  "dissent": [],
+  "report": {
+    "item_number": 1304,
+    "item_kind": "issue",
+    "title": "Document acceptance checks before reporting run success",
+    "category": "docs",
+    "priority": "medium",
+    "summary": "Clarify that zero tool calls aren't always failure; document durable success checks.",
+    "suggested_labels": [
+      "documentation"
+    ],
+    "suggested_next_action": "Update documentation with acceptance checks."
+  },
+  "input": {
+    "number": 1304,
+    "kind": "issue",
+    "repo": "openminion/openminion",
+    "title": "Document acceptance checks before reporting run success",
+    "body": "Guidance should explain that zero tool calls is not always failure, and durable success needs an artifact or store effect check plus read back. Please add a concise documentation example.",
+    "labels": [],
+    "prefer_portal_completion": true
+  },
+  "raw_attempt_artifact": "runs/hosted-portal-quorum/attempt-1.json",
+  "follow_up_attempt": "A second attempt to obtain two successful votes failed honestly: request a98fcfc9b2604856, Portal timeout at 88.117 seconds and Gemini HTTP 503; see runs/hosted-portal-quorum/attempt-2.json."
+}

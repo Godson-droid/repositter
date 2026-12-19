@@ -4,7 +4,7 @@ Three minutes, no author machine and no GitHub write.
 
 ## Decision evidence first
 
-RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 646 collected tests passing, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false, fresh holdout generalisation weak, one external user run recorded 19 Dec 2026 (Pax, no sign in, no writes, docs/EXTERNAL_USER_RUN_2026_12_19.md), pricing untested, no revenue, Alex Chernysh not counted as a user.
+RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 653 collected tests passing, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false, fresh holdout generalisation weak, one external user run recorded 19 Dec 2026 (Pax, no sign in, no writes, docs/EXTERNAL_USER_RUN_2026_12_19.md), pricing untested, no revenue, Alex Chernysh not counted as a user.
 
 ## Verify the evidence offline
 
@@ -71,7 +71,7 @@ Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved
-where Gemini carried the verdict. Proof state: 646 collected tests passing,
+where Gemini carried the verdict. Proof state: 653 collected tests passing,
 offline evidence verifier 28/28, live probes 108/108, CI green
 on main. Deploy pack: docs/HOSTED_JUDGE_PATH.md. Local route
 remains `python3 scripts/classify_server.py --port 8765`.
@@ -97,7 +97,7 @@ Gemma, Gemini and Groq concurrently with dissent and latency kept;
 POST /chat answers grounded maintainer questions and never executes a
 write. Recorded proof runs/quorum-chat/proof.json: four items, three
 unanimous, one Gemini 503 absorbed, no Portal key in that run stated
-plainly. 646 collected tests passing.
+plainly. 653 collected tests passing.
 
 Closed loop moat, one minute, no key and no GitHub write:
 `.venv/bin/python scripts/moat_proof.py` runs profile, quorum dissent
@@ -110,3 +110,5 @@ video script are in docs/MOAT_CLOSED_LOOP.md.
 Visuals: docs/VISUALS.md (proof at a glance, findings matrix, closed loop, hosted classify 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) hedge after 5s, dashboard screenshots). Market, proposed pricing and the 15 minute external maintainer pilot, one external user run stated in docs/EXTERNAL_USER_RUN_2026_12_19.md, pricing untested: docs/MARKET_AND_PRICING.md. Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md.
 
 Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.
+
+Tonight update 19 Dec 2026: two fix pull requests are submitted separately, PR 1282 for issue 1275 and PR 1305 for issue 1304. Counted Portal quorum vote landed, request 2c141e3a7e234115, Portal docs vote counted in 64.888 seconds, completion chatcmpl-946, Gemini HTTP 503, single agreement not unanimous. Installable package repositter 0.2.0 is available from the repository with a five minute quickstart in docs/PACKAGE_QUICKSTART.md. Tests are 653 collected tests passing from 372 test functions. One external user run by Pax remains recorded, pricing untested.

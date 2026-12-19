@@ -4,12 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "repositter"
-version = "0.1.0"
-description = "GitHub issue and PR triage agent on the OpenMinion SDK, Cortensor Hackathon #5"
+version = "0.2.0"
+description = "Offline GitHub issue triage core plus an OpenMinion and Portal Gemma triage agent with approval gated writes"
+readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-    "openminion==0.1.27",
+authors = [{ name = "Godson Chinedu" }]
+keywords = ["github", "triage", "issues", "openminion", "cortensor", "agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Bug Tracking",
 ]
+# The triage core is deterministic and offline: no runtime
+# dependencies, no network, no credentials. The full agent and the
+# hosted endpoint are optional extras.
+dependencies = []
+
+[project.optional-dependencies]
+agent = ["openminion==0.1.27"]
+hosted = ["pydantic==2.14.4"]
+
+[project.scripts]
+repositter = "repositter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Godson-droid/repositter"
+Demo = "https://repositter-classify.onrender.com"
+Dashboard = "https://godson-droid.github.io/repositter/"
 
 [dependency-groups]
 dev = [
@@ -25,3 +50,4 @@ packages = ["repositter"]
 #   uv run python scripts/verify_all.py
 #   uv run python scripts/live_judge_demo.py
 # pip equivalent: pip install -r requirements-dev.txt
+# Package quickstart: docs/PACKAGE_QUICKSTART.md

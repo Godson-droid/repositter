@@ -68,7 +68,7 @@ def test_readme_first_screen_carries_judge_decision_evidence():
         "chatcmpl-889",
         "One external user run",
         "Pricing is untested",
-        "646 collected tests passing",
+        "653 collected tests passing",
         "verifier 28/28",
         "live probes 108/108",
     ):

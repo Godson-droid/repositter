@@ -4,7 +4,7 @@ Headline first, negatives beside it. RepoSitter is a Cortensor
 Hackathon #5 entry on the OpenMinion SDK. It has no Aevum contract,
 transaction or on chain activity, and none is claimed. The current
 demo video on every current surface is https://youtu.be/sZb9w1C5e04.
-Proof state: 646 collected tests passing, evidence verifier 28/28, live
+Proof state: 653 collected tests passing, evidence verifier 28/28, live
 probes 108/108, findings 1 maintainer confirmed merged, 5 filed
 upstream, 14 self reported, 2 historical. One external user run recorded 19 Dec 2026 (Pax, docs/EXTERNAL_USER_RUN_2026_12_19.md), zero
 revenue and zero GitHub stars at the 2026-12-19 check.
