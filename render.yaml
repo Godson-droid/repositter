@@ -27,14 +27,14 @@ services:
         value: "32768"
       - key: REPOSSITTER_MAX_CONCURRENT
         value: "4"
-      # Portal starts first; fallback hedges in after 20 seconds or
+      # Portal starts first; fallback hedges in after 5 seconds or
       # immediate failure. First success wins, 90 second ceiling.
       - key: REPOSSITTER_PROVIDER_TIMEOUT_SECONDS
         value: "75"
       - key: REPOSSITTER_CLASSIFY_DEADLINE_SECONDS
         value: "90"
       - key: REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS
-        value: "20"
+        value: "5"
       - key: REPOSSITTER_QUORUM_DEADLINE_SECONDS
         value: "90"
       - key: REPOSSITTER_CHAT_DEADLINE_SECONDS

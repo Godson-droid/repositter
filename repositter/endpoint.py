@@ -132,7 +132,7 @@ class EndpointConfig:
     trust_proxy: bool = False
     allow_localhost_origins: bool = True
     provider_timeout_seconds: float = 75.0
-    classify_hedge_delay_seconds: float = 20.0
+    classify_hedge_delay_seconds: float = 5.0
     demo_fallback: bool = True
     providers: tuple | None = None
     demo_mode: bool = False
@@ -193,7 +193,7 @@ class EndpointConfig:
             provider_timeout_seconds=_env_float(
                 env, "REPOSSITTER_PROVIDER_TIMEOUT_SECONDS", 75, 5, 90),
             classify_hedge_delay_seconds=_env_float(
-                env, "REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS", 20, 0, 60),
+                env, "REPOSSITTER_CLASSIFY_HEDGE_DELAY_SECONDS", 5, 0, 60),
             demo_fallback=str(_env_get(
                 env, "REPOSSITTER_DEMO_FALLBACK")).strip().lower()
             not in ("0", "false", "no"),
@@ -378,7 +378,7 @@ def classify_item(item, repo_slug="unknown/unknown", portal=None, groq=None,
     env = os.environ if env is None else env
     deadline = min(90.0, max(0.1, float(deadline_seconds or 90.0)))
     hedge_delay = max(0.0, float(
-        20.0 if hedge_delay_seconds is None else hedge_delay_seconds))
+        5.0 if hedge_delay_seconds is None else hedge_delay_seconds))
     started = time.monotonic()
     if providers is not None:
         chain = list(providers)

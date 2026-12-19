@@ -116,7 +116,7 @@ def test_hosted_deadlines_cover_recorded_portal_latency():
     assert config.classify_deadline_seconds == 90
     assert config.quorum_deadline_seconds == 90
     assert config.chat_deadline_seconds == 90
-    assert config.classify_hedge_delay_seconds == 20
+    assert config.classify_hedge_delay_seconds == 5
     clf = endpoint._provider_classifier("portal-gemma", 90)
     assert clf.timeout_seconds == 75
     assert clf.deadline_seconds == 90

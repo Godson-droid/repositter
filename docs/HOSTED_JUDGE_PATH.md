@@ -11,8 +11,8 @@ plan, deployed 2026-12-18. The Pages dashboard defaults to this endpoint
 with no query parameter. Providers configured server side: Portal Gemma
 primary and Gemini fallback; Groq and OpenRouter are not configured.
 Live smoke 2026-12-18: `GET /health` 200 live, portal and gemini true;
-dashboard `POST /classify` 200 in 20.8s. Portal Gemma started first,
-Gemini hedged in after 20s and won with bug, and the pending Portal
+dashboard `POST /classify` 200 in 9.965s. Portal Gemma started first,
+Gemini hedged in after 5s and won with bug, and the pending Portal
 attempt was recorded hedged out, not as Portal success or dissent.
 `POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned
 200 live in hosted smoke, with fallback attribution preserved where
@@ -44,7 +44,7 @@ mode (`REPOSSITTER_DEMO_MODE=1`) overrides configured keys.
 Hardening: per client rate limits (20 model, 60 chat per minute by
 default), global model cap, concurrency cap of 4 with 503 busy,
 64 KiB body cap, strict field validation, per route deadlines
-(classify, quorum and chat 90s ceilings, per attempt provider cap 75s; Portal starts first and fallback hedges in after 20s or immediate Portal failure, first success wins, pending attempts recorded as hedged out rather than Portal success or dissent), exact CORS
+(classify, quorum and chat 90s ceilings, per attempt provider cap 75s; Portal starts first and fallback hedges in after 5s or immediate Portal failure, first success wins, pending attempts recorded as hedged out rather than Portal success or dissent), exact CORS
 allowlist (dashboard origin plus localhost unless disabled), security
 headers, request ids, secret and bearer scrubbing of every response,
 and logs with method, path, status and latency only.

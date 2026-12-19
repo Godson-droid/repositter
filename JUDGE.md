@@ -61,8 +61,8 @@ the closed loop moat flow are live first, recorded replay is the labelled
 fallback. Portal Gemma is primary and Gemini is the configured fallback,
 with keys held only in the Render environment; Groq is not configured on
 the hosted service. Live smoke on 2026-12-18: health 200 live with
-portal-gemma and gemini present; dashboard classify 200 in 20.8s.
-Portal Gemma started first, Gemini hedged in after 20s and won with
+portal-gemma and gemini present; dashboard classify 200 in 9.965s.
+Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
 returned 200 live in hosted smoke, with fallback attribution preserved

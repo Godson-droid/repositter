@@ -21,8 +21,8 @@ admission, evidence
 https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
 no maintainer confirmation of the remaining gap claimed) Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either., dashboard live first against the hosted service
 https://repositter-classify.onrender.com (Portal Gemma primary, Gemini
-fallback, dashboard classify smoke 200 in 20.8s with Portal Gemma
-started first, Gemini hedged in after 20s and winning bug, and the
+fallback, dashboard classify smoke 200 in 9.965s with Portal Gemma
+started first, Gemini hedged in after 5s and winning bug, and the
 pending Portal attempt recorded hedged out rather than Portal success
 or dissent; quorum, chat and closed loop 200 live; recorded replay is
 the labelled fallback), and Portal/Gemma documented as F21 (signed in key created;
