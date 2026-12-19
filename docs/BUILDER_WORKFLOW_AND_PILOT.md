@@ -5,7 +5,7 @@ an outside user, ran the hosted demo with no sign in and no writes,
 classified five openminion issues in 5.7 to 6.3 seconds each, and ran
 quorum and closed loop calls, all seven Gemini carried after the
 5 second hedge with Portal not achieved in those calls. Full record:
-docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, ran seven classify plus quorum and maintainer chat and left feedback; Gemini carried all seven classify calls and the quorum, a Portal completion was not achieved in his session, and the retry that separately landed Portal completion records is not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Pricing is proposed and
+docs/EXTERNAL_USER_RUN_2026_12_19.md. Samuel, the second external user, made seven live submissions on 19 Dec 2026, all Gemini carried: five classify submissions (issues 1295, 1294, 1293, 1292 and 1290) all returned bug in about six seconds each; issue 1290 rerun with wait for Portal completion returned bug in 80.782 seconds, Portal completion not achieved; and closed loop issue 1295 returned consensus bug in 15.918 seconds, Gemini vote counted and Portal vote not counted. Earlier landed Portal completion records remain separate dated records and are not his result. Full record: docs/EXTERNAL_USER_RUN_2_2026_12_19.md. Pricing is proposed and
 untested. No revenue, waitlist or maintainer pilot scorecard result
 is claimed, and Alex Chernysh is not counted as a user. This document
 states the builder workflow it proves, the parts another Cortensor
