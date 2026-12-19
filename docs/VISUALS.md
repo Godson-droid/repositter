@@ -12,11 +12,11 @@ that did not happen.
 
 ## Summary cards (generated from recorded facts, 1600 x 900)
 
-![Proof at a glance](https://raw.githubusercontent.com/Godson-droid/repositter/d5c428b/docs/assets/proof-at-a-glance.png)
+![Proof at a glance](assets/proof-at-a-glance.png)
 
 `assets/proof-at-a-glance.png` — 634 collected tests passing, offline
 evidence verifier 28/28, live probes 108/108 across 9 clusters, hosted
-classify HTTP 200 in 9.965s with Gemini hedged in after 5s.
+classify HTTP 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with Gemini hedged in after 5s.
 
 ![Findings confirmation matrix](assets/findings-matrix.png)
 
@@ -34,7 +34,7 @@ approval gate with zero writes at hold, then read back verification.
 
 `assets/hosted-classify-hedge.png` — hosted classify timeline from the
 2026-12-18 live smoke: Portal Gemma starts first, Gemini hedges in
-after 5s, HTTP 200 at 9.965s with verdict bug, pending Portal attempt
+after 5s, HTTP 200 at 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with verdict bug, pending Portal attempt
 recorded as hedged out, not Portal success or dissent.
 
 ## Dashboard screenshots (real captures, copied from web/docs/screenshots/)

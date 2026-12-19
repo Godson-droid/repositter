@@ -11,7 +11,7 @@ plan, deployed 2026-12-18. The Pages dashboard defaults to this endpoint
 with no query parameter. Providers configured server side: Portal Gemma
 primary and Gemini fallback; Groq and OpenRouter are not configured.
 Live smoke 2026-12-18: `GET /health` 200 live, portal and gemini true;
-dashboard `POST /classify` 200 in 9.965s. Portal Gemma started first,
+dashboard `POST /classify` 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls). Portal Gemma started first,
 Gemini hedged in after 5s and won with bug, and the pending Portal
 attempt was recorded hedged out, not as Portal success or dissent.
 `POST /quorum`, `POST /chat` and `POST /demo/closed-loop` also returned

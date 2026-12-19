@@ -61,7 +61,7 @@ the closed loop moat flow are live first, recorded replay is the labelled
 fallback. Portal Gemma is primary and Gemini is the configured fallback,
 with keys held only in the Render environment; Groq is not configured on
 the hosted service. Live smoke on 2026-12-18: health 200 live with
-portal-gemma and gemini present; dashboard classify 200 in 9.965s.
+portal-gemma and gemini present; dashboard classify 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls).
 Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also
@@ -102,6 +102,6 @@ chained loop. Recorded and injected legs are labelled in
 runs/moat-closed-loop/proof.json; rival gaps, dashboard copy and the
 video script are in docs/MOAT_CLOSED_LOOP.md.
 
-Visuals: docs/VISUALS.md (proof at a glance, findings matrix, closed loop, hosted classify 9.965s hedge after 5s, dashboard screenshots). Market, proposed pricing and the 15 minute external maintainer pilot, zero external users stated: docs/MARKET_AND_PRICING.md. Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md.
+Visuals: docs/VISUALS.md (proof at a glance, findings matrix, closed loop, hosted classify 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) hedge after 5s, dashboard screenshots). Market, proposed pricing and the 15 minute external maintainer pilot, zero external users stated: docs/MARKET_AND_PRICING.md. Review deductions, closed and unclosable: docs/REVIEW_DEDUCTIONS_CLOSURE.md.
 
 Testnet anchor: closed loop evidence chain head anchored on Nervos CKB testnet, tx 0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, explorer https://testnet.explorer.nervos.org/transaction/0x32ca7aacfe98fae2a3bdeca671d6a875cc22b9fdcd910075833865eba2bfbbfa, details docs/TESTNET_ANCHOR.md. Testnet only, not mainnet, not Aevum.
