@@ -35,7 +35,7 @@ approval gate with zero writes at hold, then read back verification.
 `assets/hosted-classify-hedge.png` — hosted classify timeline from the
 2026-12-18 live smoke: Portal Gemma configured first server side, Gemini hedges in
 after 5s and carries the verdict, HTTP 200 at 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls), pending Portal attempt
-recorded as hedged out, not Portal success or dissent. No hosted Portal completion claimed; Portal wait quorum grace exceeded after 70.848s.
+recorded as hedged out, not Portal success or dissent. Earlier Portal wait quorum grace exceeded after 70.848s; a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false.
 
 ## Dashboard screenshots (real captures, copied from web/docs/screenshots/)
 

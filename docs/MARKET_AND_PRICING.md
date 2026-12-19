@@ -67,7 +67,7 @@ Proven, with artifacts in this repo: 646 collected tests passing,
 offline evidence verifier 28/28, live probes 108/108 across
 9 clusters, the approval gate holding with zero writes and landing
 one verified write in the current 19 Dec 2026 proof on approval, separate from the historical November scratch label proof, cross run memory skipping
-already triaged items, Portal Gemma configured first server side with Gemini carrying the dated hosted classify and quorum attempts and no hosted Portal completion claimed, and a labelled benchmark whose weak fresh holdouts are
+already triaged items, Portal Gemma configured first server side with Gemini carrying earlier dated hosted classify and quorum attempts and a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false, and a labelled benchmark whose weak fresh holdouts are
 published beside the frozen set result.
 
 Not proven: any external maintainer using it, any willingness to

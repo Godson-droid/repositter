@@ -20,7 +20,7 @@ const STAGES: Stage[] = [
     n: '02',
     name: 'Classify',
     tool: 'subagent() · typed TriageReport',
-    body: 'Hosted classify configures Portal Gemma first server side with Gemini hedge fallback; local runs can use a bounded classifier subagent. No hosted Portal completion is claimed. Either route returns a Pydantic-validated report: category, priority, summary, labels, next action.',
+    body: 'Hosted classify configures Portal Gemma first server side with Gemini hedge fallback; local runs can use a bounded classifier subagent. A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Either route returns a Pydantic-validated report: category, priority, summary, labels, next action.',
   },
   {
     n: '03',
@@ -118,7 +118,7 @@ export function Hero() {
             <Chip tone="mint" dot>
               Free tier only · no paid fallback
             </Chip>
-            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify configures Portal Gemma first server side with Gemini hedge fallback after 5 seconds; Groq is not hosted and OpenRouter code is not configured. Portal timings together: fast dated calls 9.965s on 18 Dec 2026 and 5.68s classify plus 15.933s quorum on 19 Dec 2026 were carried by Gemini; Portal completion wait attempts were three classify Gemini hedged wins around 65.7 to 66.3s and Portal wait quorum grace exceeded after 70.848s. No hosted Portal completion is claimed. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
+            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify configures Portal Gemma first server side with Gemini hedge fallback after 5 seconds; Groq is not hosted and OpenRouter code is not configured. Portal timings together: fast dated calls 9.965s on 18 Dec 2026 and 5.68s classify plus 15.933s quorum on 19 Dec 2026 were carried by Gemini; Earlier Portal completion wait attempts were three classify Gemini hedged wins around 65.7 to 66.3s and Portal wait quorum grace exceeded after 70.848s. A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
           </div>
           <a
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"

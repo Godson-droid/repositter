@@ -193,8 +193,7 @@ without weakening attribution:
   `portal_completion_achieved` separate intent from evidence. Achieved
   is true only when the winner route is `portal-gemma`.
 
-No hosted Portal completion is claimed by this code change. The claim
-changes only after a live deployed completion mode call returns
+A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. The claim changed after that live deployed completion mode call returned
 `winner_route: portal-gemma` with a completion identifier and attempt
 ledger that can be read back.
 

@@ -109,7 +109,7 @@ named recipient and exact text before use.
 ### Cortensor builder draft
 
 > RepoSitter is a worked OpenMinion pattern for accountable queue
-> agents: persistent memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, no hosted Portal completion claimed with
+> agents: persistent memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, a genuine hosted Portal completion landed 19 Dec 2026 with
 > fallback attribution, quorum dissent, approval gated writes and
 > effect verification. The findings matrix separates one confirmed
 > merged fix from filed and self reported items. I would value a

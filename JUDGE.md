@@ -4,7 +4,7 @@ Three minutes, no author machine and no GitHub write.
 
 ## Decision evidence first
 
-RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 646 collected tests passing, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: no hosted Portal completion claimed, fresh holdout generalisation weak, zero external users, pricing untested.
+RepoSitter is for Cortensor builders who need an accountable queue agent: OpenMinion memory diff, Portal Gemma configured first server side with Gemini hosted hedge fallback, quorum dissent, approval gated writes and effect verification. Evidence: 646 collected tests passing, verifier 28/28, live probes 108/108, one approved real write landed in the current 19 Dec proof, separate from the historical November scratch label proof, and 22 findings at 1 confirmed merged, 5 filed upstream, 14 self reported and 2 historical. Limits stay explicit: a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false, fresh holdout generalisation weak, zero external users, pricing untested.
 
 ## Verify the evidence offline
 
@@ -66,7 +66,7 @@ fallback. Portal Gemma is primary and Gemini is the configured fallback,
 with keys held only in the Render environment; Groq is not configured on
 the hosted service. Live smoke on 2026-12-18: health 200 live with
 portal-gemma and gemini present; dashboard classify 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls).
-Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. No hosted Portal completion is claimed.
+Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false.
 Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also

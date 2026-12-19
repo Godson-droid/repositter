@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-19",
+  "request_id": "585f82e266c04223",
+  "winner_route": "portal-gemma",
+  "portal_completion_requested": true,
+  "portal_completion_achieved": true,
+  "seconds": 71.753,
+  "completion_id": "chatcmpl-889",
+  "gateway_request_id": "gw-5db51578-d85f-4410-a391-620155919fba",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "content_chars": 313,
+  "max_tokens": 768,
+  "category": "docs",
+  "priority": "medium",
+  "suggested_labels": ["documentation"],
+  "gemini_started": false,
+  "fallback_used": false,
+  "health_counted_in_verdict": true
+}

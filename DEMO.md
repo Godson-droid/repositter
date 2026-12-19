@@ -4,9 +4,9 @@ Goal: one continuous screen recording that shows the problem, the agent
 running on the OpenMinion SDK, memory working across runs, and the
 approval gate holding a GitHub write. Target length about 3 minutes.
 
-Current published demo (19 December 2026, 1 minute 41 seconds): https://youtu.be/sZb9w1C5e04
+Current published demo (19 December 2026): https://youtu.be/sZb9w1C5e04
 Final demo video, current on every surface: https://youtu.be/sZb9w1C5e04
-(1 minute 41 seconds, captioned). Current proof state shown by the
+(captioned). Current proof state shown by the
 repo: SDK `openminion==0.1.27`, 646 collected tests passing from 365 test functions, 22 numbered findings
 (F1 to F22), scan/classify/record/propose proven on 0.1.27 including
 approved resume with exactly one mock write in that artifact
@@ -23,7 +23,7 @@ https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
 no maintainer confirmation of the remaining gap claimed) Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either. F16 silent no op success was filed as issue 1304 on 2026-12-19, making 5 filed upstream and 14 self reported., dashboard live first against the hosted service
 https://repositter-classify.onrender.com (Portal Gemma configured first server side, Gemini
 fallback, dashboard classify smoke 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with Portal Gemma
-Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. No hosted Portal completion is claimed.
+Earlier Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false.
 started first, Gemini hedged in after 5s and winning bug, and the
 pending Portal attempt recorded hedged out rather than Portal success
 or dissent; quorum, chat and closed loop 200 live; recorded replay is
@@ -36,7 +36,7 @@ Benchmark: 90 labelled closed issues frozen before the run, maintainer label as 
 
 ## Closure sprint demo note
 
-The dashboard now includes a Portal completion toggle. Default classify hedges Gemini after 5 seconds for latency. Completion mode waits 65 seconds before hedging, queues Portal classify one at a time, and records the actual winner in the attempt ledger. Do not describe completion mode as hosted Portal success unless a live call returns winner route portal-gemma with a completion identifier.
+The dashboard now includes a Portal completion toggle. Default classify hedges Gemini after 5 seconds for latency. Completion mode waits 80 seconds and starts Portal at 768 tokens before hedging, queues Portal classify one at a time, and records the actual winner in the attempt ledger. Do not describe completion mode as hosted Portal success unless a live call returns winner route portal-gemma with a completion identifier.
 
 ## Before recording
 

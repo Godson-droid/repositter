@@ -41,9 +41,9 @@ CARDS = [
     ("108 / 108", AMBER, "live probes, 9 clusters",
      ["scan, classify, quorum, chat,",
       "endpoint security, recorded verifier"]),
-    ("9.965s", AMBER, "hosted classify, HTTP 200",
-     ["Portal configured first, Gemini",
-      "hedged in after 5s and won: bug"]),
+    ("71.753s", AMBER, "hosted Portal completion",
+     ["chatcmpl-889, winner portal-gemma",
+      "Gemini not started, fallback false"]),
 ]
 
 
@@ -86,8 +86,8 @@ def main() -> int:
     hedge = Image.new("RGB", (1600, 900), BG)
     hd = ImageDraw.Draw(hedge)
     hd.rectangle([0, 0, 1600, 14], fill=TEAL)
-    hd.text((72, 58), "Hosted classify: Gemini carried the verdict", font=font(BOLD, 50), fill=WHITE)
-    hd.text((72, 132), "Portal Gemma configured first server side. No hosted Portal completion claimed.", font=font(REGULAR, 28), fill=MUTED)
+    hd.text((72, 58), "Earlier hosted classify: Gemini carried the verdict", font=font(BOLD, 50), fill=WHITE)
+    hd.text((72, 132), "Portal Gemma configured first. Hosted completion landed 19 Dec: chatcmpl-889 in 71.753s.", font=font(REGULAR, 28), fill=MUTED)
     hd.text((72, 190), "Dated smoke 2026-12-18: HTTP 200 in 9.965s, verdict bug.", font=font(REGULAR, 27), fill=WHITE)
     hd.line([120, 470, 1480, 470], fill=BORDER, width=6)
     for x, t, label, sub, color in [(120,"0s","Portal Gemma","configured first, starts",TEAL),(760,"5s","Gemini","hedged in",AMBER),(1380,"9.965s","HTTP 200","Gemini verdict: bug",TEAL)]:
@@ -114,7 +114,7 @@ def main() -> int:
         ld.text((x+24,330),title,font=font(BOLD,28),fill=AMBER if i==3 else TEAL)
         for j,line in enumerate(lines): ld.text((x+24,430+j*38),line,font=font(REGULAR,23),fill=WHITE if j==0 else MUTED)
         if i<4: ld.text((x+262,415),">",font=font(BOLD,34),fill=MUTED)
-    ld.text((72,650),"No hosted Portal completion claimed; Gemini carried dated hosted attempts.",font=font(REGULAR,28),fill=WHITE)
+    ld.text((72,650),"Hosted Portal completion landed: chatcmpl-889, Gemini not started.",font=font(REGULAR,28),fill=WHITE)
     ld.text((72,700),"Silent failures are caught by read back and retried, never reported as success.",font=font(REGULAR,27),fill=MUTED)
     ld.text((72,832),"RepoSitter · Cortensor Hackathon #5 · figures as recorded 2026-12-19, see JUDGE.md",font=font(REGULAR,24),fill=MUTED)
     loop_out=ROOT/"docs"/"assets"/"closed-loop.png"; loop.save(loop_out,"PNG"); print(f"wrote {loop_out} {loop.size[0]}x{loop.size[1]}")

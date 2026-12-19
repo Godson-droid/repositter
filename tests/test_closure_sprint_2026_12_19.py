@@ -65,7 +65,7 @@ def test_readme_first_screen_carries_judge_decision_evidence():
         "F1 duplicates existing issue 1157 and is not confirmed",
         "14 self reported",
         "one approved real write landed",
-        "No hosted Portal completion is claimed",
+        "chatcmpl-889",
         "Zero external users",
         "Pricing is untested",
         "646 collected tests passing",

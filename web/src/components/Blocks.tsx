@@ -8,7 +8,7 @@ const CARD_OVERRIDES: Record<string, { usage: string; result: string }> = {
   },
   'Cortensor Portal gateway': {
     usage: 'Current hosted route: Portal Gemma is configured first server side, with Gemini as hosted hedge fallback. Groq is not hosted and OpenRouter code is not configured.',
-    result: 'Usable JSON was measured at max_tokens 512 and 1024; 128 returned empty reasoning. No hosted Portal completion is claimed: dated hosted verdicts were carried by Gemini after Portal was hedged out, capacity failed, or grace exceeded.',
+    result: 'Usable JSON was measured at max_tokens 512 and 1024; 128 returned empty reasoning. A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Earlier dated hosted verdicts were carried by Gemini after Portal was hedged out, capacity failed, or grace exceeded.',
   },
 }
 

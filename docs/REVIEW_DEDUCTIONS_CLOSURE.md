@@ -65,8 +65,7 @@ revenue and zero GitHub stars at the 2026-12-19 check.
 
 - No external maintainer has used it yet. A pilot route is not a
   user, and no traction is manufactured.
-- No hosted Portal completion is claimed. Verified hosted classify
-  wins were Gemini hedge wins with Portal hedged out.
+- A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Earlier verified hosted classify wins were Gemini hedge wins with Portal hedged out.
 - Real GitHub write closed 19 Dec 2026: approved `bug` label landed
   on scratch issue 1 after the policy hold, event 39928911846.
   See docs/REAL_WRITE_LANDED.md. Earlier stale credential failure

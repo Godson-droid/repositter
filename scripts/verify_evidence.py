@@ -22,7 +22,7 @@ def checks():
       ("Portal Gemma usable JSON 512",any(a.get("max_tokens")==512 and a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"]) and any(a.get("max_tokens")==128 and not a["usable_json"] for a in portal["authenticated_follow_up"]["attempts"])),
       ("22 findings",all(re.search(rf"^### F{i}\.",findings,re.M) for i in range(1,23))),
       ("test count matches docs",f"{test_count} test functions" in readme and f"{test_count} test functions" in demo),
-      ("current video only","sZb9w1C5e04" in demo+readme and all(old not in demo+readme for old in ("s-pxa3iJuQ8","WZZWMHsCNjQ","A8kSJLWZbfE","KIV6jKdHowA","uADL-H1vrHY"))),
+      ("current video only","sZb9w1C5e04" in demo+readme and all(old not in demo+readme for old in ("-1R9VBXWsZA","s-pxa3iJuQ8","WZZWMHsCNjQ","A8kSJLWZbfE","KIV6jKdHowA","uADL-H1vrHY"))),
       ("Portal classify route in pipeline","CORTENSOR_API_KEY" in (ROOT/"repositter/portal.py").read_text() and "portal-gemma" in (ROOT/"repositter/triage.py").read_text()),
       ("live judge demo proof honest",live["ok"] and live["steps"]["live_portal_health"]["status"]==200 and live["steps"]["fallback_contract"]["portal_status"]==503),
       ("record artifact present",(ROOT/"runs/run-0127-record-proof/summary.json").exists()),

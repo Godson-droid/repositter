@@ -21,7 +21,7 @@ merged fix PR 815; 5 filed upstream including F16 as issue 1304, 14 self
 reported with local artifacts, and 2 historical. F1 is a duplicate of
 existing issue 1157 and is not confirmed.
 
-Honest limits: no hosted Portal completion is claimed. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. No hosted Portal success is claimed. Findings confirmation depth trails the strongest rival builds, fresh holdout
+Honest limits: A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. Those were earlier attempts; a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Findings confirmation depth trails the strongest rival builds, fresh holdout
 generalisation and question recall are weak, external users are zero,
 and pricing is proposed and untested.
 
@@ -39,7 +39,7 @@ result back.
 
 Portal Gemma is configured first server side and Gemini is the configured hosted fallback. Groq is not hosted and OpenRouter code is not configured.
 Default classify hedges Gemini in after 5 seconds inside a 90 second
-ceiling. Portal completion mode delays that hedge to 65 seconds so a
+ceiling. Portal completion mode delays that hedge to 80 seconds and starts Portal at 768 tokens so a
 genuine Portal verdict can finish, queues Portal classify one at a
 time, honours Retry-After on capacity retry, and records queue wait,
 timing, status, request identifier and completion identifier in the
