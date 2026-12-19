@@ -114,7 +114,10 @@ export function Gate() {
           </Card>
 
           <Card className="flex-1 p-6 sm:p-8">
-            <MicroLabel>Stated plainly in FINDINGS.md</MicroLabel>
+            <MicroLabel>Historical audit text in FINDINGS.md, current status overlay</MicroLabel>
+            <p className="mt-3 text-dense leading-relaxed text-moon-200">
+              Current status, 19 Dec 2026: F9 is the maintainer confirmed finding through merged PR 815. F1 duplicates existing issue 1157 and is not confirmed. F16 was filed as issue 1304 on 19 Dec 2026. The tool name leak is the F19 mechanism, filed as issue 1230. Historical local OpenRouter and Groq routes in the quoted audit are not hosted; current hosted route is Portal Gemma configured first server side with Gemini fallback.
+            </p>
             <blockquote className="mt-3 text-dense leading-relaxed text-moon-300">
               “{pendingNote}”
             </blockquote>

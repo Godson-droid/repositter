@@ -16,10 +16,12 @@ with read back verification.
 Evidence: 646 collected tests, offline evidence verifier 28/28, live
 probes 108/108, nine visuals, hosted dashboard live, and one approved
 real write landed on 19 Dec 2026 on scratch issue 1. Findings remain
-22 numbered findings: 1 maintainer confirmed with merged fix, 5 filed
-upstream including F16 as issue 1304, 14 self reported with local artifacts, and 2 historical. F1 duplicates existing issue 1157 and was not filed again.
+22 numbered findings: F9 is the maintainer confirmed finding through
+merged fix PR 815; 5 filed upstream including F16 as issue 1304, 14 self
+reported with local artifacts, and 2 historical. F1 is a duplicate of
+existing issue 1157 and is not confirmed.
 
-Honest limits: no hosted Portal completion is claimed. Three Portal completion classify attempts on 19 Dec 2026 were Gemini hedged wins with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. No hosted Portal success is claimed. Findings confirmation depth trails the strongest rival builds, fresh holdout
+Honest limits: no hosted Portal completion is claimed. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. No hosted Portal success is claimed. Findings confirmation depth trails the strongest rival builds, fresh holdout
 generalisation and question recall are weak, external users are zero,
 and pricing is proposed and untested.
 
@@ -35,7 +37,7 @@ result back.
 
 ## Portal, quorum and chat
 
-Portal Gemma is primary and Gemini is the configured hosted fallback.
+Portal Gemma is configured first server side and Gemini is the configured hosted fallback. Groq is not hosted and OpenRouter code is not configured.
 Default classify hedges Gemini in after 5 seconds inside a 90 second
 ceiling. Portal completion mode delays that hedge to 65 seconds so a
 genuine Portal verdict can finish, queues Portal classify one at a
@@ -76,9 +78,10 @@ Proposed pricing is $9 per repository per month and $29 per team per
 month for up to five repositories. It is untested, external users are
 zero, and no revenue is claimed. Quorum grace is 15 seconds after the
 first answered vote inside a 90 second ceiling. Dated hosted classify
-calls remain separate: 9.965 seconds on 18 Dec 2026, 5.68 second
-classify and 15.933 second quorum on 19 Dec 2026, with Portal hedged
-out in those calls.
+calls and Portal completion wait attempts are stated together in the
+honest limits paragraph above. Relay audit window: 624 chat completions
+averaging 17.96 seconds in the full committed relay log, 15 Nov 2026 to
+18 Dec 2026 UTC, failures preserved.
 
 ## Links
 
@@ -88,3 +91,15 @@ out in those calls.
 - Demo video: https://youtu.be/-1R9VBXWsZA
 - Judge guide: https://github.com/Godson-droid/repositter/blob/main/JUDGE.md
 - Findings: https://github.com/Godson-droid/repositter/blob/main/FINDINGS.md
+
+## Dora sidebar links to add
+
+Existing sidebar already links video, repo, dashboard, issue 805,
+PR 815, PR 224, issue 1230 and hosted demo. Add if the editor allows:
+- Issue 1275: https://github.com/openminion/openminion/issues/1275
+- Issue 1280: https://github.com/openminion/openminion/issues/1280
+- Issue 1281: https://github.com/openminion/openminion/issues/1281
+- Issue 1304: https://github.com/openminion/openminion/issues/1304
+If sidebar slots do not allow all four, link all five filed issues in
+the body: 1230, 1275, 1280, 1281 and 1304. Reupload
+docs/assets/dashboard-mobile.png into the unuploaded image slot.

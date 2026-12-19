@@ -23,6 +23,7 @@ https://github.com/openminion/openminion/issues/1275#issuecomment-7831659403,
 no maintainer confirmation of the remaining gap claimed) Issues 1280 and 1281 were also filed upstream on 2026-12-18: https://github.com/openminion/openminion/issues/1280 covers memory key canonicalization guidance, and https://github.com/openminion/openminion/issues/1281 covers telemetry response shape and internal call stats. No maintainer confirmation is claimed for either. F16 silent no op success was filed as issue 1304 on 2026-12-19, making 5 filed upstream and 14 self reported., dashboard live first against the hosted service
 https://repositter-classify.onrender.com (Portal Gemma configured first server side, Gemini
 fallback, dashboard classify smoke 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls) with Portal Gemma
+Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. No hosted Portal completion is claimed.
 started first, Gemini hedged in after 5s and winning bug, and the
 pending Portal attempt recorded hedged out rather than Portal success
 or dissent; quorum, chat and closed loop 200 live; recorded replay is

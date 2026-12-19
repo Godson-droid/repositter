@@ -20,7 +20,7 @@ first-hand during this project; request counts come from the relay log
 | Block | How RepoSitter uses it | Result | Evidence |
 | --- | --- | --- | --- |
 | Agent execution | `Agent` facade with instructions, tools, `forced_tools`, typed `output_type`, per-run sessions | Works. Runs return run IDs, state, stats and metadata. | `runs/run-00-shakedown/scan_result.json`, `record_result.json` |
-| Real model | OpenRouter free model `cohere/north-mini-code:free` through a loopback relay that attaches the credential | Works. Native tool calls are reliable; 1.4 to 5.6 s per request. | `runs/relay.log` full committed window 15 Nov to 18 Dec 2026 UTC, failures preserved |
+| Real model | Historical local route, not hosted: OpenRouter free model `cohere/north-mini-code:free` was used through a loopback relay in the November shakedown; OpenRouter code is not configured on the current hosted service | Historical result: native tool calls were reliable then, 1.4 to 5.6 s per request. Current hosted route is Portal Gemma configured first server side with Gemini fallback. | `runs/relay.log` full committed window 15 Nov to 18 Dec 2026 UTC, failures preserved |
 | Custom tools | `@tool` functions `fetch_open_items` (READ_ONLY, idempotent) and `propose_github_write` (dangerous) | Works. Risk class is derived from the decorator flags as documented. | `repositter/tools.py` |
 | Built-in tools | `skill.get`, `memory.search`, `memory.write` | Work, with the lifecycle and policy caveats in F2 and F6. | Run artifacts below |
 | Skills | Ingested `skills/triage-rubric/SKILL.md`, admitted it, loaded it in the scan stage with `skill.get` | Works only after the full ingest, verify, admit path (F2). The rubric also travels in the classifier's instructions so classification is consistent. | Skill listed as `verified`, active version `5684b201...` |
@@ -29,7 +29,7 @@ first-hand during this project; request counts come from the relay log
 | Sessions | Fresh session id per run (`repositter-<owner>-<repo>-<run>`); cross-run state lives in memory, not session context | Works as intended; run 2 style scans see only memory, not the earlier conversation. | `scripts/scan_probe.py` uses its own session and still sees run 0's memory |
 | Permissions / policy | Action policy: `memory.write` auto-approved by rule; `propose_github_write` (dangerous) keeps `default_action: require_confirm` and pauses the run for approval | Policy derivation from tool specs works exactly as the source describes. The held-approval and resume artifacts are produced by the propose stage (see "Pending" below). | `.openminion/agents.json` action_policy; `repositter/triage.py` stage 4 |
 | Diagnostics | `openminion doctor`, run IDs, telemetry DB, `result.stats`, relay request log | Doctor is genuinely useful (config, storage, provider checks). Telemetry omits message content by design, which limits debugging of provider-response issues (F4). | `runs/diagnostics/doctor.txt` |
-| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, low token budgets returned empty reasoning, then max_tokens 512 returned usable bug JSON and 1024 usable docs JSON, while 128 stayed empty; earlier 429 and 503 capacity attempts remain in F21. The pipeline now classifies through Portal Gemma when CORTENSOR_API_KEY is set in the environment (max_tokens floored at 512, one retry at 1024 on empty reasoning), with the delegated subagent as fallback on any Portal failure; without a key the subagent route runs as before. The key is never stored in this repo, the proof, or the bundle. | `runs/run-0127-portal-probe/proof.json` |
+| Cortensor Portal gateway | Public health route, unauthenticated model list and chat attempts for the gemma4 alias (`scripts/portal_probe.py`), then signed in Portal key creation and authenticated Gemma attempts | Health is public and lists gemma4 with active capacity; unauthenticated model access is key gated. With the created key, low token budgets returned empty reasoning, then max_tokens 512 returned usable bug JSON and 1024 usable docs JSON, while 128 stayed empty; earlier 429 and 503 capacity attempts remain in F21. Current hosted route: Portal Gemma is configured first server side with Gemini as hosted hedge fallback; Groq is not hosted and OpenRouter code is not configured. No hosted Portal completion is claimed. The key is never stored in this repo, the proof, or the bundle. | `runs/run-0127-portal-probe/proof.json` |
 | Echo provider | All development and debugging before any live call | Works and saved the free-tier budget; recommended pattern for SDK development. | Phase tooling |
 
 ## Findings
@@ -944,7 +944,9 @@ maintainer endorsement of RepoSitter.
 | Issues 780 and 779 labels | Maintainer labels applied 2026-11-16 agree with classifier head label `bug` on both, and `area:config` on 779 | Classification agreement on real items |
 | Issue 769 labels | First three suggested labels (`bug`, `area:tools`, `platform:windows`) match the maintainer's own labels | Classification agreement on a real item |
 
-## Findings audit (2026-12-16)
+## Findings audit (2026-12-16, current status updated 2026-12-19)
+
+Current status update, 2026-12-19: F9 is the maintainer confirmed finding through merged PR 815. F1 duplicates existing issue 1157 and is not confirmed. F16 was filed as issue 1304 on 2026-12-19. The tool name leak is the F19 mechanism, filed as issue 1230.
 
 Every numbered finding was rechecked against its artifacts. All
 `runs/` paths cited in this file exist. Status key: reproduced means
@@ -955,7 +957,7 @@ chronology and not presented as current.
 
 | Finding | Status | Audit note |
 | --- | --- | --- |
-| F1 NO_PROXY IPv6 | reproduced, fixed | Recurred on 0.1.27; run.py normalizes the bypass list. |
+| F1 NO_PROXY IPv6 | reproduced, fixed, duplicate, not confirmed | Recurred on 0.1.27; run.py normalizes the bypass list. Duplicate of existing upstream issue 1157, so not filed again and not maintainer confirmed. |
 | F2 default list and versionless lookup miss pending skill | narrowed after maintainer review, workaround fixed, filed upstream | Broad list invisibility withdrawn: repository qualified list exposes pending skill on 0.1.27. Remaining gap is default list and versionless lookup returning no skills or NOT_FOUND without pointing to qualified view or admission. Filed as issue 1275, evidence comment 7831659403; no maintainer confirmation of remaining gap claimed. |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | reproduced, fixed | Buffered relay; failed run kept as evidence. |
 | F4 telemetry omits content | reproduced, filed upstream | Filed as issue 1281 for response shape fields with no bodies; capture relay remains the workaround. |
@@ -963,17 +965,17 @@ chronology and not presented as current.
 | F6 memory.write confirmation default | reproduced, fixed | Declarative auto rule in config. |
 | F7 memory key rewriting | reproduced, fixed, filed upstream | Filed as issue 1280 for tool contract guidance; census matches content and slugified key. |
 | F8 internal request multiplication | reproduced | Relay log counts every request; related purpose stats aggregation filed in issue 1281; budget guidance stands. |
-| F9 memctl memory.yaml | reproduced | Issue 805 filed; fix PR 815 merged upstream. |
+| F9 memctl memory.yaml | maintainer confirmed, merged | F9 is the maintainer confirmed finding. Issue 805 confirmed; fix PR 815 merged upstream. |
 | F10 hostile default timeouts | reproduced, fixed | Raised caps in config. |
 | F11 cwd-anchored config, absolute paths | reproduced | judge_setup regenerates per clone. |
 | F12 label vocabulary drift | reproduced, fixed | Portal route filters labels; subagent reports stay drafts. |
 | F13 repeated batch guard | reproduced | Isolated record agent avoids the shape. |
 | F14 smaller observations | historical | Docs pin and submission repo notes superseded; kept dated. |
-| F15 OpenRouter to Gemini economics | historical | Route history; Gemini kept wired as fallback. |
-| F16 silent no-op success | reproduced, fixed | Store read back is the record verdict. |
-| F17 Groq tokens per minute collision | reproduced, fixed | F18 pacer. |
+| F15 OpenRouter to Gemini economics | historical | Historical local route history, not hosted. OpenRouter code is not configured on the current hosted service. |
+| F16 silent no-op success | reproduced, fixed, filed upstream | Store read back is the record verdict. Filed upstream as issue 1304 on 2026-12-19; no maintainer confirmation claimed. |
+| F17 Groq tokens per minute collision | historical local route, reproduced, fixed | Historical local Groq route, not hosted. F18 pacer. |
 | F18 relay pacing | reproduced, fixed | Zero 429 in paced probe; pacer unit tested. |
-| F19 daily token wall, search not census, invented tools | reproduced, fixed | Deterministic scan, census read, bounded tool 400 resend. |
+| F19 daily token wall, search not census, invented tools | reproduced, fixed, filed upstream | Deterministic scan, census read, bounded tool 400 resend. The F19 tool name leak mechanism was filed upstream as issue 1230; no maintainer confirmation of the remaining claim. |
 | F20 false ok in run summary | reproduced, fixed | Record ok now requires store verification. |
 | F21 Gemma reasoning floor | reproduced, fixed | Usable JSON at 512 and 1024; floor enforced in code. |
 | F22 Portal classify route failure shapes | reproduced, fixed | Live judge demo proof; stub labelled, no key claimed. |

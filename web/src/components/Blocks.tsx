@@ -1,6 +1,17 @@
 import { data } from '../lib/data'
 import { MicroLabel, SectionHeading } from './ui'
 
+const CARD_OVERRIDES: Record<string, { usage: string; result: string }> = {
+  'Real model': {
+    usage: 'Historical local route, not hosted: OpenRouter free model cohere/north-mini-code:free was used through a loopback relay in the November shakedown. OpenRouter code is not configured on the current hosted service.',
+    result: 'Historical result: native tool calls were reliable then, 1.4 to 5.6 s per request. Current hosted route is Portal Gemma configured first server side with Gemini fallback.',
+  },
+  'Cortensor Portal gateway': {
+    usage: 'Current hosted route: Portal Gemma is configured first server side, with Gemini as hosted hedge fallback. Groq is not hosted and OpenRouter code is not configured.',
+    result: 'Usable JSON was measured at max_tokens 512 and 1024; 128 returned empty reasoning. No hosted Portal completion is claimed: dated hosted verdicts were carried by Gemini after Portal was hedged out, capacity failed, or grace exceeded.',
+  },
+}
+
 export function Blocks() {
   const { buildingBlocks, meta } = data
   return (
@@ -9,10 +20,10 @@ export function Blocks() {
         <SectionHeading
           eyebrow="Building blocks"
           title="The OpenMinion surface RepoSitter actually exercises"
-          lede="Taken from the tested-blocks table in FINDINGS.md, with the evidence artifact for each claim. One honest omission: the task-family scheduler tools did not fit this workflow and were not forced — delegation is via subagent() instead."
+          lede="Taken from the tested-blocks table in FINDINGS.md, with the evidence artifact for each claim. Historical local OpenRouter and Groq routes are labelled historical and not hosted; the current hosted route is Portal Gemma configured first server side with Gemini fallback. One honest omission: the task-family scheduler tools did not fit this workflow and were not forced."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {buildingBlocks.map((b) => (
+          {buildingBlocks.map((raw) => { const b = { ...raw, ...(CARD_OVERRIDES[raw.block] ?? {}) }; return (
             <article
               key={b.block}
               className="flex flex-col rounded-panel border border-line bg-night-850/90 p-5 shadow-card"
@@ -26,7 +37,7 @@ export function Blocks() {
                 {b.evidence}
               </p>
             </article>
-          ))}
+          ) })}
         </div>
         <MicroLabel className="mt-8">
           SDK pinned at {meta.sdk} in requirements.txt. Finding F14 records the older

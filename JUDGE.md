@@ -66,6 +66,7 @@ fallback. Portal Gemma is primary and Gemini is the configured fallback,
 with keys held only in the Render environment; Groq is not configured on
 the hosted service. Live smoke on 2026-12-18: health 200 live with
 portal-gemma and gemini present; dashboard classify 200 in 9.965s (dated 2026-12-18 smoke call; later 2026-12-19 calls 5.68s classify, 15.933s quorum, different calls).
+Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3s with Portal not achieved, and Portal wait quorum grace exceeded after 70.848s with Portal not counted. No hosted Portal completion is claimed.
 Portal Gemma started first, Gemini hedged in after 5s and won with
 bug, and the pending Portal attempt was recorded hedged out, not as
 Portal success or dissent. Quorum, chat and closed loop routes also

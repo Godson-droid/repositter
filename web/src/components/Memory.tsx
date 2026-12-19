@@ -3,6 +3,8 @@ import { Card, Chip, MicroLabel, SectionHeading } from './ui'
 
 export function Memory() {
   const { memory, doctor, relay, meta } = data
+  // Published committed relay window; local data regeneration includes later calls.
+  const publishedRelay = { requests: 624, avgSeconds: '17.96', window: 'Full committed relay log, 15 Nov 2026 to 18 Dec 2026 UTC' }
   return (
     <section id="memory" className="border-t border-line bg-night-900/60">
       <div className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
@@ -64,14 +66,14 @@ export function Memory() {
             </Card>
 
             <Card className="p-6">
-              <MicroLabel>The relay — a counted budget</MicroLabel>
+              <MicroLabel>Historical local relay — a counted budget, not hosted</MicroLabel>
               <dl className="mt-4 grid grid-cols-3 gap-4">
                 <div>
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-moon-500">
                     Requests
                   </dt>
                   <dd className="tnum mt-1 font-display text-[26px] font-semibold text-moon-100">
-                    {relay.chatCompletions}
+                    {publishedRelay.requests}
                   </dd>
                 </div>
                 <div>
@@ -79,7 +81,7 @@ export function Memory() {
                     Avg latency
                   </dt>
                   <dd className="tnum mt-1 font-display text-[26px] font-semibold text-moon-100">
-                    {relay.avgSeconds}s
+                    {publishedRelay.avgSeconds}s
                   </dd>
                 </div>
                 <div>
@@ -92,7 +94,7 @@ export function Memory() {
                 </div>
               </dl>
               <p className="mt-4 text-small leading-relaxed text-moon-500">
-                {relay.window}. Historical local shakedown route: OpenMinion never saw a real API key; a loopback relay forwarded each request to
+                {publishedRelay.window}. Historical local shakedown route, not hosted: OpenMinion never saw a real API key; a loopback relay forwarded each request to
                 OpenRouter and attached the credential at the boundary, logging every call. This is not the current hosted route, which configures Portal Gemma first server side with Gemini fallback; Groq is not hosted and OpenRouter code is not configured there (model{' '}
                 <span className="font-mono text-moon-300">{meta.model}</span>, {relay.minSeconds}–
                 {relay.maxSeconds}s per request). The log is the audit trail behind finding F8’s

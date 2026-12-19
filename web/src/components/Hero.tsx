@@ -110,7 +110,7 @@ export function Hero() {
               Target <span className="font-mono text-moon-100">{meta.target}</span>
             </Chip>
             <Chip tone="moon">
-              Recorded run model <span className="font-mono text-moon-100">{meta.model}</span>
+              Historical recorded run model, not hosted <span className="font-mono text-moon-100">{meta.model}</span>
             </Chip>
             <Chip tone="moon">
               SDK <span className="font-mono text-moon-100">{meta.sdk}</span>
@@ -118,7 +118,7 @@ export function Hero() {
             <Chip tone="mint" dot>
               Free tier only · no paid fallback
             </Chip>
-            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify configures Portal Gemma first server side with Gemini hedge fallback after 5 seconds; Groq is not hosted and OpenRouter code is not configured. No hosted Portal completion is claimed. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
+            <span className="w-full text-small text-moon-500">Recorded run model is the historical shakedown route; hosted classify configures Portal Gemma first server side with Gemini hedge fallback after 5 seconds; Groq is not hosted and OpenRouter code is not configured. Portal timings together: fast dated calls 9.965s on 18 Dec 2026 and 5.68s classify plus 15.933s quorum on 19 Dec 2026 were carried by Gemini; Portal completion wait attempts were three classify Gemini hedged wins around 65.7 to 66.3s and Portal wait quorum grace exceeded after 70.848s. No hosted Portal completion is claimed. Quorum ceiling 90 seconds, grace 15 seconds after first answered vote.</span>
           </div>
           <a
             href="https://github.com/Godson-droid/repositter/blob/main/docs/BENCHMARK.md"

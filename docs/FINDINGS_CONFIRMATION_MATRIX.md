@@ -48,7 +48,7 @@ confirmation and nothing there has been filed or published.
 
 | Finding | Local evidence |
 | --- | --- |
-| F1 bracketed IPv6 NO_PROXY breaks provider calls | Recurred on 0.1.27; run.py normalizes the bypass list. Duplicate of existing upstream issue 1157, so not filed again. |
+| F1 bracketed IPv6 NO_PROXY breaks provider calls | Recurred on 0.1.27; run.py normalizes the bypass list. Duplicate of existing upstream issue 1157, so not filed again and not maintainer confirmed. |
 | F3 chunked relay EMPTY_PROVIDER_RESPONSE | `runs/run-01-failed-chunked-relay/`, buffered relay in `repositter/relay.py` |
 | F5 typed output fragility | Salvage plus identity restamp; classify logs flag salvages |
 | F6 memory.write confirmation default | Declarative auto rule in config |

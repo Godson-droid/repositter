@@ -3,7 +3,7 @@ import { SectionHeading } from './ui'
 const HEADLINES: string[] = [
   'One run costs far more model requests than its visible tool calls, about twelve requests for a four tool call scan stage.',
   'A run can return success while doing nothing at all, so stages are judged by tool call counts and read backs, never by the absence of an error.',
-  'The Groq free tier token per minute limit is spent in seconds by the SDK helper call bursts; a token bucket pacer in the relay fixed it.',
+  'Historical local route, not hosted: the Groq free tier token per minute limit was spent in seconds by SDK helper call bursts; a token bucket pacer in the relay fixed it then.',
   'The memctl CLI could not run in the standard layout; filed as issue 805, maintainer confirmed, fix delivered as pull request 815.',
   'Typed outputs are fragile with small free models; an orchestrator side salvage extracts the first balanced JSON object.',
   'A pending skill is exposed by repository qualified list, but default list and versionless lookup still return no skills or NOT_FOUND without pointing there.',
