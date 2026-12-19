@@ -58,7 +58,7 @@ export function Findings() {
       <SectionHeading
         eyebrow="Findings"
         title="Twenty two things the SDK taught us, the hard way"
-        lede="Every finding below was reproduced or observed first-hand during this build, and each carries its reproduction in FINDINGS.md. This section is a quarter of the hackathon score, so nothing here is padded — F14 is even honest about which observations are small."
+        lede="22 numbered findings: 1 maintainer confirmed with merged fix, 5 filed upstream (issues 1230, 1275, 1280, 1281 and 1304), 14 self reported, 2 historical. F16 silent no op success is filed as issue 1304; the tool name leak mechanism is filed as issue 1230. Every finding below was reproduced or observed first-hand during this build, and each carries its reproduction in FINDINGS.md."
       />
       <div className="mt-10 overflow-hidden rounded-card border border-line bg-night-850/90 shadow-card">
         {findings.map((f) => (
