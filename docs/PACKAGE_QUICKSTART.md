@@ -75,7 +75,7 @@ dissent, and approval gated GitHub writes with read back
 verification. That needs the agent extra and your own keys:
 
 ```bash
-.venv/bin/pip install "repositter[agent]"
+.venv/bin/pip install "repositter[agent] @ git+https://github.com/Godson-droid/repositter.git"
 ```
 
 Then follow JUDGE.md in the repository for the one command own key
