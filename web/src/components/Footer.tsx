@@ -13,8 +13,7 @@ export function Footer() {
               <span className="font-display text-[16px] font-semibold text-moon-100">RepoSitter</span>
             </div>
             <p className="mt-4 text-dense leading-relaxed text-moon-400">
-              Built by Godson for Cortensor Hackathon #5. Submission deadline {meta.deadline},
-              Pacific Time.
+              Built by Godson for Cortensor Hackathon #5. Submission deadline passed 19 Dec 2026 08:59 WAT.
             </p>
             <p className="mt-3 text-dense leading-relaxed text-moon-400">
               Every number on this page is generated from the committed run artifacts in{' '}
@@ -57,7 +56,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-small text-moon-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>Reads are free. Writes wait for a human. Proposed pricing, untested, two external user runs recorded (Pax and Samuel) 19 Dec 2026, no revenue: $9 per repository per month, $29 team. Quorum grace 15 seconds after first answered vote.</p>
+          <p>Reads are free. Writes wait for a human. Proposed pricing, untested, two external user run recordsed 19 Dec 2026, no revenue: $9 per repository per month, $29 team. Quorum grace 15 seconds after first answered vote.</p>
           <p className="font-mono text-[11.5px]">
             dashboard data: runs/ artifacts · no mock data · no tracking
           </p>
