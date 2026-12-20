@@ -81,8 +81,7 @@ Record only what the maintainer actually supplied:
 | Permission to quote | Yes or no |
 
 Until one maintainer completes this scorecard, maintainer pilot
-users remain zero. The Pax external user run is recorded separately
-and is not a pilot scorecard. A clone, star, page view or compliment
+users remain zero. The Pax and Samuel external user runs are recorded separately and are not a pilot scorecard. A clone, star, page view or compliment
 is not a pilot user, and Alex Chernysh is not counted as a user.
 
 ## Pricing test, not pricing proof
@@ -108,8 +107,7 @@ named recipient and exact text before use.
 
 > I built RepoSitter, an OpenMinion and Cortensor Portal triage agent
 > that remembers prior triage, preserves provider dissent, and holds
-> every GitHub write behind human approval. One external user run is
-> recorded, and I am looking for one maintainer to run five read only
+> every GitHub write behind human approval. Two external user runs (Pax and Samuel, both 19 Dec 2026) are recorded, and I am looking for one maintainer to run five read only
 > items from their own queue and mark the reports right or wrong under
 > their taxonomy. No GitHub write happens in the pilot. Would you be
 > willing to spend fifteen minutes on that scorecard?
@@ -128,7 +126,7 @@ named recipient and exact text before use.
 
 > I am testing whether approval gated repository triage has a real
 > buyer before building billing. The proposed price is $9 per
-> repository per month, untested, with one external user run recorded. After
+> repository per month, untested, with two external user runs (Pax and Samuel) recorded. After
 > seeing five reports on your own queue, would that price be obviously
 > cheap, about right, or too much, and what proof would you need before
 > paying it?
