@@ -23,7 +23,7 @@ existing issue 1157 and is not confirmed.
 
 Honest limits: A genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Portal timings together: fast dated calls were 9.965 second classify smoke on 18 Dec 2026 and 5.68 second classify plus 15.933 second quorum on 19 Dec 2026, carried by Gemini. Earlier Portal completion wait attempts on 19 Dec 2026 were three classify Gemini hedged wins around 65.7 to 66.3 seconds with Portal not achieved, and a Portal wait quorum request (999f2ba96db24967) returned Gemini single consensus with Portal grace exceeded after 70.848 seconds, completion_id null, Portal not counted. Those were earlier attempts; a genuine hosted Portal completion landed on 19 Dec 2026: request 585f82e266c04223, winner portal-gemma, 71.753 seconds, completion chatcmpl-889, Gemini not started and fallback false. Findings confirmation depth trails the strongest rival builds, fresh holdout
 generalisation and question recall are weak, two external user runs are
-recorded (Pax, 19 Dec 2026, no sign in, no writes, five openminion
+recorded (Pax and Samuel, 19 Dec 2026, no sign in, no writes, five openminion
 issues classified in 5.7 to 6.3 seconds each plus quorum and closed
 loop calls, all seven Gemini carried after the 5 second hedge with
 Portal not achieved in those calls; docs/EXTERNAL_USER_RUN_2026_12_19.md),

@@ -116,4 +116,4 @@ One flow joins repository label semantics, Portal and fallback quorum, secondary
 - Maintainer review of the community entry and several upstream items remains pending.
 - Free provider tiers impose rate, token and capacity limits that the relay, pacer, hedge and deadline logic bound but cannot remove.
 
-Tonight: fix PRs 1282 and 1305 submitted separately. Counted Portal quorum vote 2c141e3a7e234115, docs 64.888s, chatcmpl-946, Gemini 503, single agreement. Package repositter 0.2.0, quickstart docs/PACKAGE_QUICKSTART.md. 653 collected tests passing, Pax external run, pricing untested.
+Tonight: fix PRs 1282 and 1305 submitted separately. Counted Portal quorum vote 2c141e3a7e234115, docs 64.888s, chatcmpl-946, Gemini 503, single agreement. Package repositter 0.2.0, quickstart docs/PACKAGE_QUICKSTART.md. 653 collected tests passing, Pax and Samuel external runs, pricing untested.
