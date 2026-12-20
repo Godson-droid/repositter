@@ -1,8 +1,8 @@
 # External user run, 19 Dec 2026
 
-One external user run is recorded. Pax, an outside user, ran the
+Two external user runs are recorded for 19 Dec 2026 (Pax and Samuel). This file records Pax's run: Pax, an outside user, ran the
 hosted RepoSitter demo on 19 Dec 2026 with no sign in and no GitHub
-writes. This is one external user run, not a completed maintainer
+writes. This is one of those two external user runs, not a completed maintainer
 pilot scorecard, not willingness to pay evidence, and not revenue.
 Pricing remains proposed and untested. Alex Chernysh is not counted
 as a user: he read the project, starred the repository and added it
@@ -44,7 +44,7 @@ false. See docs/PORTAL_COMPLETION_LANDED.md.
 
 ## What this proves and what it does not
 
-Proven: one outside user could run the hosted demo with no sign in
+Proven: outside users could run the hosted demo with no sign in
 and no writes, classify five real openminion issues, run quorum and
 the closed loop, and get typed verdicts with request identifiers and
 honest provider attribution, including one disagreement with a
